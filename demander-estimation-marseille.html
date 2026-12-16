@@ -450,7 +450,7 @@
       e.stopPropagation();
       if(e.stopImmediatePropagation)e.stopImmediatePropagation();
       var body='Bonjour Bruno,\n\nMa situation : '+type.value+'\n\nNom : '+(document.getElementById('bl-name')||{}).value+'\nTéléphone : '+(document.getElementById('bl-phone')||{}).value+'\nEmail : '+(document.getElementById('bl-email')||{}).value+'\nAdresse ou secteur du bien : '+(document.getElementById('bl-address')||{}).value+'\nMessage : '+(document.getElementById('bl-message')||{}).value+'\n\nBien cordialement,';
-      window.location.href='mailto:lebertbruno@gmail.com?subject='+encodeURIComponent('Demande immobilier Marseille — '+type.value)+'&body='+encodeURIComponent(body);
+      window.location.href='mailto:support.conseilimmobilier@gmail.com?subject='+encodeURIComponent('[CIM-BLOG] Demande immobilier Marseille — '+type.value)+'&body='+encodeURIComponent(body);
     },true);
   }
 })();

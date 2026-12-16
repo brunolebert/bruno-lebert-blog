@@ -235,7 +235,7 @@
           Les informations transmises sont utilisées uniquement pour répondre à votre demande. Voir la <a href="politique-confidentialite.html">politique de confidentialité</a>.
         </p>
 
-        <form action="mailto:lebertbruno@gmail.com" method="post" enctype="text/plain">
+        <form action="mailto:support.conseilimmobilier@gmail.com?subject=%5BCIM-BLOG%5D%20Demande%20de%20contact" method="post" enctype="text/plain">
           <div class="form-group">
             <label for="type-demande">Type de demande</label>
             <select id="type-demande" name="Type de demande" required>
@@ -299,8 +299,8 @@
         <div class="info-box" style="margin-top: 18px;">
           <h3>Si la messagerie ne s’ouvre pas</h3>
           <p>Vous pouvez écrire directement à cette adresse en indiquant votre nom, le type de demande, l’adresse ou le secteur concerné et les informations utiles.</p>
-          <div class="email-line"><strong>Email :</strong> lebertbruno@gmail.com</div>
-          <a class="mail-button" href="mailto:lebertbruno@gmail.com">Écrire directement par email</a>
+          <div class="email-line"><strong>Email :</strong> support.conseilimmobilier@gmail.com</div>
+          <a class="mail-button" href="mailto:support.conseilimmobilier@gmail.com?subject=%5BCIM-BLOG%5D%20Demande%20de%20contact">Écrire directement par email</a>
         </div>
       </div>
 
@@ -458,7 +458,7 @@
       e.stopPropagation();
       if(e.stopImmediatePropagation)e.stopImmediatePropagation();
       var body='Bonjour Bruno,\n\nMa situation : '+type.value+'\n\nNom : '+(document.getElementById('bl-name')||{}).value+'\nTéléphone : '+(document.getElementById('bl-phone')||{}).value+'\nEmail : '+(document.getElementById('bl-email')||{}).value+'\nAdresse ou secteur du bien : '+(document.getElementById('bl-address')||{}).value+'\nMessage : '+(document.getElementById('bl-message')||{}).value+'\n\nBien cordialement,';
-      window.location.href='mailto:lebertbruno@gmail.com?subject='+encodeURIComponent('Demande immobilier Marseille — '+type.value)+'&body='+encodeURIComponent(body);
+      window.location.href='mailto:support.conseilimmobilier@gmail.com?subject='+encodeURIComponent('[CIM-BLOG] Demande immobilier Marseille — '+type.value)+'&body='+encodeURIComponent(body);
     },true);
   }
 })();
