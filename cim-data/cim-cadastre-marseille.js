@@ -24,6 +24,7 @@ let map=null,layer=null,activeLayer=null;
 let generation=0,selected=null,timer=null;
 let hadFailure=false;
 let visibleParcels=[], pendingAddress=null;
+let focusCode=null, liveAbort=null, liveBadge=null;
 
 function intersects(a,b){
  return a[0]<=b[2]&&a[2]>=b[0]&&
@@ -138,6 +139,43 @@ function clearViewportSelection(){
  selected=null;
  window.dispatchEvent(new CustomEvent("cim:parcel-selection-cleared"));
 }
+function polygonFor(parcel){
+ const polygon=L.geoJSON(parcel.geometry,{pane:"cimCadastreInteractive",style:{color:"#53616b",weight:.8,opacity:.62,fillOpacity:.025}});
+ polygon.on("click",event=>{if(event.originalEvent)L.DomEvent.stopPropagation(event.originalEvent);select(parcel);});
+ polygon.cimIDU=parcel.idu;return polygon;
+}
+function addPolygon(polygon){
+ polygon.addTo(layer);polygon.eachLayer(l=>{if(l.getElement?.())l.getElement().dataset.cimIdu=polygon.cimIDU;});
+}
+function liveStatus(code,state,text){
+ if(liveBadge){liveBadge.textContent=text||'';liveBadge.style.display=text?'block':'none';}
+ if(code)window.dispatchEvent(new CustomEvent("cim:cadastre-live-status",{detail:{code,state,text}}));
+}
+function attachPending(){
+ if(pendingAddress){const a=pendingAddress;const refs=String(a.parcelles||"").match(/[A-Z0-9]{14}/g)||[];const hits=visibleParcels.filter(p=>refs.includes(p.idu));if(hits.length===1){highlight(hits[0]);pendingAddress=null;}}
+}
+async function liveFor(serial,registry,bbox,seen){
+ const code=focusCode;
+ if(!window.CIMCadastreLive?.codeOK(code)||registry.some(([c])=>c===code)){liveStatus(null,'off','');return;}
+ if(map.getZoom()<17||!window.CIMCadastreLive.validBounds(bbox)){liveStatus(code,'zoom','Zoomez davantage pour afficher les parcelles IGN.');return;}
+ if(!window.AbortController){liveStatus(code,'unavailable','Cadastre en ligne non pris en charge par cet appareil.');return;}
+ await new Promise(resolve=>setTimeout(resolve,350));if(serial!==generation||focusCode!==code)return;
+ const controller=new AbortController();liveAbort=controller;const timeout=setTimeout(()=>controller.abort(),12000);
+ liveStatus(code,'loading','Cadastre IGN : chargement…');
+ try{
+  const result=await window.CIMCadastreLive.fetchParcels(code,bbox,controller.signal);
+  if(serial!==generation||focusCode!==code)return;
+  let added=0;
+  for(const parcel of result.parcels){if(seen.has(parcel.idu))continue;seen.add(parcel.idu);visibleParcels.push(parcel);addPolygon(polygonFor(parcel));added++;}
+  attachPending();if(selected&&seen.has(selected.idu))highlight(selected);
+  activeLayer.eachLayer(l=>l.bringToFront?.());
+  const state=result.truncated?'partial':added?'ok':'empty';
+  const text=result.truncated?added.toLocaleString('fr-FR')+' contours affichés sur '+result.matched.toLocaleString('fr-FR')+' repérés. Zoomez davantage.':added?added.toLocaleString('fr-FR')+' parcelles IGN dans cette vue.':'Aucun contour IGN renvoyé dans cette vue.';
+  window.CIMCadastreViewport={...window.CIMCadastreViewport,parcels:visibleParcels.length,liveCount:added,liveMatched:result.matched,liveState:state};
+  liveStatus(code,state,text);
+ }catch(e){if(serial===generation&&focusCode===code){window.CIMCadastreViewport={...window.CIMCadastreViewport,liveState:'unavailable'};liveStatus(code,'unavailable','Cadastre IGN temporairement indisponible. Réessayez en déplaçant ou zoomant la carte.');}}
+ finally{clearTimeout(timeout);if(liveAbort===controller)liveAbort=null;}
+}
 function viewBounds(){
  const b=map.getBounds();
  return [b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
@@ -146,7 +184,7 @@ async function refresh(){
  const serial=++generation;
  if(!map||!layer)return;
 
- if(map.getZoom()<16){visibleParcels=[];layer.clearLayers();activeLayer.clearLayers();window.CIMCadastreViewport={territories:0,shards:0,parcels:0,failures:0,status:"below-threshold"};return;}
+ if(map.getZoom()<16){liveStatus(null,"off","");visibleParcels=[];layer.clearLayers();activeLayer.clearLayers();window.CIMCadastreViewport={territories:0,shards:0,parcels:0,failures:0,status:"below-threshold"};return;}
  const next=[];const currentParcels=[];
 
  const bbox=viewBounds();
@@ -205,21 +243,7 @@ async function refresh(){
       seen.add(parcel.idu);
 
       currentParcels.push(parcel);
-      const polygon=L.geoJSON(parcel.geometry,{pane:"cimCadastreInteractive",
-       style:{
-        color:"#53616b",weight:.8,
-        opacity:.62,fillOpacity:.025
-       }
-      });
-
-      polygon.on("click",event=>{
-       if(event.originalEvent)
-        L.DomEvent.stopPropagation(event.originalEvent);
-
-       select(parcel);
-      });
-
-      polygon.cimIDU=parcel.idu;next.push(polygon);
+      next.push(polygonFor(parcel));
       rendered++;
      }
     }catch(e){
@@ -231,16 +255,16 @@ async function refresh(){
 
   if(serial!==generation)return;
 
-  if(failures&&decodedShards===0){
+  if(failures&&decodedShards===0&&!(window.CIMCadastreLive?.codeOK(focusCode)&&!registry.some(([c])=>c===focusCode))){
    layer.clearLayers(); activeLayer.clearLayers(); selected=null; visibleParcels=[]; pendingAddress=null;
    hadFailure=true;window.dispatchEvent(new CustomEvent("cim:parcel-data-unavailable"));
    window.CIMCadastreViewport={territories:codes.length,shards:jobs.length,parcels:0,failures,status:"unavailable"};
    return;
   }
   layer.clearLayers();
-  for(const polygon of next){polygon.addTo(layer);polygon.eachLayer(l=>{if(l.getElement?.())l.getElement().dataset.cimIdu=polygon.cimIDU;});}
+  for(const polygon of next)addPolygon(polygon);
   visibleParcels=currentParcels;
-  if(pendingAddress){const a=pendingAddress;const refs=String(a.parcelles||"").match(/[A-Z0-9]{14}/g)||[];const hits=visibleParcels.filter(p=>refs.includes(p.idu));if(hits.length===1){highlight(hits[0]);pendingAddress=null;}}
+  attachPending();
   if(selected){activeLayer.clearLayers();if(seen.has(selected.idu))highlight(selected);}
   activeLayer.eachLayer(l=>l.bringToFront?.());
 
@@ -251,6 +275,7 @@ async function refresh(){
    failures,status:failures?"partial":codes.length?"ok":"not-provisioned"
   };
   if(hadFailure&&!failures&&codes.length&&decodedShards){hadFailure=false;window.dispatchEvent(new CustomEvent("cim:parcel-data-restored"));}
+  await liveFor(serial,registry,bbox,seen);
 
 
  }catch(e){
@@ -264,7 +289,8 @@ async function refresh(){
 }
 
 function schedule(){
- ++generation;
+ ++generation;liveAbort?.abort();liveAbort=null;
+ liveStatus(null,"off","");
  if(layer)layer.clearLayers();
  if(map&&selected&&(map.getZoom()<16||!intersects(viewBounds(),selected.bbox)))activeLayer.clearLayers();
  window.CIMCadastreViewport={territories:0,shards:0,parcels:0,failures:0,status:"loading"};
@@ -279,6 +305,9 @@ function init(){
  const ip=map.createPane("cimCadastreInteractive");ip.style.zIndex=430;const sp=map.createPane("cimCadastreSelection");sp.style.zIndex=440;sp.style.pointerEvents="none";
  layer=L.featureGroup().addTo(map);
  activeLayer=L.featureGroup().addTo(map);
+ const liveControl=L.control({position:"bottomright"});
+ liveControl.onAdd=()=>{liveBadge=L.DomUtil.create("div");liveBadge.id="cimCadastreLiveBadge";liveBadge.setAttribute("role","status");liveBadge.style.cssText="display:none;max-width:210px;background:white;color:#18385b;border:1px solid #cbd5e1;border-radius:7px;padding:6px 9px;font:600 11px/1.35 system-ui";return liveBadge;};liveControl.addTo(map);
+
 
  map.on("moveend zoomend",schedule);
 
@@ -296,8 +325,10 @@ function init(){
  schedule();
 }
 
-window.addEventListener("cim:address-selected",e=>{pendingAddress=e.detail?.address||null;if(activeLayer){activeLayer.clearLayers();selected=null;}if(map)schedule();});
-window.addEventListener("cim:territory-selected",()=>{pendingAddress=null;selected=null;if(activeLayer)activeLayer.clearLayers();});
+window.addEventListener("cim:address-selected",e=>{pendingAddress=e.detail?.address||null;focusCode=String(pendingAddress?.code||"");if(activeLayer){activeLayer.clearLayers();selected=null;}if(map)schedule();});
+window.addEventListener("cim:territory-selected",e=>{focusCode=String(e.detail?.territory?.code||"");pendingAddress=null;selected=null;if(activeLayer)activeLayer.clearLayers();if(map)schedule();});
+window.addEventListener("cim:reset-selection",()=>{focusCode=null;pendingAddress=null;selected=null;if(activeLayer)activeLayer.clearLayers();liveAbort?.abort();liveStatus(null,"off","");if(map)schedule();});
+window.addEventListener("cim:parcel-requested",e=>{if(e.detail?.code)focusCode=String(e.detail.code);});
 window.addEventListener("cim:ready",init);
 
 if(document.readyState==="loading")
@@ -305,3 +336,4 @@ if(document.readyState==="loading")
 else init();
 
 })();
+

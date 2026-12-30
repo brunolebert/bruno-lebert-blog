@@ -14,7 +14,7 @@ const nearbyTypes=[
  ['Médecin généraliste',['D265']],
  ['École maternelle ou primaire',['C107','C108','C109']],
  ['Collège',['C201']],
- ['Services publics',['A128','A129']],
+ ['Mairie / France Services',['A128','A129']],
  ['Poste',['A206','A207','A208']],
  ['Gare ferroviaire',['E107','E108','E109']]
 ];

@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),path=require('node:path');
+const root=process.env.CIM_ROOT||path.resolve('cim-data'),m=require(path.resolve(root,'cim-cadastre-live.js'));
+const code='13007',b=[5.64,43.36,5.65,43.37];
+const polygon={type:'Polygon',coordinates:[[[5.641,43.361],[5.649,43.361],[5.649,43.369],[5.641,43.369],[5.641,43.361]],[[5.642,43.362],[5.648,43.362],[5.648,43.368],[5.642,43.368],[5.642,43.362]]]};
+const feature={type:'Feature',properties:{idu:'13007000KD0074',code_insee:code,contenance:250},geometry:polygon};
+const d={type:'FeatureCollection',numberMatched:1,numberReturned:1,features:[feature]};
+const r=m.decode(d,code,b);assert.equal(r.parcels.length,1);assert.equal(r.parcels[0].contenance,250);assert.equal(r.parcels[0].source,'IGN – Parcellaire Express (PCI), service en ligne');const p=r.parcels[0];assert(!(p.longitude>=5.642&&p.longitude<=5.648&&p.latitude>=43.362&&p.latitude<=43.368),'Point hors trou');
+assert.equal(m.decode({...d,numberMatched:25},code,b).truncated,true);assert.equal(m.decode({type:'FeatureCollection',numberMatched:0,numberReturned:0,features:[]},code,b).parcels.length,0);
+assert.throws(()=>m.decode({...d,numberReturned:2},code,b));assert.throws(()=>m.decode({...d,numberMatched:2,numberReturned:2,features:[feature,feature]},code,b));assert.throws(()=>m.decode({...d,features:[{...feature,properties:{...feature.properties,code_insee:'13008'}}]},code,b));assert.throws(()=>m.decode({...d,features:[{...feature,geometry:{type:'Point',coordinates:[5.645,43.365]}}]},code,b));assert.throws(()=>m.urlFor("13007' OR 1=1",b));assert.throws(()=>m.urlFor(code,[0,0,1,1]));assert.equal(m.codeOK('13055'),false);assert.equal(m.codeOK('2A004'),true);assert.equal(m.urlFor(code,b).searchParams.get('COUNT'),'1200');assert(m.urlFor(code,b).searchParams.get('CQL_FILTER').startsWith("code_insee='13007' AND BBOX(geom,"));
+console.log('Cadastre IGN direct : 15 contrôles de limites, géométrie, référence, absence, troncature et point intérieur validés.');
