@@ -2,8 +2,9 @@
 "use strict";
 async function boot(){
  const map=window.CIMMap;if(!map||!window.L||window.CIMQuartierNational)return;
- const res=await fetch("quartiers-marches.json");if(!res.ok)throw Error("Quartiers : HTTP "+res.status);
- const data=await res.json();if(data.type!=="FeatureCollection"||data.features.length!==152)throw Error("Contours quartiers incomplets");
+ const readGeo=async(file,n)=>{const res=await fetch(file+'?v=20261230-dvf-unifie1');if(!res.ok)throw Error('Quartiers : HTTP '+res.status);const data=await res.json();if(data.type!=='FeatureCollection'||data.features.length!==n)throw Error('Contours quartiers incomplets');return data;};
+ const [base,paris,lyon]=await Promise.all([readGeo('quartiers-marches.json',152),readGeo('quartiers-paris-marches.json',80).catch(()=>null),readGeo('quartiers-lyon-marches.json',36).catch(()=>null)]);
+ const data={type:'FeatureCollection',features:[...base.features,...(paris?.features||[]),...(lyon?.features||[])]};
  const palette=["#15966c","#65c044","#f0db35","#f39a35","#dc514d"], limits=[2000,3000,4000,5500];
  let kind="Appartement",period="2026_S1",enabled=true;
  const read=p=>p.marches?.[kind]?.[period]??{n:0,mediane:null};
@@ -15,10 +16,11 @@ async function boot(){
  function popup(f){const p=f.properties,r=read(p),d=document.createElement("div");d.append(text("strong",p.nom+" · "+p.commune));
  d.append(text("p",kind+" · "+(period==="2026_S1"?"janvier–juin 2026":"année 2025")));
  d.append(text("p",r.mediane==null?"Échantillon insuffisant ("+r.n+" ventes retenues)":money(r.mediane)+" · "+r.n+" ventes retenues"));
- d.append(text("small","Médiane DVF monolocale, seuil 30, contours officiels. Repère territorial, pas estimation du bien."));
+ d.append(text("small","Traitement CIM Data des DVF géolocalisées ; une signature locale, seuil 30, contours officiels. Repère territorial, pas estimation du bien."));
+ if(p.licence){const meta=text('small','Contours : Ville de '+p.commune+' · '+p.licence);d.append(meta);const source=text('a','Source des contours');source.href=p.source;source.target='_blank';source.rel='noopener noreferrer';d.append(document.createElement('br'),source);}
  const old=p.historique_quartier_2021_2025;if(old&&old.cim_mediane_m2!=null){const more=document.createElement("details");more.append(text("summary","Repère historique 2021–2025"),text("p",money(old.cim_mediane_m2)+" · ancienne méthode, non directement comparable"));d.append(more);}
  return d;}
- const overlay=L.geoJSON(data,{pane:"cimQuartierPrices",style,onEachFeature:(f,p)=>{p.bindPopup(()=>popup(f));}});
+ const overlay=L.geoJSON(data,{pane:"cimQuartierPrices",attribution:'Quartiers : <a href="https://opendata.paris.fr/explore/dataset/quartier_paris/">Ville de Paris (ODbL)</a> · <a href="https://www.data.gouv.fr/datasets/conseils-de-quartier-de-la-commune-de-lyon">Ville de Lyon (Licence Ouverte)</a>',style,onEachFeature:(f,p)=>{p.bindPopup(()=>popup(f));}});
  window.CIMQuartiersLayer=overlay;window.CIMQuartiersCodes=new Set(data.features.map(f=>f.properties.code));
  const state=()=>({enabled,kind,period,covered:data.features.length,withPrice:data.features.filter(f=>read(f.properties).mediane!=null).length,zoom:map.getZoom()});
  function sync(){const shown=enabled&&map.getZoom()>=13;if(shown&&!map.hasLayer(overlay))overlay.addTo(map);if(!shown&&map.hasLayer(overlay))map.removeLayer(overlay);pane.classList.toggle("cim-price-fine",map.getZoom()>=16);window.CIMQuartiersCount=state().withPrice;window.dispatchEvent(new Event("cim:quartiers-ready"));}
