@@ -50,3 +50,12 @@ assert len(all_names)==41 and len(expected)==36 and len(withheld)==5,(len(all_na
 for f in [ROOT/'sitemap-marches.xml',SITE/'sitemap.xml',SITE/'sitemap-gsc.xml']:
  urls=[n.text for n in ET.parse(f).iter() if n.tag.endswith('loc')];assert len(urls)==len(set(urls)) and expected<=set(urls) and not any(DOMAIN+'/cim-data/marches/'+x in urls for x in withheld),str(f)
 print('PASS 41 quartiers : raccourcis carte exacts, 36 pages agrégées utiles, 5 sans échantillon suffisant conservés uniquement en carte/table')
+# Concise first reading; details are optional. These are structural checks, not a substitute for editorial review.
+import html
+visible=[]
+paths=list((ROOT/'marches').glob('*-arrondissement.html'))+list((ROOT/'marches').glob('*-quartier-*.html'))
+assert len(paths)==65
+for path in paths:
+ raw=path.read_text();main=raw.split('<main class="wrap">',1)[1].split('</main>',1)[0];short=re.sub(r'<details>.*?</details>','',main,flags=re.S);short=html.unescape(re.sub('<[^>]+>',' ',short));n=len(short.split());visible.append(n)
+ assert n<340 and raw.index('class="cards"')<raw.index('class="actions"') and re.search(r'\b(je|Je|Regardons)\b',short),path.name
+print('PASS 65 premières lectures : réponse chiffrée avant action, approfondissements repliés, '+str(min(visible))+' à '+str(max(visible))+' mots visibles')
