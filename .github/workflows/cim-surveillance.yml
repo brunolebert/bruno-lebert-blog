@@ -1,0 +1,49 @@
+name: CIM Data - Surveillance publique matin et soir
+on:
+  schedule:
+    - cron: '17 7,19 * * *'
+      timezone: Europe/Paris
+  workflow_dispatch:
+  push:
+    branches:
+      - 'cim-qa/**'
+      - 'main'
+    paths:
+      - '.github/workflows/cim-surveillance.yml'
+      - 'cim-data/maintenance/quality/check-live-http.cjs'
+      - 'cim-data/maintenance/quality/check-freshness.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: cim-surveillance-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Disponibilité du blog et des pages du sitemap
+        env:
+          CIM_BASE: https://conseil-immobilier-marseille.fr
+        run: node cim-data/maintenance/quality/check-live-http.cjs
+      - name: Installer Chromium temporairement
+        run: |
+          npm --prefix "$RUNNER_TEMP/cim-watch" install --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/cim-watch/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Recette publique ordinateur et mobile simulé
+        run: |
+          NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr node cim-data/maintenance/quality/check-ui.cjs
+  freshness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Surveiller les publications des sources officielles
+        run: node cim-data/maintenance/quality/check-freshness.cjs
