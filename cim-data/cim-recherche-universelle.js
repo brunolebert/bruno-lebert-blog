@@ -97,7 +97,8 @@ window.CIMBanBundle={
   }return {inside:inside.sort((a,b)=>a.label.localeCompare(b.label,'fr')),nearby:nearby.sort((a,b)=>a.metres-b.metres).slice(0,3)};
  }
 };
-let serial=0,activeStreet=null,selectedMarker=null;
+let serial=0,activeStreet=null,selectedMarker=null,liveSearchAbort=null;
+function cancelLiveSearch(){if(liveSearchAbort)liveSearchAbort.abort();liveSearchAbort=null;}
 let initialized=false;
 
 function streetLabel(s){
@@ -137,9 +138,52 @@ function option(label,subtitle,action){
  el.addEventListener("click",action);
  suggestions.append(el);
  suggestions.style.display="block";
+ return el;
 }
 function message(s){
- clear();option(s,"",()=>{});
+ clear();const b=option(s,"",()=>{});b.dataset.cimSearchMessage="";b.disabled=true;
+}
+function liveOption(query,token){
+ if(!window.CIMBanLive?.parts(query)||token!==serial||suggestions.querySelector("[data-cim-ign-action]"))return;
+ const label="Rechercher dans toute la France (IGN)";
+ const b=option(label,"Votre recherche sera transmise au service officiel BAN de l’IGN.",()=>searchNational(query,token));b.dataset.cimIgnAction="";
+}
+async function searchNational(query,token){
+ if(token!==serial||input.value.trim()!==query.trim()||!window.CIMBanLive)return;
+ if(!window.AbortController){message('Recherche en ligne non prise en charge par cet appareil.');return;}
+ cancelLiveSearch();const t=++serial,controller=new AbortController();liveSearchAbort=controller;const timer=setTimeout(()=>controller.abort(),15000);
+ message("Recherche dans la Base Adresse Nationale…");
+ try{
+  const results=await window.CIMBanLive.search(query,controller.signal);
+  if(t!==serial)return;clear();
+  if(!results.length){message("Aucun résultat suffisamment précis. Ajoutez le code postal ou le numéro.");return;}
+  for(const r of results){
+   const label=r.type==="municipality"?r.commune+" · "+r.postcode:r.label;
+   let hint=r.type==="municipality"?"Commune · IGN":r.type==="street"?"Voie · précisez le numéro":"Adresse BAN · parcelle à confirmer";
+   if(r.uncertain)hint+=" · Correspondance indicative, à vérifier";
+   const b=option(label,hint,()=>selectNational(r,t));b.dataset.cimIgnChoice="";
+  }
+ }catch(e){if(t===serial){message("Recherche IGN momentanément indisponible.");liveOption(query,t);}}
+ finally{clearTimeout(timer);if(liveSearchAbort===controller)liveSearchAbort=null;}
+}
+async function selectNational(r,token){
+ if(token!==serial)return;
+ if(r.type==="housenumber"){
+  displayAddress({numero:r.number,nom_voie:r.street,code_postal:r.postcode,nom_commune:r.commune,lon:r.lon,lat:r.lat,id_source_ban:r.id,cad_parcelles:"",liveBan:true},{code:r.code,commune:r.commune,slug:r.street});return;
+ }
+ if(r.type==="street"){
+  ++serial;cancelLiveSearch();input.value=r.street+" "+r.postcode+" "+r.commune;message("Précisez le numéro de rue, puis relancez la recherche.");return;
+ }
+ if(r.type!=="municipality")return;
+ cancelLiveSearch();const t=++serial,controller=new AbortController();liveSearchAbort=controller;const timer=setTimeout(()=>controller.abort(),12000);
+ message("Localisation de la commune…");
+ try{
+  const local=(await territoryDataPromise)?.territoires?.find(x=>String(x.code)===r.code);
+  if(t!==serial)return;
+  const item=local||await window.CIMBanLive.commune(r.code,controller.signal);if(t!==serial)return;
+  displayTerritory(item);
+ }catch(e){if(t===serial){message("Emprise officielle de cette commune indisponible.");liveOption(input.value,t);}}
+ finally{clearTimeout(timer);if(liveSearchAbort===controller)liveSearchAbort=null;}
 }
 function matches(q,all){
  const terms=normal(q)
@@ -178,11 +222,12 @@ function showMarket(parent,code){
  const nf=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0});
  function display(data,period,where){for(const kind of ["Appartement","Maison"]){const d=data?.[kind]?.[period];const p=document.createElement("p");p.style.margin="5px 0";p.textContent=kind+" : "+(!d?"aucune vente retenue":d.mediane===null?"échantillon insuffisant ("+nf.format(d.n)+" ventes)":nf.format(d.mediane)+" €/m² · "+nf.format(d.n)+" ventes retenues");where.append(p);}}
  if(!marketDataPromise)marketDataPromise=fetch("MARCHES_DVF_2021_2026.json?v=20261230-dvf-unifie1").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).catch(e=>{marketDataPromise=null;throw e;});
- marketDataPromise.then(m=>{if(!box.isConnected)return;result.replaceChildren();if(!m[code]){result.textContent="Aucune vente résidentielle retenue dans le référentiel pour ce territoire.";return;}
+ marketDataPromise.then(m=>{if(!box.isConnected)return;result.replaceChildren();if(!m[code]){result.textContent="Statistiques résidentielles non disponibles dans le référentiel pour ce territoire.";return;}
  display(m[code],"2026_S1",result);const d=document.createElement("details"),s=document.createElement("summary");s.textContent="Repères 2025 et méthode";d.append(s);display(m[code],"2025",d);const n=document.createElement("small");n.textContent="Traitement CIM Data des DVF géolocalisées, édition octobre 2026. Mutations à signature locale unique, seuil 30, types distincts. Un repère territorial ne constitue pas l’estimation d’un logement.";d.append(n);result.append(d);}).catch(()=>{if(box.isConnected)result.textContent="Données statistiques temporairement indisponibles.";});
 }
 
 function displayCityGroup(name,items){
+ cancelLiveSearch();
  const map=window.CIMMap;if(!map||!items.length)return;
  window.dispatchEvent(new CustomEvent("cim:reset-selection"));
  ++serial;clear();leaveTerritory();input.value=name;
@@ -199,6 +244,7 @@ function displayCityGroup(name,items){
  document.querySelector(".right")?.append(dossier);window.CIM328Volets?.show("right",true);
 }
 function displayTerritory(t){
+ cancelLiveSearch();document.getElementById("cimAlpillesDossier")?.remove();
  const map=window.CIMMap;
  if(!map)return;
  ++serial;
@@ -232,7 +278,7 @@ function displayTerritory(t){
  const subtitle=document.getElementById("detailSubtitle");
 
  if(title)title.textContent=t.commune;
- if(subtitle)subtitle.textContent="Vue territoriale";
+ if(subtitle)subtitle.textContent=t.external?"Commune localisée par la source officielle · données locales variables":"Vue territoriale";
 
  const dossier=document.createElement("section");
  dossier.id="cimTerritoryDossier";
@@ -249,6 +295,7 @@ function displayTerritory(t){
 }
 
 function displayAddress(a,s){
+ ++serial;cancelLiveSearch();document.getElementById("cimAlpillesDossier")?.remove();
  const map=window.CIMMap;
  if(!map){message("Carte non initialisée");return;}
  const lat=Number(a.lat),lon=Number(a.lon);
@@ -262,7 +309,7 @@ function displayAddress(a,s){
  const external={
    key:id,latitude:lat,longitude:lon,label:addressLabel(a),
    code:s.code,commune:s.commune,numero:String(a.numero||""),voie:String(a.nom_voie||""),
-   parcelles:String(a.cad_parcelles||""),banId:String(a.id_source_ban||a.id_ban_adresse||"")
+   parcelles:String(a.cad_parcelles||""),banId:String(a.id_source_ban||a.id_ban_adresse||""),liveBan:!!a.liveBan
  };
  window.CIMExternalAddress=external;
  document.body.classList.add("cim-universal-mode");
@@ -277,7 +324,7 @@ function displayAddress(a,s){
  const subtitle=document.getElementById("detailSubtitle");
  if(title)title.textContent=external.label;
  if(subtitle)subtitle.textContent=
-  s.commune+" · adresse de référence";
+  s.commune+(a.liveBan?" · adresse BAN en ligne, parcelle à confirmer":" · adresse de référence");
 
  let dossier=document.getElementById("cimUniversalDossier");
  if(!dossier){
@@ -309,7 +356,7 @@ async function renderStreet(s,number,token){
     String(a.numero).localeCompare(String(b.numero),"fr",{numeric:true})
   );
   if(!filtered.length){
-   option("Aucun numéro correspondant",streetLabel(s),()=>{});
+   message("Aucun numéro correspondant dans cette voie.");liveOption(input.value.trim(),token);
    return;
   }
   for(const a of filtered.slice(0,35))
@@ -319,7 +366,7 @@ async function renderStreet(s,number,token){
    option(filtered.length+" numéros dans cette voie",
       "Affiner avec le numéro de rue",()=>{});
  }catch(e){
-  if(token===serial)message("Adresses indisponibles : "+e.message);
+  if(token===serial){message("Adresses locales indisponibles.");liveOption(input.value.trim(),token);}
  }
 }
 function territoryHint(t){
@@ -330,7 +377,7 @@ function territoryHint(t){
  return "Département "+(code.startsWith("97")?code.slice(0,3):code.slice(0,2));
 }
 async function suggest(){
- const token=++serial;
+ cancelLiveSearch();const query=input.value.trim(),token=++serial;
  const raw=normal(input.value).replace(/[,;]/g," ").replace(/\s+/g," ").trim();
  const postal=raw.match(/(?:^|\s)(\d{5})(?=\s|$)/)?.[1]||null;
  const q=postal?raw.replace(new RegExp("(^|\\s)"+postal+"(?=\\s|$)")," ").replace(/\s+/g," ").trim():raw;
@@ -411,11 +458,12 @@ async function suggest(){
     option(streetLabel(s),"Voir les numéros de cette voie",
       ()=>{activeStreet=s;renderStreet(s,null,++serial);});
   }
- }catch(e){if(token===serial)message("Recherche indisponible : "+e.message);}
+ }catch(e){if(token===serial)message("Recherche locale momentanément indisponible.");}
+ finally{if(token===serial)liveOption(query,token);}
 }
 window.CIMQuickCity=async name=>{
  input.value=String(name);clear();await suggest();
- const first=suggestions.querySelector("button.suggestion");if(first)first.click();
+ const first=suggestions.querySelector("button.suggestion:not([data-cim-search-message]):not([data-cim-ign-action]):not([data-cim-ign-choice])");if(first)first.click();
 };
 function captureInput(e){
  if(e.target!==input)return;
@@ -431,15 +479,15 @@ function captureKey(e){
  if(e.target!==input)return;
  if(e.key==="Enter"){
   e.preventDefault();e.stopImmediatePropagation();
-  const first=suggestions.querySelector("button.suggestion");
-  if(first)first.click();
+  const first=suggestions.querySelector("button.suggestion:not([data-cim-search-message])");
+  if(first){if(first.hasAttribute("data-cim-ign-choice"))first.focus();else first.click();}
  }
 }
 function captureClick(e){
  if(e.target===button||button.contains(e.target)){
   e.preventDefault();e.stopImmediatePropagation();
-  const first=suggestions.querySelector("button.suggestion");
-  if(first)first.click();
+  const first=suggestions.querySelector("button.suggestion:not([data-cim-search-message])");
+  if(first){if(first.hasAttribute("data-cim-ign-choice"))first.focus();else first.click();}
   else suggest();
  }
 }
@@ -450,7 +498,7 @@ function init(){
  document.addEventListener("focus",captureFocus,true);
  document.addEventListener("keydown",captureKey,true);
  document.addEventListener("click",captureClick,true);
- window.addEventListener("cim:reset-selection",()=>{++serial;activeStreet=null;clear();input.value="";leaveTerritory();window.CIMExternalAddress=null;window.CIMSelectedTerritory=null;if(selectedMarker){window.CIMMap?.removeLayer(selectedMarker);selectedMarker=null;}document.body.classList.remove("cim-universal-mode","cim-territory-mode","cim-home-national");document.getElementById("cimUniversalDossier")?.remove();});
+ window.addEventListener("cim:reset-selection",()=>{cancelLiveSearch();++serial;activeStreet=null;clear();input.value="";leaveTerritory();window.CIMExternalAddress=null;window.CIMSelectedTerritory=null;if(selectedMarker){window.CIMMap?.removeLayer(selectedMarker);selectedMarker=null;}document.body.classList.remove("cim-universal-mode","cim-territory-mode","cim-home-national");document.getElementById("cimUniversalDossier")?.remove();});
  window.addEventListener("cim:address-selected",e=>{
    leaveTerritory();
    if(!e.detail?.external){

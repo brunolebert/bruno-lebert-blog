@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),path=require('node:path');
+const root=process.env.CIM_ROOT||path.resolve('cim-data'),m=require(path.resolve(root,'cim-ban-live.js'));
+const p={label:'3 Rue des Halles 44190 Clisson',score:.963,housenumber:'3',id:'44043_1000_00003',city:'Clisson',citycode:'44043',postcode:'44190',street:'Rue des Halles',type:'housenumber',_type:'address'};
+const feat=properties=>({type:'Feature',geometry:{type:'Point',coordinates:[-1.282617,47.08786]},properties});
+const collection=features=>({type:'FeatureCollection',features}),q='3 rue des Halles 44190 Clisson';
+assert.deepEqual(m.parts(q),{q,postcode:'44190',number:'3'});assert.equal(m.parts('44190').number,null);assert.equal(m.parts('3 bis rue des Halles').number,'3bis');assert.equal(m.parts('a'),null);assert.equal(m.parts('x'.repeat(161)),null);assert.equal(m.parts('abc\0'),null);
+assert.equal(m.urlFor(q).hostname,'data.geopf.fr');assert.equal(m.urlFor(q).searchParams.get('postcode'),'44190');assert.equal(m.urlFor(q).searchParams.get('limit'),'8');
+assert.equal(m.decode(collection([feat(p)]),q)[0].id,'44043_1000_00003');
+assert.equal(m.decode(collection([feat({...p,postcode:'36700'})]),q).length,0);assert.equal(m.decode(collection([feat({...p,housenumber:'5'})]),q).length,0);assert.equal(m.decode(collection([feat({...p,id:'36055_1000_00003'})]),q).length,0);
+assert.equal(m.decode(collection([feat({...p,score:.59})]),q).length,0);assert.equal(m.decode(collection([feat({...p,score:.72})]),q)[0].uncertain,true);
+assert.equal(m.decode(collection([feat({...p,_type:'poi'})]),q).length,0);assert.equal(m.decode(collection([feat(p),feat(p)]),q).length,1);assert.equal(m.decode(collection([]),q).length,0);
+assert.throws(()=>m.decode({features:[]},q));assert.throws(()=>m.decode(collection(Array(16).fill(feat(p))),q));
+const city={...p,label:'Clisson',type:'municipality',id:'44043',score:.945};
+assert.equal(m.decode(collection([feat(city)]),'Clisson')[0].type,'municipality');assert.equal(m.decode(collection([feat(city)]),q).length,0);
+const d={code:'44043',nom:'Clisson',centre:{type:'Point',coordinates:[-1.2654,47.0936]},bbox:{type:'Polygon',coordinates:[[[-1.299868,47.070477],[-1.230975,47.070477],[-1.230975,47.116774],[-1.299868,47.116774],[-1.299868,47.070477]]]}};
+const t=m.decodeCommune(d,'44043');assert.deepEqual(t.emprise,[-1.299868,47.070477,-1.230975,47.116774]);assert.equal(t.external,true);assert.throws(()=>m.decodeCommune(d,'13001'));assert.throws(()=>m.decodeCommune({...d,centre:{type:'Point',coordinates:[1,47]}},'44043'));
+console.log('Recherche IGN explicite : 25 contrôles de requête, type, numéro, code postal, identifiant, ambiguïté et emprise validés.');
