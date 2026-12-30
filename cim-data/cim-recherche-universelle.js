@@ -12,7 +12,7 @@ const normal=s=>String(s||"").normalize("NFD")
  .replace(/[-’']/g," ").replace(/\s+/g," ").trim();
 
 function readTerritoryIndex(name,optional=false){
- return CIM317Fetch(root+name+(name==="territory-index-extra.json"?"?v=20261230-ban":name.endsWith(".json.gz")?"?v=20261230-top20":"")).then(async r=>{
+ return CIM317Fetch(root+name+(name==="territory-index-extra.json"?"?v=20261230-ban":name.endsWith(".json.gz")?"?v=20261230-tourisme1":"")).then(async r=>{
   if(optional&&r.status===404)return null;
   if(!r.ok)throw Error("Index territorial HTTP "+r.status);
   if(!name.endsWith(".json.gz"))return r.json();
@@ -38,25 +38,25 @@ const indexPromise=Promise.all([
  }));
 })).then(rows=>[...new Map(rows.map(r=>[r.code+"|"+r.slug,r])).values()]);
 const territoryDataPromise=CIM317Fetch(
- root+"territoires-navigation.json?v=20261230-top20"
+ root+"territoires-navigation.json?v=20261230-tourisme1"
 ).then(r=>{
  if(!r.ok)throw Error("Referentiel territorial HTTP "+r.status);
  return r.json();
 }).catch(()=>null);
 const territoryPromise=territoryDataPromise.then(j=>j?window.CIMTerritorySearch.createIndex(j):null).catch(()=>null);
 
-const postalIndexPromise=CIM317Fetch(root+"index-codes-postaux.json?v=20261230-top20")
+const postalIndexPromise=CIM317Fetch(root+"index-codes-postaux.json?v=20261230-tourisme1")
  .then(response=>{
   if(!response.ok)throw Error("Index postal indisponible");
   return response.json();
  });
 const banCache=new Map(),bundleCache=new Map();
-const bundleCatalog=CIM317Fetch(root+"ban-bundles/catalog.json?v=20261230-top20").then(r=>{if(!r.ok)throw Error("Catalogue BAN");return r.json();}).catch(()=>({territoires:{}}));
+const bundleCatalog=CIM317Fetch(root+"ban-bundles/catalog.json?v=20261230-tourisme1").then(r=>{if(!r.ok)throw Error("Catalogue BAN");return r.json();}).catch(()=>({territoires:{}}));
 async function getBundle(code){
  const catalog=await bundleCatalog,meta=catalog.territoires?.[code];if(!meta)return null;
  const key=meta.file||code+".json.gz";
  if(!bundleCache.has(key)){
-  bundleCache.set(key,CIM317Fetch(root+"ban-bundles/"+key+"?v=20261230-top20").then(async r=>{
+  bundleCache.set(key,CIM317Fetch(root+"ban-bundles/"+key+"?v=20261230-tourisme1").then(async r=>{
    if(!r.ok)throw Error("Dossier BAN HTTP "+r.status);
    const b=new Uint8Array(await r.arrayBuffer());
    const j=b[0]===31&&b[1]===139?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json():JSON.parse(new TextDecoder().decode(b));
@@ -478,7 +478,7 @@ function init(){
     }catch{message("Adresse demandée indisponible.");}
   }else if(validCode(t)){
     try{
-     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261230-top20").then(r=>r.json());
+     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261230-tourisme1").then(r=>r.json());
      const parent={75056:["Paris",75101,20],13055:["Marseille",13201,16],69123:["Lyon",69381,9]}[t];
      if(parent){
        const codes=new Set(Array.from({length:parent[2]},(_,i)=>String(parent[1]+i)));
@@ -487,7 +487,7 @@ function init(){
      }
      let item=j.territoires.find(x=>String(x.code)===t);
      if(!item){
-      const features=await fetch("cim-prix-residentiel.json?v=20261230-top20").then(r=>r.json());
+      const features=await fetch("cim-prix-residentiel.json?v=20261230-tourisme1").then(r=>r.json());
       const f=features.features.find(x=>String(x.properties.code)===t);
       if(f){const b=L.geoJSON(f).getBounds();item={code:t,commune:f.properties.nom,emprise:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],voies:"non qualifiées",adresses:"non qualifiées"};}
      }
