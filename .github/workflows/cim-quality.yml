@@ -30,6 +30,7 @@ jobs:
           node cim-data/maintenance/quality/check-batiments.cjs
           node cim-data/maintenance/quality/check-solaire-3d.cjs
           node cim-data/maintenance/quality/check-vendor.cjs
+          python3 cim-data/maintenance/quality/check-arrondissement-pages.py
           python3 cim-data/maintenance/quality/verify-cadastre-compression.py
           find cim-data -maxdepth 1 -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Installer le navigateur de recette dans un dossier temporaire
