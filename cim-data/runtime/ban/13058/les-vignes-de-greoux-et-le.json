@@ -1,1 +1,1 @@
-{"v":2,"code":"13058","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","1061","Les Vignes de Greoux et le","13520","Maussane-les-Alpilles",4.835164,43.716137,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13058_b111_01061","1061","Les Vignes de Greoux et le","13520","Maussane-les-Alpilles",4.835164,43.716137,""]]}

@@ -1,1 +1,1 @@
-{"v":2,"code":"13006","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","139","Chemin d’Aureille","13930","Aureille",4.949047,43.693881,""],["","142","Chemin d’Aureille","13930","Aureille",4.948765,43.693629,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13006_jiawr8_00139","139","Chemin d’Aureille","13930","Aureille",4.949047,43.693881,""],["13006_jiawr8_00142","142","Chemin d’Aureille","13930","Aureille",4.948765,43.693629,""]]}

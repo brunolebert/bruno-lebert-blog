@@ -1,1 +1,1 @@
-{"v":2,"code":"13052","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","1","Place Charles Gounod","13910","Maillane",4.782945,43.832495,""],["","2","Place Charles Gounod","13910","Maillane",4.782801,43.832785,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13052_0042_00001","1","Place Charles Gounod","13910","Maillane",4.782945,43.832495,""],["13052_0042_00002","2","Place Charles Gounod","13910","Maillane",4.782801,43.832785,""]]}

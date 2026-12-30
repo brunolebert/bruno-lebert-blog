@@ -1,1 +1,1 @@
-{"v":2,"code":"13038","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","48","Fontete","13990","Fontvieille",4.724372,43.735173,"13038000AV0048"]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13038_gfj6gz_00048","48","Fontete","13990","Fontvieille",4.724372,43.735173,"13038000AV0048"]]}

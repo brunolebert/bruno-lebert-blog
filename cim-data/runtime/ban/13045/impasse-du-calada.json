@@ -1,1 +1,1 @@
-{"v":2,"code":"13045","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","2","Impasse du Calada","13690","Graveson",4.770506,43.853228,""],["","1","Impasse du Calada","13690","Graveson",4.770492,43.853183,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13045_0049_00001","1","Impasse du Calada","13690","Graveson",4.770492,43.853183,""],["13045_0049_00002","2","Impasse du Calada","13690","Graveson",4.770506,43.853228,""]]}

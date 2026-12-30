@@ -1,1 +1,1 @@
-{"v":2,"code":"13045","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","1","Impasse du Levant","13690","Graveson",4.777959,43.85189,""],["","2","Impasse du Levant","13690","Graveson",4.777938,43.851894,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13045_0151_00001","1","Impasse du Levant","13690","Graveson",4.777959,43.85189,""],["13045_0151_00002","2","Impasse du Levant","13690","Graveson",4.777938,43.851894,""]]}

@@ -1,1 +1,1 @@
-{"v":2,"code":"13038","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","82","Chemin de Saint Jean","13990","Fontvieille",4.719594,43.740915,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13038_97gta2_00082","82","Chemin de Saint Jean","13990","Fontvieille",4.719594,43.740915,""]]}

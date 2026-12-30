@@ -1,1 +1,1 @@
-{"v":2,"code":"13038","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","34","Les Fourques","13990","Fontvieille",4.700267,43.719252,"13038000CN0456"]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13038_4n6mq3_00034","34","Les Fourques","13990","Fontvieille",4.700267,43.719252,"13038000CN0456"]]}

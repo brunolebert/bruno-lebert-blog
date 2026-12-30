@@ -1,1 +1,1 @@
-{"v":2,"code":"13027","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","740","Avenue Marguerite Tardieu","13160","Châteaurenard",4.843118,43.882739,"132027000AM0381"]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13027_a074_00740","740","Avenue Marguerite Tardieu","13160","Châteaurenard",4.843118,43.882739,""]]}

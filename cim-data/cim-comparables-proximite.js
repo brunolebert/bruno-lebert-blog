@@ -342,7 +342,7 @@ function card(m){
     price(m.price)+" · "+m.type+
     (Number(m.surface)>0?" · "+m.surface+" m²":""),
     "font-weight:600;color:#0A3A8F");
-  text(el,m.date+" · "+m.code+" · parcelle "+m.parcelle,
+  text(el,dateFr(m.date),
     "color:#637187;font-size:11px");
   el.addEventListener("click",()=>{
     chooseSale(m,visibleGroups.find(g=>g.items.includes(m)));
@@ -369,45 +369,27 @@ function comparableContext(){
     "Vente comparable sélectionnée ci-dessous";
   document.getElementById("detail")?.replaceChildren();
 }
-function chooseSale(m,group){
+function dateFr(value){const a=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||"");return a?a[3]+"/"+a[2]+"/"+a[1]:(value||"Date non renseignée");}
+function chooseSale(m,group,moveMap=true){
   if(!m||!group)return;
-  selectedGroup=group.id;
-  comparableContext();
-  selected.replaceChildren();
-  placeSelection();
-  text(selected,"Vente comparable sélectionnée",
-    "font-weight:800;margin:8px 0");
-  text(selected,(m.numero+" "+m.voie).trim()+" · "+Math.round(m.d)+" m",
-    "font-weight:700;margin:4px 0");
-  text(selected,
-    (Number(m.value)>0
-      ?Math.round(Number(m.value)).toLocaleString("fr-FR")+" € · ":"")+
-    price(m.price)+" · "+m.type+
-    (Number(m.surface)>0?" · "+m.surface+" m²":""),
-    "font-weight:700;color:#0A3A8F");
-  text(selected,"Date : "+m.date+
-    " · Code : "+m.code+" · Parcelle : "+m.parcelle,
-    "font-size:11px;color:#637187;margin-top:5px");
-  text(selected,"Transaction comparable : ce prix ne constitue pas une estimation du bien étudié.",
-    "font-size:11px;color:#637187;margin-top:6px");
-  if(group.marker)group.marker.bringToFront();
+  const ordered=[...group.items].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.parcelle||" ").localeCompare(String(b.parcelle||" ")));
+  const index=ordered.indexOf(m);if(index<0)return;
+  selectedGroup=group.id;comparableContext();selected.replaceChildren();placeSelection();
+  window.CIM328Volets?.show('right',true);
+  const nav=document.createElement('div');nav.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px';
+  const step=(delta,label,aria)=>{const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.setAttribute('aria-label',aria);btn.disabled=index+delta<0||index+delta>=ordered.length;btn.style.cssText='min-height:44px;min-width:44px;border:1px solid #9db9dd;border-radius:9px;background:#fff;color:#153a66;font-weight:800;cursor:pointer;opacity:'+(btn.disabled?'.4':'1');btn.addEventListener('click',()=>{chooseSale(ordered[index+delta],group,false);selected.querySelector(delta<0?'button:first-child':'button:last-child')?.focus()});return btn};
+  if(ordered.length>1){nav.append(step(-1,'‹','Vente précédente'));text(nav,'Vente '+(index+1)+' sur '+ordered.length,'font-weight:800;font-size:13px');nav.append(step(1,'›','Vente suivante'));selected.append(nav)}
+  text(selected,(m.numero+" "+m.voie).trim()||'Adresse non établie','font-weight:850;font-size:18px;margin:6px 0');
+  text(selected, dateFr(m.date)+" · "+Math.round(m.d)+" m",'font-size:13px;color:#425875');
+  text(selected,Number(m.value)>0?Math.round(Number(m.value)).toLocaleString('fr-FR')+' €':'Prix non renseigné','font-weight:850;font-size:26px;color:#0A3A8F;margin:7px 0');
+  text(selected,price(m.price)+' · '+m.type+(Number(m.surface)>0?' · '+m.surface+' m²':'')+(m.pieces?' · '+m.pieces+' pièce(s)':''),'font-weight:700;color:#163d67');
+  if(ordered.length>1)text(selected,'Transactions sur la même parcelle ou position cartographique, pas nécessairement le même logement.','font-size:11px;color:#425875;margin-top:8px');
+  const more=document.createElement('details');const sum=document.createElement('summary');sum.textContent='Références et autres ventes';more.append(sum);text(more,'Code : '+m.code+' · Parcelle : '+m.parcelle,'font-size:11px;color:#425875');
+  if(ordered.length>1)for(const other of ordered)if(other!==m)more.append(cardSimple(other,group));
+  selected.append(more);text(selected,'Prix de vente observé, pas estimation du bien étudié.','font-size:11px;color:#425875;margin-top:6px');
+  if(group.marker)group.marker.bringToFront();if(moveMap&&window.CIMMap)window.CIMMap.panTo([group.lat,group.lon],{animate:true});
 }
-function chooseGroup(group){
-  if(!group)return;
-  if(group.items.length===1){
-    chooseSale(group.items[0],group);
-    return;
-  }
-  selectedGroup=group.id;
-  comparableContext();
-  selected.replaceChildren();
-  placeSelection();
-  text(selected,group.items.length+
-    " ventes sur cette position — choisissez une transaction",
-    "font-weight:700;margin:8px 0");
-  for(const m of group.items)selected.append(cardSimple(m,group));
-  if(group.marker)group.marker.bringToFront();
-}
+function chooseGroup(group){if(!group?.items?.length)return;const ordered=[...group.items].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.parcelle||" ").localeCompare(String(b.parcelle||" ")));chooseSale(ordered[0],group);}
 function cardSimple(m,group){
   const item=document.createElement("button");
   item.type="button";
@@ -419,7 +401,7 @@ function cardSimple(m,group){
     ?Math.round(Number(m.value)).toLocaleString("fr-FR")+" € · ":"")+
     price(m.price)+" · "+m.type+
     (Number(m.surface)>0?" · "+m.surface+" m²":""));
-  text(item,m.date+" · parcelle "+m.parcelle,
+  text(item,dateFr(m.date),
     "font-size:11px;color:#637187");
   item.addEventListener("click",()=>chooseSale(m,group));
   return item;
@@ -558,6 +540,7 @@ async function update(){
     if(matches.length>=5){
       text(medianBox,price(med),
         "font-size:30px;font-weight:900;color:#0A3A8F;line-height:1.3;margin:5px 0");
+      text(medianBox,"Moyenne des prix au m² : "+price(matches.reduce((sum,m)=>sum+m.price,0)/matches.length),"font-size:13px;font-weight:650;color:#334866");
       text(medianBox,matches.length+" comparables calculés · "+
         groups.size+" positions cadastrales",
         "font-size:12px;font-weight:650;color:#334866");
@@ -611,8 +594,7 @@ function init(){
     const left=document.querySelector(".left");
     if(left)left.prepend(panel);
   }
-  selectedKey=window.CIMInitialAddressKey||
-    window.CIMData?.reference_194?.address?.key||selectedKey;
+  selectedKey=window.CIMInitialAddressKey??null;
   update();
 }
 window.addEventListener("cim:territory-selected",()=>{
@@ -626,6 +608,7 @@ window.addEventListener("cim:territory-selected",()=>{
   if(count)count.textContent="Vue territoriale";
 });
 
+window.addEventListener("cim:parcel-requested",()=>{++generation;selectedKey=null;clear();medianBox.replaceChildren();window.CIMNearbyVisibleMatches=0;status.textContent="Parcelle sélectionnée. Consultez le dossier immobilier.";});
 window.addEventListener("cim:parcel-map-selected",()=>{
   selectedGroup=null;
   selected.replaceChildren();

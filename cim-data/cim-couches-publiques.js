@@ -3,7 +3,7 @@
 if(window.CIMContextLayersV2Ready)return;
 window.CIMContextLayersV2Ready=true;
 
-const ROOT="runtime/couverture-prix-territoires.geojson";
+
 const CATEGORIES=[
  ["HLM · logements sociaux","hlm",[
   '["residential"="social_housing"]',
@@ -51,22 +51,20 @@ const CATEGORIES=[
 ];
 
 let layerPrix=null,layerPoi=null;
+let nationalMarkers=null;
+let prixEnabled=true;
 let active=new Set();
 let version=0;
 let statusNode=null;
-let menuReady=false;
+let menuReady=false;let poiAbort=null,poiTimer=null;
 
 function euros(n){
  return Math.round(n).toLocaleString("fr-FR")+" €/m²";
 }
-function color(p){
- if(p===null||!Number.isFinite(p)||p<=0)return "#9ca3af";
- if(p<2000)return "#fee4a8";
- if(p<3000)return "#ffc56b";
- if(p<4000)return "#f99351";
- if(p<5500)return "#e95743";
- return "#ae2648";
-}
+const PALETTE=["#15966c","#65c044","#f0db35","#f39a35","#dc514d"],NATIONAL=[2000,3000,4000,5500];let scale={name:"France · repère national",limits:NATIONAL,n:0,relative:false,kind:"Appartement",period:"2026_S1"};
+function color(p){if(p===null||!Number.isFinite(p)||p<=0)return "#9ca3af";let i=scale.limits.findIndex(x=>p<x);return PALETTE[i<0?4:i];}
+function ranks(values){const a=values.filter(x=>Number.isFinite(x)&&x>0).sort((a,b)=>a-b);if(a.length<5||new Set(a).size<5)return null;return [.2,.4,.6,.8].map(q=>Math.ceil(a[Math.min(a.length-1,Math.floor(q*a.length))]));}
+window.CIMPriceScale={color,get:()=>({...scale,limits:[...scale.limits]})};
 
 function init(){
  const map=window.CIMMap;
@@ -84,9 +82,10 @@ function init(){
   "border-top:1px solid #dce4ee;padding-top:9px;margin-top:9px";
 
  const heading=document.createElement("strong");
- heading.textContent="Équipements et environnement";
+ heading.textContent="Quartier et environnement";
  heading.style.cssText="display:block;margin-bottom:8px;font-size:12px";
  group.append(heading);
+ const qpv=menu.querySelector('input[aria-label*="quartiers prioritaires" i]');const qpvLabel=qpv?.closest('label');if(qpvLabel){const status=qpvLabel.nextElementSibling;group.append(qpvLabel);if(status&&status.tagName==='DIV'){group.append(status);const sync=()=>{status.hidden=!qpv.checked;};qpv.addEventListener('change',sync);sync();}}
 
  const inputs=new Map();
 
@@ -107,7 +106,7 @@ function init(){
   box.addEventListener("change",()=>{
    if(box.checked)active.add(id);
    else active.delete(id);
-   refreshPoi();
+   schedulePoi();
   });
  }
 
@@ -116,81 +115,27 @@ function init(){
  statusNode.style.cssText=
   "font-size:11px;color:#64748b;margin-top:9px;line-height:1.4";
  statusNode.textContent="Choisir une ou plusieurs catégories";
- group.append(statusNode);
- menu.append(group);
+ group.append(statusNode);const retry=document.createElement("button");retry.type="button";retry.textContent="Réessayer les équipements";retry.addEventListener("click",schedulePoi);group.append(retry);const resetLayers=document.createElement("button");resetLayers.type="button";resetLayers.textContent="Réinitialiser couches";resetLayers.id="cimResetLayers";resetLayers.addEventListener("click",()=>{for(const box of menu.querySelectorAll("input[type=checkbox]"))if(box.checked){box.checked=false;box.dispatchEvent(new Event("change"));}active.clear();schedulePoi();});group.append(resetLayers);menu.append(group);
 
- const legend=L.control({position:"bottomleft"});
- legend.onAdd=()=>{
-  const el=L.DomUtil.create("div","cim-prix-legend");
-  el.style.cssText=
-   "background:#ffffffeb;border:1px solid #cbd5e1;"+
-   "border-radius:8px;padding:9px 11px;"+
-   "font:11px/1.5 system-ui;box-shadow:0 2px 8px #0002";
-  const title=document.createElement("strong");
-  title.textContent="Prix médians indicatifs · €/m²";
-  el.append(title);
-  for(const [label,shade] of [
-   ["Moins de 2 000","#fee4a8"],
-   ["2 000 – 2 999","#ffc56b"],
-   ["3 000 – 3 999","#f99351"],
-   ["4 000 – 5 499","#e95743"],
-   ["5 500 et plus","#ae2648"],
-   ["Données insuffisantes","#9ca3af"]
-  ]){
-   const row=document.createElement("div");
-   row.style.cssText="display:flex;align-items:center;gap:6px";
-   const swatch=document.createElement("span");
-   swatch.style.cssText=
-    "display:inline-block;width:11px;height:11px;"+
-    "background:"+shade+";border:1px solid #999;flex:none";
-   const t=document.createElement("span");
-   t.textContent=label;
-   row.append(swatch,t);
-   el.append(row);
-  }
-  return el;
- };
- legend.addTo(map);
- const legendEl=document.querySelector(".cim-prix-legend");
 
- function priceVisibility(){
-  const show=map.getZoom()<=12;
-  if(legendEl)legendEl.hidden=!show;
-  if(!layerPrix)return;
-  if(show&&!map.hasLayer(layerPrix))layerPrix.addTo(map);
-  else if(!show&&map.hasLayer(layerPrix))map.removeLayer(layerPrix);
- }
-
- fetch(ROOT).then(r=>{
-  if(!r.ok)throw Error("Carte des prix indisponible");
-  return r.json();
- }).then(data=>{
-  if(data.type!=="FeatureCollection"||
-     !Array.isArray(data.features)||
-     data.features.length<100)
-   throw Error("Contours territoriaux incomplets");
-  layerPrix=L.geoJSON(data,{
-   interactive:true,
-   style:f=>({
-    color:"#64748b",weight:.7,
-    fillColor:color(f.properties.prix_m2==null?null:Number(f.properties.prix_m2)),
-    fillOpacity:.45
-   }),
-   onEachFeature:(f,layer)=>{
-    const p=f.properties;
-    const price=p.prix_m2==null?null:Number(p.prix_m2);
-    layer.bindTooltip(
-     "Territoire "+p.code+" · "+
-     ((price!==null&&Number.isFinite(price)&&price>0)?euros(price):"prix indisponible")+
-     " · "+p.observations+" observations"
-    );
-   }
-  });
-  priceVisibility();
- }).catch(error=>{
-  console.warn("CIM carte des prix",error);
- });
-
+ const pane=map.createPane("cimTerritorialPrices"); pane.style.zIndex=350;
+ const compact=document.createElement("aside");
+ compact.id="cimPriceLegendCompact2026";
+ compact.setAttribute("aria-label","Prix médians résidentiels");
+ compact.style.cssText="position:absolute;left:8px;bottom:15px;z-index:850;background:#fff;border:1px solid #bac9dc;border-radius:8px;padding:8px 9px;max-width:205px;box-shadow:0 2px 8px #0002;font:11px/1.35 system-ui;color:#172b48;display:none;pointer-events:none";
+ const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});let market={},nav=[],quarterFeatures=[];let extraMarkers=null;
+ const byCity=[['Paris','75056',c=>/^751(0[1-9]|1[0-9]|20)$/.test(c)],['Lyon','69123',c=>/^6938[1-9]$/.test(c)],['Marseille','13055',c=>/^132(0[1-9]|1[0-6])$/.test(c)],['Bordeaux','33063',c=>c==='33063'],['Nantes','44109',c=>c==='44109']];
+ const publicName=code=>{const t=nav.find(x=>x.code===code);if(/^132(0[1-9]|1[0-6])$/.test(code)){let n=Number(code.slice(-2));return 'Marseille '+n+(n===1?'er':'e')+' · '+String(13000+n)}if(/^751(0[1-9]|1[0-9]|20)$/.test(code)){let n=Number(code.slice(-2));return 'Paris '+n+(n===1?'er':'e')+' · '+String(75000+n)}if(/^6938[1-9]$/.test(code)){let n=Number(code.slice(-1));return 'Lyon '+n+(n===1?'er':'e')+' · '+String(69000+n)}return t?.commune||'Zone non identifiée';};
+ const info=(code,k=scale.kind,p=scale.period)=>market[code]?.[k]?.[p]||{n:0,mediane:null};const periodLabel=()=>scale.period==='2026_S1'?'janv.–juin 2026':'2025';
+ function currentCity(){if(map.getZoom()<10)return null;const p=map.getCenter();return byCity.find(([name,id,match])=>{const a=nav.filter(t=>match(t.code));if(!a.length)return false;const b=L.latLngBounds([]);for(const t of a){if(t.emprise?.length===4)b.extend([[t.emprise[1],t.emprise[0]],[t.emprise[3],t.emprise[2]]]);}return b.isValid()&&b.pad(.06).contains(p);})||null;}
+ function useScale(){const prev=window.CIMQuartierNational?.state();const kind=prev?.kind||'Appartement',period=prev?.period||'2026_S1';const city=currentCity();let values=[],name='France · repère national';if(city){const [label,id,match]=city;const q=quarterFeatures.filter(f=>f.properties.commune===label);if(q.length&&(map.getZoom()>=13||['Bordeaux','Nantes'].includes(label))){values=q.map(f=>f.properties.marches?.[kind]?.[period]?.mediane);name=label+' · quartiers';}else{values=nav.filter(t=>match(t.code)).map(t=>info(t.code,kind,period).mediane);name=label+' · arrondissements';}}let limits=ranks(values);if(limits&&new Set(limits).size!==4)limits=null;scale={name:limits?name:'France · repère national',limits:limits||NATIONAL,n:values.filter(x=>Number.isFinite(x)&&x>0).length,relative:!!limits,kind,period};}
+ function legend(){compact.replaceChildren();const title=document.createElement('strong');title.textContent='Prix au m² · '+scale.name;compact.append(title);const caption=document.createElement('div');caption.textContent=(scale.kind==='Appartement'?'Appartements':'Maisons')+' · '+periodLabel();caption.style.cssText='font-size:11px;color:#4d627c;margin:4px 0 6px';compact.append(caption);const a=scale.limits;const labels=['Moins de '+nf.format(a[0]),...a.slice(1).map((x,i)=>nf.format(a[i])+' à '+nf.format(x-1)),nf.format(a[3])+' et plus'];for(const [i,l] of labels.entries()){const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:6px;margin:3px 0';const sw=document.createElement('span');sw.style.cssText='width:11px;height:11px;border:1px solid #87949f;background:'+PALETTE[i];const t=document.createElement('span');t.textContent=l+(i===0?' · moins cher':i===4?' · plus cher':'');row.append(sw,t);compact.append(row);}const note=document.createElement('small');note.textContent=(scale.relative?'Classement relatif : '+scale.n+' zones avec prix. ':'Référence nationale fixe. ')+'≥30 ventes par zone ; gris = insuffisant.';note.style.display='block';compact.append(note);}
+ map.getContainer().append(compact);window.addEventListener('cim:quartiers-ready',priceVisibility);
+ function syncNationalMarkers(){if(!layerPrix)return;if(!nationalMarkers)nationalMarkers=L.layerGroup().addTo(map);nationalMarkers.clearLayers();if(!extraMarkers)extraMarkers=L.layerGroup().addTo(map);extraMarkers.clearLayers();const z=map.getZoom(), known=new Set(layerPrix.getLayers().map(l=>String(l.feature.properties.code)));
+ if(z>=8){const bounds=map.getBounds();for(const t of nav){if(known.has(t.code)||!t.centre||!bounds.contains([t.centre.lat,t.centre.lon]))continue;const r=info(t.code);const point=L.circleMarker([t.centre.lat,t.centre.lon],{radius:5,weight:1,color:'#42617e',fillColor:color(r.mediane),fillOpacity:.85});point.bindTooltip(publicName(t.code)+' · '+(r.mediane==null?'Données insuffisantes ('+r.n+' ventes retenues)':euros(r.mediane))+' · point indicatif');point.on('click',()=>map.fitBounds([[t.emprise[1],t.emprise[0]],[t.emprise[3],t.emprise[2]]],{maxZoom:13,padding:[25,25]}));point.addTo(extraMarkers);}window.CIM317CoverageMarkers={groups:0,territoires:0,points:extraMarkers.getLayers().length};return;}
+ let count=0,total=0;for(const [name,id,match] of byCity){const ts=nav.filter(t=>match(t.code));if(!ts.length)continue;const bounds=L.latLngBounds([]);for(const t of ts)bounds.extend([[t.emprise[1],t.emprise[0]],[t.emprise[3],t.emprise[2]]]);const r=info(id);const el=document.createElement('span');el.style.cssText='display:block;width:max-content;text-align:center;background:#fff;border:1px solid #aebed0;border-top:4px solid '+color(r.mediane)+';border-radius:8px;padding:4px 9px;font:700 12px/1.35 system-ui;color:#183a59;box-shadow:0 3px 10px #12354a38;white-space:nowrap';const label=document.createElement('span');label.textContent=name;el.append(label,document.createElement('br'));const price=document.createElement('strong');price.textContent=r.mediane==null?'Données insuffisantes':euros(r.mediane);el.append(price);const pin=L.marker(bounds.getCenter(),{icon:L.divIcon({className:'cim-national-coverage',html:el,iconSize:null,iconAnchor:[-5,10]}),keyboard:true}).bindTooltip(name+' · '+r.n+' ventes retenues · '+periodLabel());pin.on('click',()=>map.fitBounds(bounds,{padding:[35,35],maxZoom:12}));pin.addTo(nationalMarkers);count++;total+=ts.length;}window.CIM317CoverageMarkers={groups:count,territoires:total,points:0};}
+ function priceVisibility(){if(!layerPrix)return;useScale();legend();compact.style.display='block';if(!map.hasLayer(layerPrix))layerPrix.addTo(map);const z=map.getZoom(),local=z>=13&&!!window.CIMQuartiersLayer&&map.hasLayer(window.CIMQuartiersLayer);layerPrix.eachLayer(l=>{const code=String(l.feature.properties.code),skip=local&&!!window.CIMQuartiersCodes?.has(code);l.setStyle({fillColor:color(info(code).mediane),fillOpacity:skip?0:(z<=10?.25:.40),opacity:skip?0:.85,weight:z<=7?1.15:.7});});window.CIMQuartierNational?.recolor();pane.classList.toggle('cim-price-fine',z>=13);syncNationalMarkers();window.CIM317PriceRender={zoom:z,legend:true,territorial:map.hasLayer(layerPrix),quartiers:local,scale:window.CIMPriceScale.get()};window.dispatchEvent(new Event('cim:price-scale'));}
+ Promise.all(['cim-prix-residentiel.json','MARCHES_DVF_2021_2026.json','runtime/territoires-navigation.json','quartiers-marches.json'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}))).then(([data,m,territoires,q])=>{if(data.type!=='FeatureCollection'||data.features.length!==166||territoires.territoires.length<16||q.features.length!==152)throw Error('Périmètre incomplet');market=m;nav=territoires.territoires;quarterFeatures=q.features;layerPrix=L.geoJSON(data,{pane:'cimTerritorialPrices',interactive:true,style:f=>({color:'#526173',weight:.8,fillColor:color(info(String(f.properties.code)).mediane),fillOpacity:.25}),onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(()=>{const r=info(String(p.code));const n=document.createElement('div');n.textContent=publicName(String(p.code))+' · '+(r.mediane==null?'Données insuffisantes ('+r.n+' ventes retenues)':euros(r.mediane))+' · '+periodLabel();return n});l.on('click',()=>{if(map.getZoom()<10)map.fitBounds(l.getBounds(),{padding:[24,24],maxZoom:12});});}});window.CIM317PriceCoverage={edition:'DVF octobre 2026',territoires:166,avecPrix:data.features.filter(f=>info(String(f.properties.code)).mediane!=null).length,referentiel:nav.length};const h=document.getElementById('cim-home-coverage');if(h)h.textContent=nav.length+' territoires référencés · DVF octobre 2026 · couverture variable selon données';priceVisibility();}).catch(e=>{console.warn('Prix territoriaux indisponibles',e);compact.style.display='none';});
  function filterQuery(bounds){
   const bbox="("+[
    bounds.getSouth(),bounds.getWest(),
@@ -215,8 +160,9 @@ function init(){
   );
  }
 
+ function schedulePoi(){++version;poiAbort?.abort();clearTimeout(poiTimer);if(layerPoi){map.removeLayer(layerPoi);layerPoi=null;}if(!active.size){statusNode.textContent="Choisir une ou plusieurs catégories";return;}poiTimer=setTimeout(refreshPoi,140);}
  function refreshPoi(){
-  const token=++version;
+  const token=++version;poiAbort?.abort();poiAbort=new AbortController();
   if(layerPoi){
    map.removeLayer(layerPoi);
    layerPoi=null;
@@ -234,11 +180,8 @@ function init(){
   }
 
   statusNode.textContent="Recherche des équipements…";
-  const body=new URLSearchParams({data:filterQuery(b)});
-  fetch("https://overpass-api.de/api/interpreter",{
-   method:"POST",body,
-   headers:{"Content-Type":"application/x-www-form-urlencoded"}
-  })
+  const query=new URLSearchParams({categories:[...active].join(","),bbox:[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].join(",")});
+  fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:filterQuery(b)}),signal:poiAbort.signal,headers:{"Content-Type":"application/x-www-form-urlencoded"}})
   .then(r=>{
    if(!r.ok)throw Error("Service OSM HTTP "+r.status);
    return r.json();
@@ -262,7 +205,7 @@ function init(){
    layerPoi=layer;
    layerPoi.addTo(map);
    statusNode.textContent=count+
-    " équipements répertoriés dans la zone · source OSM";
+    " équipements répertoriés dans la zone · source OSM"+(data.partial?" · résultat partiel":"");
   })
   .catch(error=>{
    if(token===version){
@@ -275,10 +218,12 @@ function init(){
 
  map.on("zoomend",()=>{
   priceVisibility();
-  if(active.size)refreshPoi();
+  if(active.size)schedulePoi();
  });
+ map.on("resize",priceVisibility);
  map.on("moveend",()=>{
-  if(active.size)refreshPoi();
+  priceVisibility();
+  if(active.size)schedulePoi();
  });
  priceVisibility();
 }

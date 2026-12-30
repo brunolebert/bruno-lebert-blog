@@ -1,1 +1,1 @@
-{"v":2,"code":"13052","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","7","Place Col Rousset","13910","Maillane",4.782209,43.832948,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13052_0260_00007","7","Place Col Rousset","13910","Maillane",4.782209,43.832948,""]]}

@@ -1,1 +1,1 @@
-{"v":2,"code":"13064","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","20","Chemin de la Carrairette","13940","Mollégès",4.952812,43.809057,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13064_wzmxh5_00020","20","Chemin de la Carrairette","13940","Mollégès",4.952812,43.809057,""]]}

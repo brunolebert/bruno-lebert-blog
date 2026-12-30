@@ -1,1 +1,1 @@
-{"v":2,"code":"13011","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","1","rue François 1er","13520","Les Baux-de-Provence",4.794642,43.744101,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13011_jpi9tc_00001","1","rue François 1er","13520","Les Baux-de-Provence",4.794642,43.744101,""]]}

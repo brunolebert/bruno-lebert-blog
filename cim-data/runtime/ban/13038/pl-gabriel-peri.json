@@ -1,1 +1,1 @@
-{"v":2,"code":"13038","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","2","Pl Gabriel Peri","13990","Fontvieille",4.708019,43.72595,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13038_0100_00002","2","Pl Gabriel Peri","13990","Fontvieille",4.708019,43.72595,""]]}

@@ -1,1 +1,1 @@
-{"v":2,"code":"13045","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","2","Rue de la Mairie","13690","Graveson",4.773417,43.851146,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13045_0170_00002","2","Rue de la Mairie","13690","Graveson",4.773417,43.851146,""]]}

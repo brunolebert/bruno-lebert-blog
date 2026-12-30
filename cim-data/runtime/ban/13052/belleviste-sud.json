@@ -1,1 +1,1 @@
-{"v":2,"code":"13052","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","5000","Belleviste Sud","13910","Maillane",4.784345,43.81379,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13052_b002_05000","5000","Belleviste Sud","13910","Maillane",4.784345,43.81379,""]]}

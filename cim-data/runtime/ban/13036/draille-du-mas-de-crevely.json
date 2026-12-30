@@ -1,1 +1,1 @@
-{"v":2,"code":"13036","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","242","Draille du Mas de Crévely","13630","Eyragues",4.812279,43.85359,"132036000DH0018"]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13036_xnpxyy_00242","242","Draille du Mas de Crévely","13630","Eyragues",4.812279,43.85359,""]]}

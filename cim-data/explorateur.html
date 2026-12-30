@@ -855,9 +855,38 @@ button:focus-visible,input:focus-visible{
 @media(max-width:1150px){.topbar{flex-wrap:wrap}.cim-site-nav{margin-left:auto}}
 @media(max-width:760px){.cim-site-nav{order:1;width:100%;margin:0;justify-content:flex-start}.cim-site-link{flex:1;min-width:125px}.search-wrap{order:2;max-width:none;width:100%}}
 </style>
+<style id="cim328-volets-preview">
+.workspace.cim328-volets{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;min-height:0;overflow:hidden}
+.cim328-volets .cim328-menu-row{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:1101}
+.cim328-volets .cim328-menu-row button{min-height:44px;padding:9px 14px;border:1px solid #7d9bbf;border-radius:12px;background:#fff;color:#123d70;font-size:13px;font-weight:750;cursor:pointer;pointer-events:auto;box-shadow:0 3px 12px #16324c33}
+.cim328-volets .cim328-menu-row button[aria-expanded="true"]{background:#0a3a8f;color:#fff}
+.cim328-volets .cim328-menu-row button:focus-visible{outline:3px solid #144fa7;outline-offset:2px}
+.cim328-volets .map-wrap{grid-row:1;grid-column:1;min-width:0;min-height:0}
+.cim328-volets #map{height:100%!important;min-height:0!important}
+.cim328-volets>.left,.cim328-volets>.right{position:absolute!important;top:60px;bottom:0;max-height:none!important;margin:0;z-index:1100;overflow:auto;box-shadow:0 6px 24px #10203330;background:white;width:min(326px,calc(100% - 24px));min-width:0}
+.cim328-volets>.left{left:0;border-right:1px solid var(--line)}
+.cim328-volets>.right{right:0;border-left:1px solid var(--line)}
+.cim328-volets>aside[hidden]{display:none!important}
+.cim328-volets #map .leaflet-top{top:60px}
+.cim328-volets .map-top{top:60px}
+.cim328-volets .cim-panel-dismiss{position:sticky;top:0;width:100%;min-height:44px;z-index:8;border:0;border-bottom:1px solid #dce7f2;background:#f4f8fc;color:#163d67;font-weight:750;cursor:pointer;text-align:center}
+.cim328-volets button:focus-visible{outline:3px solid #144fa7;outline-offset:-3px}
+@media (max-width:760px){.cim328-volets>.left,.cim328-volets>.right{width:min(360px,calc(100% - 16px))}}
+@media(max-width:760px){.workspace.cim328-volets{height:max(440px,74dvh);min-height:440px}}
+@media(max-width:600px){.cim328-volets .cim328-menu-row button{font-size:12px;padding:6px 9px}.cim328-volets>.left,.cim328-volets>.right{width:min(360px,calc(100% - 16px));}}
+
+body.cim-home-national .topbar{justify-content:center;gap:16px}
+body.cim-home-national .topbar>.cim-site-nav,body.cim-home-national .cim328-menu-row,body.cim-home-national .map-top,body.cim-home-national .map-legend{display:none!important}
+body.cim-home-national .topbar .search-wrap{flex:1;max-width:750px;width:100%}
+body.cim-home-national .map-wrap{grid-column:1;grid-row:1}
+
+#cim-home-intro{display:none}body.cim-home-national.cim-map-exploring #cim-home-intro{display:none!important}body.cim-home-national #cim-home-intro{position:absolute;display:block;z-index:910;left:50%;top:12px;transform:translateX(-50%);width:min(540px,calc(100% - 130px));padding:10px 15px;background:#fffefbF5;border:1px solid #d5e0eb;border-radius:14px;box-shadow:0 6px 24px #20354a25;color:#234260;text-align:center;pointer-events:auto;font:13px/1.35 system-ui}.cim-home-head{font-size:15px;font-weight:800;color:#133653}.cim-home-hint{margin:4px 0 7px;font-size:12px;color:#425b72}.cim-home-cities{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}.cim-home-cities button{background:#edf5fb;color:#123f71;border:1px solid #bfd4e5;min-height:32px;padding:5px 9px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}.cim-home-cities button:hover{background:#dcecff}.cim-home-cities button:focus-visible{outline:2px solid #123f71}.cim-home-national #map .leaflet-top{top:12px}.cim-home-national #map .leaflet-top.leaflet-left{left:0}.cim-home-national #map .leaflet-top.leaflet-right{right:0} @media(max-width:760px){#cim-home-intro .cim-home-hint{display:none}body.cim-home-national #cim-home-intro{top:8px;width:calc(100% - 100px);padding:7px}.cim-home-head{font-size:12px}.cim-home-cities button{font-size:10px;min-height:28px;padding:3px 6px}body.cim-home-national .brand{min-width:0}body.cim-home-national .brand-sub{display:none}}
+</style>
+<meta name="robots" content="noindex,follow">
+<script>window.CIM317Fetch=(input,init)=>fetch(input,init);</script>
 </head>
 
-<body>
+<body class="cim-home-national">
 
 
 
@@ -881,7 +910,7 @@ button:focus-visible,input:focus-visible{
      id="search"
      class="search"
      autocomplete="off"
-     placeholder="Rechercher une adresse ou une voie…">
+     aria-label="Rechercher une ville, quartier ou adresse" placeholder="Ville, quartier ou adresse…">
 
    <button
      id="searchButton"
@@ -895,9 +924,15 @@ button:focus-visible,input:focus-visible{
 
 </header>
 
-<div class="workspace">
+<div class="workspace cim328-volets">
+<div class="cim328-menu-row" role="group" aria-label="Volets de la carte">
+<button id="cim328-open-left" type="button" aria-controls="cim328-left" aria-expanded="false">❯ Ventes et filtres</button>
+<button id="cim328-open-right" type="button" aria-controls="cim328-right" aria-expanded="false">Dossier immobilier ❮</button>
+</div>
 
-<aside class="left">
+
+
+<aside class="left" id="cim328-left" hidden aria-label="Ventes et filtres"><button class="cim-panel-dismiss" id="cim328-close-left" type="button">❮ Fermer les filtres</button>
 
  <div class="section">
    <div class="section-title">Exploration immobilière</div>
@@ -980,7 +1015,7 @@ button:focus-visible,input:focus-visible{
 
 <main class="map-wrap">
 
- <div id="map"></div>
+ <div id="map"></div><section id="cim-home-intro" aria-label="Explorer les marchés"><div class="cim-home-head">Explorez les marchés immobiliers</div><div class="cim-home-hint">Prix réels · Historique des ventes · Quartiers · Cadastre · DPE · Fibre</div><div class="cim-home-cities"><button type="button" data-cim-home-city="Paris">Paris</button><button type="button" data-cim-home-city="Lyon">Lyon</button><button type="button" data-cim-home-city="Marseille">Marseille</button><button type="button" data-cim-home-city="Bordeaux">Bordeaux</button><button type="button" data-cim-home-city="Nantes">Nantes</button><button type="button" data-cim-home-city="Eyragues">Eyragues</button><button type="button" data-cim-home-city="Les Baux-de-Provence">Les Baux</button><button type="button" data-cim-home-city="Saint-Rémy-de-Provence">Saint-Rémy</button></div><small id="cim-home-coverage" style="display:block;margin-top:5px;color:#53687d">Données selon les territoires couverts.</small><div class="cim-home-news" style="font-size:11px;margin-top:4px;color:#425b72">CIM Data évolue. Revenez découvrir les nouveautés. <a href="mailto:support.conseilimmobilier@gmail.com?subject=Suggestion%20CIM%20Data" style="font-weight:750;color:#164b82">Suggérer une amélioration</a></div></section>
 
  <div class="map-top">
    <div class="map-chip">
@@ -1022,7 +1057,7 @@ button:focus-visible,input:focus-visible{
 
 </main>
 
-<aside class="right">
+<aside class="right" id="cim328-right" hidden aria-label="Dossier immobilier"><button class="cim-panel-dismiss" id="cim328-close-right" type="button">Fermer le dossier ❯</button>
 
  <div class="right-head">
    <div class="eyebrow">Adresse sélectionnée</div>
@@ -1066,7 +1101,7 @@ const yearsActive = new Set(
   Object.keys(DATA.street.stats.yearly).map(Number)
 );
 
-let currentAddressKey = "194";
+let currentAddressKey = null;
 let currentTab = "sales";
 let markerLayer = null;
 let markersByAddress = new Map();
@@ -1183,7 +1218,7 @@ function addressLabel(address){
 const map = L.map(
   "map",
   {
-    zoomControl:false
+    zoomControl:false,zoomSnap:.25,zoomDelta:.5
   }
 );
 
@@ -1232,14 +1267,7 @@ L.control.scale({
   position:"bottomright"
 }).addTo(map);
 
-L.tileLayer(
-  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-  {
-    maxZoom:19,
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }
-).addTo(map);
+
 
 markerLayer = L.layerGroup().addTo(map);
 window.CIMLegacyMarkerLayer=markerLayer;
@@ -1381,6 +1409,7 @@ function selectAddress(key, recenter=true){
   document.getElementById("cimTerritoryDossier")?.remove();
 
   currentAddressKey = key;
+  document.body.classList.remove("cim-home-national");
 
   if(recenter){
     map.stop();
@@ -2152,6 +2181,7 @@ document.querySelectorAll(".tab").forEach(btn=>{
 // ------------------------------------------------------------
 
 function refreshFilteredUI(){
+  if(document.body.classList.contains("cim-home-national"))return;
   renderMarkers();
   renderLatest();
 
@@ -2164,25 +2194,22 @@ function refreshFilteredUI(){
 // INITIALISATION
 // ------------------------------------------------------------
 
-renderYearChart();
-renderLatest();
-renderIris();
-renderMarkers();
 setTabs();
-
-const ref = DATA.reference_194.address;
-
-map.setView(
-  [ref.latitude,ref.longitude],
-  17
-);
-
-selectAddress(DATA.reference_194.address.key,false);
-
-search.value = addressLabel(DATA.reference_194.address);
+document.body.classList.add("cim-home-national");
+document.getElementById("detailTitle").textContent="France métropolitaine";
+document.getElementById("detailSubtitle").textContent="Choisissez un territoire ou recherchez une adresse.";
+document.getElementById("detail").textContent="";
+document.getElementById("visibleCount").textContent="Vue nationale";
+search.value="";
+map.fitBounds([[41.2,-5.4],[51.2,9.65]],{padding:[12,12],maxZoom:7,animate:false});
+if(map.getSize().x>=1000&&map.getSize().y>=650&&map.getZoom()<6.25)map.setView([46.5,2.1],6.25,{animate:false});
+map.on("zoomend",()=>document.body.classList.toggle("cim-map-exploring",map.getZoom()>8));
 window.CIMMap=map; window.CIMData=DATA;
 window.CIMSelectAddress=selectAddress;
-window.CIMInitialAddressKey=DATA.reference_194.address.key;
+window.CIMInitialAddressKey=null;
+window.CIMInitialView="national";
+window.addEventListener("cim:address-selected",()=>document.body.classList.remove("cim-home-national"));
+window.addEventListener("cim:territory-selected",()=>document.body.classList.remove("cim-home-national"));
  window.dispatchEvent(new Event("cim:ready"));
 
 }catch(error){
@@ -2199,7 +2226,7 @@ window.CIMInitialAddressKey=DATA.reference_194.address.key;
 <script src="cim-parcels-price.js"></script>
 <script src="cim-quartiers-prix.js"></script>
 
-<script src="cim-adresse-parcelle.js"></script>
+<script src="cim-cadastre-marseille.js"></script>
 <script src="cim-carte-epuree.js"></script>
 <script src="cim-comparables-proximite.js"></script>
 
@@ -2270,7 +2297,27 @@ window.CIMMap?.invalidateSize();
 <script src="cim-navigation-territoriale.js"></script>
 <script src="cim-recherche-universelle.js"></script>
 <script src="cim-couches-cartographiques.js"></script>
+<script src="cim-fond-local.js"></script>
 <script src="cim-couches-publiques.js"></script>
+<script src="cim-solaire.js"></script>
 <script src="cim-dossier-territorial.js"></script>
+<script id="cim328-volets-control">
+(function(){
+ const l=document.getElementById('cim328-left'),r=document.getElementById('cim328-right'),lb=document.getElementById('cim328-open-left'),rb=document.getElementById('cim328-open-right');
+ if(!l||!r||!lb||!rb)return;
+ const narrow=()=>window.matchMedia('(max-width:760px)').matches;
+ function show(side,on){const p=side==='left'?l:r,b=side==='left'?lb:rb;if(on)document.body.classList.remove('cim-home-national');if(on&&narrow()){const other=side==='left'?'right':'left';show(other,false)}if(p.hidden===!on)return;p.hidden=!on;b.setAttribute('aria-expanded',String(on));b.textContent=side==='left'?(on?'❮ Masquer les filtres':'❯ Ventes et filtres'):(on?'Masquer le dossier ❯':'Dossier immobilier ❮');}
+ lb.addEventListener('click',()=>show('left',l.hidden));rb.addEventListener('click',()=>show('right',r.hidden));
+ document.getElementById('cim328-close-left').addEventListener('click',()=>{show('left',false);lb.focus()});
+ document.getElementById('cim328-close-right').addEventListener('click',()=>{show('right',false);rb.focus()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!r.hidden){show('right',false);rb.focus()}else if(!l.hidden){show('left',false);lb.focus()}}});
+ window.addEventListener('resize',()=>{if(narrow()&&!l.hidden&&!r.hidden)show('left',false)});
+ for(const name of ['cim:address-selected','cim:parcel-requested','cim:dossier-address','cim:territory-selected'])window.addEventListener(name,()=>show('right',true));
+ window.addEventListener('cim:reset-selection',()=>{show('left',false);show('right',false);document.body.classList.add('cim-home-national')});
+ document.querySelectorAll('[data-cim-home-city]').forEach(btn=>btn.addEventListener('click',()=>{const input=document.getElementById('search');input.value=btn.dataset.cimHomeCity;input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));}));
+ window.CIM328Volets={show};
+})();
+</script>
+<script src="cim-alpilles-public.js"></script>
 </body>
 </html>

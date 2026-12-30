@@ -1,1 +1,1 @@
-{"v":2,"code":"13067","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","27","St Veran","13660","Orgon",5.028419,43.794053,""]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13067_b083_00027","27","St Veran","13660","Orgon",5.028419,43.794053,""]]}

@@ -1,1 +1,1 @@
-{"v":2,"code":"13027","fields":["id_ban_adresse","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["","33","Rue Calmette et Guerin","13160","Châteaurenard",4.862178,43.879879,"132027000DT0688"]]}
+{"fields":["id_source_ban","numero","nom_voie","code_postal","nom_commune","lon","lat","cad_parcelles"],"rows":[["13027_9opmr9_00033","33","Rue Calmette et Guerin","13160","Châteaurenard",4.862178,43.879879,""]]}
