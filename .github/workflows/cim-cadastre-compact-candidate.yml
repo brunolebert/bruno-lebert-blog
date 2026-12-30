@@ -19,6 +19,7 @@ jobs:
           test "$GITHUB_REF" = 'refs/heads/cim-qa/compact-cadastre-20261230'
           python3 cim-data/maintenance/quality/compact-cadastre.py --apply --source-sha "$GITHUB_SHA"
           python3 cim-data/maintenance/quality/verify-cadastre-compression.py
+          git add -A -- cim-data/runtime/cadastre cim-data/maintenance/quality/cadastre-compression-manifest.json.gz
           node cim-data/maintenance/quality/check-capacity.cjs
           node cim-data/maintenance/quality/check-data.cjs
           find cim-data -maxdepth 1 -name '*.js' -print0 | xargs -0 -n1 node --check
