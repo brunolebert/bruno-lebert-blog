@@ -82,10 +82,10 @@
 
             if(!host)return;
 
-            const section=element("section","",host);
+            const section=element("details","",host);
             section.id="cimTerritoryMarket";
 
-            element("h3","Marché immobilier",section);
+            element("summary","Historique statistique complémentaire",section);
 
             element(
                 "p",
@@ -107,6 +107,11 @@
                         "Aucune observation qualifiée disponible.",
                         block
                     );
+                    continue;
+                }
+
+                if(s.observations<30){
+                    element("p",format.format(s.observations)+" observations : échantillon insuffisant pour un repère de prix.",block);
                     continue;
                 }
 
@@ -191,13 +196,10 @@
             );
 
             if(host){
-                const section=element(
-                    "section",
-                    "Données territoriales temporairement indisponibles.",
-                    host
-                );
-
+                const section=element("details","",host);
                 section.id="cimTerritoryMarket";
+                element("summary","Historique statistique complémentaire",section);
+                element("p","Données historiques temporairement indisponibles.",section);
             }
 
             console.warn(

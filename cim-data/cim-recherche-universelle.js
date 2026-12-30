@@ -238,21 +238,12 @@ function displayTerritory(t){
  dossier.id="cimTerritoryDossier";
  dossier.style.cssText="padding:13px;font:13px/1.6 system-ui";
 
- const rows=[
-   ["Territoire",t.commune],
-   ["Code INSEE",t.code],
-   ["Voies indexées",String(t.voies)],
-   ["Adresses BAN",String(t.adresses)],
-   ["Comparables","Sélectionnez une adresse pour consulter les ventes proches."]
- ];
-
- for(const [label,value] of rows){
-   const p=document.createElement("p");
-   const strong=document.createElement("strong");
-   strong.textContent=label+" : ";
-   p.append(strong,document.createTextNode(value));
-   dossier.append(p);
+ const note=document.createElement("p");note.textContent="Pour consulter les ventes comparables, recherchez une adresse.";dossier.append(note);
+ const refs=document.createElement("details");const head=document.createElement("summary");head.textContent="Détails techniques du territoire";refs.append(head);
+ for(const [label,value] of [["Territoire",t.commune],["Code INSEE",t.code],["Voies indexées",String(t.voies)],["Adresses BAN",String(t.adresses)]]){
+   const p=document.createElement("p"),strong=document.createElement("strong");strong.textContent=label+" : ";p.append(strong,document.createTextNode(value));refs.append(p);
  }
+ dossier.append(refs);
 
  document.querySelector(".right")?.append(dossier);showMarket(dossier,t.code);
 }
@@ -296,16 +287,12 @@ function displayAddress(a,s){
    document.querySelector(".right")?.append(dossier);
  }
  dossier.replaceChildren();
+ const refs=document.createElement("details"),summary=document.createElement("summary");summary.textContent="Références détaillées de l’adresse";refs.append(summary);dossier.append(refs);
  function line(label,value){
-   const p=document.createElement("p");
-   const b=document.createElement("strong");
-   b.textContent=label+" : ";
-   p.append(b,document.createTextNode(value));
-   dossier.append(p);
+   const p=document.createElement("p"),b=document.createElement("strong");b.textContent=label+" : ";p.append(b,document.createTextNode(value));refs.append(p);
  }
- line("Adresse",external.label);
- line("Commune",s.commune);
- const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent="Références cadastrales";const p=document.createElement("p");p.textContent=external.parcelles||"Référence cadastrale non établie";details.append(summary,p);dossier.append(details);
+ line("Adresse",external.label);line("Commune",s.commune);
+ line("Références cadastrales",external.parcelles||"Référence cadastrale non établie");
 
  window.dispatchEvent(new CustomEvent("cim:address-selected",{
    detail:{key:id,external:true,address:external}
@@ -334,6 +321,13 @@ async function renderStreet(s,number,token){
  }catch(e){
   if(token===serial)message("Adresses indisponibles : "+e.message);
  }
+}
+function territoryHint(t){
+ const code=String(t.code||"");let m;
+ if((m=code.match(/^132(0[1-9]|1[0-6])$/)))return "Marseille · 130"+m[1];
+ if((m=code.match(/^751(0[1-9]|1[0-9]|20)$/)))return "Paris · 750"+m[1];
+ if((m=code.match(/^6938([1-9])$/)))return "Lyon · 6900"+m[1];
+ return "Département "+(code.startsWith("97")?code.slice(0,3):code.slice(0,2));
 }
 async function suggest(){
  const token=++serial;
@@ -376,16 +370,16 @@ async function suggest(){
       const arr=[...new Map((full?.territoires||[]).filter(t=>codes.has(String(t.code))).map(t=>[String(t.code),t])).values()].sort((a,b)=>Number(a.code)-Number(b.code));
       if(arr.length===spec[1]){
         option(q[0].toUpperCase()+q.slice(1)+" · tous les arrondissements",spec[1]+" arrondissements · Vue d’ensemble",()=>displayCityGroup(q[0].toUpperCase()+q.slice(1),arr));
-        for(const t of arr)option(t.commune,"Commune · "+t.code,()=>displayTerritory(t));
+        for(const t of arr)option(t.commune,territoryHint(t),()=>displayTerritory(t));
         return;
       }
     }
     const exactCity=candidates.filter(t=>normal(t.commune)===q);
     if(exactCity.length){
-      for(const t of exactCity)option(t.commune,"Commune · "+t.code,()=>displayTerritory(t));
+      for(const t of exactCity)option(t.commune,territoryHint(t),()=>displayTerritory(t));
       return;
     }
-    for(const t of candidates)option(t.commune,"Commune · "+t.code,()=>displayTerritory(t));
+    for(const t of candidates)option(t.commune,territoryHint(t),()=>displayTerritory(t));
   }
 
   const found=matches(q,all);
