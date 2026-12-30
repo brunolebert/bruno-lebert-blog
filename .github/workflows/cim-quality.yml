@@ -26,6 +26,7 @@ jobs:
         run: |
           node cim-data/maintenance/quality/check-capacity.cjs
           node cim-data/maintenance/quality/check-data.cjs
+          node cim-data/maintenance/quality/check-proximite.cjs
           node cim-data/maintenance/quality/check-banplus.cjs
           node cim-data/maintenance/quality/check-batiments.cjs
           node cim-data/maintenance/quality/check-solaire-3d.cjs
