@@ -68,7 +68,7 @@ def neighborhood(name,code,scope=None):
   label=esc(p['nom'])
   if name in ('Bordeaux','Nantes') and scope is None:
    if quarter_qualified(p):label=f'<a href="{quarter_url(p)}">{label}</a>'
-   label+=f'<br><a href="{quarter_map(p)}" aria-label="Voir {esc(p["nom"])} sur la carte">Carte</a>'
+  label+=f'<br><a href="{quarter_map(p)}" aria-label="Voir {esc(p["nom"])} sur la carte">Carte</a>'
   rows+=f'<tr><th scope="row">{label}</th><td>{esc(price(a["mediane"]) if q(a) else "—")}</td><td>{fmt(a["n"])}</td><td>{esc(price(b["mediane"]) if q(b) else "—")}</td><td>{fmt(b["n"])}</td></tr>'
  src=('<p class="small">Contours : <a href="https://opendata.paris.fr/explore/dataset/quartier_paris/">Ville de Paris, ODbL 1.0</a>.</p>' if name=='Paris' else '<p class="small">Contours des conseils de quartier : <a href="https://www.data.gouv.fr/datasets/conseils-de-quartier-de-la-commune-de-lyon">Ville de Lyon, Licence Ouverte 2.0</a>.</p>' if name=='Lyon' else '')
  neighborhood_note='Comparez les ventes quartier par quartier.' if scope else 'Les différences de prix deviennent lisibles sur la carte, sans réduire la ville à une seule moyenne.'

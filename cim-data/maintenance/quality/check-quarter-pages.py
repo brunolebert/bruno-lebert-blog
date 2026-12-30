@@ -59,3 +59,19 @@ for path in paths:
  raw=path.read_text();main=raw.split('<main class="wrap">',1)[1].split('</main>',1)[0];short=re.sub(r'<details>.*?</details>','',main,flags=re.S);short=html.unescape(re.sub('<[^>]+>',' ',short));n=len(short.split());visible.append(n)
  assert n<340 and raw.index('class="cards"')<raw.index('class="actions"') and re.search(r'\b(je|Je|Regardons)\b',short),path.name
 print('PASS 65 premières lectures : réponse chiffrée avant action, approfondissements repliés, '+str(min(visible))+' à '+str(max(visible))+' mots visibles')
+# All other charted quarters must be accessible directly from their city and arrondissement tables.
+all_map=set();instances=0
+for city,base,num in [('Marseille',None,None),('Paris',75100,20),('Lyon',69380,9)]:
+ parent=parse(ROOT/'marches'/f'{slug(city)}.html')
+ features=[]
+ for filename in ['quartiers-marches.json','quartiers-paris-marches.json','quartiers-lyon-marches.json']:
+  features.extend(x['properties'] for x in json.loads((ROOT/filename).read_text())['features'] if x['properties']['commune']==city)
+ for p in features:
+  code,name=p['code'],p['nom'];assert maplink(parent.links,code,name),(city,code,name,'city link');assert (city,code,name) not in all_map;all_map.add((city,code,name));instances+=1
+  if base:
+   n=int(code)-base;assert 1<=n<=num
+   label='1er' if n==1 else f'{n}e'
+   arr=parse(ROOT/'marches'/f'{slug(city)}-{label}-arrondissement.html')
+   assert maplink(arr.links,code,name),(city,code,name,'arrondissement link');instances+=1
+assert len(all_map)==227 and instances==343,(len(all_map),instances)
+print('PASS 227 quartiers Marseille/Paris/Lyon, 343 raccourcis directs ville/arrondissement, sans nouvelle URL indexable')
