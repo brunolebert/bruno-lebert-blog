@@ -22,7 +22,8 @@ await go(ctx,cfg.name+' équipements à proximité (BPE réelle)',async p=>{
  await pane.getByRole('combobox',{name:'Rayon des équipements'}).selectOption('3000');
  await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.radius==='3000',{},{timeout:30000});if(current.includes('décembre 2026'))assert(await pane.locator('dl div').filter({has:p.getByText('Gare ferroviaire',{exact:true})}).locator('[data-metres]').count());
  await pane.locator('summary').click();assert.equal(await pane.getAttribute('open'),null);
- await p.getByRole('button',{name:'Vue France'}).click();await p.getByText('France · repère national',{exact:false}).first().waitFor();await pane.waitFor({state:'detached'});
+ if(cfg.name==='mobile'){const close=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await close.isVisible())await close.click();}
+ await p.getByRole('button',{name:'Vue France'}).click();await p.getByText('France · repère national',{exact:false}).first().waitFor();assert.equal(await pane.count(),1,'Vue France conserve le dossier par conception');await p.getByRole('button',{name:'Effacer sélection'}).click();await pane.waitFor({state:'detached'});
 });
 if(cfg.name==='ordinateur'){await go(ctx,'Eyragues proximité parcelle',async p=>{
  await city(p,'13036','Eyragues','commune');await p.getByRole('button',{name:'Explorer les parcelles'}).click();await clickParcel(p,'13036');
