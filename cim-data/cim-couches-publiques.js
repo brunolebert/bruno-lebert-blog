@@ -45,6 +45,9 @@ const CATEGORIES=[
   '["tourism"~"museum|gallery|attraction"]',
   '["amenity"~"theatre|arts_centre"]'
  ]],
+ ["Commerces de proximité","commerces",[
+  '["shop"~"supermarket|convenience|bakery|butcher|greengrocer|deli|fishmonger"]'
+ ]],
  ["Sports et loisirs","sports",[
   '["leisure"~"sports_centre|pitch|swimming_pool|fitness_centre"]'
  ]]
@@ -137,14 +140,14 @@ function init(){
  function priceVisibility(){if(!layerPrix)return;useScale();legend();compact.style.display='block';if(!map.hasLayer(layerPrix))layerPrix.addTo(map);const z=map.getZoom(),local=z>=13&&!!window.CIMQuartiersLayer&&map.hasLayer(window.CIMQuartiersLayer);layerPrix.eachLayer(l=>{const code=String(l.feature.properties.code),skip=local&&!!window.CIMQuartiersCodes?.has(code);l.setStyle({fillColor:color(info(code).mediane),fillOpacity:skip?0:(z<=10?.25:.40),opacity:skip?0:.85,weight:z<=7?1.15:.7});});window.CIMQuartierNational?.recolor();pane.classList.toggle('cim-price-fine',z>=13);syncNationalMarkers();window.CIM317PriceRender={zoom:z,legend:true,territorial:map.hasLayer(layerPrix),quartiers:local,scale:window.CIMPriceScale.get()};window.dispatchEvent(new Event('cim:price-scale'));}
  const fetchPriceResource=url=>fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  Promise.all([...['cim-prix-residentiel.json?v=20261230-dvf-unifie1','MARCHES_DVF_2021_2026.json?v=20261230-dvf-unifie1','runtime/territoires-navigation.json?v=20261230-tourisme1','quartiers-marches.json?v=20261230-dvf-unifie1'].map(fetchPriceResource),...['quartiers-paris-marches.json?v=20261230-dvf-unifie1','quartiers-lyon-marches.json?v=20261230-dvf-unifie1'].map(url=>fetchPriceResource(url).catch(()=>null))]).then(([data,m,territoires,q,paris,lyon])=>{if(data.type!=='FeatureCollection'||data.features.length!==430||territoires.territoires.length!==430||new Set(data.features.map(f=>String(f.properties.code))).size!==430||q.features.length!==152)throw Error('Périmètre incomplet');market=m;nav=territoires.territoires;quarterFeatures=[...q.features,...(paris?.features?.length===80?paris.features:[]),...(lyon?.features?.length===36?lyon.features:[])];layerPrix=L.geoJSON(data,{pane:'cimTerritorialPrices',interactive:true,style:f=>({color:'#526173',weight:.8,fillColor:color(info(String(f.properties.code)).mediane),fillOpacity:.25}),onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(()=>{const r=info(String(p.code));const n=document.createElement('div');n.textContent=publicName(String(p.code))+' · '+(r.mediane==null?(p.statut==='dvf_indisponible'?'DVF indisponibles':r.pending?'Prix semestriel en qualification':'Données insuffisantes ('+r.n+' ventes retenues)'):euros(r.mediane))+' · '+periodLabel();return n});l.on('click',()=>{if(map.getZoom()<10)map.fitBounds(l.getBounds(),{padding:[24,24],maxZoom:12});});}});window.CIM317PriceCoverage={edition:'DVF octobre 2026',territoires:data.features.length,avecPrix:data.features.filter(f=>info(String(f.properties.code)).mediane!=null).length,referentiel:nav.length};const h=document.getElementById('cim-home-coverage');if(h)h.textContent=nav.length+' territoires référencés · DVF octobre 2026 · couverture variable selon données';priceVisibility();}).catch(e=>{console.warn('Prix territoriaux indisponibles',e);compact.style.display='none';});
- function filterQuery(bounds){
+ function filterQuery(bounds,categories=active){
   const bbox="("+[
    bounds.getSouth(),bounds.getWest(),
    bounds.getNorth(),bounds.getEast()
   ].join(",")+")";
   const statements=[];
   for(const [label,id,tags] of CATEGORIES){
-   if(!active.has(id))continue;
+   if(!categories.has(id))continue;
    for(const tag of tags)statements.push("nwr"+tag+bbox+";");
   }
   return "[out:json][timeout:25];("+
@@ -162,59 +165,38 @@ function init(){
  }
 
  function schedulePoi(){++version;poiAbort?.abort();clearTimeout(poiTimer);if(layerPoi){map.removeLayer(layerPoi);layerPoi=null;}if(!active.size){statusNode.textContent="Choisir une ou plusieurs catégories";return;}poiTimer=setTimeout(refreshPoi,140);}
- function refreshPoi(){
+ async function refreshPoi(){
   const token=++version;poiAbort?.abort();poiAbort=new AbortController();
-  if(layerPoi){
-   map.removeLayer(layerPoi);
-   layerPoi=null;
-  }
-  if(!active.size){
-   statusNode.textContent="Choisir une ou plusieurs catégories";
-   return;
-  }
+  if(layerPoi){map.removeLayer(layerPoi);layerPoi=null;}
+  if(!active.size){statusNode.textContent="Choisir une ou plusieurs catégories";return;}
   const b=map.getBounds();
-  if(map.getZoom()<13||
-     b.getEast()-b.getWest()>.13||
-     b.getNorth()-b.getSouth()>.13){
-   statusNode.textContent="Zoomer sur un quartier pour voir les équipements";
-   return;
-  }
-
+  if(map.getZoom()<13||b.getEast()-b.getWest()>.13||b.getNorth()-b.getSouth()>.13){statusNode.textContent="Zoomer sur un quartier pour voir les équipements";return;}
   statusNode.textContent="Recherche des équipements…";
-  const query=new URLSearchParams({categories:[...active].join(","),bbox:[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].join(",")});
-  fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:filterQuery(b)}),signal:poiAbort.signal,headers:{"Content-Type":"application/x-www-form-urlencoded"}})
-  .then(r=>{
-   if(!r.ok)throw Error("Service OSM HTTP "+r.status);
-   return r.json();
-  })
-  .then(data=>{
-   if(token!==version)return;
-   const layer=L.layerGroup();
-   let count=0;
+  const layer=L.layerGroup().addTo(map);layerPoi=layer;let official=null,nOfficial=0,nOSM=0;
+  let categories=new Set(active);
+  const colors={public:'#1766a0',ecoles:'#8b5a1a',hopitaux:'#b74547',sante:'#0e8276',commerces:'#27803f',transports:'#4e657d',securite:'#394d72',culture:'#8855a3',sports:'#395c89',veterinaires:'#946719'};
+  const showStatus=(suffix='')=>{if(token!==version)return;const bpe=official&&official.covered?nOfficial+' équipements BPE Insee 2025'+(official.total>nOfficial?' (affichage limité, zoomez)':''):'BPE non disponible dans la zone';statusNode.textContent=bpe+(nOSM?' · '+nOSM+' compléments OpenStreetMap':'')+suffix;};
+  try{
+   if(window.CIMBpe){official=await window.CIMBpe.load([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],categories);if(token!==version)return;
+    for(const p of official.points){const c=colors[p.category]||'#1766a0',marker=L.circleMarker([p.lat,p.lon],{radius:5,color:'#fff',weight:1.5,fillColor:c,fillOpacity:.95});const tip=document.createElement('span');tip.textContent=(p.name?p.name+' · ':'')+p.label+' · Insee BPE 2025';marker.bindTooltip(tip);marker.addTo(layer);nOfficial++;}
+    if(official.covered){const complement=new Set(['sante','transports','securite','culture']);categories=new Set([...active].filter(k=>!official.supported.has(k)||complement.has(k)));}
+    showStatus(categories.size?' · autres sources en cours…':'');
+   }
+  }catch{if(token!==version)return;official=null;showStatus(' · BPE temporairement indisponible');}
+  if(!categories.size)return;
+  try{
+   const response=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:filterQuery(b,categories)}),signal:poiAbort.signal,headers:{"Content-Type":"application/x-www-form-urlencoded"}});
+   if(!response.ok)throw Error("Service OSM HTTP "+response.status);const data=await response.json();if(token!==version)return;
    for(const item of data.elements||[]){
-    const lat=Number(item.lat??item.center?.lat);
-    const lon=Number(item.lon??item.center?.lon);
-    if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
-    const marker=L.circleMarker([lat,lon],{
-     radius:5,color:"#4c1d95",weight:1.5,
-     fillColor:"#a78bfa",fillOpacity:.9
-    });
-    marker.bindTooltip(describe(item));
-    marker.addTo(layer);
-    count++;
+    const lat=Number(item.lat??item.center?.lat),lon=Number(item.lon??item.center?.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
+    const tags=item.tags||{},label=describe(item),name=String(tags.name||'').trim().toLowerCase();
+    // Only deduplicate a nearby same-named facility; never merge different equipment.
+    if(name&&official?.points?.some(p=>p.name.toLowerCase()===name&&Math.abs(p.lat-lat)<.00015&&Math.abs(p.lon-lon)<.0002))continue;
+    const marker=L.circleMarker([lat,lon],{radius:5,color:'#fff',weight:1.5,fillColor:'#a78bfa',fillOpacity:.9});
+    const tip=document.createElement('span');tip.textContent=label+' · source OpenStreetMap, à vérifier';marker.bindTooltip(tip);marker.addTo(layer);nOSM++;
    }
-   layerPoi=layer;
-   layerPoi.addTo(map);
-   statusNode.textContent=count+
-    " équipements répertoriés dans la zone · source OSM"+(data.partial?" · résultat partiel":"");
-  })
-  .catch(error=>{
-   if(token===version){
-    statusNode.textContent=
-     "Service géographique indisponible : réessayer";
-    console.warn("CIM équipements",error);
-   }
-  });
+   showStatus((data.partial||data.elements?.length>=1000)?' · OSM résultat possiblement partiel':'');
+  }catch(e){if(token===version)showStatus(' · Compléments OSM indisponibles');}
  }
 
  map.on("zoomend",()=>{
