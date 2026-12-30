@@ -4,7 +4,7 @@
 
 let registryPromise=null;
 function getRegistry(){
- if(!registryPromise)registryPromise=getJSON("runtime/cadastre-catalogue.v1.json").then(data=>{
+ if(!registryPromise)registryPromise=getJSON("runtime/cadastre-catalogue.v1.json?v=20261230-tourisme1").then(data=>{
   if(data.version!==1||!data.units||typeof data.units!=="object"||Array.isArray(data.units))throw Error("Catalogue cadastral invalide");
   const valid=Object.entries(data.units).filter(([code,row])=>{
    const b=row?.bbox;
