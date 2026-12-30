@@ -12,7 +12,7 @@ const normal=s=>String(s||"").normalize("NFD")
  .replace(/[-’']/g," ").replace(/\s+/g," ").trim();
 
 function readTerritoryIndex(name,optional=false){
- return CIM317Fetch(root+name).then(r=>{
+ return CIM317Fetch(root+name+(name==="territory-index-extra.json"?"?v=20261230-ban":"")).then(r=>{
   if(optional&&r.status===404)return null;
   if(!r.ok)throw Error("Index territorial HTTP "+r.status);
   return r.json();
@@ -35,26 +35,50 @@ const indexPromise=Promise.all([
  }));
 })).then(rows=>[...new Map(rows.map(r=>[r.code+"|"+r.slug,r])).values()]);
 const territoryDataPromise=CIM317Fetch(
- root+"territoires-navigation.json"
+ root+"territoires-navigation.json?v=20261230-ban"
 ).then(r=>{
  if(!r.ok)throw Error("Referentiel territorial HTTP "+r.status);
  return r.json();
 }).catch(()=>null);
 const territoryPromise=territoryDataPromise.then(j=>j?window.CIMTerritorySearch.createIndex(j):null).catch(()=>null);
 
-const postalIndexPromise=CIM317Fetch(root+"index-codes-postaux.json")
+const postalIndexPromise=CIM317Fetch(root+"index-codes-postaux.json?v=20261230-ban")
  .then(response=>{
   if(!response.ok)throw Error("Index postal indisponible");
   return response.json();
  });
-const banCache=new Map();
+const banCache=new Map(),bundleCache=new Map();
+const bundleCatalog=CIM317Fetch(root+"ban-bundles/catalog.json?v=20261230-ban").then(r=>{if(!r.ok)throw Error("Catalogue BAN");return r.json();}).catch(()=>({territoires:{}}));
+async function getBundle(code){
+ const catalog=await bundleCatalog;if(!catalog.territoires?.[code])return null;
+ if(!bundleCache.has(code)){
+  bundleCache.set(code,CIM317Fetch(root+"ban-bundles/"+code+".json.gz?v=20261230-ban").then(async r=>{
+   if(!r.ok)throw Error("Dossier BAN HTTP "+r.status);
+   const b=new Uint8Array(await r.arrayBuffer());
+   const j=b[0]===31&&b[1]===139?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json():JSON.parse(new TextDecoder().decode(b));
+   if(j.schema!=="cim-ban-bundle-1"||j.code!==code||!Array.isArray(j.fields)||!j.streets||!j.byParcel)throw Error("Dossier BAN invalide");
+   return j;
+  }).catch(e=>{bundleCache.delete(code);throw e;}));
+  while(bundleCache.size>4)bundleCache.delete(bundleCache.keys().next().value);
+ }
+ return bundleCache.get(code);
+}
+window.CIMBanBundle={
+ async meta(code){return (await bundleCatalog).territoires?.[code]||null;},
+ async addressesForParcel(code,idu){
+  const b=await getBundle(code);if(!b)return [];
+  return (b.byParcel[idu]||[]).map(([sl,i])=>b.streets[sl]?.[i]).filter(Boolean).map(r=>r.slice(0,5));
+ }
+};
 let serial=0,activeStreet=null,selectedMarker=null;
 let initialized=false;
 
 function streetLabel(s){
  return s.slug.replace(/-/g," ")+" · "+s.commune;
 }
-function loadStreet(s){
+async function loadStreet(s){
+ const bundle=await getBundle(s.code);
+ if(bundle){const rows=bundle.streets[s.slug];if(!Array.isArray(rows))throw Error("Voie BAN absente du dossier");return rows.map(r=>Object.fromEntries(bundle.fields.map((k,i)=>[k,r[i]])));}
  const key=s.code+"/"+s.slug;
  if(!banCache.has(key)){
   banCache.set(key,CIM317Fetch(root+"ban/"+key+".json").then(r=>{
@@ -305,13 +329,13 @@ async function suggest(){
     all=all.filter(street=>accepted.has(street.code));
     const byCode=new Map();for(const street of all)if(!byCode.has(street.code))byCode.set(street.code,street);
     const exactCity=!number?[...byCode].filter(([code,street])=>!q||q.split(" ").every(part=>normal(street.commune).includes(part))):[];
+    if(!number){
+      const full=await territoryDataPromise;if(token!==serial)return;
+      const cities=(full?.territoires||[]).filter(t=>accepted.has(String(t.code))&&(!q||q.split(" ").every(part=>normal(t.commune).includes(part))));
+      if(cities.length){for(const t of cities)option(t.commune+" · "+postal,"Commune ou arrondissement",()=>displayTerritory(t));return;}
+    }
     if(exactCity.length){
-      for(const [code,street] of exactCity){
-       const territory=territorial?.exact(street.commune)?.find(t=>String(t.code)===code);
-       if(territory)option(street.commune+" · "+postal,"Commune ou arrondissement",()=>displayTerritory(territory));
-      }
-      if(!suggestions.children.length)message("Territoire associé au code postal non qualifié ; préciser la voie");
-      return;
+      message("Territoire associé au code postal non qualifié ; préciser la voie");return;
     }
   }
   if(!postal&&!number&&territorial){
@@ -446,7 +470,7 @@ function init(){
     }catch{message("Adresse demandée indisponible.");}
   }else if(validCode(t)){
     try{
-     const j=await CIM317Fetch(root+"territoires-navigation.json").then(r=>r.json());
+     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261230-ban").then(r=>r.json());
      let item=j.territoires.find(x=>String(x.code)===t);
      if(!item){
       const features=await fetch("cim-prix-residentiel.json").then(r=>r.json());
