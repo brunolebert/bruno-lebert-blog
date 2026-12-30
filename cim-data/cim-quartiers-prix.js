@@ -23,7 +23,7 @@ async function boot(){
  const overlay=L.geoJSON(data,{pane:"cimQuartierPrices",attribution:'Quartiers : <a href="https://opendata.paris.fr/explore/dataset/quartier_paris/">Ville de Paris (ODbL)</a> · <a href="https://www.data.gouv.fr/datasets/conseils-de-quartier-de-la-commune-de-lyon">Ville de Lyon (Licence Ouverte)</a>',style,onEachFeature:(f,p)=>{p.bindPopup(()=>popup(f));}});
  window.CIMQuartiersLayer=overlay;window.CIMQuartiersCodes=new Set(data.features.map(f=>f.properties.code));
  const state=()=>({enabled,kind,period,covered:data.features.length,withPrice:data.features.filter(f=>read(f.properties).mediane!=null).length,zoom:map.getZoom()});
- function sync(){const shown=enabled&&map.getZoom()>=13;if(shown&&!map.hasLayer(overlay))overlay.addTo(map);if(!shown&&map.hasLayer(overlay))map.removeLayer(overlay);pane.classList.toggle("cim-price-fine",map.getZoom()>=16);window.CIMQuartiersCount=state().withPrice;window.dispatchEvent(new Event("cim:quartiers-ready"));}
+ function sync(){const shown=enabled&&map.getZoom()>=10;if(shown&&!map.hasLayer(overlay))overlay.addTo(map);if(!shown&&map.hasLayer(overlay))map.removeLayer(overlay);pane.classList.toggle("cim-price-fine",map.getZoom()>=16);window.CIMQuartiersCount=state().withPrice;window.dispatchEvent(new Event("cim:quartiers-ready"));}
  function select(k,p){if(!["Appartement","Maison"].includes(k)||!["2026_S1","2025"].includes(p))return;kind=k;period=p;map.closePopup();overlay.setStyle(style);sync();}
  window.CIMQuartierNational={state,recolor(){overlay.setStyle(style);},setEnabled(v){enabled=!!v;sync();},select};
  map.on("zoomend",sync);sync();

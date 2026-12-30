@@ -72,6 +72,20 @@ window.CIMBanBundle={
  async addressesForParcel(code,idu){
   const b=await getBundle(code);if(!b)return [];
   return (b.byParcel[idu]||[]).map(([sl,i])=>b.streets[sl]?.[i]).filter(Boolean).map(r=>r.slice(0,5));
+ },
+ async spatialCandidates(code,parcel){
+  const b=await getBundle(code);if(!b||!parcel?.geometry||!parcel?.bbox)return {inside:[],nearby:[]};
+  const ix=Object.fromEntries(b.fields.map((k,i)=>[k,i])),lonIdx=ix.lon,latIdx=ix.lat;if(lonIdx==null||latIdx==null)return {inside:[],nearby:[]};
+  const g=parcel.geometry,polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];if(!polys.length)return {inside:[],nearby:[]};
+  const [x0,y0,x1,y1]=parcel.bbox,ys=111320,xs=ys*Math.cos((y0+y1)/2*Math.PI/180),margin=25;
+  const ring=(x,y,r)=>{let inside=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],z=r[j];if((a[1]>y)!==(z[1]>y)&&x<(z[0]-a[0])*(y-a[1])/(z[1]-a[1])+a[0])inside=!inside;}return inside;};
+  const dist=(x,y,a,z)=>{const ax=(a[0]-x)*xs,ay=(a[1]-y)*ys,bx=(z[0]-x)*xs,by=(z[1]-y)*ys,dx=bx-ax,dy=by-ay,d=dx*dx+dy*dy,t=d?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/d)):0;return Math.hypot(ax+t*dx,ay+t*dy);};
+  const inside=[],nearby=[],seen=new Set();for(const rows of Object.values(b.streets))for(const r of rows){const x=Number(r[lonIdx]),y=Number(r[latIdx]);if(!Number.isFinite(x)||!Number.isFinite(y)||x<x0-margin/xs||x>x1+margin/xs||y<y0-margin/ys||y>y1+margin/ys)continue;
+   const label=r.slice(1,5).join(' ');if(!label||seen.has(label))continue;
+   const hit=polys.some(p=>ring(x,y,p[0])&&!p.slice(1).some(h=>ring(x,y,h)));
+   if(hit){inside.push({label,metres:0});seen.add(label);continue;}
+   let d=Infinity;for(const p of polys)for(const r of p)for(let i=1;i<r.length;i++)d=Math.min(d,dist(x,y,r[i-1],r[i]));if(d<=margin){nearby.push({label,metres:Math.ceil(d)});seen.add(label);}
+  }return {inside:inside.sort((a,b)=>a.label.localeCompare(b.label,'fr')),nearby:nearby.sort((a,b)=>a.metres-b.metres).slice(0,3)};
  }
 };
 let serial=0,activeStreet=null,selectedMarker=null;
@@ -505,3 +519,4 @@ if(document.readyState==="loading")
  document.addEventListener("DOMContentLoaded",init,{once:true});
 else init();
 })();
+
