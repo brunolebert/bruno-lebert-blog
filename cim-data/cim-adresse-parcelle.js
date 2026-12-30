@@ -15,10 +15,17 @@ function parcelKeys(raw){
   return [...new Set(keys)];
 }
 
+async function decodeShardResponse(response,path){
+ if(!response.ok)throw new Error("HTTP "+response.status+" : "+path);
+ if(!path.endsWith(".gz"))return response.json();
+ const bytes=new Uint8Array(await response.arrayBuffer());
+ if(bytes[0]===31&&bytes[1]===139){if(typeof DecompressionStream!=="function")throw new Error("Décompression gzip non disponible");return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();}
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 async function loadRows(path){
   const response=await fetch(path);
-  if(!response.ok)throw new Error("HTTP "+response.status+" : "+path);
-  const obj=await response.json();
+  const obj=await decodeShardResponse(response,path);
   if(!Array.isArray(obj.fields)||!Array.isArray(obj.rows))
     throw new Error("Format inattendu : "+path);
   const f=Object.fromEntries(obj.fields.map((v,i)=>[v,i]));
@@ -33,7 +40,7 @@ async function initialize(){
 
   const [ban,indexResponse]=await Promise.all([
     loadRows("runtime/ban/"+CODE+"/boulevard-chave.json"),
-    fetch("runtime/cadastre/"+CODE+"/_index.json")
+    fetch("runtime/cadastre/"+CODE+"/index.json?v=20261230-compact1").then(r=>r.ok?r:fetch("runtime/cadastre/"+CODE+"/_index.json?v=20261230-compact1"))
   ]);
   if(!indexResponse.ok)throw new Error("Index cadastre inaccessible");
   const index=await indexResponse.json();
@@ -208,10 +215,9 @@ async function initialize(){
     try{
       for(let start=0;start<index.shards.length;start+=5){
         const results=await Promise.all(
-          index.shards.slice(start,start+5).map((_,offset)=>
+          index.shards.slice(start,start+5).map((entry,offset)=>
             loadRows(
-              "runtime/cadastre/"+CODE+"/part-"+
-              String(start+offset).padStart(5,"0")+".json"
+              "runtime/cadastre/"+CODE+"/"+(entry.file||"part-"+String(start+offset).padStart(5,"0")+".json")
             )
           )
         );
@@ -222,7 +228,7 @@ async function initialize(){
             if(!key)continue;
             let geometry;
             try{
-              geometry=JSON.parse(row[f.geometry_geojson]);
+              geometry=typeof row[f.geometry_geojson]==="string"?JSON.parse(row[f.geometry_geojson]):row[f.geometry_geojson];
             }catch(_){continue;}
             if(!geometry?.coordinates)continue;
 

@@ -39,7 +39,7 @@ function getJSON(url){
 
 function getIndex(code){
  if(!indexes.has(code)){
-  indexes.set(code,getJSON(ROOT+code+"/index.json").catch(()=>getJSON(ROOT+code+"/_index.json"))
+  indexes.set(code,getJSON(ROOT+code+"/index.json?v=20261230-compact1").catch(()=>getJSON(ROOT+code+"/_index.json?v=20261230-compact1"))
    .catch(e=>{indexes.delete(code);throw e;}));
  }
  return indexes.get(code);

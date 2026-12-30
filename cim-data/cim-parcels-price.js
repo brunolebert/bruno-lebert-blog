@@ -14,6 +14,14 @@ function median(values){
     ? sorted[middle] : (sorted[middle-1]+sorted[middle])/2;
 }
 
+async function decodeShardResponse(response,path){
+ if(!response.ok)throw new Error("HTTP "+response.status+" : "+path);
+ if(!path.endsWith(".gz"))return response.json();
+ const bytes=new Uint8Array(await response.arrayBuffer());
+ if(bytes[0]===31&&bytes[1]===139){if(typeof DecompressionStream!=="function")throw new Error("Décompression gzip non disponible");return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();}
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 function start(){
   if(window.CIMPriceLayerStarted) return;
   window.CIMPriceLayerStarted = true;
@@ -80,8 +88,8 @@ function start(){
   control.addTo(map);
 
   async function load(){
-    let indexResponse = await fetch("runtime/cadastre/13205/index.json");
-    if(!indexResponse.ok)indexResponse=await fetch("runtime/cadastre/13205/_index.json");
+    let indexResponse = await fetch("runtime/cadastre/13205/index.json?v=20261230-compact1");
+    if(!indexResponse.ok)indexResponse=await fetch("runtime/cadastre/13205/_index.json?v=20261230-compact1");
     if(!indexResponse.ok) throw new Error("Index cadastre inaccessible");
     const index = await indexResponse.json();
     if(index.code!=="13205" || !Array.isArray(index.shards))
@@ -98,8 +106,7 @@ function start(){
       const batch = await Promise.all(files.slice(offset,offset+5).map(
         async path=>{
           const response=await fetch(path);
-          if(!response.ok) throw new Error("HTTP "+response.status+" : "+path);
-          return response.json();
+          return decodeShardResponse(response,path);
         }
       ));
       for(const shard of batch){

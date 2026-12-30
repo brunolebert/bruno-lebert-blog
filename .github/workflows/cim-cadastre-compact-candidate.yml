@@ -1,0 +1,33 @@
+name: CIM Data - Construire candidat compression cadastre
+on:
+  push:
+    branches:
+      - 'cim-qa/compact-cadastre-20261230'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/cim-qa/compact-cadastre-20261230'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compresser et qualifier les données sans perte sur copie
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/cim-qa/compact-cadastre-20261230'
+          python3 cim-data/maintenance/quality/compact-cadastre.py --apply --source-sha "$GITHUB_SHA"
+          python3 cim-data/maintenance/quality/verify-cadastre-compression.py
+          node cim-data/maintenance/quality/check-capacity.cjs
+          node cim-data/maintenance/quality/check-data.cjs
+          find cim-data -maxdepth 1 -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Conserver le candidat sous une branche isolée uniquement
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/cim-qa/compact-cadastre-20261230'
+          git rm .github/workflows/cim-cadastre-compact-candidate.yml
+          git add cim-data/runtime/cadastre cim-data/maintenance/quality/cadastre-compression-manifest.json.gz
+          git diff --cached --stat | tail -n 2
+          git -c user.name='CIM Data qualification' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Candidat compression cadastre sans perte, non publié'
+          git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+          git push origin HEAD:refs/heads/cim-qa/compact-cadastre-result-20261230
