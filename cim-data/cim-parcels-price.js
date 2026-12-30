@@ -46,6 +46,7 @@ function start(){
   }
 
   const polygons = L.featureGroup();
+  let loadPromise=null;
   const control = L.control({position:"bottomleft"});
   control.onAdd = function(){
     const div = L.DomUtil.create("div","cim-parcel-control");
@@ -61,7 +62,7 @@ function start(){
         <span>Q3 ${money(q3)}</span>
       </div>
       <div class="cim-parcel-status" id="cimParcelStatus">
-        Chargement des géométries…
+        Activer la couche pour charger les géométries.
       </div>
       <div class="cim-parcel-note">
         Comparables calculés associés aux parcelles cadastrales.
@@ -71,7 +72,7 @@ function start(){
     L.DomEvent.disableClickPropagation(div);
     L.DomEvent.disableScrollPropagation(div);
     div.querySelector("input").addEventListener("change",event=>{
-      if(event.target.checked) polygons.addTo(map);
+      if(event.target.checked){polygons.addTo(map);if(!loadPromise){const status=document.getElementById("cimParcelStatus");if(status)status.textContent="Chargement des géométries…";loadPromise=load().catch(error=>{const status=document.getElementById("cimParcelStatus");if(status)status.textContent="Couche indisponible : "+error.message;loadPromise=null;});}}
       else map.removeLayer(polygons);
     });
     return div;
@@ -79,14 +80,15 @@ function start(){
   control.addTo(map);
 
   async function load(){
-    const indexResponse = await fetch("runtime/cadastre/13205/_index.json");
+    let indexResponse = await fetch("runtime/cadastre/13205/index.json");
+    if(!indexResponse.ok)indexResponse=await fetch("runtime/cadastre/13205/_index.json");
     if(!indexResponse.ok) throw new Error("Index cadastre inaccessible");
     const index = await indexResponse.json();
     if(index.code!=="13205" || !Array.isArray(index.shards))
       throw new Error("Index cadastre inattendu");
 
-    const files = index.shards.map((_,i)=>
-      "runtime/cadastre/13205/part-"+String(i).padStart(5,"0")+".json"
+    const files = index.shards.map((entry,i)=>
+      "runtime/cadastre/13205/"+(entry.file||"part-"+String(i).padStart(5,"0")+".json")
     );
     let matched=0, colored=0, geometries=0, missing=0;
     const found = new Set();
@@ -166,13 +168,10 @@ function start(){
     };
   }
 
-  load().catch(error=>{
-    console.error("CIM Data cadastre/prix",error);
-    const status=document.getElementById("cimParcelStatus");
-    if(status) status.textContent="Couche indisponible : "+error.message;
-  });
+  // Le témoin historique du boulevard ne doit pas télécharger au démarrage national.
 }
 
 if(window.CIMMap && window.CIMData) start();
 else window.addEventListener("cim:ready",start,{once:true});
 })();
+

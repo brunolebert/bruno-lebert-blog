@@ -654,6 +654,10 @@ button,input,select{
    grid-template-columns:1fr 1fr;
  }
 }
+
+/* Maintenir les commandes de carte hors des volets ; sur petit écran fermer le volet pour accéder à sa carte. */
+@media (min-width:1100px){.cim328-volets:has(>.right:not([hidden])) #map .leaflet-right{right:326px}.cim328-volets:has(>.left:not([hidden])) #map .leaflet-left{left:326px}.cim328-volets:has(>.left:not([hidden])) #cimPriceLegendCompact2026{left:334px!important}}
+@media (max-width:1099px){.cim328-volets:has(>.right:not([hidden])) #map .leaflet-right{visibility:hidden}.cim328-volets:has(>.left:not([hidden])) #map .leaflet-left{visibility:hidden}.cim328-volets:has(>.left:not([hidden])) #cimPriceLegendCompact2026{visibility:hidden}}
 </style>
 
 <style>
@@ -2223,7 +2227,7 @@ window.addEventListener("cim:territory-selected",()=>document.body.classList.rem
 })();
 </script>
 
-<script src="cim-parcels-price.js"></script>
+<script src="cim-parcels-price.js?v=20261230-qa1"></script>
 <script src="cim-quartiers-prix.js?v=20261230-iris1"></script>
 
 <script src="cim-cadastre-marseille.js?v=20261230-tourisme-anchor"></script>
