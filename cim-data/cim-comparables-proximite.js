@@ -51,7 +51,7 @@ function loadPieces13205(){
  return pieces13205Promise;
 }
 
-let generation=0, radius=100, selectedKey=null;
+let generation=0, radius=100, selectedKey=null,liveRequested=false,liveController=null;
 let layer=null, circle=null, selectedGroup=null;
 let visibleGroups=[], currentMatches=[];
 
@@ -121,7 +121,9 @@ medianBox.style.cssText=[
   "margin:10px 0 13px",
   "text-align:center"
 ].join(";");
-panel.append(title,controls,filters,status,medianBox,selected,list);
+const liveButton=document.createElement('button');liveButton.type='button';liveButton.textContent='Charger les comparables DVF en direct';liveButton.style.cssText='display:block;width:100%;min-height:44px;background:#1468ab;color:white;border:0;border-radius:8px;font-weight:700;margin:5px 0 10px;cursor:pointer';function activateLive(){liveRequested=true;window.CIM328Volets?.show('left',true);update();}
+ liveButton.addEventListener('click',activateLive);window.CIMNearbyLive={activate:activateLive};
+ panel.append(title,liveButton,controls,filters,status,medianBox,selected,list);
 
 
 // CIM_PUB03X09_FILTERS — panneau unique et filtres DVF disponibles.
@@ -386,7 +388,7 @@ function chooseSale(m,group,moveMap=true){
   if(ordered.length>1)text(selected,'Transactions sur la même parcelle ou position cartographique, pas nécessairement le même logement.','font-size:11px;color:#425875;margin-top:8px');
   const more=document.createElement('details');const sum=document.createElement('summary');sum.textContent='Références et autres ventes';more.append(sum);text(more,'Code : '+m.code+' · Parcelle : '+m.parcelle,'font-size:11px;color:#425875');
   if(ordered.length>1)for(const other of ordered)if(other!==m)more.append(cardSimple(other,group));
-  selected.append(more);text(selected,'Prix de vente observé, pas estimation du bien étudié.','font-size:11px;color:#425875;margin-top:6px');
+  selected.append(more);text(selected,'Valeur globale d’un acte DVF, pas estimation du bien étudié.','font-size:11px;color:#425875;margin-top:6px');
   if(group.marker)group.marker.bringToFront();if(moveMap&&window.CIMMap)window.CIMMap.panTo([group.lat,group.lon],{animate:true});
 }
 function chooseGroup(group){if(!group?.items?.length)return;const ordered=[...group.items].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.parcelle||" ").localeCompare(String(b.parcelle||" ")));chooseSale(ordered[0],group);}
@@ -430,6 +432,7 @@ refreshButtons();
 
 async function update(){
   const serial=++generation;
+  liveController?.abort();liveController=null;
   clear();
   medianBox.replaceChildren();
 
@@ -478,17 +481,33 @@ async function update(){
     return;
   }
   try{
+    let matches=[],liveResult=null;
+    if(liveRequested&&window.CIMDvfLive){
+      if(window.CIMDvfLive.unavailable(String(address.code||external?.code||''))){status.textContent='DVF non diffusées dans ce territoire.';return;}
+      liveController=new AbortController();
+      status.textContent='Qualification des actes DVF dans un rayon de '+radius+' m…';
+      liveButton.disabled=true;
+      try{liveResult=await window.CIMDvfLive.nearby(lon,lat,radius,years,liveController.signal);}finally{if(serial===generation)liveButton.disabled=false;}
+      if(serial!==generation)return;
+      for(const m of liveResult.matches){
+        if(type!=='all'&&type!==m.type)continue;
+        if(activePieces.size){const category=m.pieces>=5?'5+':String(m.pieces??'');if(!activePieces.has(category))continue;}
+        if(minS!==null&&m.surface<minS||maxS!==null&&m.surface>maxS||minP!==null&&m.value<minP||maxP!==null&&m.value>maxP)continue;
+        matches.push(m);
+      }
+    }else{
     const idx=await indexPromise;
     const codes=Object.entries(idx.territories||{})
       .filter(([c,t])=>overlaps(t.bbox,lon,lat,radius))
       .map(([c])=>c);
+    if(!codes.length){status.textContent='Ancien référentiel non couvert ici. Chargez les comparables DVF en direct.';return;}
     const sets=await Promise.all(codes.map(load));
     const piecesByCode=activePieces.size
      ?await Promise.all(codes.map(code=>
        loadPiecesAny(code)))
      :codes.map(()=>null);
     if(serial!==generation)return;
-    const matches=[];
+
     for(let i=0;i<sets.length;i++){
       for(let ri=0;ri<sets[i].length;ri++){
         const r=sets[i][ri];
@@ -519,6 +538,8 @@ async function update(){
         });
       }
     }
+
+    }
     matches.sort((a,b)=>a.d-b.d||b.date.localeCompare(a.date));
     currentMatches=matches;
     const med=quantile(matches.map(m=>m.price),.5);
@@ -531,13 +552,13 @@ async function update(){
       groups.get(key).items.push(m);
     }
     visibleGroups=[...groups.values()];
-    status.textContent=matches.length+" comparables · "+groups.size+
-      " positions · "+radius+" m";
+    status.textContent=matches.length+" comparables · "+groups.size+" positions · "+radius+" m"+(liveResult?(liveResult.complete?" · DVF qualifiées en direct":" · recherche partielle"):" · ancien référentiel");
+    if(liveResult&&!liveResult.complete)text(list,"Résultat partiel : "+liveResult.issues.join(" ; ")+". Réduisez le rayon ou la période, ou réessayez.","color:#93521a;font-size:12px");
     medianBox.replaceChildren();
     text(medianBox,"MÉDIANE · "+(type==="all"?"TOUS BIENS":type.toUpperCase())+
       " · "+(radius>=1000?(radius/1000)+" KM":radius+" M"),
       "font-size:11px;font-weight:800;letter-spacing:1px;color:#395781");
-    if(matches.length>=5){
+    if(matches.length>=5&&(!liveResult||liveResult.complete)){
       text(medianBox,price(med),
         "font-size:30px;font-weight:900;color:#0A3A8F;line-height:1.3;margin:5px 0");
       text(medianBox,"Moyenne des prix au m² : "+price(matches.reduce((sum,m)=>sum+m.price,0)/matches.length),"font-size:13px;font-weight:650;color:#334866");
@@ -553,7 +574,7 @@ async function update(){
         groups.size+" positions",
         "font-size:12px;color:#617089");
     }
-    if(!matches.length)text(list,"Aucun comparable dans ce rayon.");
+    if(!matches.length)text(list,liveResult&&!liveResult.complete?"Aucun comparable qualifié dans les résultats accessibles.":liveResult?"Aucun comparable qualifié dans ce rayon.":"Aucun comparable dans l’ancien référentiel chargé ; testez les DVF en direct.");
     circle=L.circle([lat,lon],{
       radius,color:"#0A3A8F",weight:2,fillOpacity:.025,
       interactive:false,dashArray:"5 5"
@@ -586,7 +607,7 @@ async function update(){
   }catch(e){
     if(serial!==generation)return;
     console.error("Comparables géographiques",e);
-    status.textContent="Chargement impossible : "+e.message;
+    status.textContent="Chargement impossible : "+e.message+(liveRequested?" · Réessayez ou réduisez le rayon.":" · Essayez les DVF en direct.");
   }
 }
 function init(){
@@ -599,7 +620,7 @@ function init(){
 }
 window.addEventListener("cim:territory-selected",()=>{
   ++generation;
-  selectedKey=null;
+  selectedKey=null;liveRequested=false;liveController?.abort();
   clear();
   medianBox.replaceChildren();
   status.textContent="Sélectionnez une adresse.";
@@ -608,7 +629,7 @@ window.addEventListener("cim:territory-selected",()=>{
   if(count)count.textContent="Vue territoriale";
 });
 
-window.addEventListener("cim:parcel-requested",()=>{++generation;selectedKey=null;clear();medianBox.replaceChildren();window.CIMNearbyVisibleMatches=0;status.textContent="Parcelle sélectionnée. Consultez le dossier immobilier.";});
+window.addEventListener("cim:parcel-requested",()=>{++generation;selectedKey=null;liveRequested=false;liveController?.abort();clear();medianBox.replaceChildren();window.CIMNearbyVisibleMatches=0;status.textContent="Parcelle sélectionnée. Consultez le dossier immobilier.";});
 window.addEventListener("cim:parcel-map-selected",()=>{
   selectedGroup=null;
   selected.replaceChildren();
@@ -616,7 +637,7 @@ window.addEventListener("cim:parcel-map-selected",()=>{
 });
 window.addEventListener("cim:ready",init);
 window.addEventListener("cim:address-selected",e=>{
-  selectedKey=e.detail?.key??null;update();
+  selectedKey=e.detail?.key??null;liveRequested=false;liveButton.disabled=false;update();
 });
 for(const control of [kind,period,surfaceMin,surfaceMax,priceMin,priceMax]){
  control.addEventListener("change",update);
