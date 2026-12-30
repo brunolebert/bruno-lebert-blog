@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict');const {wkt,parse}=require('../../cim-batiments.js');
+const ring=[[1,43],[2,43],[2,44],[1,43]],hole=[[1.2,43.2],[1.3,43.2],[1.3,43.3],[1.2,43.2]];
+assert.equal(wkt({type:'Polygon',coordinates:[ring,hole]}),'POLYGON((1 43,2 43,2 44,1 43),(1.2 43.2,1.3 43.2,1.3 43.3,1.2 43.2))');
+assert.equal(wkt({type:'MultiPolygon',coordinates:[[ring],[ring]]}),'MULTIPOLYGON(((1 43,2 43,2 44,1 43)),((1 43,2 43,2 44,1 43)))');
+assert.throws(()=>wkt({type:'Polygon',coordinates:[ring.slice(0,-1)]}));
+assert.throws(()=>wkt({type:'Polygon',coordinates:[[[999,43],[2,43],[2,44],[999,43]]]}));
+const p={cleabs:'BATIMENT0000000348335252',hauteur:26,usage_1:'Résidentiel',nombre_de_logements:0,nombre_d_etages:null,precision_altimetrique:2.5};
+let d=parse({numberMatched:2,numberReturned:1,features:[{properties:p}]});assert.equal(d.rows[0].logements,0);assert.equal(d.rows[0].etages,null);assert.equal(d.rows[0].hauteur,26);assert.equal(d.truncated,true);
+assert.deepEqual(parse({numberMatched:0,numberReturned:0,features:[]}).rows,[]);
+assert.throws(()=>parse({numberMatched:1,numberReturned:0,features:[{properties:p}]}));
+assert.throws(()=>parse({numberMatched:2,numberReturned:2,features:[{properties:p},{properties:p}]}));
+console.log('PASS bâtiments IGN : 8 contrôles de géométrie, schéma et valeurs manquantes');
