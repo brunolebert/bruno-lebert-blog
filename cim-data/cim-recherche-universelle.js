@@ -73,6 +73,15 @@ window.CIMBanBundle={
   const b=await getBundle(code);if(!b)return [];
   return (b.byParcel[idu]||[]).map(([sl,i])=>b.streets[sl]?.[i]).filter(Boolean).map(r=>r.slice(0,5));
  },
+ async labelsForIds(code,ids){
+  const b=await getBundle(code);if(!b)return [];
+  const wanted=new Set(ids),out=new Map();
+  for(const rows of Object.values(b.streets))for(const r of rows){
+   if(wanted.has(r[0]))out.set(r[0],{id:r[0],label:r.slice(1,5).join(' ')});
+   if(out.size===wanted.size)return [...out.values()];
+  }
+  return [...out.values()];
+ },
  async spatialCandidates(code,parcel){
   const b=await getBundle(code);if(!b||!parcel?.geometry||!parcel?.bbox)return {inside:[],nearby:[]};
   const ix=Object.fromEntries(b.fields.map((k,i)=>[k,i])),lonIdx=ix.lon,latIdx=ix.lat;if(lonIdx==null||latIdx==null)return {inside:[],nearby:[]};

@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {linksFrom}=require('../../cim-banplus.js');
+const idu='31555828AC0721',id='31555_3116_00046';
+const f=(id_adr,ref,type_lien)=>({properties:{id_adr,idu:ref,type_lien}});
+let data={numberMatched:5,numberReturned:5,features:[f(id,idu,'GEO'),f(id,idu,'BAN'),f('31555_3116_00047','31555828AC0722','BAN'),f('13036_0350_00221',idu,'BAN'),f('31555_3116_00048',idu,'UNKNOWN')]};
+assert.deepEqual(linksFrom(data,idu).rows,[{id,type:'BAN'}]);
+assert.deepEqual(linksFrom({numberMatched:0,numberReturned:0,features:[]},idu).rows,[]);
+assert.equal(linksFrom({numberMatched:50,numberReturned:1,features:[f(id,idu,'GEO')]},idu).truncated,true);
+assert.throws(()=>linksFrom({numberMatched:'unknown',features:[]},idu));
+assert.throws(()=>linksFrom({numberMatched:1,numberReturned:0,features:[f(id,idu,'GEO')]},idu));
+console.log('PASS BAN PLUS: 5 tests de correspondance et qualité');
