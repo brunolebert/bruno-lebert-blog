@@ -35,14 +35,14 @@ const indexPromise=Promise.all([
  }));
 })).then(rows=>[...new Map(rows.map(r=>[r.code+"|"+r.slug,r])).values()]);
 const territoryDataPromise=CIM317Fetch(
- root+"territoires-navigation.json?v=20261230-ban"
+ root+"territoires-navigation.json?v=20261230-404"
 ).then(r=>{
  if(!r.ok)throw Error("Referentiel territorial HTTP "+r.status);
  return r.json();
 }).catch(()=>null);
 const territoryPromise=territoryDataPromise.then(j=>j?window.CIMTerritorySearch.createIndex(j):null).catch(()=>null);
 
-const postalIndexPromise=CIM317Fetch(root+"index-codes-postaux.json?v=20261230-ban")
+const postalIndexPromise=CIM317Fetch(root+"index-codes-postaux.json?v=20261230-404")
  .then(response=>{
   if(!response.ok)throw Error("Index postal indisponible");
   return response.json();
@@ -392,6 +392,10 @@ async function suggest(){
   }
  }catch(e){if(token===serial)message("Recherche indisponible : "+e.message);}
 }
+window.CIMQuickCity=async name=>{
+ input.value=String(name);clear();await suggest();
+ const first=suggestions.querySelector("button.suggestion");if(first)first.click();
+};
 function captureInput(e){
  if(e.target!==input)return;
  e.stopImmediatePropagation();
@@ -470,10 +474,10 @@ function init(){
     }catch{message("Adresse demandée indisponible.");}
   }else if(validCode(t)){
     try{
-     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261230-ban").then(r=>r.json());
+     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261230-404").then(r=>r.json());
      let item=j.territoires.find(x=>String(x.code)===t);
      if(!item){
-      const features=await fetch("cim-prix-residentiel.json").then(r=>r.json());
+      const features=await fetch("cim-prix-residentiel.json?v=20261230-404").then(r=>r.json());
       const f=features.features.find(x=>String(x.properties.code)===t);
       if(f){const b=L.geoJSON(f).getBounds();item={code:t,commune:f.properties.nom,emprise:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],voies:"non qualifiées",adresses:"non qualifiées"};}
      }

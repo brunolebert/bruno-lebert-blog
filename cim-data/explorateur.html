@@ -2295,10 +2295,10 @@ window.CIMMap?.invalidateSize();
 </script>
 
 <script src="cim-navigation-territoriale.js"></script>
-<script src="cim-recherche-universelle.js?v=20261230-ban"></script>
+<script src="cim-recherche-universelle.js?v=20261230-404"></script>
 <script src="cim-couches-cartographiques.js"></script>
 <script src="cim-fond-local.js"></script>
-<script src="cim-couches-publiques.js"></script>
+<script src="cim-couches-publiques.js?v=20261230-404"></script>
 <script src="cim-solaire.js"></script>
 <script src="cim-dossier-territorial.js"></script>
 <script id="cim328-volets-control">
@@ -2314,10 +2314,10 @@ window.CIMMap?.invalidateSize();
  window.addEventListener('resize',()=>{if(narrow()&&!l.hidden&&!r.hidden)show('left',false)});
  for(const name of ['cim:address-selected','cim:parcel-requested','cim:dossier-address','cim:territory-selected'])window.addEventListener(name,()=>show('right',true));
  window.addEventListener('cim:reset-selection',()=>{show('left',false);show('right',false);document.body.classList.add('cim-home-national')});
- document.querySelectorAll('[data-cim-home-city]').forEach(btn=>btn.addEventListener('click',()=>{const input=document.getElementById('search');input.value=btn.dataset.cimHomeCity;input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));}));
+ document.querySelectorAll('[data-cim-home-city]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();if(window.CIMQuickCity){window.CIMQuickCity(btn.dataset.cimHomeCity);return;}const input=document.getElementById('search');input.value=btn.dataset.cimHomeCity;input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));}));
  window.CIM328Volets={show};
 })();
 </script>
-<script src="cim-alpilles-public.js?v=20261230-ban"></script>
+<script src="cim-alpilles-public.js?v=20261230-404"></script>
 </body>
 </html>
