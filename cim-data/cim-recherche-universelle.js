@@ -393,7 +393,7 @@ async function suggest(){
   if(postal){
     const indexPostal=await postalIndexPromise;if(token!==serial)return;
     const accepted=new Set((indexPostal[postal]||[]).map(String));
-    if(!accepted.size){message("Aucune commune couverte pour ce code postal");return;}
+    if(!accepted.size){message("Aucune commune dans le référentiel local pour ce code postal");return;}
     all=all.filter(street=>accepted.has(street.code));
     const byCode=new Map();for(const street of all)if(!byCode.has(street.code))byCode.set(street.code,street);
     const exactCity=!number?[...byCode].filter(([code,street])=>!q||q.split(" ").every(part=>normal(street.commune).includes(part))):[];
@@ -432,7 +432,7 @@ async function suggest(){
   const found=matches(q,all);
   if(!found.length){
     if(!suggestions.children.length)
-      message("Aucune voie correspondante");
+      message("Aucune voie correspondante dans le référentiel local");
     return;
   }
   if(number){
@@ -452,7 +452,7 @@ async function suggest(){
      }catch(e){console.warn("BAN",s.code,s.slug,e);}
    }));
    if(token===serial&&!suggestions.children.length)
-    message("Aucun numéro trouvé ; précise la rue ou la commune");
+    message("Aucun numéro trouvé dans les données locales ; précisez la rue ou la commune");
   }else{
    for(const s of found)
     option(streetLabel(s),"Voir les numéros de cette voie",
