@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - 'cim-qa/post-publication-*'
+      - 'cim-qa/actualisation-bpe-*'
       - 'main'
 permissions:
   contents: read
@@ -16,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   public:
+    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'')'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -59,3 +61,51 @@ jobs:
         run: node cim-data/maintenance/quality/check-capacity.cjs
       - name: Surveiller les publications des sources officielles
         run: node cim-data/maintenance/quality/check-freshness.cjs
+
+  bpe-candidate:
+    concurrency:
+      group: cim-bpe-candidate
+      cancel-in-progress: false
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/actualisation-bpe-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tester le mécanisme de découverte et de qualification
+        run: python cim-data/maintenance/bpe/test-refresh.py
+      - name: Identifier une nouvelle édition officielle
+        id: edition
+        run: python cim-data/maintenance/bpe/check-edition.py
+      - name: Vérifier si le candidat a déjà été produit
+        if: steps.edition.outputs.changed == 'true'
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITION: ${{ steps.edition.outputs.edition }}
+          SCOPE: ${{ steps.edition.outputs.scope }}
+        run: |
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=bpe-candidat-$EDITION-$SCOPE&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id')
+          if [ -n "$found" ]; then echo "build=false" >> "$GITHUB_OUTPUT"; echo "Candidat existant : $found"; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Reconstruire uniquement les données filtrées
+        if: steps.existing.outputs.build == 'true'
+        env:
+          CIM_BPE_EXPECTED_EDITION: ${{ steps.edition.outputs.edition }}
+        run: |
+          python -m pip install --disable-pip-version-check pandas==2.2.3 pyarrow==25.0.1
+          python cim-data/maintenance/bpe/stage-bpe.py cim-data "$RUNNER_TEMP/bpe-candidate"
+      - name: Conserver le candidat pour qualification, sans publication
+        if: steps.existing.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bpe-candidat-${{ steps.edition.outputs.edition }}-${{ steps.edition.outputs.scope }}
+          path: |
+            ${{ runner.temp }}/bpe-candidate/BPE_REFRESH_MANIFEST.json
+            ${{ runner.temp }}/bpe-candidate/bpe/
+          if-no-files-found: error
+          retention-days: 7
+
