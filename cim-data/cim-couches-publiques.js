@@ -5,11 +5,7 @@ window.CIMContextLayersV2Ready=true;
 
 
 const CATEGORIES=[
- ["HLM · logements sociaux","hlm",[
-  '["residential"="social_housing"]',
-  '["social_housing"="yes"]',
-  '["building"="social_housing"]'
- ]],
+ ["Logements sociaux · RPLS","hlm",[]],
  ["Lieux de culte","culte",[
   '["amenity"="place_of_worship"]'
  ]],
@@ -105,6 +101,7 @@ function init(){
   text.textContent=label;
   row.append(box,text);
   group.append(row);
+  if(id==='hlm'){const note=document.createElement('small');note.hidden=true;note.style.cssText='color:#526174;line-height:1.35';note.append('Effectifs au 1er janvier 2025, pas une carte des immeubles. Sources : ');for(const [name,url] of [['Insee IRIS','https://www.insee.fr/fr/statistiques/9057420'],['SDES communes','https://www.statistiques.developpement-durable.gouv.fr/54-millions-de-logements-locatifs-sociaux-en-france-au-1er-janvier-2025'],['IGN contours','https://www.data.gouv.fr/datasets/contours-iris-r-2']]){const a=document.createElement('a');a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener noreferrer';note.append(a,' · ');}group.append(note);box.addEventListener('change',()=>{note.hidden=!box.checked;});}
   inputs.set(id,box);
   box.addEventListener("change",()=>{
    if(box.checked)active.add(id);
@@ -173,13 +170,14 @@ function init(){
   if(map.getZoom()<13||b.getEast()-b.getWest()>.13||b.getNorth()-b.getSouth()>.13){statusNode.textContent="Zoomer sur un quartier pour voir les équipements";return;}
   statusNode.textContent="Recherche des équipements…";
   const layer=L.layerGroup().addTo(map);layerPoi=layer;let official=null,nOfficial=0,nOSM=0;
-  let categories=new Set(active);
+  let categories=new Set(active),rplsStatus="";categories.delete("hlm");
   const colors={public:'#1766a0',ecoles:'#8b5a1a',hopitaux:'#b74547',sante:'#0e8276',commerces:'#27803f',transports:'#4e657d',securite:'#394d72',culture:'#8855a3',sports:'#395c89',veterinaires:'#946719'};
-  const showStatus=(suffix='')=>{if(token!==version)return;const bpe=official&&official.covered?nOfficial+' équipements BPE Insee 2025'+(official.total>nOfficial?' (affichage limité, zoomez)':''):'BPE non disponible dans la zone';statusNode.textContent=bpe+(nOSM?' · '+nOSM+' compléments OpenStreetMap':'')+suffix;};
+  const showStatus=(suffix='')=>{if(token!==version)return;const bpe=official&&official.covered?nOfficial+' équipements BPE Insee 2025'+(official.total>nOfficial?' (affichage limité, zoomez)':''):'BPE non disponible dans la zone';statusNode.textContent=(categories.size||[...active].some(k=>k!=="hlm")?bpe:'')+(rplsStatus?((active.size>1?' · ':'')+rplsStatus):'')+(nOSM?' · '+nOSM+' compléments OpenStreetMap':'')+suffix;};
+  if(active.has('hlm')){try{if(!window.CIMRpls)throw Error('Module RPLS absent');const social=await window.CIMRpls.load([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()]);if(token!==version)return;window.CIMRpls.add(L,map,layer,social.features);const known=social.features.filter(f=>f.properties.n!==null).length;rplsStatus=social.features.length?known+' zones RPLS (2025) · contours violets, nombre de logements, pas un taux'+(known<social.features.length?' · données manquantes gris pointillé':''):'Pas de zone RPLS couverte dans cette vue';}catch{if(token!==version)return;rplsStatus='Source RPLS indisponible';}showStatus();}if(!categories.size)return;
   try{
    if(window.CIMBpe){official=await window.CIMBpe.load([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],categories);if(token!==version)return;
     for(const p of official.points){const c=colors[p.category]||'#1766a0',marker=L.circleMarker([p.lat,p.lon],{radius:5,color:'#fff',weight:1.5,fillColor:c,fillOpacity:.95});const tip=document.createElement('span');tip.textContent=(p.name?p.name+' · ':'')+p.label+' · Insee BPE 2025';marker.bindTooltip(tip);marker.addTo(layer);nOfficial++;}
-    if(official.covered){const complement=new Set(['sante','transports','securite','culture']);categories=new Set([...active].filter(k=>!official.supported.has(k)||complement.has(k)));}
+    if(official.covered){const complement=new Set(['sante','transports','securite','culture']);categories=new Set([...categories].filter(k=>!official.supported.has(k)||complement.has(k)));}
     showStatus(categories.size?' · autres sources en cours…':'');
    }
   }catch{if(token!==version)return;official=null;showStatus(' · BPE temporairement indisponible');}
