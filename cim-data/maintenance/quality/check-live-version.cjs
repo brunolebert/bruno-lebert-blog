@@ -22,6 +22,15 @@ for(const match of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)){
  paths.add(relative);
 }
 assert(paths.size>=10,'Périmètre de comparaison incomplet');
+// All published ARCEP communal shards are small enough to verify exhaustively.
+// Read from the checked-out exact reference, not a mutable live catalogue.
+const fibreDir=path.join(root,'fibre-communes');
+if(fs.existsSync(fibreDir)){
+ const files=fs.readdirSync(fibreDir).filter(x=>/^(?:[0-9]{2,3}|2A|2B|catalogue)\.json$/.test(x)).sort();
+ assert(files.includes('catalogue.json')&&files.length>=100,'Catalogue ARCEP incomplet');
+ for(const f of files) paths.add('fibre-communes/'+f);
+}
+
 async function compare(file){
  const expected=sha(fs.readFileSync(path.join(root,file)));
  const url=new URL('/cim-data/'+file,base);
@@ -45,3 +54,4 @@ async function compare(file){
  console.log(summary);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
  if(failures.length)throw Error(failures.length+' ressources publiques ne correspondent pas à la référence');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
