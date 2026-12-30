@@ -1,0 +1,52 @@
+"""Validate the useful Bordeaux/Nantes district pages and direct map links for every sector."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit,parse_qs
+import json,xml.etree.ElementTree as ET,re,unicodedata
+ROOT=Path(__file__).resolve().parents[2]; SITE=ROOT.parent; DOMAIN='https://conseil-immobilier-marseille.fr'; data=json.loads((ROOT/'quartiers-marches.json').read_text())['features']
+def slug(name):return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',name.casefold().replace('œ','oe').replace('æ','ae')).encode('ascii','ignore').decode()).strip('-')
+def qualified(r):return r['n']>=30 and r['mediane'] is not None
+def fmt(n):return f'{round(n):,}'.replace(',',' ')
+class P(HTMLParser):
+ def __init__(self):super().__init__();self.title=[];self.h1=[];self.can=[];self.links=[];self.meta=[];self.values=[];self.capture=None
+ def handle_starttag(self,t,attrs):
+  a=dict(attrs)
+  if t in ['title','h1']:self.capture=t
+  if t=='div' and a.get('class')=='value':self.capture='value'
+  if t=='link' and a.get('rel')=='canonical':self.can.append(a['href'])
+  if t=='meta' and a.get('name')=='robots':self.meta.append(a['content'])
+  if t=='a' and 'href' in a:self.links.append(a['href'])
+ def handle_endtag(self,t):
+  if t in ['title','h1'] or (t=='div' and self.capture=='value'):self.capture=None
+ def handle_data(self,d):
+  if self.capture=='title':self.title.append(d)
+  if self.capture=='h1':self.h1.append(d)
+  if self.capture=='value':self.values.append(d)
+def parse(path):
+ p=P();p.feed(path.read_text());return p
+def maplink(links,code,name):
+ for l in links:
+  u=urlsplit(l);q=parse_qs(u.query)
+  if u.path=='/cim-data/explorateur.html' and q.get('territoire')==[code] and q.get('quartier')==[name]:return True
+ return False
+expected=set();withheld=[];titles=set();all_names=set()
+for city,code in [('Bordeaux','33063'),('Nantes','44109')]:
+ par=parse(ROOT/'marches'/f'{slug(city)}.html')
+ for f in data:
+  p=f['properties']
+  if p['commune']!=city:continue
+  name=p['nom'];assert p['code']==code and (code,name) not in all_names;all_names.add((code,name));assert maplink(par.links,code,name),(city,name,'map')
+  namefile=f'{slug(city)}-quartier-{slug(name)}.html';url='/cim-data/marches/'+namefile;page=ROOT/'marches'/namefile
+  qualifies=any(qualified(p['marches'][k][per]) for k in ['Appartement','Maison'] for per in ['2026_S1','2025'])
+  if not qualifies:
+   assert url not in par.links and not page.exists(),namefile;withheld.append(namefile);continue
+  assert page.exists() and url in par.links,namefile;expected.add(DOMAIN+url);d=parse(page)
+  assert d.can==[DOMAIN+url] and d.meta==['index,follow'] and len(d.title)==len(d.h1)==1 and d.title[0] not in titles,namefile;titles.add(d.title[0]);assert maplink(d.links,code,name),namefile
+  for i,k in enumerate(['Appartement','Maison']):
+   r=p['marches'][k]['2026_S1'];assert d.values[i]==(fmt(r['mediane'])+' €/m²' if qualified(r) else 'Échantillon insuffisant'),(namefile,k,d.values,r)
+   assert fmt(r['n'])+' ventes retenues' in page.read_text(),(namefile,k)
+  assert 'id_mutation' not in page.read_text() and 'id_parcelle' not in page.read_text()
+assert len(all_names)==41 and len(expected)==36 and len(withheld)==5,(len(all_names),len(expected),len(withheld))
+for f in [ROOT/'sitemap-marches.xml',SITE/'sitemap.xml',SITE/'sitemap-gsc.xml']:
+ urls=[n.text for n in ET.parse(f).iter() if n.tag.endswith('loc')];assert len(urls)==len(set(urls)) and expected<=set(urls) and not any(DOMAIN+'/cim-data/marches/'+x in urls for x in withheld),str(f)
+print('PASS 41 quartiers : raccourcis carte exacts, 36 pages agrégées utiles, 5 sans échantillon suffisant conservés uniquement en carte/table')

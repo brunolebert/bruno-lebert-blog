@@ -1,5 +1,8 @@
 (() => {
 "use strict";
+let pendingQuarter=null,openPending=null;
+window.addEventListener('cim:quartier-requested',e=>{const d=e.detail;if(!d||!/^\d{5}$/.test(String(d.code))||typeof d.name!=='string'||!d.name.trim()||d.name.length>180)return;pendingQuarter={code:String(d.code),name:d.name};if(openPending)openPending();});
+for(const type of ['cim:reset-selection','cim:territory-selected','cim:address-selected','cim:parcel-requested'])window.addEventListener(type,()=>{pendingQuarter=null;});
 async function boot(){
  const map=window.CIMMap;if(!map||!window.L||window.CIMQuartierNational)return;
  const readGeo=async(file,n)=>{const res=await fetch(file+'?v=20261230-dvf-unifie1');if(!res.ok)throw Error('Quartiers : HTTP '+res.status);const data=await res.json();if(data.type!=='FeatureCollection'||data.features.length!==n)throw Error('Contours quartiers incomplets');return data;};
@@ -26,7 +29,8 @@ async function boot(){
  function sync(){const shown=enabled&&map.getZoom()>=10;if(shown&&!map.hasLayer(overlay))overlay.addTo(map);if(!shown&&map.hasLayer(overlay))map.removeLayer(overlay);pane.classList.toggle("cim-price-fine",map.getZoom()>=16);window.CIMQuartiersCount=state().withPrice;window.dispatchEvent(new Event("cim:quartiers-ready"));}
  function select(k,p){if(!["Appartement","Maison"].includes(k)||!["2026_S1","2025"].includes(p))return;kind=k;period=p;map.closePopup();overlay.setStyle(style);sync();}
  window.CIMQuartierNational={state,recolor(){overlay.setStyle(style);},setEnabled(v){enabled=!!v;sync();},select};
- map.on("zoomend",sync);sync();
+ function openExact(){const req=pendingQuarter;if(!req)return;pendingQuarter=null;if(String(window.CIMSelectedTerritory?.code)!==req.code||window.CIMExternalAddress)return;const matches=[];overlay.eachLayer(layer=>{const p=layer.feature?.properties;if(p&&String(p.code)===req.code&&p.nom===req.name)matches.push(layer);});if(matches.length!==1){const box=document.querySelector('#cimTerritoryDossier');if(box)box.prepend(text('p','Quartier demandé indisponible : la vue de la commune est conservée.'));return;}const layer=matches[0];let bounds=layer.getBounds();if(!bounds?.isValid())return;enabled=true;select('Appartement','2026_S1');window.CIM328Volets?.show('right',false);map.fitBounds(bounds,{padding:[38,38],maxZoom:16,animate:false});sync();if(map.hasLayer(overlay))layer.openPopup(bounds.getCenter());}
+ openPending=openExact;map.on('dragstart',()=>{pendingQuarter=null;});map.on("zoomend",sync);sync();openPending();
 }
 const go=()=>boot().catch(e=>{window.CIMQuartierNationalError=e.message;window.dispatchEvent(new Event("cim:quartiers-ready"));console.error(e);});
 if(window.CIMMap)go();else window.addEventListener("cim:ready",go,{once:true});

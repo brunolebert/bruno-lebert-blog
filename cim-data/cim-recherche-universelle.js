@@ -514,7 +514,7 @@ function init(){
       const f=features.features.find(x=>String(x.properties.code)===t);
       if(f){const b=L.geoJSON(f).getBounds();item={code:t,commune:f.properties.nom,emprise:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],voies:"non qualifiées",adresses:"non qualifiées"};}
      }
-     if(item)displayTerritory(item);else message("Territoire demandé indisponible.");
+     if(item){displayTerritory(item);const quarter=params.get("quartier");if(quarter&&quarter.length<=180)window.dispatchEvent(new CustomEvent("cim:quartier-requested",{detail:{code:t,name:quarter}}));}else message("Territoire demandé indisponible.");
     }catch{message("Territoire demandé indisponible.");}
   }else if(adr&&adr.length<200){
     input.value=adr;await suggest();

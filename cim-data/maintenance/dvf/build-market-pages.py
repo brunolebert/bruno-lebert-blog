@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,html,re,unicodedata,collections
 import sys
+from urllib.parse import quote
 if len(sys.argv)!=3:raise SystemExit('Usage: python build-market-pages.py CIM_DATA_DIR OUTPUT_CIM_DATA_DIR')
 dvf=Path(sys.argv[1]).resolve();dst=Path(sys.argv[2]).resolve();(dst/'marches').mkdir(parents=True,exist_ok=True)
 reg=json.load(open(dvf/'runtime/cadastre-catalogue.v1.json'))['units']
@@ -21,6 +22,12 @@ def q(v):return v and v['n']>=30 and v['mediane'] is not None
 def deeplink(code):return f'/cim-data/explorateur.html?territoire={code}'
 parent={'75056':lambda c:re.fullmatch(r'751(?:0[1-9]|1\d|20)',c),'13055':lambda c:re.fullmatch(r'132(?:0[1-9]|1[0-6])',c),'69123':lambda c:re.fullmatch(r'6938[1-9]',c)}
 def cadcount(code):return sum(r['rows'] for c,r in reg.items() if (parent[code](c) if code in parent else c==code))
+def quarter_slug(name):return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',name.casefold().replace('œ','oe').replace('æ','ae')).encode('ascii','ignore').decode()).strip('-')
+def quarter_qualified(p):return any(q(p['marches'][k][period]) for k in ('Appartement','Maison') for period in ('2026_S1','2025'))
+def quarter_name(p):return quarter_slug(p['commune'])+'-quartier-'+quarter_slug(p['nom'])+'.html'
+def quarter_url(p):return '/cim-data/marches/'+quarter_name(p)
+def quarter_map(p):return deeplink(p['code'])+'&amp;quartier='+quote(p['nom'],safe='')
+
 def header():return '<header class="bar"><div class="wrap"><a class="brand" href="/cim-data/"><img src="/cim-data/assets/logo-bruno-lebert.png" alt="" width="37" height="37">CIM Data</a><nav class="nav" aria-label="Navigation principale"><a href="/">Conseils immobiliers</a><a href="/cim-data/">Les marchés</a><a href="/cim-data/explorateur.html">La carte ↗</a></nav></div></header>'
 def footer():return '<footer class="foot"><div class="wrap"><span>CIM Data · Bruno Lebert · Conseil immobilier Marseille</span><a href="/">Retour au BLOG</a><a href="/cim-data/explorateur.html">Explorer la carte</a></div></footer>'
 def page(title,desc,url,body,crumb,home=False):
@@ -58,7 +65,11 @@ def neighborhood(name,code,scope=None):
  rows=''
  for p in sorted(f,key=lambda r:r['nom'].casefold()):
   a=p['marches']['Appartement']['2026_S1'];b=p['marches']['Maison']['2026_S1']
-  rows+=f'<tr><th scope="row">{esc(p["nom"])}</th><td>{esc(price(a["mediane"]) if q(a) else "—")}</td><td>{fmt(a["n"])}</td><td>{esc(price(b["mediane"]) if q(b) else "—")}</td><td>{fmt(b["n"])}</td></tr>'
+  label=esc(p['nom'])
+  if name in ('Bordeaux','Nantes') and scope is None:
+   if quarter_qualified(p):label=f'<a href="{quarter_url(p)}">{label}</a>'
+   label+=f'<br><a href="{quarter_map(p)}" aria-label="Voir {esc(p["nom"])} sur la carte">Carte</a>'
+  rows+=f'<tr><th scope="row">{label}</th><td>{esc(price(a["mediane"]) if q(a) else "—")}</td><td>{fmt(a["n"])}</td><td>{esc(price(b["mediane"]) if q(b) else "—")}</td><td>{fmt(b["n"])}</td></tr>'
  src=('<p class="small">Contours : <a href="https://opendata.paris.fr/explore/dataset/quartier_paris/">Ville de Paris, ODbL 1.0</a>.</p>' if name=='Paris' else '<p class="small">Contours des conseils de quartier : <a href="https://www.data.gouv.fr/datasets/conseils-de-quartier-de-la-commune-de-lyon">Ville de Lyon, Licence Ouverte 2.0</a>.</p>' if name=='Lyon' else '')
  return f'<section class="panel"><h2>{esc(scope or ("Les quartiers de "+name))}</h2><p>{len(f)} secteurs cartographiés. Les différences de prix deviennent lisibles sur la carte, sans réduire la ville à une seule moyenne.</p><a class="btn secondary" href="{deeplink(code)}">Comparer les quartiers sur la carte</a><details><summary>Afficher les chiffres par quartier</summary><div class="table-scroll"><table class="table"><thead><tr><th scope="col">Quartier</th><th scope="col">Appartements</th><th scope="col">Ventes</th><th scope="col">Maisons</th><th scope="col">Ventes</th></tr></thead><tbody>{rows}</tbody></table></div><p class="small">Janvier–juin 2026. — : échantillon insuffisant.</p>{src}</details></section>'
 for code,name,slug in top+tour:
@@ -105,12 +116,39 @@ for parent_code,city,city_slug,base,nmax,postalbase in [('75056','Paris','paris'
   body=f'<p class="crumb"><a href="/">Accueil</a> › <a href="/cim-data/">CIM Data</a> › <a href="{city_url}">{esc(city)}</a> › {label} arrondissement</p><section class="hero"><span class="eyebrow">MARCHÉ IMMOBILIER · JANVIER–JUIN 2026</span><h1>Prix immobilier dans {esc(scope)}</h1>{area_text}<p>{esc(cadtext)} Recherchez votre adresse pour affiner la comparaison.</p><div class="actions"><a class="btn" href="{deeplink(code)}">Explorer la carte du {label} →</a><a class="btn secondary" href="{city_url}">Vue de {esc(city)}</a></div></section><div class="cards">{metric_card(code,"Appartement")}{metric_card(code,"Maison")}</div>{range_text}<p class="small">Livraison DVF octobre 2026 · traitement CIM Data · prix réellement signés, pas prix d’annonce.</p>{comparison}{neighborhood(city,code,"Les quartiers de cet arrondissement")}{history(code)}<section class="panel"><h2>Vous avez une adresse précise ?</h2><p>Consultez les données disponibles autour d’un bien : parcelles, ventes, comparables, fibre, DPE, copropriétés et course du soleil selon la couverture de chaque source.</p><a class="btn" href="{deeplink(code)}">Ouvrir CIM Data dans le {label}</a>{source()}</section>'
   (dst/'marches'/f'{slug}.html').write_text(page(title,desc,url,body,[('Accueil','/'),('CIM Data','/cim-data/'),(city,city_url),(name,url)]))
 assert len(arr_urls)==29
+# Bordeaux et Nantes : pages uniquement lorsque les agrégats donnent une réponse utile ; tous les quartiers restent sur la carte.
+quarter_urls=[]
+quarter_sources={'Bordeaux':'https://opendata.bordeaux-metropole.fr/explore/dataset/se_quartvie_s/','Nantes':'https://data.nantesmetropole.fr/explore/dataset/244400404_quartiers-communes-nantes-metropole/'}
+for city,city_code,city_slug in [('Bordeaux','33063','bordeaux'),('Nantes','44109','nantes')]:
+ city_url=f'/cim-data/marches/{city_slug}.html'
+ for p in sorted(quarters[city],key=lambda p:p['nom'].casefold()):
+  assert p['code']==city_code
+  if not quarter_qualified(p):continue
+  name=p['nom'];url=quarter_url(p);assert url not in quarter_urls;quarter_urls.append(url)
+  cards='';table='';summary=[]
+  for kind in ['Appartement','Maison']:
+   current=p['marches'][kind]['2026_S1'];previous=p['marches'][kind]['2025'];v=price(current['mediane']) if q(current) else 'Échantillon insuffisant';hist=f'<span>En 2025 (année entière) : <strong>{price(previous["mediane"])}</strong> · {fmt(previous["n"])} ventes</span>' if q(previous) else '<span>En 2025 : échantillon insuffisant</span>'
+   compare=''
+   if q(current):
+    summary.append(f'{kind.lower()}s : {v}')
+    commune=market[city_code][kind]['2026_S1'];compare=f'<span>Moyenne : <strong>{price(current["moyenne"])}</strong></span><span>{esc(city)} : <strong>{price(commune["mediane"])}</strong> · même période</span>' if q(commune) else ''
+   cards+=f'<article class="card"><h2>{kind}s</h2><div class="value">{v}</div><div class="caption">{fmt(current["n"])} ventes retenues · médiane, janvier–juin 2026</div><div class="metric">{compare}{hist}</div></article>'
+   for period,lab in [('2025','Année 2025'),('2026_S1','Janv.–juin 2026')]:
+    r=p['marches'][kind][period];table+=f'<tr><th scope="row">{kind}s · {lab}</th><td>{esc(price(r["mediane"]) if q(r) else "—")}</td><td>{esc(price(r["moyenne"]) if q(r) else "—")}</td><td>{fmt(r["n"])}</td></tr>'
+  if not summary:
+   for kind in ['Appartement','Maison']:
+    r=p['marches'][kind]['2025'];
+    if q(r):summary.append(f'{kind.lower()}s : {price(r["mediane"])} (2025)')
+  title=f'Prix immobilier {name} à {city} | CIM Data';desc=f'{name}, {city} : '+', '.join(summary)+'. Prix médians des ventes DVF, effectifs et carte précise du quartier.'
+  body=f'<p class="crumb"><a href="/">Accueil</a> › <a href="/cim-data/">CIM Data</a> › <a href="{city_url}">{esc(city)}</a> › {esc(name)}</p><section class="hero"><span class="eyebrow">PRIX IMMOBILIER · DVF JANVIER–JUIN 2026</span><h1>{esc(name)} à {esc(city)} : les prix des ventes immobilières</h1><p>Les ventes sont agrégées à l’échelle de ce quartier. Retrouvez le contour et les informations immobilières disponibles sur la carte, puis affinez par adresse.</p><div class="actions"><a class="btn" href="{quarter_map(p)}">Explorer ce quartier sur la carte →</a><a class="btn secondary" href="{city_url}">Comparer avec les autres quartiers</a></div></section><div class="cards">{cards}</div><p class="small">DVF octobre 2026 · traitement CIM Data. Les données de 2025 et du premier semestre 2026 ne couvrent pas la même durée ; elles ne constituent pas une mesure d’évolution annuelle.</p><section class="panel"><h2>Ventes retenues et méthode</h2><details><summary>Afficher les chiffres et les effectifs par période</summary><div class="table-scroll"><table class="table"><thead><tr><th>Période</th><th>Médiane €/m²</th><th>Moyenne €/m²</th><th>Ventes</th></tr></thead><tbody>{table}</tbody></table></div><p class="small">— : moins de 30 ventes ou prix indisponible. Aucun prix extrapolé.</p></details><p>Le prix réel d’un appartement ou d’une maison dépend également de la rue, de l’état du bien, du DPE, de l’étage, du quartier immédiat et de la copropriété.</p><p class="small">Contours officiels : <a href="{quarter_sources[city]}">{esc(city)} Métropole</a>. Ventes géolocalisées affectées à un seul polygone ; points hors contour ou ambigus exclus.</p>{source()}</section><section class="panel"><h2>Une adresse à {esc(name)} ?</h2><p>Consultez les ventes, le cadastre et les informations disponibles à proximité sur CIM Data.</p><a class="btn" href="{quarter_map(p)}">Voir le quartier et rechercher une adresse</a></section>'
+  (dst/'marches'/quarter_name(p)).write_text(page(title,desc,url,body,[('Accueil','/'),('CIM Data','/cim-data/'),(city,city_url),(name,url)]))
+assert len(quarter_urls)==sum(quarter_qualified(p) for city in ('Bordeaux','Nantes') for p in quarters[city]),len(quarter_urls)
 # Canonical CIM Data landing page replaces the outdated parallel explorer front door; the current explorer remains intact.
 title='CIM Data : prix immobiliers, ventes réalisées et carte de France | Bruno Lebert'
 desc='Explorez les ventes DVF, prix au m², évolutions, quartiers et données immobilières de France. 20 grandes villes, 12 destinations et carte à l’adresse.'
 body='<section class="hero"><span class="eyebrow">LES MARCHÉS IMMOBILIERS, SIMPLEMENT</span><h1>Tout commence par une adresse.</h1><p>Repérez les prix réellement signés en France, comparez les quartiers et retrouvez les données utiles autour d’un bien.</p><div class="actions"><a class="btn" href="/cim-data/explorateur.html">Ouvrir la carte et rechercher une adresse →</a><a class="btn secondary" href="#villes">Voir les prix par ville</a></div><div class="data-note">430 territoires référencés · 268 quartiers cartographiés · données DVF octobre 2026. Couvertures et échantillons variables selon le territoire.</div></section><section id="villes" class="panel"><h2>Les grandes villes de France</h2><p>Prix médians des appartements, janvier–juin 2026. Ouvrez un marché pour comparer les maisons et l’historique.</p><div class="grid">'+''.join(tile(x) for x in top)+'</div></section><section class="panel"><h2>Destinations touristiques</h2><p>Marchés du littoral, de montagne et du patrimoine immobilier.</p><div class="grid">'+''.join(tile(x) for x in tour)+'</div></section><section class="panel"><h2>La Provence, à l’échelle de la commune</h2><div class="grid">'+''.join(f'<a class="tile" href="{deeplink(c)}"><strong>{n}</strong><span>Carte et données</span></a>' for c,n in [('13001','Aix-en-Provence'),('13036','Eyragues'),('13011','Les Baux-de-Provence'),('13100','Saint-Rémy-de-Provence')])+'</div></section><section class="panel"><h2>Des données, pas une estimation automatique.</h2><p>Les prix DVF sont issus d’actes déclarés. Ils ne remplacent ni les caractéristiques réelles d’un bien ni une analyse individuelle.</p><a class="btn" href="/cim-data/explorateur.html">Explorer CIM Data</a>'+source()+'</section>'
 (dst/'index.html').write_text(page(title,desc,'/cim-data/',body,[('Accueil','/'),('CIM Data','/cim-data/')],True))
 # Dedicated sitemap, outside the existing BLOG sitemap. No individual transactions or noindex explorer URLs.
-urls=['/cim-data/']+['/cim-data/marches/'+s+'.html' for _,_,s in top+tour]+arr_urls
+urls=['/cim-data/']+['/cim-data/marches/'+s+'.html' for _,_,s in top+tour]+arr_urls+quarter_urls
 (dst/'sitemap-marches.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+domain+u+'</loc><lastmod>2026-12-30</lastmod></url>' for u in urls)+'</urlset>')
 print('generated',len(urls),'indexable aggregate pages',len(top),len(tour))
