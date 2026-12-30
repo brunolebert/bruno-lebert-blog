@@ -12,15 +12,18 @@ const normal=s=>String(s||"").normalize("NFD")
  .replace(/[-’']/g," ").replace(/\s+/g," ").trim();
 
 function readTerritoryIndex(name,optional=false){
- return CIM317Fetch(root+name+(name==="territory-index-extra.json"?"?v=20261230-ban":"")).then(r=>{
+ return CIM317Fetch(root+name+(name==="territory-index-extra.json"?"?v=20261230-ban":name.endsWith(".json.gz")?"?v=20261230-ban-national":"")).then(async r=>{
   if(optional&&r.status===404)return null;
   if(!r.ok)throw Error("Index territorial HTTP "+r.status);
-  return r.json();
+  if(!name.endsWith(".json.gz"))return r.json();
+  const bytes=new Uint8Array(await r.arrayBuffer());
+  return bytes[0]===31&&bytes[1]===139?new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json():JSON.parse(new TextDecoder().decode(bytes));
  });
 }
 const indexPromise=Promise.all([
  readTerritoryIndex("territory-index.json"),
- readTerritoryIndex("territory-index-extra.json",true)
+ readTerritoryIndex("territory-index-extra.json",true),
+ readTerritoryIndex("territory-index-national.json.gz",true)
 ]).then(parts=>parts.filter(Boolean).flatMap(j=>{
  if(!Array.isArray(j.fields)||!Array.isArray(j.rows))
    throw Error("Schéma territorial invalide");
@@ -35,33 +38,34 @@ const indexPromise=Promise.all([
  }));
 })).then(rows=>[...new Map(rows.map(r=>[r.code+"|"+r.slug,r])).values()]);
 const territoryDataPromise=CIM317Fetch(
- root+"territoires-navigation.json?v=20261230-404"
+ root+"territoires-navigation.json?v=20261230-ban-national"
 ).then(r=>{
  if(!r.ok)throw Error("Referentiel territorial HTTP "+r.status);
  return r.json();
 }).catch(()=>null);
 const territoryPromise=territoryDataPromise.then(j=>j?window.CIMTerritorySearch.createIndex(j):null).catch(()=>null);
 
-const postalIndexPromise=CIM317Fetch(root+"index-codes-postaux.json?v=20261230-404")
+const postalIndexPromise=CIM317Fetch(root+"index-codes-postaux.json?v=20261230-ban-national")
  .then(response=>{
   if(!response.ok)throw Error("Index postal indisponible");
   return response.json();
  });
 const banCache=new Map(),bundleCache=new Map();
-const bundleCatalog=CIM317Fetch(root+"ban-bundles/catalog.json?v=20261230-ban").then(r=>{if(!r.ok)throw Error("Catalogue BAN");return r.json();}).catch(()=>({territoires:{}}));
+const bundleCatalog=CIM317Fetch(root+"ban-bundles/catalog.json?v=20261230-ban-national").then(r=>{if(!r.ok)throw Error("Catalogue BAN");return r.json();}).catch(()=>({territoires:{}}));
 async function getBundle(code){
- const catalog=await bundleCatalog;if(!catalog.territoires?.[code])return null;
- if(!bundleCache.has(code)){
-  bundleCache.set(code,CIM317Fetch(root+"ban-bundles/"+code+".json.gz?v=20261230-ban").then(async r=>{
+ const catalog=await bundleCatalog,meta=catalog.territoires?.[code];if(!meta)return null;
+ const key=meta.file||code+".json.gz";
+ if(!bundleCache.has(key)){
+  bundleCache.set(key,CIM317Fetch(root+"ban-bundles/"+key+"?v=20261230-ban-national").then(async r=>{
    if(!r.ok)throw Error("Dossier BAN HTTP "+r.status);
    const b=new Uint8Array(await r.arrayBuffer());
    const j=b[0]===31&&b[1]===139?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json():JSON.parse(new TextDecoder().decode(b));
-   if(j.schema!=="cim-ban-bundle-1"||j.code!==code||!Array.isArray(j.fields)||!j.streets||!j.byParcel)throw Error("Dossier BAN invalide");
-   return j;
-  }).catch(e=>{bundleCache.delete(code);throw e;}));
+   if(!Array.isArray(j.fields)||!["cim-ban-bundle-1","cim-ban-group-1"].includes(j.schema))throw Error("Dossier BAN invalide");return j;
+  }).catch(e=>{bundleCache.delete(key);throw e;}));
   while(bundleCache.size>4)bundleCache.delete(bundleCache.keys().next().value);
  }
- return bundleCache.get(code);
+ const j=await bundleCache.get(key),b=j.schema==="cim-ban-group-1"?{...j.bundles?.[code],fields:j.fields}:j;
+ if(b.code!==code||!b.streets||!b.byParcel)throw Error("Territoire BAN invalide");return b;
 }
 window.CIMBanBundle={
  async meta(code){return (await bundleCatalog).territoires?.[code]||null;},
@@ -379,7 +383,7 @@ async function suggest(){
       for(const a of candidates){
         const id=String(a.id_source_ban||a.id_ban_adresse||"")+"|"+[a.numero,a.lat,a.lon,a.cad_parcelles].join("|");
         if(seen.has(id))continue;seen.add(id);if(seen.size>8)break;
-        option(addressLabel(a),"Adresse BAN · "+(a.cad_parcelles?"Référence cadastrale disponible : "+a.cad_parcelles:"Point BAN sans référence cadastrale"),()=>displayAddress(a,s));
+        option(addressLabel(a),"Adresse BAN · "+(a.cad_parcelles?"Parcelle référencée":"Point BAN sans référence cadastrale"),()=>displayAddress(a,s));
       }
      }catch(e){console.warn("BAN",s.code,s.slug,e);}
    }));
@@ -474,7 +478,7 @@ function init(){
     }catch{message("Adresse demandée indisponible.");}
   }else if(validCode(t)){
     try{
-     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261230-404").then(r=>r.json());
+     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261230-ban-national").then(r=>r.json());
      let item=j.territoires.find(x=>String(x.code)===t);
      if(!item){
       const features=await fetch("cim-prix-residentiel.json?v=20261230-404").then(r=>r.json());
