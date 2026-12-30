@@ -87,7 +87,7 @@ const kind=field("Type de bien",selection([
 ]));
 kind.id="cimMainType";
 const period=field("Période",selection([
- ["all","Toutes les années"],["1","1 an"],["3","3 ans"],["5","5 ans"]
+ ["all","5 ans (juil. 2021 – juin 2026)"],["1","1 an (juil. 2025 – juin 2026)"],["3","3 ans (juil. 2023 – juin 2026)"]
 ]));
 function numeric(id){
  const el=document.createElement("input");
@@ -121,9 +121,9 @@ medianBox.style.cssText=[
   "margin:10px 0 13px",
   "text-align:center"
 ].join(";");
-const liveButton=document.createElement('button');liveButton.type='button';liveButton.textContent='Charger les comparables DVF en direct';liveButton.style.cssText='display:block;width:100%;min-height:44px;background:#1468ab;color:white;border:0;border-radius:8px;font-weight:700;margin:5px 0 10px;cursor:pointer';function activateLive(){liveRequested=true;window.CIM328Volets?.show('left',true);update();}
+const liveButton=document.createElement('button');liveButton.type='button';liveButton.textContent='Charger les comparables DVF en direct';liveButton.style.cssText='display:block;width:100%;min-height:44px;background:#1468ab;color:white;border:0;border-radius:8px;font-weight:700;margin:5px 0 10px;cursor:pointer';const periodWrap=period.parentElement;periodWrap.style.display='none';periodWrap.style.margin='0 0 9px';function activateLive(){if(!liveRequested)period.value='1';liveRequested=true;periodWrap.style.display='grid';window.CIM328Volets?.show('left',true);update();}
  liveButton.addEventListener('click',activateLive);window.CIMNearbyLive={activate:activateLive};
- panel.append(title,liveButton,controls,filters,status,medianBox,selected,list);
+ panel.append(title,liveButton,periodWrap,controls,filters,status,medianBox,selected,list);
 
 
 // CIM_PUB03X09_FILTERS — panneau unique et filtres DVF disponibles.
@@ -487,7 +487,7 @@ async function update(){
       liveController=new AbortController();
       status.textContent='Qualification des actes DVF dans un rayon de '+radius+' m…';
       liveButton.disabled=true;
-      try{liveResult=await window.CIMDvfLive.nearby(lon,lat,radius,years,liveController.signal);}finally{if(serial===generation)liveButton.disabled=false;}
+      try{liveResult=await window.CIMDvfLive.nearby(lon,lat,radius,years,liveController.signal,msg=>{if(serial===generation)status.textContent=msg;});}finally{if(serial===generation)liveButton.disabled=false;}
       if(serial!==generation)return;
       for(const m of liveResult.matches){
         if(type!=='all'&&type!==m.type)continue;
@@ -620,7 +620,7 @@ function init(){
 }
 window.addEventListener("cim:territory-selected",()=>{
   ++generation;
-  selectedKey=null;liveRequested=false;liveController?.abort();
+  selectedKey=null;liveRequested=false;liveController?.abort();periodWrap.style.display="none";
   clear();
   medianBox.replaceChildren();
   status.textContent="Sélectionnez une adresse.";
@@ -629,7 +629,7 @@ window.addEventListener("cim:territory-selected",()=>{
   if(count)count.textContent="Vue territoriale";
 });
 
-window.addEventListener("cim:parcel-requested",()=>{++generation;selectedKey=null;liveRequested=false;liveController?.abort();clear();medianBox.replaceChildren();window.CIMNearbyVisibleMatches=0;status.textContent="Parcelle sélectionnée. Consultez le dossier immobilier.";});
+window.addEventListener("cim:parcel-requested",()=>{++generation;selectedKey=null;liveRequested=false;liveController?.abort();periodWrap.style.display="none";clear();medianBox.replaceChildren();window.CIMNearbyVisibleMatches=0;status.textContent="Parcelle sélectionnée. Consultez le dossier immobilier.";});
 window.addEventListener("cim:parcel-map-selected",()=>{
   selectedGroup=null;
   selected.replaceChildren();
@@ -637,7 +637,7 @@ window.addEventListener("cim:parcel-map-selected",()=>{
 });
 window.addEventListener("cim:ready",init);
 window.addEventListener("cim:address-selected",e=>{
-  selectedKey=e.detail?.key??null;liveRequested=false;liveButton.disabled=false;update();
+  selectedKey=e.detail?.key??null;liveRequested=false;liveButton.disabled=false;periodWrap.style.display="none";period.value="all";update();
 });
 for(const control of [kind,period,surfaceMin,surfaceMax,priceMin,priceMax]){
  control.addEventListener("change",update);

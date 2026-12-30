@@ -64,7 +64,7 @@ function cachePut(cache,key,value,max=8){cache.set(key,value);while(cache.size>m
 async function history(id,signal){
  if(!idu(id))throw Error('Référence parcellaire non confirmée');
  if(histCache.has(id))return histCache.get(id);
- const result=await pool(SOURCES,3,async source=>{
+ const result=await pool(SOURCES,6,async source=>{
   const r=await query(source,{id_parcelle__exact:id},COLUMNS,10,signal);
   if(r.rows.some(x=>x.id_parcelle!==id))throw Error('Correspondance cadastrale incohérente');
   return {...r,source};
@@ -81,13 +81,13 @@ async function fullAct(source,mid,signal){
  if(!r.complete||!r.rows.length||r.rows.some(x=>String(x.id_mutation)!==String(mid)))throw Error('Acte incomplet');
  return cachePut(actCache,key,{summary:summarize(r.rows),qualified:qualify(r.rows),parcels:new Set(r.rows.map(x=>x.id_parcelle).filter(Boolean)).size},30);
 }
-async function nearby(lon,lat,radius,years,signal){
+async function nearby(lon,lat,radius,years,signal,progress=()=>{}){
  if(!Number.isFinite(lon)||!Number.isFinite(lat)||![50,100,250,500,1000,2000].includes(radius))throw Error('Recherche géographique invalide');
  const key=[lon.toFixed(7),lat.toFixed(7),radius,years||'all'].join('|');if(nearCache.has(key))return nearCache.get(key);
  const cutoff=years===1?'2025-07-01':years===3?'2023-07-01':'2021-07-01';const sources=SOURCES.filter(s=>s[1]>=Number(cutoff.slice(0,4)));
  const y=radius/110900,x=radius/(111320*Math.max(.2,Math.cos(lat*Math.PI/180)));
  const filters={longitude__greater:(lon-x).toFixed(7),longitude__less:(lon+x).toFixed(7),latitude__greater:(lat-y).toFixed(7),latitude__less:(lat+y).toFixed(7),code_type_local__in:'1,2'};
- const p=await pool(sources,3,async source=>({...await query(source,filters,'id_mutation,longitude,latitude,id_parcelle,type_local,date_mutation',4,signal),source}));
+ progress("Recherche dans "+sources.length+" millésimes DVF…");const p=await pool(sources,3,async source=>({...await query(source,filters,'id_mutation,longitude,latitude,id_parcelle,type_local,date_mutation',4,signal),source}));
  if(signal?.aborted)throw new DOMException('Aborted','AbortError');
  let issues=[],raw=0,candidates=[];
  for(let i=0;i<p.length;i++){
@@ -99,7 +99,7 @@ async function nearby(lon,lat,radius,years,signal){
  }
  candidates.sort((a,b)=>a.d-b.d);if(candidates.length>300){issues.push('Plus de 300 actes candidats ; réduire le rayon ou la période');candidates=candidates.slice(0,300);}
  const batches=[];for(const source of sources){const ids=candidates.filter(c=>c.source[2]===source[2]).map(c=>c.id);for(let i=0;i<ids.length;i+=40)batches.push({source,ids:ids.slice(i,i+40)});}
- const full=await pool(batches,3,async ({source,ids})=>({source,ids,...await query(source,{id_mutation__in:ids.join(',')},COLUMNS,6,signal)}));
+ let done=0;progress("Qualification de "+candidates.length+" actes candidats…");const full=await pool(batches,3,async ({source,ids})=>{try{return {source,ids,...await query(source,{id_mutation__in:ids.join(',')},COLUMNS,6,signal)}}finally{done++;progress("Vérification des actes : "+done+"/"+batches.length+" lots")}});
  if(signal?.aborted)throw new DOMException('Aborted','AbortError');
  const matches=[];
  for(let i=0;i<full.length;i++){
