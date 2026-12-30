@@ -4,44 +4,36 @@ on:
     - cron: '17 7,13,19 * * *'
       timezone: Europe/Paris
   workflow_dispatch:
-  workflow_run:
-    workflows: ['pages build and deployment']
-    types: [completed]
-    branches: [main]
   push:
     branches:
-      - 'cim-qa/**'
+      - 'cim-qa/post-publication-*'
       - 'main'
-    paths:
-      - '.github/workflows/cim-surveillance.yml'
-      - 'cim-data/maintenance/quality/check-live-http.cjs'
-      - 'cim-data/maintenance/quality/check-live-version.cjs'
-      - 'cim-data/maintenance/quality/check-freshness.cjs'
-      - 'cim-data/maintenance/quality/check-capacity.cjs'
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: cim-surveillance-${{ github.ref }}
+  group: cim-surveillance-${{ github.sha }}-${{ github.event_name }}
   cancel-in-progress: false
 jobs:
   public:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
-      - name: Vérifier le résultat du déploiement Pages
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success'
-        run: exit 1
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Attendre le déploiement Pages correspondant
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node cim-data/maintenance/quality/wait-pages.cjs
       - name: Comparer la version effectivement servie
         env:
           CIM_BASE: https://conseil-immobilier-marseille.fr
-          CIM_EXPECTED_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          CIM_EXPECTED_SHA: ${{ github.sha }}
         run: node cim-data/maintenance/quality/check-live-version.cjs
       - name: Disponibilité du blog et des pages du sitemap
         env:
@@ -55,7 +47,7 @@ jobs:
         run: |
           NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr node cim-data/maintenance/quality/check-ui.cjs
   freshness:
-    if: github.event_name != 'workflow_run'
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/post-publication-')
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
