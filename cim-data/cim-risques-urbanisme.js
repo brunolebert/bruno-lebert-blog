@@ -103,6 +103,7 @@ function mount(parent,{code,address,parcel}){
  const result=el('div');result.hidden=true;section.append(result);parent.append(section);
  window.CIMPEB?.mount(section,{point});
  window.CIMPatrimoine?.mount(section,{point,parcel});
+ window.CIMBruitTransport?.mount(section,{point,code});
  b.onclick=async()=>{b.disabled=true;result.hidden=false;result.replaceChildren();
  const u=el('section'),r=el('section'),s=el('section');u.append(el('h4','Urbanisme · Géoportail'),el('p','Recherche…'));r.append(el('h4','Risques · Géorisques'),el('p','Recherche…'));s.dataset.cimPm1='';s.append(el('h4','Plans de prévention des risques (PM1)'),el('p','Recherche…'));result.append(u,r,s);
  const q=new URLSearchParams({latlon:point.join(',')});
