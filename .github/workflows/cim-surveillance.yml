@@ -1,7 +1,11 @@
 name: CIM Data - Surveillance publique matin, midi et soir
 on:
   schedule:
-    - cron: '17 7,13,19 * * *'
+    - cron: '17 7 * * *'
+      timezone: Europe/Paris
+    - cron: '17 13 * * *'
+      timezone: Europe/Paris
+    - cron: '17 19 * * *'
       timezone: Europe/Paris
   workflow_dispatch:
   push:
