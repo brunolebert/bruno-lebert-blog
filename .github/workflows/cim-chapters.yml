@@ -1,7 +1,7 @@
 name: CIM Data - Captures des tutoriels thématiques
 on:
   push:
-    branches: ['cim-video/chapters-20261231']
+    branches: ['cim-video/chapter-comparables-v2-20261231']
 permissions:
   contents: read
 jobs:
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chapter: [comparables, syndic, neuf, ar]
+        chapter: [comparables]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
