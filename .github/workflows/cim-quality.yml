@@ -32,6 +32,9 @@ jobs:
           node cim-data/maintenance/quality/check-rpls-communes.cjs
           node cim-data/maintenance/quality/check-share.cjs
           node cim-data/maintenance/quality/check-address-services.cjs
+          node cim-data/maintenance/quality/check-ecln.cjs
+          CIM_LOCAL_ONLY=1 node cim-data/maintenance/quality/check-live-version.cjs
+          python3 cim-data/maintenance/ecln/test-stage.py
           python3 cim-data/maintenance/bpe/test-refresh.py
           node cim-data/maintenance/quality/check-cadastre-live.cjs
           node cim-data/maintenance/quality/check-ban-live.cjs

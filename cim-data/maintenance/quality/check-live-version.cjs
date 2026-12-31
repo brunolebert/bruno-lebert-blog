@@ -45,6 +45,26 @@ if(fs.existsSync(socialIndex)){const index=JSON.parse(fs.readFileSync(socialInde
 const communalIndex=path.join(root,'rpls-communes/index.json');
 if(fs.existsSync(communalIndex)){const index=JSON.parse(fs.readFileSync(communalIndex,'utf8'));assert.equal(index.schema,'cim-rpls-commune-index-1');paths.add('rpls-communes/index.json');for(const dep of Object.keys(index.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(dep));paths.add('rpls-communes/'+dep+'.json');}}
 if(fs.existsSync(path.join(root,'marches/alpilles.html'))){for(const file of ['marches/alpilles.html','index.html','sitemap-marches.xml','../sitemap.xml','../sitemap-gsc.xml'])paths.add(file);}
+if(fs.existsSync(path.join(root,'ecln/departements.json')))paths.add('ecln/departements.json');
+
+// Verify the public catalogs and representative compressed data paths used by every gzip consumer.
+const anchors=['runtime/territory-index.json','runtime/territory-index-extra.json','runtime/territory-index-national.json.gz','runtime/territoires-navigation.json','runtime/index-codes-postaux.json','runtime/cadastre-catalogue.v1.json','runtime/ban-bundles/catalog.json','rnic/catalogue.json','fibre-national/catalog.json','fibre-static/catalog.json','prix-iris-statistiques.json.gz','rpls/catalogue.json','MARCHES_DVF_2021_2026.json'];
+for(const f of anchors){assert(fs.existsSync(path.join(root,f)),'Référence locale absente '+f);paths.add(f);}
+const cad=JSON.parse(fs.readFileSync(path.join(root,'runtime/cadastre-catalogue.v1.json'),'utf8'));
+const ban=JSON.parse(fs.readFileSync(path.join(root,'runtime/ban-bundles/catalog.json'),'utf8'));
+const rnic=JSON.parse(fs.readFileSync(path.join(root,'rnic/catalogue.json'),'utf8'));
+for(const code of ['13205','75101','69381','33063','44109','31555','13036','13011','06088','67482','13001']){
+ if(cad.units[code]){
+  const base='runtime/cadastre/'+code+'/',index=base+'index.json';assert(fs.existsSync(path.join(root,index)),'Index public cadastral absent '+code);paths.add(index);
+  const c=JSON.parse(fs.readFileSync(path.join(root,index),'utf8'));assert(c.shards.length>0);
+  for(const item of [c.shards[0],c.shards.at(-1)]){assert(!item.file.includes('/')&&fs.existsSync(path.join(root,base,item.file)));paths.add(base+item.file);}
+ }
+ if(ban.territoires[code]){const f='runtime/ban-bundles/'+(ban.territoires[code].file||code+'.json.gz');assert(fs.existsSync(path.join(root,f)));paths.add(f);}
+ if(rnic.territoires[code]){const f='rnic/'+rnic.territoires[code].file;assert(fs.existsSync(path.join(root,f)));paths.add(f);}
+}
+for(const f of ['fibre-national/13/7.json.gz','fibre-static/13036/profiles.json.gz','fibre-static/13036/0.json.gz']){assert(fs.existsSync(path.join(root,f)));paths.add(f);}
+
+if(process.env.CIM_LOCAL_ONLY==='1'){for(const file of paths){const f=path.join(root,file);assert(fs.statSync(f).isFile());sha(fs.readFileSync(f));}console.log('PASS '+paths.size+' références physiques du contrôle public présentes sur le candidat.');process.exit(0);}
 async function compare(file){
  const local=fs.readFileSync(path.join(root,file)),expected=sha(local);
  const url=new URL('/cim-data/'+file,base);
