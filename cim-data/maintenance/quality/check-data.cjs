@@ -19,3 +19,5 @@ require('./check-parcelles-groupe.cjs');
 require('./check-parcelle-touch.cjs');
 
 require('./check-solaire-camera.cjs');
+
+require('./check-dvf-address.cjs');
