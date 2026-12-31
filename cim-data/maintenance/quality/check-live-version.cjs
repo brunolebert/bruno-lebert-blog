@@ -40,6 +40,8 @@ if(fs.existsSync(bpeIndex)){
  for(const {file} of index.scope_files){assert(/^scope-national\/[0-9]{2}\.json\.gz$/.test(file));paths.add('bpe/'+file);}
  for(const f of ['fflate.min.js','LICENSE.txt','MANIFEST.json'])paths.add('vendor/fflate-0.8.2/'+f);
 }
+const socialIndex=path.join(root,'social-buildings/index.json');
+if(fs.existsSync(socialIndex)){const index=JSON.parse(fs.readFileSync(socialIndex,'utf8'));assert.equal(index.schema,'cim-social-building-index-1');paths.add('social-buildings/index.json');paths.add('social-buildings/README.txt');for(const file of Object.keys(index.groups)){assert(/^(?:[0-9]{2,3}|2A|2B)-[0-9]{2}\.json\.gz$/.test(file));paths.add('social-buildings/'+file);}}
 async function compare(file){
  const local=fs.readFileSync(path.join(root,file)),expected=sha(local);
  const url=new URL('/cim-data/'+file,base);
