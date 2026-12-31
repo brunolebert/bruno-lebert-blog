@@ -242,8 +242,19 @@ function control(){
 
   const heading=document.createElement("strong");
   heading.textContent="Couches cartographiques";
-  heading.style.cssText="display:block;margin-bottom:10px";
-  const close=document.createElement("button");close.type="button";close.textContent="Fermer les couches";close.style.cssText="float:right;padding:4px 7px;border:1px solid #cbd5e1;border-radius:6px;background:#edf5fb;color:#17365d;font-size:11px;cursor:pointer";close.addEventListener("click",()=>{setOpen(false);button.focus();});heading.style.cssText+=";position:sticky;top:0;background:#fff;z-index:1;min-height:28px";heading.append(close);menu.append(heading);
+  heading.style.cssText="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px";
+  const close=document.createElement("button");close.type="button";close.textContent="Fermer les couches";close.style.cssText="float:right;padding:4px 7px;border:1px solid #cbd5e1;border-radius:6px;background:#edf5fb;color:#17365d;font-size:11px;cursor:pointer";close.addEventListener("click",()=>{setOpen(false);button.focus();});heading.style.cssText+=";position:sticky;top:-12px;background:#fff;z-index:20;min-height:28px;padding:4px 0 7px;border-bottom:1px solid #d5e0eb";heading.append(close);
+  const more=document.createElement("button");more.type="button";more.id="cimLayersMore";more.hidden=true;more.textContent="Voir les autres couches ↓";more.style.cssText="flex-basis:100%;width:100%;min-height:34px;padding:5px 8px;border:1px solid #b9cddd;border-radius:6px;background:#f0f7ff;color:#174e83;font:600 12px system-ui;cursor:pointer;text-align:center";
+  heading.append(more);menu.append(heading);
+  function updateScroll(){
+    if(menu.hidden)return;
+    const max=Math.max(0,menu.scrollHeight-menu.clientHeight),atBottom=menu.scrollTop>=max-4;
+    more.hidden=max<6;const label=atBottom?"Remonter les couches ↑":"Voir les autres couches ↓";
+    if(more.textContent!==label)more.textContent=label;
+  }
+  more.addEventListener("click",()=>{const max=menu.scrollHeight-menu.clientHeight;menu.scrollTop=menu.scrollTop>=max-4?0:Math.min(max,menu.scrollTop+Math.max(80,menu.clientHeight-heading.offsetHeight-16));updateScroll();});
+  menu.addEventListener("scroll",updateScroll,{passive:true});menu.addEventListener("toggle",()=>requestAnimationFrame(updateScroll),true);
+  if(typeof MutationObserver==="function")new MutationObserver(()=>requestAnimationFrame(updateScroll)).observe(menu,{childList:true,subtree:true});
 
   const label=document.createElement("label");
   label.style.cssText="display:flex;align-items:center;gap:9px;cursor:pointer;line-height:1.4";
@@ -268,35 +279,26 @@ function control(){
   const narrowMenu=()=>matchMedia("(max-width:760px), (max-height:500px) and (orientation:landscape)").matches;
   function fitMenu(){
     const mobile=narrowMenu();
-    if(mobile&&menu.parentNode!==document.body)document.body.append(menu);
-    else if(!mobile&&menu.parentNode!==container)container.append(menu);
+    if(menu.parentNode!==document.body)document.body.append(menu);
     if(menu.hidden)return;
-    const mapBox=map.getContainer().getBoundingClientRect();
-    const vv=window.visualViewport;
-    const viewportTop=vv?.offsetTop||0, viewportLeft=vv?.offsetLeft||0;
-    const viewportBottom=viewportTop+(vv?.height||window.innerHeight);
-    const viewportRight=viewportLeft+(vv?.width||window.innerWidth);
+    const mapBox=map.getContainer().getBoundingClientRect(),trigger=button.getBoundingClientRect(),vv=window.visualViewport;
+    const vTop=vv?.offsetTop||0,vLeft=vv?.offsetLeft||0,vBottom=vTop+(vv?.height||window.innerHeight),vRight=vLeft+(vv?.width||window.innerWidth);
     const attr=map.getContainer().querySelector(".leaflet-control-attribution");
-    const bottom=Math.min(mapBox.bottom-(attr?.getBoundingClientRect().height||0)-6,viewportBottom-6);
-    if(mobile){
-      const triggerBottom=button.getBoundingClientRect().bottom+5;
-      const preferred=Math.max(mapBox.top+6,viewportTop+6,triggerBottom);
-      const top=bottom-preferred>=90?preferred:Math.max(mapBox.top+6,viewportTop+6);
-      const left=Math.max(mapBox.left+6,viewportLeft+6);
-      const width=Math.min(340,Math.max(100,Math.min(mapBox.right-6,viewportRight-6)-left));
-      Object.assign(menu.style,{position:"fixed",top:top+"px",left:left+"px",width:width+"px",maxWidth:"none",maxHeight:Math.max(44,Math.floor(bottom-top))+"px",zIndex:"3500"});
-      menu.classList.add("cim-touch-layer-sheet");
-    }else{
-      menu.classList.remove("cim-touch-layer-sheet");
-      Object.assign(menu.style,{position:"absolute",top:"calc(100% + 5px)",left:"0",width:"235px",maxWidth:"calc(100vw - 40px)",zIndex:"1000"});
-      let room=bottom-menu.getBoundingClientRect().top;
-      if(room<135){menu.style.top="0px";room=bottom-menu.getBoundingClientRect().top;}
-      menu.style.maxHeight=Math.max(48,Math.floor(room))+"px";
-    }
+    let bottom=Math.min(mapBox.bottom-(attr?.getBoundingClientRect().height||0)-6,vBottom-6);
+    let floor=Math.max(mapBox.top+6,vTop+6);
+    if(bottom-floor<100){floor=vTop+6;bottom=vBottom-6;}
+    const prefer=Math.max(floor,trigger.bottom+5);
+    const top=bottom-prefer>=145?prefer:floor;
+    const left=Math.max(vLeft+6,Math.min(trigger.left,vRight-106));
+    const maxRight=Math.max(left+1,Math.min(mapBox.right-6,vRight-6));
+    const width=Math.min(mobile?340:320,Math.max(1,maxRight-left));
+    Object.assign(menu.style,{position:"fixed",top:top+"px",left:left+"px",width:width+"px",maxWidth:"none",maxHeight:Math.max(1,Math.floor(bottom-top))+"px",zIndex:"3500",overflowX:"hidden",scrollbarGutter:"stable"});
+    menu.classList.toggle("cim-touch-layer-sheet",mobile);
+    updateScroll();requestAnimationFrame(updateScroll);
   }
   function setOpen(open){
     menu.hidden=!open;
-    if(open){fitMenu();requestAnimationFrame(fitMenu);}
+    if(open){menu.scrollTop=0;fitMenu();requestAnimationFrame(fitMenu);}
     button.setAttribute("aria-expanded",String(open));
     button.textContent=open?"☷ Couches ▴":"☷ Couches ▾";
   }

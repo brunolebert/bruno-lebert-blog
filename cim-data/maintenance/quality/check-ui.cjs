@@ -41,6 +41,14 @@ if(cfg.name==='mobile')await go(ctx,'mobile terrain : petit écran, navigation, 
   await p.getByRole('button',{name:'Fermer les couches'}).click();assert(!await menu.isVisible());assert(await search.isVisible());
  }
 });
+await go(ctx,cfg.name+' toutes les couches dans le viewport et défilement explicite',async p=>{
+ await city(p,'31555','Toulouse','secteurs IRIS');if(cfg.name==='ordinateur'){await p.setViewportSize({width:1280,height:720});}else{await p.setViewportSize({width:320,height:568});}
+ const menu=p.locator('#cimLayersMenu'),button=p.getByRole('button',{name:/Couches ▾/}),more=menu.locator('#cimLayersMore');await button.click();await menu.waitFor();await more.waitFor({state:'visible'});
+ assert(await p.evaluate(()=>{const e=document.querySelector('#cimLayersMenu'),r=e.getBoundingClientRect(),v=window.visualViewport;return r.left>=0&&r.top>=0&&r.right<=(v?.width||innerWidth)+1&&r.bottom<=(v?.height||innerHeight)+1&&e.scrollHeight>e.clientHeight;}));
+ assert((await more.innerText()).includes('Voir les autres couches'));await more.click();assert(await menu.evaluate(e=>e.scrollTop>0));
+ await menu.evaluate(e=>e.scrollTop=e.scrollHeight);await p.waitForFunction(()=>document.querySelector('#cimLayersMore')?.textContent.includes('Remonter'));assert(await menu.evaluate(e=>Math.abs(e.scrollHeight-e.clientHeight-e.scrollTop)<3));
+ assert(await more.isVisible());await more.click();await p.waitForFunction(()=>document.querySelector('#cimLayersMenu').scrollTop<3);await menu.getByRole('button',{name:'Fermer les couches'}).click();assert(!(await menu.isVisible()));assert(await button.evaluate(e=>document.activeElement===e));
+});
 await go(ctx,cfg.name+' dossier et carte simultanés : volet réglable, sélection et zoom conservés',async p=>{
  await city(p,'13036','Eyragues','commune');await p.getByRole('button',{name:'Explorer les parcelles'}).click();const close=p.locator('#cim328-close-right');if(cfg.name==='mobile'&&await close.isVisible())await close.click();
  const id=await clickParcel(p,'13036');const selected=()=>p.evaluate(()=>window.CIMCadastreMarseille.getSelection()?.idu);const zoom=()=>p.evaluate(()=>window.CIMMap.getZoom());const z=await zoom();assert.equal(await selected(),id);
