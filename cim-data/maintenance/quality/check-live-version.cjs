@@ -59,6 +59,7 @@ const dvfIndex=path.join(root,'dvf-official/index.json');if(fs.existsSync(dvfInd
 const historicIndex=path.join(root,'historique-marche/index.json');
 if(fs.existsSync(historicIndex)){const z=JSON.parse(fs.readFileSync(historicIndex,'utf8'));assert.equal(z.schema,1);assert.equal(z.geo,'2020');paths.add('historique-marche/index.json');for(const code of Object.keys(z.parts)){assert(/^[0-9]$/.test(code));paths.add('historique-marche/'+code+'.json.gz');}}
 if(fs.existsSync(path.join(root,'prix-iris-extended.json.gz')))paths.add('prix-iris-extended.json.gz');
+if(fs.existsSync(path.join(root,'naf-activites.json')))paths.add('naf-activites.json');
 const qpvIndex=JSON.parse(fs.readFileSync(path.join(root,'runtime/qpv/cim-index-spatial.json'),'utf8'));
 paths.add('runtime/qpv/cim-index-spatial.json');for(const entry of qpvIndex.files){assert(/^part-[0-9]+\.json$/.test(entry.file));paths.add('runtime/qpv/'+entry.file);}
 // Verify the public catalogs and representative compressed data paths used by every gzip consumer.

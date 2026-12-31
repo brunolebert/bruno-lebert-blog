@@ -33,3 +33,5 @@ require("./check-historique-marche.cjs");
 require("./check-ma-position.cjs");
 
 require("./check-camera-fullscreen.cjs");
+
+require("./check-activites-adresse.cjs");
