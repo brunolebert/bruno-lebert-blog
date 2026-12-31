@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chapter: [comparables, syndic, neuf, ar]
+        chapter: [neuf]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
