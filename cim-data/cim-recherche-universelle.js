@@ -549,7 +549,7 @@ function init(){
     try{
      const all=await indexPromise;const wanted=all.filter(x=>x.code===c&&normal(x.slug)===normal(v));
      if(wanted.length!==1){input.value=n+" "+v;await suggest();return;}
-     const parcel=params.get("parcelle");const validBan=!ban||window.CIMShareLink?.banOK(ban,c);const a=(await loadStreet(wanted[0])).filter(x=>validBan&&normal(x.numero)===normal(n)&&(!ban||String(x.id_source_ban||x.id_ban_adresse||"")===ban)&&(!parcel||String(x.cad_parcelles||"").replace(/\s/g,"")===parcel.replace(/\s/g,"")));
+     const parcel=params.get("parcelle"),hasPoint=params.has('lat')||params.has('lon'),point=hasPoint?window.CIMShareLink?.coords(params.get('lat'),params.get('lon')):null;const validBan=!ban||window.CIMShareLink?.banOK(ban,c);const a=(await loadStreet(wanted[0])).filter(x=>validBan&&(!hasPoint||point)&&normal(x.numero)===normal(n)&&(!ban||String(x.id_source_ban||x.id_ban_adresse||"")===ban)&&(!parcel||String(x.cad_parcelles||"").replace(/\s/g,"")===parcel.replace(/\s/g,""))&&(ban||!point||Math.abs(Number(x.lat)-point.lat)<=.000000051&&Math.abs(Number(x.lon)-point.lon)<=.000000051));
      if(a.length===1){displayAddress(a[0],wanted[0]);return;}
      input.value=n+" "+v+" "+wanted[0].commune;await suggest();
     }catch{message("Adresse demandée indisponible.");}
