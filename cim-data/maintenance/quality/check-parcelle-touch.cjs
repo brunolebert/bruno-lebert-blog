@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),path=require('node:path');
+const root=process.env.CIM_ROOT||path.resolve('cim-data');const {tracker}=require(path.join(root,'cim-parcelle-touch.js'));
+const p={idu:'13036000AB0544'},q={idu:'13036000AB1017'};
+const t=tracker();t.start(1,10,15,0,p);assert.equal(t.end(1,12,15,150),p);t.selected(p,150);assert(t.duplicate(p.idu,200));assert(t.duplicate(q.idu,200,true));assert(!t.duplicate(q.idu,200,false));assert(!t.duplicate(p.idu,900));
+t.start(1,10,15,1000,p);t.move(1,30,15);assert.equal(t.end(1,10,15,1050),null);
+t.start(1,10,15,2000,p);t.start(2,20,20,2001,q);assert.equal(t.end(2,20,20,2050),null);assert.equal(t.end(1,10,15,2051),null);
+t.start(1,10,15,3000,p);t.cancel(1);assert.equal(t.end(1,10,15,3001),null);
+t.start(1,10,15,4000,p);assert.equal(t.end(1,10,15,4700),null);
+t.start(1,10,15,5000,null);assert.equal(t.end(1,10,15,5010),null);
+t.start(1,10,15,6000,p);assert.equal(t.end(1,10,24,6100),null);
+t.start(1,10,15,7000,q);assert.equal(t.end(1,10,15,7100),q);
+console.log('PASS sélection tactile : tap, déplacement, annulation, pincement, pression longue, hors parcelle, antirebond');

@@ -147,9 +147,10 @@ function clearViewportSelection(){
  selected=null;
  window.dispatchEvent(new CustomEvent("cim:parcel-selection-cleared"));
 }
+let touchSelection=null;
 function polygonFor(parcel){
  const polygon=L.geoJSON(parcel.geometry,{pane:"cimCadastreInteractive",style:{color:"#53616b",weight:.8,opacity:.62,fillOpacity:.025}});
- polygon.on("click",event=>{if(event.originalEvent)L.DomEvent.stopPropagation(event.originalEvent);select(parcel);});
+ polygon.on("click",event=>{if(event.originalEvent)L.DomEvent.stopPropagation(event.originalEvent);if(touchSelection?.duplicate(parcel.idu,event.originalEvent))return;select(parcel);});
  polygon.cimIDU=parcel.idu;return polygon;
 }
 function addPolygon(polygon){
@@ -296,11 +297,13 @@ async function refresh(){
  }
 }
 
-function schedule(){
+function schedule(forceClear=false){
  if(!pageActive)return;
  ++generation;liveAbort?.abort();liveAbort=null;
  liveStatus(null,"off","");
- if(layer)layer.clearLayers();
+ // Existing contours retain their exact geographic position while the next viewport loads.
+ // A territory change or zoom below the cadastral threshold clears them immediately.
+ if(layer&&(forceClear===true||map?.getZoom()<16)){layer.clearLayers();visibleParcels=[];}
  if(map&&selected&&(map.getZoom()<16||!intersects(viewBounds(),selected.bbox)))activeLayer.clearLayers();
  window.CIMCadastreViewport={territories:0,shards:0,parcels:0,failures:0,status:"loading"};
  clearTimeout(timer);
@@ -311,6 +314,7 @@ function init(){
  if(map||!window.CIMMap||!window.L)return;
 
  map=window.CIMMap;
+ touchSelection=window.CIMParcelTouch?.install(map.getContainer(),{lookup:id=>visibleParcels.find(p=>p.idu===id),select,zoom:()=>map.getZoom()})||null;
  const ip=map.createPane("cimCadastreInteractive");ip.style.zIndex=430;const sp=map.createPane("cimCadastreSelection");sp.style.zIndex=440;sp.style.pointerEvents="none";
  layer=L.featureGroup().addTo(map);
  activeLayer=L.featureGroup().addTo(map);
@@ -334,9 +338,9 @@ function init(){
  schedule();
 }
 
-window.addEventListener("cim:address-selected",e=>{pendingAddress=e.detail?.address||null;focusCode=String(pendingAddress?.code||"");if(activeLayer){activeLayer.clearLayers();selected=null;}if(map)schedule();});
-window.addEventListener("cim:territory-selected",e=>{focusCode=String(e.detail?.territory?.code||"");pendingAddress=null;selected=null;if(activeLayer)activeLayer.clearLayers();if(map)schedule();});
-window.addEventListener("cim:reset-selection",()=>{focusCode=null;pendingAddress=null;selected=null;if(activeLayer)activeLayer.clearLayers();liveAbort?.abort();liveStatus(null,"off","");if(map)schedule();});
+window.addEventListener("cim:address-selected",e=>{pendingAddress=e.detail?.address||null;const next=String(pendingAddress?.code||""),changed=next!==focusCode;focusCode=next;if(activeLayer){activeLayer.clearLayers();selected=null;}if(map)schedule(changed);});
+window.addEventListener("cim:territory-selected",e=>{focusCode=String(e.detail?.territory?.code||"");pendingAddress=null;selected=null;if(activeLayer)activeLayer.clearLayers();if(map)schedule(true);});
+window.addEventListener("cim:reset-selection",()=>{focusCode=null;pendingAddress=null;selected=null;if(activeLayer)activeLayer.clearLayers();liveAbort?.abort();liveStatus(null,"off","");if(map)schedule(true);});
 window.addEventListener("cim:parcel-requested",e=>{if(e.detail?.code)focusCode=String(e.detail.code);});
 window.addEventListener("pagehide",()=>{pageActive=false;++generation;clearTimeout(timer);liveAbort?.abort();liveAbort=null;});
 window.addEventListener("pageshow",event=>{if(event.persisted){pageActive=true;if(map)schedule();}});
