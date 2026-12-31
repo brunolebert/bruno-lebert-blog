@@ -44,6 +44,7 @@ const socialIndex=path.join(root,'social-buildings/index.json');
 if(fs.existsSync(socialIndex)){const index=JSON.parse(fs.readFileSync(socialIndex,'utf8'));assert.equal(index.schema,'cim-social-building-index-1');paths.add('social-buildings/index.json');paths.add('social-buildings/README.txt');for(const file of Object.keys(index.groups)){assert(/^(?:[0-9]{2,3}|2A|2B)-[0-9]{2}\.json\.gz$/.test(file));paths.add('social-buildings/'+file);}}
 const communalIndex=path.join(root,'rpls-communes/index.json');
 if(fs.existsSync(communalIndex)){const index=JSON.parse(fs.readFileSync(communalIndex,'utf8'));assert.equal(index.schema,'cim-rpls-commune-index-1');paths.add('rpls-communes/index.json');for(const dep of Object.keys(index.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(dep));paths.add('rpls-communes/'+dep+'.json');}}
+if(fs.existsSync(path.join(root,'marches/alpilles.html'))){for(const file of ['marches/alpilles.html','index.html','sitemap-marches.xml','../sitemap.xml','../sitemap-gsc.xml'])paths.add(file);}
 async function compare(file){
  const local=fs.readFileSync(path.join(root,file)),expected=sha(local);
  const url=new URL('/cim-data/'+file,base);

@@ -9,6 +9,7 @@ on:
       - 'cim-qa/post-publication-*'
       - 'cim-qa/actualisation-bpe-*'
       - 'cim-qa/fibre-communes-*'
+      - 'cim-qa/actualisation-tempo-*'
       - 'main'
 permissions:
   contents: read
@@ -18,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   public:
-    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'')'
+    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-tempo-'')'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -157,3 +158,47 @@ jobs:
           retention-days: 7
 
 
+
+  tempo-candidate:
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/actualisation-tempo-')
+    concurrency:
+      group: cim-tempo-candidate
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tester la détection et la préparation isolée TempoGéo
+        run: python cim-data/maintenance/social-buildings/test-stage-social.py
+      - name: Vérifier la dernière ressource officielle du producteur
+        id: source
+        run: python cim-data/maintenance/social-buildings/stage-social.py --check cim-data
+      - name: Vérifier si le candidat a déjà été produit
+        if: steps.source.outputs.changed == 'true'
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINGERPRINT: ${{ steps.source.outputs.fingerprint }}
+        run: |
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=tempo-candidat-$FINGERPRINT&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id')
+          if [ -n "$found" ]; then echo "build=false" >> "$GITHUB_OUTPUT"; echo "Candidat existant : $found"; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Reconstruire seulement les deux classes de confiance, en isolation
+        if: steps.existing.outputs.build == 'true'
+        env:
+          CIM_TEMPO_EXPECTED_FINGERPRINT: ${{ steps.source.outputs.fingerprint }}
+        run: python cim-data/maintenance/social-buildings/stage-social.py cim-data "$RUNNER_TEMP/tempo-candidate"
+      - name: Conserver le candidat pour qualification, sans publication
+        if: steps.existing.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tempo-candidat-${{ steps.source.outputs.fingerprint }}
+          path: |
+            ${{ runner.temp }}/tempo-candidate/TEMPO_REFRESH_MANIFEST.json
+            ${{ runner.temp }}/tempo-candidate/social-buildings/
+          if-no-files-found: error
+          retention-days: 7
