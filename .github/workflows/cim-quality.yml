@@ -33,6 +33,8 @@ jobs:
           node cim-data/maintenance/quality/check-share.cjs
           node cim-data/maintenance/quality/check-address-services.cjs
           node cim-data/maintenance/quality/check-ecln.cjs
+          node cim-data/maintenance/quality/check-dvf-official.cjs
+          python3 cim-data/maintenance/dvf-official/test-stage.py
           CIM_LOCAL_ONLY=1 node cim-data/maintenance/quality/check-live-version.cjs
           python3 cim-data/maintenance/ecln/test-stage.py
           python3 cim-data/maintenance/bpe/test-refresh.py

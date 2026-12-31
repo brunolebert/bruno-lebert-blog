@@ -46,6 +46,7 @@ const communalIndex=path.join(root,'rpls-communes/index.json');
 if(fs.existsSync(communalIndex)){const index=JSON.parse(fs.readFileSync(communalIndex,'utf8'));assert.equal(index.schema,'cim-rpls-commune-index-1');paths.add('rpls-communes/index.json');for(const dep of Object.keys(index.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(dep));paths.add('rpls-communes/'+dep+'.json');}}
 if(fs.existsSync(path.join(root,'marches/alpilles.html'))){for(const file of ['marches/alpilles.html','index.html','sitemap-marches.xml','../sitemap.xml','../sitemap-gsc.xml'])paths.add(file);}
 if(fs.existsSync(path.join(root,'ecln/departements.json')))paths.add('ecln/departements.json');
+const dvfIndex=path.join(root,'dvf-official/index.json');if(fs.existsSync(dvfIndex)){const index=JSON.parse(fs.readFileSync(dvfIndex,'utf8'));assert.equal(index.schema,'cim-dvf-official-index-1');paths.add('dvf-official/index.json');for(const code of Object.keys(index.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(code));paths.add('dvf-official/'+code+'.json');}}
 
 // Verify the public catalogs and representative compressed data paths used by every gzip consumer.
 const anchors=['runtime/territory-index.json','runtime/territory-index-extra.json','runtime/territory-index-national.json.gz','runtime/territoires-navigation.json','runtime/index-codes-postaux.json','runtime/cadastre-catalogue.v1.json','runtime/ban-bundles/catalog.json','rnic/catalogue.json','fibre-national/catalog.json','fibre-static/catalog.json','prix-iris-statistiques.json.gz','rpls/catalogue.json','MARCHES_DVF_2021_2026.json'];
