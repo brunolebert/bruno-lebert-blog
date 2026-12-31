@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),m=require('./wait-pages.cjs');
+const A='66ad0de791f847abb1035d978d52131f2062220d',B='a3840fda0df55cf131515f809c557c7d85f99ac5';
+const lines=['##[group]Run actions/checkout@v7.0.1','ref: main','[command]/usr/bin/git log -1 --format=%H',A,'##[group]Run actions/jekyll-build-pages@v1','build_revision: '+B].map((s,i)=>'2026-12-31T05:17:13.0'+i+'Z '+s).join('\n');
+assert.equal(m.checkoutSha(lines),A);
+assert.equal(m.checkoutSha(lines.replace(A,B)),B);
+assert.equal(m.checkoutSha('build_revision: '+A),null);
+assert.equal(m.checkoutSha(lines.replace('##[group]Run actions/jekyll-build-pages@v1','random')),null);
+assert.equal(m.checkoutSha(lines.replace('[command]/usr/bin/git log -1 --format=%H','untrusted log')),null);
+assert.equal(m.checkoutSha(lines.replace('##[group]Run actions/jekyll-build-pages@v1','[command]/usr/bin/git log -1 --format=%H\n'+B+'\n##[group]Run actions/jekyll-build-pages@v1')),null);
+const r={name:'pages build and deployment',workflow_id:262367117,event:'dynamic',head_branch:'main'};assert(m.isPagesRun(r));assert(!m.isPagesRun({...r,workflow_id:1}));assert(!m.isPagesRun({...r,head_branch:'candidate'}));
+const jobs=[{name:'build',status:'completed',conclusion:'success',id:1},{name:'deploy',status:'completed',conclusion:'success',id:2}];assert.equal(m.jobsOK(jobs).id,1);assert.equal(m.jobsOK(jobs.slice(0,1)),null);assert.equal(m.jobsOK([{...jobs[0],conclusion:'failure'},jobs[1]]),null);
+console.log('PASS garde Pages : checkout réel distinct de build_revision, preuve déploiement, rejet journal ambigu');

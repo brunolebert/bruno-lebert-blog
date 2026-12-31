@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),m=require('../../cim-peb.js');
+const p=[5.216,43.437],sq=(x,y,d)=>[[x-d,y-d],[x+d,y-d],[x+d,y+d],[x-d,y+d],[x-d,y-d]];
+const g={type:'Polygon',coordinates:[sq(...p,.001)]},f={geometry:g,properties:{zone:'A',nom:'M. PROVENCE',code_oaci:'LFML',date_arret:'2006-08-04Z'}};
+const wrap=features=>({type:'FeatureCollection',features,numberReturned:features.length});
+assert.equal(m.geometryContains(p,g),'inside');assert.equal(m.geometryContains(p,{type:'Polygon',coordinates:[sq(...p,.01),sq(...p,.001)]}),'outside');assert.equal(m.geometryContains([p[0]-.001,p[1]],g),'boundary');assert.equal(m.geometryContains([0,0],g),'outside');
+assert.deepEqual(m.result(wrap([f]),p),{rows:[{zone:'A',name:'M. PROVENCE',airport:'LFML',date:'2006-08-04'}],uncertain:false});assert.equal(m.result(wrap([f,f]),p).rows.length,1);assert.deepEqual(m.result(wrap([]),p),{rows:[],uncertain:false});assert(m.result(wrap([f]),[p[0]+.02,p[1]]).uncertain);
+assert.throws(()=>m.result(wrap([{...f,properties:{...f.properties,zone:'Z'}}]),p));assert.throws(()=>m.result({...wrap([f]),numberReturned:2},p));assert.throws(()=>m.result(wrap(Array(20).fill(f)),p));assert.throws(()=>m.query([0,90]));
+const q=new URL(m.query(p));assert.equal(q.searchParams.get('srs'),'EPSG:4326');assert.equal(q.searchParams.get('version'),'1.1.1');assert.equal(q.searchParams.get('x'),'50');assert.equal(q.searchParams.get('y'),'50');assert.equal(q.searchParams.get('query_layers'),m.LAYER);
+console.log('PASS PEB DGAC : interrogation centrée, polygones, trous, limites, absence, réponse tronquée et doublons');
