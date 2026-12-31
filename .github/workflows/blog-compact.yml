@@ -1,0 +1,18 @@
+name: Blog - Recette du parcours estimation compact
+on:
+  push:
+    branches: ['blog-qa/compact-20261231']
+permissions:
+  contents: read
+jobs:
+  compact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash cim-data/maintenance/quality/prepare-browser.sh "$RUNNER_TEMP/cim-qa"
+      - name: Contrôler 11 dossiers et 3 formats
+        run: NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" node qa/blog/check-compact.cjs
