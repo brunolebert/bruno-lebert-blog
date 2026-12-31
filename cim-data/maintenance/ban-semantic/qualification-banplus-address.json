@@ -1,0 +1,12 @@
+{
+  "scope": "Address-to-parcel explicit verification, historical reference labeling; no BAN or PCI raw data rewritten",
+  "official_source": "https://data.geopf.fr/wfs",
+  "documentation": "https://geoservices.ign.fr/sites/default/files/2023-10/DC_BAN-PLUS_1-0.pdf",
+  "dataset": "https://www.data.gouv.fr/datasets/ban-plus",
+  "sample_20261231": {
+    "13205": {"addresses_queried":12,"links_returned":12,"BAN":0,"GEO":12,"idu_length":14},
+    "13036": {"addresses_queried":12,"links_returned":12,"BAN":0,"GEO":12,"idu_length":14}
+  },
+  "legacy_reference_finding": {"13205_avenue_de_toulon_distinct_refs":24,"13205_boulevard_chave_distinct_refs":235,"matches_current_idu":0,"matches_current_dvf_key":0,"decision":"No guessed prefix or section conversion; retain source reference as historical, verify current link via IGN, distinguish declared BAN and geographic GEO."},
+  "operation": "No network from this verification before click. Existing BAN identifier used when valid; historic missing ID requires unique exact normalized street, number, postcode, commune and coordinate distance at most 2 m. No cadastral assertion if ambiguous. No approximation for DPE or fibre."
+}

@@ -294,6 +294,8 @@ function displayTerritory(t){
  document.querySelector(".right")?.append(dossier);showMarket(dossier,t.code);
 }
 
+function referenceKind(a,code){const refs=String(a?.cad_parcelles||'').split('|').filter(Boolean);if(!refs.length)return 'none';return refs.every(id=>/^[A-Z0-9]{14}$/.test(id)&&id.startsWith(code))?'declared':'historical';}
+function referenceLabel(a,code){const k=referenceKind(a,code);return k==='declared'?'Parcelle référencée':k==='historical'?'Référence historique à vérifier':'Point BAN sans référence cadastrale';}
 function displayAddress(a,s){
  ++serial;cancelLiveSearch();document.getElementById("cimAlpillesDossier")?.remove();
  const map=window.CIMMap;
@@ -339,7 +341,8 @@ function displayAddress(a,s){
    const p=document.createElement("p"),b=document.createElement("strong");b.textContent=label+" : ";p.append(b,document.createTextNode(value));refs.append(p);
  }
  line("Adresse",external.label);line("Commune",s.commune);
- line("Références cadastrales",external.parcelles||"Référence cadastrale non établie");
+ line(referenceKind(a,s.code)==='historical'?"Référence cadastrale historique (à vérifier)":"Références cadastrales",external.parcelles||"Référence cadastrale non établie");
+ window.CIMBanPlus?.mountAddress(dossier,external,()=>window.CIMExternalAddress?.key===id&&dossier.isConnected);
 
  window.dispatchEvent(new CustomEvent("cim:address-selected",{
    detail:{key:id,external:true,address:external}
@@ -360,7 +363,7 @@ async function renderStreet(s,number,token){
    return;
   }
   for(const a of filtered.slice(0,35))
-   option(addressLabel(a),"Ouvrir cette adresse sur la carte"+(a.cad_parcelles?" · parcelle référencée":" · parcelle non renseignée"),
+   option(addressLabel(a),"Ouvrir cette adresse sur la carte · "+referenceLabel(a,s.code),
      ()=>displayAddress(a,s));
   if(filtered.length>35)
    option(filtered.length+" numéros dans cette voie",
@@ -447,7 +450,7 @@ async function suggest(){
       for(const a of candidates){
         const id=String(a.id_source_ban||a.id_ban_adresse||"")+"|"+[a.numero,a.lat,a.lon,a.cad_parcelles].join("|");
         if(seen.has(id))continue;seen.add(id);if(seen.size>8)break;
-        option(addressLabel(a),"Adresse BAN · "+(a.cad_parcelles?"Parcelle référencée":"Point BAN sans référence cadastrale"),()=>displayAddress(a,s));
+        option(addressLabel(a),"Adresse BAN · "+referenceLabel(a,s.code),()=>displayAddress(a,s));
       }
      }catch(e){console.warn("BAN",s.code,s.slug,e);}
    }));

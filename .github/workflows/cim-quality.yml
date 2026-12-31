@@ -61,6 +61,7 @@ jobs:
           node cim-data/maintenance/quality/check-ban-live.cjs
           node cim-data/maintenance/quality/check-fibre-communes.cjs
           node cim-data/maintenance/quality/check-banplus.cjs
+          node cim-data/maintenance/quality/check-banplus-address.cjs
           node cim-data/maintenance/quality/check-batiments.cjs
           node cim-data/maintenance/quality/check-solaire-3d.cjs
           node cim-data/maintenance/quality/check-ombres-plan.cjs
