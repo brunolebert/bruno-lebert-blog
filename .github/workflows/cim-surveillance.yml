@@ -567,3 +567,26 @@ jobs:
           path: ${{ runner.temp }}/ban-semantic-group/
           if-no-files-found: error
           retention-days: 7
+
+
+  ban-legacy13-diagnostic:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/cim-qa/actualisation-ban-legacy13-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Comparaison historique BAN 13, lecture seule et preuve agrégée
+        run: python .github/cim-qa/qualify-legacy13.py cim-data "$RUNNER_TEMP/ban-legacy13"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ban-legacy13-proof-${{ github.sha }}
+          path: ${{ runner.temp }}/ban-legacy13/BAN_LEGACY13_PROOF.json
+          if-no-files-found: error
+          retention-days: 7
