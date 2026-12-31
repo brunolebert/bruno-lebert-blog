@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.env.CIM_BASE||'http://127.0.0.1:8765';
 async function run(){
- const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});const p=await browser.newPage({viewport:{width:1366,height:900}});const errors=[],requests=[];p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(r.url().includes('data.geopf.fr/geocodage/search?'))requests.push(r.url());});
+ const browser=await chromium.launch({headless:true,...(process.env.CIM_QA_BROWSER==='chrome'?{channel:'chrome'}:{}),args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});console.log('Recette navigateur :',process.env.CIM_QA_BROWSER||'bundled',browser.version());const p=await browser.newPage({viewport:{width:1366,height:900}});const errors=[],requests=[];p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(r.url().includes('data.geopf.fr/geocodage/search?'))requests.push(r.url());});
  try{
   await p.goto(base+'/cim-data/explorateur.html',{waitUntil:'domcontentloaded',timeout:45000});
   const input=p.getByRole('textbox',{name:'Rechercher une ville, quartier ou adresse'});await input.fill('3 rue des Halles 44190 Clisson');
