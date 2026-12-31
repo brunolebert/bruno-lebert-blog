@@ -27,3 +27,5 @@ require('./check-solaire-align.cjs');
 require("./check-patrimoine.cjs");
 
 require("./check-iris-extended.cjs");
+
+require("./check-historique-marche.cjs");
