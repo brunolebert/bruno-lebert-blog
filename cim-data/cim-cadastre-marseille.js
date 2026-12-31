@@ -59,11 +59,7 @@ function getShard(code,file){
  const promise=(file.endsWith(".json.gz")?CIM317Fetch(ROOT+key).then(async r=>{
   if(!r.ok)throw Error("HTTP "+r.status+" "+key);
   const bytes=new Uint8Array(await r.arrayBuffer());
-  if(bytes[0]===31&&bytes[1]===139){
-   if(typeof DecompressionStream!=="function")throw Error("Décompression gzip non disponible");
-   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
-  }
-  return JSON.parse(new TextDecoder().decode(bytes));
+  return window.CIMGzip.json(bytes);
  }):getJSON(ROOT+key))
   .catch(e=>{
    if(cache.get(key)===promise)cache.delete(key);

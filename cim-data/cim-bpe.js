@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const root='bpe/',version='20261231-bpe-national1',maxCachedGroups=8;
-let catalogue,fallback;const cache=new Map();
+let catalogue;const cache=new Map();
 const intersects=(a,b)=>a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1];
 function pick(group,code,bounds,active,types){
  const items=group.territoires?.[code];if(!Array.isArray(items))throw Error('Dossier BPE absent');
@@ -60,19 +60,10 @@ function groupPoints(group,meta,index,bounds,active){
  return {out,covered};
 }
 if(typeof module!=='undefined'&&module.exports){module.exports={intersects,pick,distanceM,nearestByType,radiusBounds,validBounds,smallBounds,selectGroups,groupPoints};return;}
-async function loadFallback(){
- if(typeof window.fflate?.gunzipSync==='function')return window.fflate;
- if(!fallback)fallback=new Promise((resolve,reject)=>{
-  const script=document.createElement('script');script.src='vendor/fflate-0.8.2/fflate.min.js';script.integrity='sha384-DT0Ls0mO7JmjTnT+oBuMhEJzYJO1zUqzuuMXNdnOmOQRIpN2BgSjvBV/j50NngIT';script.async=true;script.onload=()=>typeof window.fflate?.gunzipSync==='function'?resolve(window.fflate):reject(Error('Lecteur BPE incompatible'));script.onerror=()=>{script.remove();reject(Error('Lecteur BPE indisponible'));};document.head.append(script);
- }).catch(e=>{fallback=null;throw e;});
- return fallback;
-}
 async function get(file,key){
  const r=await fetch(root+file+'?v='+encodeURIComponent(key),file==='index-spatial.json'?{cache:'no-cache'}:{});if(!r.ok)throw Error('BPE HTTP '+r.status);
  if(!file.endsWith('.gz'))return r.json();
- const bytes=new Uint8Array(await r.arrayBuffer());if(bytes[0]!==31||bytes[1]!==139)return JSON.parse(new TextDecoder().decode(bytes));
- if(typeof DecompressionStream==='function')return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
- const f=await loadFallback();return JSON.parse(new TextDecoder().decode(f.gunzipSync(bytes)));
+ return window.CIMGzip.json(new Uint8Array(await r.arrayBuffer()));
 }
 async function load(bounds,active,proximity){
  // The national view never triggers a national asset download.

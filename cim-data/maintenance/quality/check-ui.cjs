@@ -141,6 +141,17 @@ for(const [city,slug,name,code,price,count] of cfg.name==='ordinateur'?[
   const result=(await p.locator('.leaflet-popup-content').innerText()).replace(/\s/g,'');assert(result.includes(count+'ventesretenues'));if(price)assert(result.includes(price+'€/m²'));else assert(result.includes('Échantilloninsuffisant'));
  });
 }
+await go(ctx,cfg.name+' compatibilité sans décompression native : carte, cadastre et couches',async p=>{
+ const desktop=cfg.name==='ordinateur';await p.addInitScript(()=>{Object.defineProperty(window,'DecompressionStream',{configurable:true,value:undefined});});await city(p,'31555','Toulouse','secteurs IRIS');if(!desktop){const close=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await close.isVisible())await close.click();}
+ assert((await p.locator(legend).innerText()).includes('39 zones avec prix'));const sample={texte:'Éyragues — prix et données',v:[0,1,null]};const raw=Array.from(require('node:zlib').gzipSync(JSON.stringify(sample)));const j=await p.evaluate(b=>window.CIMGzip.json(Uint8Array.from(b)),raw);assert.deepEqual(j,sample);
+ await p.getByRole('button',{name:/Couches ▾/}).click();const lay=p.locator('input[data-cim-category="hlm"]');await lay.check();await p.waitForFunction(()=>document.querySelector('#cimPublicLayers [role=status]')?.textContent.includes('zones RPLS (2025)'),{},{timeout:20000});assert(!((await p.locator('#cimPublicLayers [role=status]').innerText()).includes('RPLS indisponible')));await lay.uncheck();
+ await p.evaluate(()=>window.CIMMap.setView([43.6045,1.444],15));
+ const education=p.locator('input[data-cim-category="ecoles"]'),social=p.locator('input[data-cim-category="socialbat"]');
+ await education.check();await p.waitForFunction(()=>/[1-9]\d* équipements BPE Insee/.test(document.querySelector('#cimPublicLayers [role=status]')?.textContent||''),{},{timeout:20000});
+ await social.check();await p.waitForFunction(()=>document.querySelector('#cimPublicLayers [role=status]')?.textContent.includes('bâtis repérés en 2026'),{},{timeout:20000});assert(await p.locator('path.cim-social-building').count()>0);await social.uncheck();await education.uncheck();
+ assert.equal(await p.locator('script[src*="vendor/fflate-0.8.2/fflate.min.js"]').count(),1);
+ if(desktop){await p.getByRole('button',{name:/Couches ▾/}).click();await p.getByRole('textbox',{name:'Rechercher une ville, quartier ou adresse'}).fill('5 impasse des Clarines Toulouse');await p.getByRole('button',{name:/5 Impasse des Clarines, 31400 Toulouse/}).click();const open=p.getByRole('button',{name:'Explorer les parcelles'});if(await open.isVisible())await open.click();await clickParcel(p,'31555','31555839AK0160');await p.getByText('Adresse de copropriété (RNIC) :',{exact:false}).waitFor();await p.getByText('Syndic :',{exact:false}).first().waitFor();}
+});
 await go(ctx,cfg.name+' adresse ancienne : DPE et fibre après confirmation',async p=>{
  const desktop=cfg.name==='ordinateur';let ign=0,ademe=0;await p.addInitScript(()=>{Object.defineProperty(window,'DecompressionStream',{configurable:true,value:undefined});});
  const props={_type:'address',type:'housenumber',label:'194 Boulevard chave 13005 Marseille',citycode:'13205',city:'Marseille',postcode:'13005',housenumber:'194',street:'Boulevard chave',id:'13205_2193_00194',score:.977893636};const hit=properties=>({type:'Feature',geometry:{type:'Point',coordinates:[5.397333,43.295508]},properties});

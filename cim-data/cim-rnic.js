@@ -22,7 +22,7 @@ function match(bundle,{address,parcel}){
 }
 if(typeof module!=='undefined'&&module.exports){module.exports={normalize,addressNorm,geo,match};return;}
 const version='20261230-rnic1';
-const read=async file=>{const r=await fetch('rnic/'+file+'?v='+version);if(!r.ok)throw Error('RNIC source');if(!file.endsWith('.gz'))return r.json();const bytes=new Uint8Array(await r.arrayBuffer());return bytes[0]===31&&bytes[1]===139?new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json():JSON.parse(new TextDecoder().decode(bytes));};
+const read=async file=>{const r=await fetch('rnic/'+file+'?v='+version);if(!r.ok)throw Error('RNIC source');if(!file.endsWith('.gz'))return r.json();const bytes=new Uint8Array(await r.arrayBuffer());return window.CIMGzip.json(bytes);};
 let catalogue;const cache=new Map();
 async function find(code,q){
  catalogue=catalogue||read('catalogue.json').catch(e=>{catalogue=null;throw e;});

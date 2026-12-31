@@ -2,20 +2,7 @@
 function el(tag,txt){let e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e}function line(p,l,t){const row=el('p');row.style.cssText='margin:5px 0;font-size:13px;color:#294968';row.append(el('strong',l+' : '),document.createTextNode(t));p.append(row)}function details(p,title){const d=el('details');d.style.cssText='border-top:1px solid #d5e0eb;padding:8px 0;margin-top:8px';d.append(el('summary',title));p.append(d);return d}function link(p,title,url){const a=el('a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:#1263ad;margin:7px 0;font-weight:650';p.append(a)}
 function section(parent,title){let x=document.getElementById('cimAlpillesDossier');if(x)x.remove();x=el('section');x.id='cimAlpillesDossier';x.style.cssText='padding:14px;color:#183a59;background:#fff';x.append(el('h3',title));if(parent.classList.contains('right')&&parent.querySelector('.right-head'))parent.querySelector('.right-head').insertAdjacentElement('afterend',x);else parent.prepend(x);return x}
 function showMarket(parent,data,code){const m=data.territoires[code];if(!m)return;const h=el('h3','Prix des ventes réalisées · 5 ans');h.style.cssText='font-size:15px;margin:12px 0 7px';parent.append(h);for(const type of ['Maison','Appartement']){const d=m[type]?.['5 ans'];if(!d)continue;const box=el('div');box.style.cssText='border-radius:11px;padding:11px;background:#edf5fb;margin-bottom:8px';box.append(el('strong',type+'s'));const val=el('div',d.mediane===null?'Échantillon insuffisant':money(d.mediane));val.style.cssText='color:#144d82;font-size:22px;font-weight:850;margin:4px 0';box.append(val);if(d.moyenne!==null)line(box,'Moyenne',money(d.moyenne));line(box,'Ventes retenues',nf(d.n));parent.append(box);const hist=details(parent,'Évolution annuelle · '+type.toLowerCase()+'s');for(const y of ['2022','2023','2024','2025']){const x=m[type]?.[y];if(x)line(hist,y,x.mediane===null?nf(x.n)+' ventes, prix non publié (échantillon insuffisant)':money(x.mediane)+' · '+nf(x.n)+' ventes');}}const note=el('small','DVF octobre 2026 · juillet 2021 à juin 2026 · prix médian des ventes monolocales, seuil 30. Repère de marché, pas une estimation personnalisée.');parent.append(note);}
-let fibreGzipReader;
-async function fibreGzip(){
- if(typeof window.fflate?.gunzipSync==='function')return window.fflate;
- if(!fibreGzipReader)fibreGzipReader=new Promise((resolve,reject)=>{
-  const script=document.createElement('script');script.src='vendor/fflate-0.8.2/fflate.min.js';script.integrity='sha384-DT0Ls0mO7JmjTnT+oBuMhEJzYJO1zUqzuuMXNdnOmOQRIpN2BgSjvBV/j50NngIT';script.async=true;script.onload=()=>typeof window.fflate?.gunzipSync==='function'?resolve(window.fflate):reject(Error('Lecteur fibre incompatible'));script.onerror=()=>{script.remove();reject(Error('Lecteur fibre indisponible'));};document.head.append(script);
- }).catch(e=>{fibreGzipReader=null;throw e;});
- return fibreGzipReader;
-}
-async function fibreJson(r){
- if(!r.ok)throw Error('Fichier ARCEP HTTP '+r.status);const bytes=new Uint8Array(await r.arrayBuffer());
- if(bytes[0]!==31||bytes[1]!==139)return JSON.parse(new TextDecoder().decode(bytes));
- if(typeof DecompressionStream==='function')try{return await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();}catch{}
- const f=await fibreGzip();return JSON.parse(f.strFromU8(f.gunzipSync(bytes)));
-}
+async function fibreJson(r){if(!r.ok)throw Error('Fichier ARCEP HTTP '+r.status);return window.CIMGzip.json(new Uint8Array(await r.arrayBuffer()));}
 const fibreNationalCache=new Map();const fibreNational=get('fibre-national/catalog.json?v=20261230-tourisme1');fibreNational.catch(()=>{});
 async function nationalFibreFor(ban){
  const catalog=await fibreNational,code=ban.slice(0,5),dept=code.startsWith('97')?code.slice(0,3):code.slice(0,2);

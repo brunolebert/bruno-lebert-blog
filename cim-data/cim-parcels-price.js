@@ -18,8 +18,7 @@ async function decodeShardResponse(response,path){
  if(!response.ok)throw new Error("HTTP "+response.status+" : "+path);
  if(!path.endsWith(".gz"))return response.json();
  const bytes=new Uint8Array(await response.arrayBuffer());
- if(bytes[0]===31&&bytes[1]===139){if(typeof DecompressionStream!=="function")throw new Error("Décompression gzip non disponible");return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();}
- return JSON.parse(new TextDecoder().decode(bytes));
+ return window.CIMGzip.json(bytes);
 }
 
 function start(){

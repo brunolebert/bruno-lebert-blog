@@ -17,7 +17,7 @@ function readTerritoryIndex(name,optional=false){
   if(!r.ok)throw Error("Index territorial HTTP "+r.status);
   if(!name.endsWith(".json.gz"))return r.json();
   const bytes=new Uint8Array(await r.arrayBuffer());
-  return bytes[0]===31&&bytes[1]===139?new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json():JSON.parse(new TextDecoder().decode(bytes));
+  return window.CIMGzip.json(bytes);
  });
 }
 const indexPromise=Promise.all([
@@ -59,7 +59,7 @@ async function getBundle(code){
   bundleCache.set(key,CIM317Fetch(root+"ban-bundles/"+key+"?v=20261230-tourisme1").then(async r=>{
    if(!r.ok)throw Error("Dossier BAN HTTP "+r.status);
    const b=new Uint8Array(await r.arrayBuffer());
-   const j=b[0]===31&&b[1]===139?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json():JSON.parse(new TextDecoder().decode(b));
+   const j=await window.CIMGzip.json(b);
    if(!Array.isArray(j.fields)||!["cim-ban-bundle-1","cim-ban-group-1"].includes(j.schema))throw Error("Dossier BAN invalide");return j;
   }).catch(e=>{bundleCache.delete(key);throw e;}));
   while(bundleCache.size>4)bundleCache.delete(bundleCache.keys().next().value);
