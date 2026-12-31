@@ -1,0 +1,157 @@
+{
+  "source_sha256": "807c66048402c6b6c95094795b809504a54a15b575343ad71e3cf6628a32ceb4",
+  "pci_reference_sha256": "7b225879f47b9a11d928da70fc646368998cadd280b2dfaf6474244cec40c256",
+  "communes": {
+    "92009": {
+      "new_links": 49,
+      "updated_existing_rows": 49,
+      "new_addresses": 0,
+      "parcel_keys": 48
+    },
+    "92014": {
+      "new_links": 915,
+      "updated_existing_rows": 721,
+      "new_addresses": 0,
+      "parcel_keys": 604
+    },
+    "92019": {
+      "new_links": 19,
+      "updated_existing_rows": 17,
+      "new_addresses": 1,
+      "parcel_keys": 17
+    },
+    "92023": {
+      "new_links": 98,
+      "updated_existing_rows": 94,
+      "new_addresses": 0,
+      "parcel_keys": 64
+    },
+    "92024": {
+      "new_links": 56,
+      "updated_existing_rows": 56,
+      "new_addresses": 0,
+      "parcel_keys": 49
+    },
+    "92032": {
+      "new_links": 89,
+      "updated_existing_rows": 70,
+      "new_addresses": 0,
+      "parcel_keys": 80
+    },
+    "92033": {
+      "new_links": 18,
+      "updated_existing_rows": 8,
+      "new_addresses": 0,
+      "parcel_keys": 18
+    },
+    "92036": {
+      "new_links": 141,
+      "updated_existing_rows": 132,
+      "new_addresses": 0,
+      "parcel_keys": 99
+    },
+    "92040": {
+      "new_links": 12,
+      "updated_existing_rows": 10,
+      "new_addresses": 0,
+      "parcel_keys": 8
+    },
+    "92044": {
+      "new_links": 11,
+      "updated_existing_rows": 9,
+      "new_addresses": 0,
+      "parcel_keys": 11
+    },
+    "92047": {
+      "new_links": 45,
+      "updated_existing_rows": 36,
+      "new_addresses": 0,
+      "parcel_keys": 42
+    },
+    "92048": {
+      "new_links": 1257,
+      "updated_existing_rows": 1139,
+      "new_addresses": 0,
+      "parcel_keys": 1135
+    },
+    "92049": {
+      "new_links": 28,
+      "updated_existing_rows": 28,
+      "new_addresses": 0,
+      "parcel_keys": 23
+    },
+    "92060": {
+      "new_links": 2815,
+      "updated_existing_rows": 2126,
+      "new_addresses": 0,
+      "parcel_keys": 1549
+    },
+    "92062": {
+      "new_links": 130,
+      "updated_existing_rows": 127,
+      "new_addresses": 0,
+      "parcel_keys": 62
+    },
+    "92064": {
+      "new_links": 74,
+      "updated_existing_rows": 72,
+      "new_addresses": 0,
+      "parcel_keys": 52
+    },
+    "92072": {
+      "new_links": 1,
+      "updated_existing_rows": 1,
+      "new_addresses": 0,
+      "parcel_keys": 1
+    },
+    "92075": {
+      "new_links": 4,
+      "updated_existing_rows": 4,
+      "new_addresses": 0,
+      "parcel_keys": 2
+    },
+    "92076": {
+      "new_links": 1702,
+      "updated_existing_rows": 1375,
+      "new_addresses": 0,
+      "parcel_keys": 1509
+    },
+    "92077": {
+      "new_links": 248,
+      "updated_existing_rows": 196,
+      "new_addresses": 0,
+      "parcel_keys": 224
+    },
+    "92078": {
+      "new_links": 61,
+      "updated_existing_rows": 60,
+      "new_addresses": 0,
+      "parcel_keys": 36
+    }
+  },
+  "files": {
+    "group-92-00.json.gz": {
+      "sha256": "3990bb8b9f4b7deebe7ce30598b0dd1f3358c7375fc16ee87a4c379912f3c0fb",
+      "bytes": 634470,
+      "parent_sha256": "cf82ab7c4b65107f0a197c63fe6c46b0842be9320461060cbdb714df09444459"
+    },
+    "group-92-01.json.gz": {
+      "sha256": "1d64087c80863698df93088fc76434ecccd4f8684fdcf43e1f3e7232152df4db",
+      "bytes": 693940,
+      "parent_sha256": "92dd8defff59ff4fa6370c32bf6dc81f8d3db8b0ba7f7e2d73fccce45cb0ca88"
+    },
+    "group-92-02.json.gz": {
+      "sha256": "d9217278f2605e448f764c38ac60e9831f5733224dde307e94f6a0eea6dc8cdb",
+      "bytes": 717165,
+      "parent_sha256": "483fe6ea3b2c640c926f8d0fb0980d396aa677d74630ee5d84ef0d0b9f7a2132"
+    },
+    "group-92-03.json.gz": {
+      "sha256": "a6c17053f430f9b5b67398a249b57271db952f1a79d7844bd9656439bcd28e84",
+      "bytes": 176347,
+      "parent_sha256": "9c74db9aad760993e8a78746235771d7531c6844f1bddcfcaf7f611ee51e78ad"
+    }
+  },
+  "new_street_count_delta": 1,
+  "new_postal_codes": 0,
+  "publication": false
+}

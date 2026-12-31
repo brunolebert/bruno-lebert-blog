@@ -1,0 +1,15 @@
+{
+  "schema": "cim-pci-reference-catalogue-1",
+  "departments": {
+    "92": {
+      "file": "92.json.gz",
+      "sha256": "7b225879f47b9a11d928da70fc646368998cadd280b2dfaf6474244cec40c256",
+      "edition": "2026-09-01",
+      "source_sha256": "f6e8cfe1c14593902987812f8d3a72206ddd939fa25b2dc9b1e18381b598558b",
+      "codes": 36,
+      "ids": 162332,
+      "bytes": 434857,
+      "purpose": "membership verification only; not a map polygon or title of ownership"
+    }
+  }
+}
