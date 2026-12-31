@@ -14,6 +14,7 @@ if __name__=='__main__':
  installed=json.loads((root/'bpe/catalogue.json').read_text())['edition']
  official=discovery.fetch()['edition'];changed=compare(official,installed)
  print(f'BPE édition officielle {official} ; installée {installed} ; changement={changed}')
- scope=hashlib.sha256((root/'runtime/territoires-navigation.json').read_bytes()+(root/'bpe/catalogue.json').read_bytes()).hexdigest()[:16]
+ index=root/'bpe/index-spatial.json';scope=hashlib.sha256((root/'runtime/territoires-navigation.json').read_bytes()+(root/'bpe/catalogue.json').read_bytes()+(index.read_bytes() if index.exists() else b'')).hexdigest()[:16]
  if os.environ.get('GITHUB_OUTPUT'):
   with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(f'edition={official}\nchanged={str(changed).lower()}\nscope={scope}\n')
+

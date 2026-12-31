@@ -191,11 +191,11 @@ function init(){
   const layer=L.layerGroup().addTo(map);layerPoi=layer;let official=null,nOfficial=0,nOSM=0;
   let categories=new Set(active),rplsStatus="";categories.delete("hlm");
   const colors={public:'#1766a0',ecoles:'#8b5a1a',hopitaux:'#b74547',sante:'#0e8276',commerces:'#27803f',transports:'#4e657d',securite:'#394d72',culture:'#8855a3',sports:'#395c89',veterinaires:'#946719'};
-  const showStatus=(suffix='')=>{if(token!==version)return;const bpe=official&&official.covered?nOfficial+' équipements BPE Insee 2025'+(official.total>nOfficial?' (affichage limité, zoomez)':''):'BPE non disponible dans la zone';statusNode.textContent=(categories.size||[...active].some(k=>k!=="hlm")?bpe:'')+(rplsStatus?((active.size>1?' · ':'')+rplsStatus):'')+(nOSM?' · '+nOSM+' compléments OpenStreetMap':'')+suffix;};
+  const showStatus=(suffix='')=>{if(token!==version)return;const bpe=official&&official.covered?nOfficial+' équipements BPE Insee '+(official.millesime||'')+(official.total>nOfficial?' (affichage limité, zoomez)':''):'BPE non disponible dans la zone';statusNode.textContent=(categories.size||[...active].some(k=>k!=="hlm")?bpe:'')+(rplsStatus?((active.size>1?' · ':'')+rplsStatus):'')+(nOSM?' · '+nOSM+' compléments OpenStreetMap':'')+suffix;};
   if(active.has('hlm')){try{if(!window.CIMRpls)throw Error('Module RPLS absent');const social=await window.CIMRpls.load([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()]);if(token!==version)return;window.CIMRpls.add(L,map,layer,social.features);const known=social.features.filter(f=>f.properties.n!==null).length;rplsStatus=social.features.length?known+' zones RPLS (2025) · contours violets, nombre de logements, pas un taux'+(known<social.features.length?' · données manquantes gris pointillé':''):'Pas de zone RPLS couverte dans cette vue';}catch{if(token!==version)return;rplsStatus='Source RPLS indisponible';}showStatus();}if(!categories.size)return;
   try{
    if(window.CIMBpe){official=await window.CIMBpe.load([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],categories);if(token!==version)return;
-    for(const p of official.points){const c=colors[p.category]||'#1766a0',marker=L.circleMarker([p.lat,p.lon],{radius:5,color:'#fff',weight:1.5,fillColor:c,fillOpacity:.95});const tip=document.createElement('span');tip.textContent=(p.name?p.name+' · ':'')+p.label+' · Insee BPE 2025';marker.bindTooltip(tip);marker.addTo(layer);nOfficial++;}
+    for(const p of official.points){const c=colors[p.category]||'#1766a0',marker=L.circleMarker([p.lat,p.lon],{radius:5,color:'#fff',weight:1.5,fillColor:c,fillOpacity:.95});const tip=document.createElement('span');tip.textContent=(p.name?p.name+' · ':'') +p.label+' · Insee BPE '+(official.millesime||'');marker.bindTooltip(tip);marker.addTo(layer);nOfficial++;}
     if(official.covered){const complement=new Set(['sante','transports','securite','culture']);categories=new Set([...categories].filter(k=>!official.supported.has(k)||complement.has(k)));}
     showStatus(categories.size?' · autres sources en cours…':'');
    }
@@ -233,4 +233,5 @@ if(document.readyState==="loading")
  document.addEventListener("DOMContentLoaded",init,{once:true});
 else init();
 })();
+
 

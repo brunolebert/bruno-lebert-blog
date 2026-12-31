@@ -49,14 +49,27 @@ def stage(root,output,force=False):
  if now<installed:raise SystemExit('Official edition appears older; no replacement')
  if now==installed and not force:print('AUCUN SIGNAL BPE : édition mensuelle identique ; pas de téléchargement massif.');return
  assert not output.exists(),'candidate output already exists; preserve it';output.mkdir(parents=True)
+ national=(root/'bpe/index-spatial.json').exists();old_full=old;scope=None;packer=None;previous_files=set()
+ if national:
+  spec=importlib.util.spec_from_file_location('bpe_pack_national',HERE/'pack-national.py');packer=importlib.util.module_from_spec(spec);spec.loader.exec_module(packer)
+  index=json.loads((root/'bpe/index-spatial.json').read_text());assert index['schema']=='cim-bpe-index-2' and index['edition']==old['edition']
+  scope=packer.load_scope(root/'bpe',index);old_full=packer.flatten(root/'bpe',index);previous_files=set(index['groups'])
+  runtime=json.loads((root/'runtime/territoires-navigation.json').read_text());national_codes={r['code'] for r in scope['territoires']};assert {r['code'] for r in runtime['territoires']}<=national_codes,'new geographical references require a separately qualified scope update'
  with tempfile.TemporaryDirectory(prefix='cim-bpe-source-') as tmp:
-  t=Path(tmp);parquet=download(m['parquet'],t/'BPE.parquet',250*1024**2);types=download(m['types'],t/'types.csv',8*1024**2);(t/'territoires-navigation.json').write_bytes((root/'runtime/territoires-navigation.json').read_bytes())
+  t=Path(tmp);parquet=download(m['parquet'],t/'BPE.parquet',250*1024**2);types=download(m['types'],t/'types.csv',8*1024**2)
+  nav=packer.compact(scope) if national else (root/'runtime/territoires-navigation.json').read_bytes();(t/'territoires-navigation.json').write_bytes(nav)
   if now==installed and parquet['sha256']!=old['source_sha256']:print('WARNING SHA differs although displayed edition unchanged; qualification required')
-  subprocess.run([sys.executable,str(HERE/'build-parameterized.py'),str(t),str(output)],env={**os.environ,'CIM_BPE_EDITION':m['edition']},check=True)
- cat,verification=validate(output/'bpe',old);assert cat['source_sha256']==parquet['sha256'] and cat['edition']==m['edition']
+  full_output=t/'sanitized' if national else output
+  subprocess.run([sys.executable,str(HERE/'build-parameterized.py'),str(t),str(full_output)],env={**os.environ,'CIM_BPE_EDITION':m['edition']},check=True)
+  cat,verification=validate(full_output/'bpe',old_full);assert cat['source_sha256']==parquet['sha256'] and cat['edition']==m['edition']
+  if national:
+   idx=packer.pack(full_output/'bpe',scope,root/'bpe/catalogue.json',output/'bpe');flat=packer.flatten(output/'bpe',idx)
+   assert flat==cat,'packed national catalogue does not match the qualified extraction';assert idx['scope_sha256']==index['scope_sha256']
+   verification['scope_sha256']=idx['scope_sha256'];verification['obsolete_group_files']=sorted(previous_files-set(idx['groups']));verification['index_bytes']=(output/'bpe/index-spatial.json').stat().st_size
  # Build manifest records only source hashes and counts; raw source was removed with tempdir.
- manifest={'status':'CANDIDAT_NON_PUBLIE_A_QUALIFIER','source':m,'parquet':parquet,'types':types,'verification':verification,'published_catalogue_previous':old['edition']}
+ manifest={'status':'CANDIDAT_NON_PUBLIE_A_QUALIFIER','source':m,'parquet':parquet,'types':types,'verification':verification,'published_catalogue_previous':old['edition'],'national_scope':national}
  (output/'BPE_REFRESH_MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2));print(json.dumps(manifest,ensure_ascii=False))
 if __name__=='__main__':
  if len(sys.argv)<3:raise SystemExit('Usage: stage-bpe.py INPUT_CIM_DATA OUTPUT_TMP_CANDIDATE [--force]')
  stage(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve(),'--force' in sys.argv[3:])
+

@@ -2,6 +2,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
+const zlib=require('node:zlib');
 const assert=require('node:assert/strict');
 const root=path.resolve('cim-data');
 const base=new URL(process.env.CIM_BASE||'https://conseil-immobilier-marseille.fr');
@@ -31,8 +32,16 @@ if(fs.existsSync(fibreDir)){
  for(const f of files) paths.add('fibre-communes/'+f);
 }
 
+const bpeIndex=path.join(root,'bpe/index-spatial.json');
+if(fs.existsSync(bpeIndex)){
+ const index=JSON.parse(fs.readFileSync(bpeIndex,'utf8'));assert.equal(index.schema,'cim-bpe-index-2');
+ paths.add('bpe/index-spatial.json');paths.add('bpe/catalogue.json');
+ for(const name of Object.keys(index.groups)){assert(/^(?:[0-9]{2,3}|2A|2B)-[0-9]{2}\.json\.gz$/.test(name));paths.add('bpe/'+name);}
+ for(const {file} of index.scope_files){assert(/^scope-national\/[0-9]{2}\.json\.gz$/.test(file));paths.add('bpe/'+file);}
+ for(const f of ['fflate.min.js','LICENSE.txt','MANIFEST.json'])paths.add('vendor/fflate-0.8.2/'+f);
+}
 async function compare(file){
- const expected=sha(fs.readFileSync(path.join(root,file)));
+ const local=fs.readFileSync(path.join(root,file)),expected=sha(local);
  const url=new URL('/cim-data/'+file,base);
  url.searchParams.set('cim_qa',version);
  let last='';
@@ -40,7 +49,7 @@ async function compare(file){
   try{
    const r=await fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{'Cache-Control':'no-cache','User-Agent':'CIM-Data-Quality/1.0'}});
    if(!r.ok){last='HTTP '+r.status;await r.body?.cancel();}
-   else {const actual=sha(Buffer.from(await r.arrayBuffer())); if(actual===expected)return {file,ok:true,sha:expected};last='SHA servi '+actual+' != '+expected;}
+   else {const bytes=Buffer.from(await r.arrayBuffer()),actual=sha(bytes);if(actual===expected)return {file,ok:true,sha:expected};if(file.endsWith('.gz')&&bytes[0]!==31&&local[0]===31&&actual===sha(zlib.gunzipSync(local)))return {file,ok:true,sha:actual,decoded:true};last='SHA servi '+actual+' != '+expected;}
   }catch(e){last=String(e);}
   if(attempt<4)await wait(10000);
  }
@@ -50,8 +59,9 @@ async function compare(file){
  const items=[...paths],results=[];
  for(let i=0;i<items.length;i+=4)results.push(...await Promise.all(items.slice(i,i+4).map(compare)));
  const failures=results.filter(r=>!r.ok);
- const summary=['## Concordance de la version publique','Référence : '+version, (results.length-failures.length)+'/'+results.length+' fichiers d’entrée et ressources locales conformes à l’octet.',...results.map(r=>'- '+r.file+' : '+(r.ok?'SHA256 '+r.sha:r.error))].join('\n');
+ const summary=['## Concordance de la version publique','Référence : '+version, (results.length-failures.length)+'/'+results.length+' fichiers d’entrée et ressources locales conformes à l’octet.',...results.map(r=>'- '+r.file+' : '+(r.ok?'SHA256 '+r.sha+(r.decoded?' (contenu décompressé exact)':''):r.error))].join('\n');
  console.log(summary);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
  if(failures.length)throw Error(failures.length+' ressources publiques ne correspondent pas à la référence');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
 

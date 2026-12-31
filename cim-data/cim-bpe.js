@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
-const version='20261230-bpe1',root='bpe/';
-let catalogue;const cache=new Map();
+const root='bpe/',version='20261231-bpe-national1',maxCachedGroups=8;
+let catalogue,fallback;const cache=new Map();
 const intersects=(a,b)=>a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1];
 function pick(group,code,bounds,active,types){
  const items=group.territoires?.[code];if(!Array.isArray(items))throw Error('Dossier BPE absent');
@@ -38,27 +38,61 @@ function radiusBounds(point,radius){
  const dy=radius/110000,dx=dy/Math.cos(rad(Math.abs(point[1])+dy));
  return [point[0]-dx,point[1]-dy,point[0]+dx,point[1]+dy];
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={intersects,pick,distanceM,nearestByType,radiusBounds};return;}
-async function get(file){
- const r=await fetch(root+file+'?v='+version);if(!r.ok)throw Error('BPE HTTP '+r.status);
+function validBounds(b){return Array.isArray(b)&&b.length===4&&b.every(Number.isFinite)&&b[0]>=-180&&b[2]<=180&&b[1]>=-90&&b[3]<=90&&b[0]<=b[2]&&b[1]<=b[3];}
+function smallBounds(b,proximity=false){return validBounds(b)&&(b[2]-b[0])<=(proximity ? .7 : .15)&&(b[3]-b[1])<=.15;}
+function selectGroups(index,bounds){
+ if(!validBounds(bounds))throw Error('Emprise BPE invalide');
+ if(index?.schema!=='cim-bpe-index-2'||!index.groups||!index.types||!index.by_category)throw Error('Index BPE invalide');
+ const result=[];
+ for(const [file,m] of Object.entries(index.groups)){
+  if(!/^(?:[0-9]{2,3}|2A|2B)-[0-9]{2}\.json\.gz$/.test(file)||!validBounds(m.bbox)||!/^([a-f0-9]{64})$/.test(m.sha256)||!Number.isInteger(m.territories)||m.territories<1)throw Error('Lot spatial BPE invalide');
+  if(intersects(m.bbox,bounds))result.push([file,m]);
+ }
+ return result;
+}
+function groupPoints(group,meta,index,bounds,active){
+ if(group.schema!=='cim-bpe-group-1'||group.edition!==index.edition||!group.meta||Object.keys(group.meta).length!==meta.territories||Object.keys(group.territoires||{}).length!==meta.territories) throw Error('Lot BPE incohérent');
+ const out=[];let covered=0;
+ for(const [code,m] of Object.entries(group.meta)){
+  if(!validBounds(m.bbox)||!Array.isArray(group.territoires[code])||group.territoires[code].length!==m.count)throw Error('Référentiel BPE incohérent');
+  if(!intersects(m.bbox,bounds))continue;covered++;out.push(...pick(group,code,bounds,active,index.types));
+ }
+ return {out,covered};
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={intersects,pick,distanceM,nearestByType,radiusBounds,validBounds,smallBounds,selectGroups,groupPoints};return;}
+async function loadFallback(){
+ if(typeof window.fflate?.gunzipSync==='function')return window.fflate;
+ if(!fallback)fallback=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src='vendor/fflate-0.8.2/fflate.min.js';script.integrity='sha384-DT0Ls0mO7JmjTnT+oBuMhEJzYJO1zUqzuuMXNdnOmOQRIpN2BgSjvBV/j50NngIT';script.async=true;script.onload=()=>typeof window.fflate?.gunzipSync==='function'?resolve(window.fflate):reject(Error('Lecteur BPE incompatible'));script.onerror=()=>{script.remove();reject(Error('Lecteur BPE indisponible'));};document.head.append(script);
+ }).catch(e=>{fallback=null;throw e;});
+ return fallback;
+}
+async function get(file,key){
+ const r=await fetch(root+file+'?v='+encodeURIComponent(key),file==='index-spatial.json'?{cache:'no-cache'}:{});if(!r.ok)throw Error('BPE HTTP '+r.status);
  if(!file.endsWith('.gz'))return r.json();
- const bytes=new Uint8Array(await r.arrayBuffer());return bytes[0]===31&&bytes[1]===139?new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json():JSON.parse(new TextDecoder().decode(bytes));
+ const bytes=new Uint8Array(await r.arrayBuffer());if(bytes[0]!==31||bytes[1]!==139)return JSON.parse(new TextDecoder().decode(bytes));
+ if(typeof DecompressionStream==='function')return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ const f=await loadFallback();return JSON.parse(new TextDecoder().decode(f.gunzipSync(bytes)));
 }
 async function load(bounds,active,proximity){
- catalogue=catalogue||get('catalogue.json').catch(e=>{catalogue=null;throw e;});
- const cat=await catalogue;if(cat.schema!=='cim-bpe-catalogue-1')throw Error('Catalogue BPE invalide');
- const candidates=Object.entries(cat.territoires).filter(([c,m])=>intersects(m.bbox,bounds));
- const supported=new Set(Object.keys(cat.by_category));const points=[];
- const files=[...new Set(candidates.map(([c,m])=>m.file))];
- const groups=await Promise.all(files.map(async file=>{
-  if(!cache.has(file)){cache.set(file,get(file).catch(e=>{cache.delete(file);throw e;}));}
-  return [file,await cache.get(file)];
- }));while(cache.size>8)cache.delete(cache.keys().next().value);
- const byfile=new Map(groups);
- for(const [code,m] of candidates){const g=byfile.get(m.file);if(g.schema!=='cim-bpe-group-1'||g.edition!==cat.edition)throw Error('Lot BPE incohérent');points.push(...pick(g,code,bounds,active,cat.types));}
- if(proximity)return {nearest:nearestByType(points,proximity.point,proximity.radius),covered:candidates.length,edition:cat.reference};
+ // The national view never triggers a national asset download.
+ if(!smallBounds(bounds,!!proximity))throw Error('Zoomez pour consulter les équipements de cette zone');
+ catalogue=catalogue||get('index-spatial.json',version).catch(e=>{catalogue=null;throw e;});
+ const index=await catalogue,candidates=selectGroups(index,bounds);if(candidates.length>12)throw Error('Zoomez pour limiter la zone de consultation');
+ const supported=new Set(Object.keys(index.by_category)),points=[];let covered=0;
+ for(let offset=0;offset<candidates.length;offset+=3){
+  const batch=candidates.slice(offset,offset+3);
+  const groups=await Promise.all(batch.map(async ([file,meta])=>{
+   const key=file+'-'+meta.sha256;let promise=cache.get(key);
+   if(promise)cache.delete(key);else promise=get(file,meta.sha256.slice(0,20)).catch(e=>{cache.delete(key);throw e;});cache.set(key,promise);
+   return [await promise,meta];
+  }));
+  for(const [g,m] of groups){const part=groupPoints(g,m,index,bounds,active);covered+=part.covered;points.push(...part.out);}
+  while(cache.size>maxCachedGroups)cache.delete(cache.keys().next().value);
+ }
+ if(proximity)return {nearest:nearestByType(points,proximity.point,proximity.radius),covered,edition:index.reference};
  const cx=(bounds[0]+bounds[2])/2,cy=(bounds[1]+bounds[3])/2;points.sort((a,b)=>(a.lon-cx)**2+(a.lat-cy)**2-(b.lon-cx)**2-(b.lat-cy)**2);
- return {points:points.slice(0,1000),total:points.length,covered:candidates.length,supported,edition:cat.reference};
+ return {points:points.slice(0,1000),total:points.length,covered,supported,edition:index.reference,millesime:index.edition.split('-')[0]};
 }
 function nearestAt(point,radius){return load(radiusBounds(point,radius),new Set(['commerces','sante','ecoles','public','transports']),{point,radius});}
 window.CIMBpe={load,nearestAt};

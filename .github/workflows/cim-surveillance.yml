@@ -49,6 +49,7 @@ jobs:
       - name: Recette publique ordinateur et mobile simulé
         run: |
           NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr node cim-data/maintenance/quality/check-ui.cjs
+          NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr node cim-data/maintenance/quality/check-real-address.cjs
   freshness:
     if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/post-publication-')
     runs-on: ubuntu-24.04
@@ -154,4 +155,5 @@ jobs:
             ${{ runner.temp }}/fibre-communes-candidate/fibre-communes/
           if-no-files-found: error
           retention-days: 7
+
 
