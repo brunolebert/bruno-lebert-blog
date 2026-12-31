@@ -29,6 +29,7 @@ require("./check-patrimoine.cjs");
 require("./check-iris-extended.cjs");
 
 require("./check-historique-marche.cjs");
+require("./check-historique-cerema.cjs");
 
 require("./check-ma-position.cjs");
 
