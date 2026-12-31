@@ -53,7 +53,7 @@ function loadPieces13205(){
 
 let generation=0, radius=100, selectedKey=null,liveRequested=false,liveController=null,parcelAnchor=null;
 let layer=null, circle=null, selectedGroup=null;
-let visibleGroups=[], currentMatches=[];
+let visibleGroups=[], currentMatches=[], liveLabelsEligible=false, labelMap=null;
 
 const panel=document.createElement("section");
 panel.id="cimNearbyComparables";
@@ -107,7 +107,7 @@ status.setAttribute("role","status");
 status.style.cssText="font-weight:650;margin-bottom:7px";
 const selected=document.createElement("div");
 const list=document.createElement("div");
-list.style.cssText="display:grid;gap:6px;max-height:340px;overflow-y:auto";
+list.className="cim-nearby-sale-list";list.style.cssText="display:grid;gap:6px;max-height:340px;overflow-y:auto";
 const note=document.createElement("small");
 note.textContent="Distances approximatives entre coordonnées d'adresse et centroïdes cadastraux. Comparables DVF calculés, pas nécessairement des transactions distinctes.";
 note.style.cssText="display:block;color:#637187;margin-top:9px";
@@ -322,11 +322,12 @@ function clear(){
   selectedGroup=null;
   list.replaceChildren();
   visibleGroups=[];
-  currentMatches=[];
+  currentMatches=[];liveLabelsEligible=false;
 }
 function mountMap(){
   const map=window.CIMMap;
   if(!map||!window.L)return false;
+  if(labelMap!==map){labelMap?.off("moveend zoomend",syncPriceLabels);labelMap=map;map.on("moveend zoomend",syncPriceLabels);}
   if(!layer){
     layer=L.layerGroup().addTo(map);
     window.CIMNearbyMapActive=true;
@@ -335,20 +336,27 @@ function mountMap(){
   }
   return true;
 }
-function card(m){
+// Price labels are optional visual detail: only one signed sale, at street zoom, and no crowded map.
+function syncPriceLabels(){
+ const map=window.CIMMap;if(!map||!window.L)return;
+ const visible=liveLabelsEligible&&map.getZoom()>=16?visibleGroups.filter(g=>map.getBounds().contains([g.lat,g.lon])):[];
+ const show=visible.length<=20?new Set(visible):new Set();
+ for(const g of visibleGroups){if(!g.marker)continue;const allowed=show.has(g)&&g.items.length===1&&Number(g.items[0].value)>0;
+ if(allowed&&!g.marker.getTooltip()){const label=document.createElement("span");label.textContent=Math.round(Number(g.items[0].value)).toLocaleString("fr-FR")+" €";g.marker.bindTooltip(label,{permanent:true,direction:"top",offset:[0,-8],className:"cim-map-signed-price",interactive:false});}
+ else if(!allowed&&g.marker.getTooltip())g.marker.unbindTooltip();
+ }
+}
+function card(m,signed){
   const el=document.createElement("button");
-  el.type="button";
-  el.style.cssText="width:100%;text-align:left;background:white;border:1px solid #dce4ee;border-radius:7px;padding:8px;color:#172b48;cursor:pointer";
-  text(el,(m.numero+" "+m.voie).trim()+" · "+Math.round(m.d)+" m","font-weight:700");
-  text(el,(Number(m.value)>0?Math.round(Number(m.value)).toLocaleString("fr-FR")+" € · ":"")+
-    price(m.price)+" · "+m.type+
-    (Number(m.surface)>0?" · "+m.surface+" m²":""),
-    "font-weight:600;color:#0A3A8F");
-  text(el,dateFr(m.date),
-    "color:#637187;font-size:11px");
-  el.addEventListener("click",()=>{
-    chooseSale(m,visibleGroups.find(g=>g.items.includes(m)));
-  });
+  el.type="button";el.className="cim-sale-card";
+  el.style.cssText="width:100%;text-align:left;background:white;border:1px solid #dce4ee;border-radius:9px;padding:12px;color:#172b48;cursor:pointer";
+  const address=(m.numero+" "+m.voie).trim()||"Adresse non renseignée";
+  text(el,address+" · "+Math.round(m.d)+" m","font-size:14px;font-weight:750");
+  const amount=Number(m.value)>0?Math.round(Number(m.value)).toLocaleString("fr-FR")+" €":null;
+  if(amount)text(el,amount,"font-size:20px;line-height:1.3;font-weight:850;color:#0A3A8F;margin-top:3px");
+  text(el,[m.type,Number(m.surface)>0?m.surface+" m²":null,Number.isInteger(m.pieces)&&m.pieces>0?(m.pieces===1?"1 pièce":m.pieces+" pièces"):null,Number(m.price)>0?price(m.price):null].filter(Boolean).join(" · "),"font-size:13px;font-weight:600;color:#334866");
+  text(el,(signed?"Vente DVF":"Comparable calculé")+" · "+dateFr(m.date),"color:#637187;font-size:12px;margin-top:4px");
+  el.addEventListener("click",()=>chooseSale(m,visibleGroups.find(g=>g.items.includes(m))));
   return el;
 }
 function placeSelection(){
@@ -600,7 +608,8 @@ async function update(){
         }).addTo(layer);
       }
     }
-    for(const m of matches)list.append(card(m));
+    liveLabelsEligible=!!liveResult?.complete;syncPriceLabels();
+    for(const m of matches)list.append(card(m,!!liveResult));
     const count=document.getElementById("visibleCount");
     if(count)count.textContent=matches.length+" comparables à "+radius+" m";
     window.CIMNearbyVisibleMatches=matches.length;
@@ -613,7 +622,7 @@ async function update(){
 function init(){
   if(!document.getElementById("cimNearbyComparables")){
     const left=document.querySelector(".left");
-    if(left)left.prepend(panel);
+    if(left){const close=left.querySelector(".cim-panel-dismiss");if(close)close.after(panel);else left.prepend(panel);}
   }
   window.CIMMarcheApparent?.mount(panel,selected);
   selectedKey=window.CIMInitialAddressKey??null;

@@ -41,6 +41,30 @@ if(cfg.name==='mobile')await go(ctx,'mobile terrain : petit écran, navigation, 
   await p.getByRole('button',{name:'Fermer les couches'}).click();assert(!await menu.isVisible());assert(await search.isVisible());
  }
 });
+await go(ctx,cfg.name+' dossier et carte simultanés : volet réglable, sélection et zoom conservés',async p=>{
+ await city(p,'13036','Eyragues','commune');await p.getByRole('button',{name:'Explorer les parcelles'}).click();const close=p.locator('#cim328-close-right');if(cfg.name==='mobile'&&await close.isVisible())await close.click();
+ const id=await clickParcel(p,'13036');const selected=()=>p.evaluate(()=>window.CIMCadastreMarseille.getSelection()?.idu);const zoom=()=>p.evaluate(()=>window.CIMMap.getZoom());const z=await zoom();assert.equal(await selected(),id);
+ const bounds=()=>p.evaluate(()=>{const b=x=>{const r=document.querySelector(x).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};return {map:b('#map'),sheet:b('#cim328-right'),work:b('.workspace')};});
+ if(cfg.name==='mobile'){
+  const small=p.getByRole('button',{name:'Réduire le dossier'}),large=p.getByRole('button',{name:'Agrandir le dossier'});
+  for(const viewport of [{width:390,height:844},{width:320,height:568},{width:844,height:390}]){
+   await p.setViewportSize(viewport);await small.click();await small.click();let a=await bounds();assert(a.map.w>160&&a.map.h>80,'Carte encore utilisable');
+   if(viewport.width<viewport.height){assert(a.map.bottom<=a.sheet.y+2,'Aucun recouvrement vertical');assert(a.map.h>=a.work.h*.60);}else{assert(a.map.right<=a.sheet.x+2,'Aucun recouvrement horizontal');assert(a.map.w>=a.work.w*.60);}
+   await large.click();let b=await bounds();assert(b.sheet.h>a.sheet.h+5||b.sheet.w>a.sheet.w+5,'Agrandissement réel');await small.click();assert.equal(await selected(),id);assert.equal(await zoom(),z);
+  }
+  await p.setViewportSize({width:390,height:844});
+ }else{assert(!await p.locator('#cimSheetSmaller').isVisible());assert(!await p.locator('#cim328-right').getAttribute('hidden'));}
+ await p.getByRole('button',{name:'Retour à la carte, sans effacer la recherche'}).click();assert.equal(await p.locator('#cim328-right').getAttribute('hidden'),'');assert.equal(await selected(),id);assert.equal(await zoom(),z);
+ await p.locator('#cim328-open-right').click();assert.equal(await selected(),id);assert(await close.isVisible());
+});
+await go(ctx,cfg.name+' liste des ventes : prix signés, détails et étiquettes non ambiguës',async p=>{
+ await city(p,'13036','Eyragues','commune');await p.getByRole('button',{name:'Explorer les parcelles'}).click();if(cfg.name==='mobile'){const close=p.locator('#cim328-close-right');if(await close.isVisible())await close.click();}const id=await clickParcel(p,'13036');
+ await p.evaluate(()=>{window.CIMDvfLive.nearby=async(lon,lat)=>({matches:[{lon,lat,d:0,price:4000,date:'2026-03-10',numero:'1',voie:'Rue témoin',type:'Appartement',surface:60,value:240000,pieces:3,parcelle:'',code:'13036'},{lon:lon+.0001,lat,d:10,price:5000,date:'2026-02-10',numero:'2',voie:'Rue témoin',type:'Appartement',surface:50,value:250000,pieces:2,parcelle:'',code:'13036'},{lon:lon+.0001,lat,d:10,price:5500,date:'2026-01-10',numero:'2',voie:'Rue témoin',type:'Appartement',surface:50,value:275000,pieces:2,parcelle:'',code:'13036'}],complete:true,issues:[],raw:3,candidates:3});});
+ await p.getByRole('button',{name:'Comparer les ventes autour de cette parcelle'}).click();await p.waitForFunction(()=>document.querySelectorAll('.cim-nearby-sale-list .cim-sale-card').length===3,{},{timeout:20000});
+ const card=p.locator('.cim-nearby-sale-list .cim-sale-card').first();const t=(await card.innerText()).replace(/\s/g,'');assert(t.includes('240000€')&&t.includes('60m²')&&t.includes('3pièces')&&t.includes('VenteDVF')&&t.includes('4000€/m²'));
+ await p.getByRole('button',{name:'Retour à la carte, sans effacer la recherche'}).click();assert.equal(await p.evaluate(()=>window.CIMCadastreMarseille.getSelection()?.idu),id);await p.evaluate(()=>{const s=window.CIMCadastreMarseille.getSelection();window.CIMMap.setView([s.latitude,s.longitude],17,{animate:false})});await p.waitForFunction(()=>document.querySelectorAll('.cim-map-signed-price').length===1,{},{timeout:10000});assert((await p.locator('.cim-map-signed-price').innerText()).replace(/\s/g,'').includes('240000€'));
+ await p.evaluate(()=>window.CIMMap.setZoom(14,{animate:false}));await p.waitForFunction(()=>document.querySelectorAll('.cim-map-signed-price').length===0,{},{timeout:10000});await p.locator('#cim328-open-left').click();assert.equal(await p.locator('.cim-nearby-sale-list .cim-sale-card').count(),3);
+});
 await go(ctx,cfg.name+' programmes neufs : carte, filtre BRS, contact et source à la demande',async p=>{
  const rowsR=[{id_sig:1,publication:'oui',nom_prog:'Programme témoin Rennes',commune:'Rennes',geo_point_2d:{lat:48.11,lon:-1.67},forme_urbaine:'Collectif',type_logmt:'T2'}];
  const rowsN=[{gid:1,nom_commercial:'Programme témoin Nantes',commune:'Nantes',adresse:'Rue A',formule_accession:'BRS',promoteur:'Promoteur témoin',site_internet:'https://example.com/',geo_point_2d:{lat:47.218,lon:-1.554}},{gid:2,nom_commercial:'Programme témoin PSLA',commune:'Nantes',formule_accession:'PSLA',geo_point_2d:{lat:47.22,lon:-1.55}}];

@@ -1003,6 +1003,43 @@ body.cim-home-national:not(.cim-map-exploring) #cimResetFilters{display:none!imp
  #cim-home-intro #cim-home-coverage{display:none!important}
 }
 </style>
+<style id="cim-ux-liste-ventes">
+#cimTerrainCarte[hidden]{display:none!important}
+#cimTerrainCarte{background:#edf5fb;color:#17365d;border-color:#b9d1e6}
+.cim-map-signed-price{font:700 12px system-ui!important;color:#163b5e!important;border-radius:5px!important;background:#fff!important}
+.cim328-volets>.left .cim-panel-dismiss{z-index:1102}
+@media(max-width:760px){
+ .cim328-volets .cim328-menu-row{gap:4px}
+ .cim328-volets .cim328-menu-row button{font-size:11px;padding:6px 6px}
+ .cim-nearby-sale-list{max-height:none!important;overflow:visible!important}
+}
+</style>
+<style id="cim-ux-dossier-partage">
+.cim-dossier-sheet-tools{display:none}
+.cim-dossier-sheet-header{display:contents}
+@media (max-width:760px), (max-height:500px) and (orientation:landscape){
+ .workspace.cim328-volets{--cim-dossier-size:36%}
+ .cim328-volets:has(>.right:not([hidden])) .map-wrap{align-self:start;height:calc(100% - var(--cim-dossier-size));width:100%;min-height:0}
+ .cim328-volets>.right{top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:var(--cim-dossier-size);max-height:88%!important;min-height:0;box-sizing:border-box;border-left:0;border-top:1px solid #b5c9db;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom);touch-action:pan-y}
+ .cim328-volets:has(>.right:not([hidden])) #map .leaflet-right{visibility:visible}
+ .cim328-volets>.right .cim-dossier-sheet-header{position:sticky;top:0;z-index:1102;background:#f4f8fc;box-shadow:0 2px 6px #123d7020}
+ .cim328-volets>.right .cim-panel-dismiss{position:static;width:auto;flex:1;min-width:0;font-size:12px;padding:4px 8px}
+ .cim-dossier-sheet-header{display:grid;grid-template-columns:1fr auto;grid-template-rows:24px auto}
+ .cim-dossier-sheet-header>.cim-dossier-sheet-tools:nth-child(2){grid-row:1;grid-column:1/-1}
+ .cim-dossier-sheet-header>.cim-dossier-sheet-tools:first-child{grid-row:2;grid-column:1}
+ .cim-dossier-sheet-header>.cim-panel-dismiss{grid-row:2;grid-column:2;padding:4px 10px}
+ .cim-dossier-sheet-tools{display:flex;align-items:center;gap:4px;padding:0 6px 3px}
+ .cim-dossier-sheet-tools button{min-height:44px;padding:4px 9px;border:1px solid #c9d8e6;border-radius:8px;color:#163d67;background:#fff;font:700 12px system-ui;cursor:pointer}
+ .cim-dossier-sheet-grip{display:flex;justify-content:center;align-items:center;width:100%;height:24px;touch-action:none;cursor:ns-resize;background:#f4f8fc;border:0}
+ .cim-dossier-sheet-grip::after{content:'';width:38px;height:5px;border-radius:5px;background:#8ba3b9}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .cim328-volets:has(>.right:not([hidden])) .map-wrap{height:100%;width:calc(100% - var(--cim-dossier-size))}
+ .cim328-volets>.right{left:auto!important;right:0!important;top:0!important;width:var(--cim-dossier-size)!important;height:100%;max-height:100%!important;border-top:0;border-left:1px solid #b5c9db;border-radius:12px 0 0 12px}
+ .cim-dossier-sheet-grip{cursor:ew-resize}
+ .cim328-volets:has(>.right:not([hidden])) .cim328-menu-row{right:calc(var(--cim-dossier-size) + 6px);gap:3px;flex-wrap:wrap;justify-content:flex-start}
+}
+</style>
 </head>
 
 <body class="cim-home-national">
@@ -1047,7 +1084,8 @@ body.cim-home-national:not(.cim-map-exploring) #cimResetFilters{display:none!imp
 
 <div class="workspace cim328-volets">
 <div class="cim328-menu-row" role="group" aria-label="Volets de la carte">
-<button id="cim328-open-left" type="button" aria-controls="cim328-left" aria-expanded="false">❯ Ventes et filtres</button>
+<button id="cim328-open-left" type="button" aria-controls="cim328-left" aria-expanded="false">☷ Liste des ventes</button>
+<button id="cimTerrainCarte" type="button" aria-label="Retour à la carte, sans effacer la recherche" hidden>Carte</button>
 <button id="cim328-open-right" type="button" aria-controls="cim328-right" aria-expanded="false">Dossier immobilier ❮</button>
 </div>
 
@@ -1178,7 +1216,7 @@ body.cim-home-national:not(.cim-map-exploring) #cimResetFilters{display:none!imp
 
 </main>
 
-<aside class="right" id="cim328-right" hidden aria-label="Dossier immobilier"><button class="cim-panel-dismiss" id="cim328-close-right" type="button">Fermer le dossier ❯</button>
+<aside class="right" id="cim328-right" hidden aria-label="Dossier immobilier"><div class="cim-dossier-sheet-header"><div class="cim-dossier-sheet-tools"><button id="cimSheetSmaller" type="button" aria-label="Réduire le dossier">− Réduire</button><button id="cimSheetLarger" type="button" aria-label="Agrandir le dossier">+ Agrandir</button></div><div class="cim-dossier-sheet-tools" style="padding:0"><div class="cim-dossier-sheet-grip" id="cimSheetGrip" aria-hidden="true"></div></div><button class="cim-panel-dismiss" id="cim328-close-right" type="button">Fermer le dossier ❯</button></div>
 
  <div class="right-head">
    <div class="eyebrow">Adresse sélectionnée</div>
@@ -2353,7 +2391,7 @@ window.addEventListener("cim:territory-selected",()=>document.body.classList.rem
 <script src="cim-carte-epuree.js"></script>
 <script src="cim-dvf-live.js?v=20261231-ux1"></script>
 <script src="cim-marche-apparent.js?v=20261231-1"></script>
-<script src="cim-comparables-proximite.js?v=20261231-ux1"></script>
+<script src="cim-comparables-proximite.js?v=20261231-liste1"></script>
 
 <script id="cimLayoutController">
 (function(){
@@ -2391,7 +2429,7 @@ if(tabs&&detail){
 
 const nearby=document.getElementById("cimNearbyComparables");
 if(nearby&&nearby.parentElement!==left){
-  left.prepend(nearby);
+  const close=left.querySelector(".cim-panel-dismiss");if(close)close.after(nearby);else left.prepend(nearby);
 }
 window.CIMMap?.invalidateSize();
 })();
@@ -2425,8 +2463,14 @@ window.CIMMap?.invalidateSize();
 (function(){
  const l=document.getElementById('cim328-left'),r=document.getElementById('cim328-right'),lb=document.getElementById('cim328-open-left'),rb=document.getElementById('cim328-open-right');
  if(!l||!r||!lb||!rb)return;
- const narrow=()=>window.matchMedia('(max-width:760px)').matches;
- function show(side,on){const p=side==='left'?l:r,b=side==='left'?lb:rb;if(on)document.body.classList.remove('cim-home-national');if(on&&narrow()){const other=side==='left'?'right':'left';show(other,false)}if(p.hidden===!on)return;p.hidden=!on;b.setAttribute('aria-expanded',String(on));b.textContent=side==='left'?(on?'❮ Masquer les filtres':'❯ Ventes et filtres'):(on?'Masquer le dossier ❯':'Dossier immobilier ❮');}
+ const narrow=()=>window.matchMedia('(max-width:760px), (max-height:500px) and (orientation:landscape)').matches;
+ const workspace=r.closest('.workspace');let sheetSize=36;const setSheetSize=n=>{sheetSize=Math.max(26,Math.min(88,Math.round(n)));workspace.style.setProperty('--cim-dossier-size',sheetSize+'%');};
+ document.getElementById('cimSheetSmaller')?.addEventListener('click',()=>setSheetSize(sheetSize>64?58:sheetSize>36?36:26));document.getElementById('cimSheetLarger')?.addEventListener('click',()=>setSheetSize(sheetSize<58?58:88));
+ const grip=document.getElementById('cimSheetGrip');let sheetPointer=null;grip?.addEventListener('pointerdown',e=>{if(!narrow())return;sheetPointer=e.pointerId;grip.setPointerCapture?.(e.pointerId)});grip?.addEventListener('pointermove',e=>{if(sheetPointer!==e.pointerId)return;const rect=workspace.getBoundingClientRect(),land=window.matchMedia('(max-height:500px) and (orientation:landscape)').matches;setSheetSize(100*(land?(rect.right-e.clientX)/rect.width:(rect.bottom-e.clientY)/rect.height))});for(const evt of ['pointerup','pointercancel','lostpointercapture'])grip?.addEventListener(evt,()=>{sheetPointer=null});
+ if(typeof ResizeObserver==='function'){const wrap=workspace.querySelector('.map-wrap');let frame=0;if(wrap)new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true}))}).observe(wrap);}
+ const mapReturn=document.getElementById('cimTerrainCarte');const refreshMapReturn=()=>{if(mapReturn)mapReturn.hidden=l.hidden&&r.hidden;};
+ mapReturn?.addEventListener('click',()=>{show('left',false);show('right',false);lb.focus();});
+ function show(side,on){const p=side==='left'?l:r,b=side==='left'?lb:rb;if(on)document.body.classList.remove('cim-home-national');if(on&&narrow()){const other=side==='left'?'right':'left';show(other,false)}if(p.hidden===!on)return;if(on&&side==='right'&&narrow())setSheetSize(36);p.hidden=!on;b.setAttribute('aria-expanded',String(on));b.textContent=side==='left'?(on?'Masquer la liste ×':'☷ Liste des ventes'):(on?'Masquer le dossier ❯':'Dossier immobilier ❮');refreshMapReturn();}
  lb.addEventListener('click',()=>show('left',l.hidden));rb.addEventListener('click',()=>show('right',r.hidden));
  document.getElementById('cim328-close-left').addEventListener('click',()=>{show('left',false);lb.focus()});
  document.getElementById('cim328-close-right').addEventListener('click',()=>{show('right',false);rb.focus()});
