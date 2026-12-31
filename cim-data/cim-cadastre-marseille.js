@@ -4,7 +4,7 @@
 
 let registryPromise=null,pageActive=true;
 async function loadRegistry(){
- const url="runtime/cadastre-catalogue.v1.json?v=20261231-provence65-shared1";
+ const url="runtime/cadastre-catalogue.v1.json?v=20261231-couverture430";
  try{return await getJSON(url);}
  catch(error){
   if(!pageActive||!(error instanceof TypeError||/^HTTP (?:429|5\d\d) /.test(String(error?.message||""))))throw error;
