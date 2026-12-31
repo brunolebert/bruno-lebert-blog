@@ -29,7 +29,7 @@ function decode(data,query){
   }else if(p.type==='street'){
    if(q.number||!text(p.street,100))continue;
   }else continue;
-  const key=p.type+'|'+p.citycode+'|'+label+'|'+g.join(',');if(seen.has(key))continue;seen.add(key);
+  const key=p.type+'|'+p.citycode+'|'+label+'|'+g.join(',')+'|'+String(p.id);if(seen.has(key))continue;seen.add(key);
   found.push({type:p.type,code:p.citycode,commune:p.city,postcode:p.postcode,number:p.housenumber||'',street:p.street||'',id:p.id,label,lon:g[0],lat:g[1],score:p.score,uncertain:p.score<.85});
  }
  return found.sort((a,b)=>b.score-a.score).slice(0,8);
