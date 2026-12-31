@@ -1,0 +1,202 @@
+[
+  {
+    "path": "marche-realise-marseille-13001-cim-data.html",
+    "code": "13201",
+    "sha": "bf2b41408246aeb1fca55a399bc2accfa4bed665",
+    "title": "Prix des ventes immobilières à Marseille 13001 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 1er Arrondissement",
+    "candidate_sha256": "3b7f548d4a562873aaeb279037fec43d24d7508305c75155459a734645a3ba17",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13002-cim-data.html",
+    "code": "13202",
+    "sha": "8763bbcb1c865d58f870c12f57722b748dca36af",
+    "title": "Prix des ventes immobilières à Marseille 13002 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 2e Arrondissement",
+    "candidate_sha256": "71e3e821aa3865ad9d9140f69b2b5c1c562d69b3571bc3aa2d1521a207db4906",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13003-cim-data.html",
+    "code": "13203",
+    "sha": "42cee541929bcf1c1335a626b609b3ce68ca6245",
+    "title": "Prix des ventes immobilières à Marseille 13003 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 3e Arrondissement",
+    "candidate_sha256": "534931daa50e747f9bbd53950f50e79fbbf671133e923a0c1bfb5af6174be986",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13004-cim-data.html",
+    "code": "13204",
+    "sha": "0fcfb30a8207f5f66e12a72ae8f1a92268eea9f0",
+    "title": "Prix des ventes immobilières à Marseille 13004 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 4e Arrondissement",
+    "candidate_sha256": "e8ea01d7652fda185606d175118cf5a6760c969b0cb9329cd2343d978e5f9b33",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13005-cim-data.html",
+    "code": "13205",
+    "sha": "c7af87e537700720e07db0a9fe7a0183e7bf3ac2",
+    "title": "Ventes immobilières à Marseille 13005 : les prix réellement signés",
+    "links": 3,
+    "cog_name": "Marseille 5e Arrondissement",
+    "candidate_sha256": "964bd7914697261067027e1a90b29f3fe2149568dc4807959a8b01e5d204ea76",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13006-cim-data.html",
+    "code": "13206",
+    "sha": "5010d12224388ac4850cb858d3535c8f3afc3f00",
+    "title": "Prix des ventes immobilières à Marseille 13006 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 6e Arrondissement",
+    "candidate_sha256": "8e455daffa999eb5a4aa68da690764c3cce3e3351223b16918b165df726a7fa9",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13007-cim-data.html",
+    "code": "13207",
+    "sha": "def8e8cb7c1569533b55891b647b528a9b57711a",
+    "title": "Prix des ventes immobilières à Marseille 13007 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 7e Arrondissement",
+    "candidate_sha256": "e57c84e119525ab12ae88180b8c1ba338b2cedce807e704ba65a81190d2c5542",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13008-cim-data.html",
+    "code": "13208",
+    "sha": "014f3fbb37cc076056d3383487447e860beb2fce",
+    "title": "Prix des ventes immobilières à Marseille 13008 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 8e Arrondissement",
+    "candidate_sha256": "757cdf07e94baa358eeaf2c9ebce972859711136df7203d496a4ba135fd2b9af",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13009-cim-data.html",
+    "code": "13209",
+    "sha": "513c71dcad332414807a6aea8f145d0822493ec4",
+    "title": "Prix des ventes immobilières à Marseille 13009 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 9e Arrondissement",
+    "candidate_sha256": "14066ffedf86dcce2e2007a8dcb2de53caf0ed7d52765e22100a308ce663b1bc",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13010-cim-data.html",
+    "code": "13210",
+    "sha": "41f6584575d1adc55fdedb94e6e89f98adb3c8df",
+    "title": "Prix des ventes immobilières à Marseille 13010 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 10e Arrondissement",
+    "candidate_sha256": "9acd701c6715ed6a86704c9039e07812867116d967af579b248918c91cf7cd2e",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13011-cim-data.html",
+    "code": "13211",
+    "sha": "f56949136956bd4d896e067aa667958fc932b079",
+    "title": "Prix des ventes immobilières à Marseille 13011 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 11e Arrondissement",
+    "candidate_sha256": "f644e5b300796e1dc81235a463934b0847ebba7a65643f4faaadda3649fa4d98",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13012-cim-data.html",
+    "code": "13212",
+    "sha": "fa3031db94340c56dc92894d6acd59655b3939d8",
+    "title": "Prix des ventes immobilières à Marseille 13012 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 12e Arrondissement",
+    "candidate_sha256": "345c4433951b2e626e1c0167cea2042e7f6c262bf5d1f99ef4c3146b0b2ec2ca",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13013-cim-data.html",
+    "code": "13213",
+    "sha": "a87d6b2d0b908b890a65e8280ffd090771f64184",
+    "title": "Prix des ventes immobilières à Marseille 13013 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 13e Arrondissement",
+    "candidate_sha256": "c352602668260c0ec777032ccc06df60c24ee33a9036d527226593629165589c",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13014-cim-data.html",
+    "code": "13214",
+    "sha": "484e875231e821d3f189bbe25c2a1034559520b4",
+    "title": "Prix des ventes immobilières à Marseille 13014 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 14e Arrondissement",
+    "candidate_sha256": "72c11a3aa011b8cba44d6267eb9ec04d3436e6d3f390bb2070857762faf562a7",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13015-cim-data.html",
+    "code": "13215",
+    "sha": "4e2d61809926c3cc66ab6d40329a5ac9517036aa",
+    "title": "Prix des ventes immobilières à Marseille 13015 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 15e Arrondissement",
+    "candidate_sha256": "f9659a531b621ed055eb7b08388d5cb67764d1fc4084de298fda92fbfb4999f8",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-marseille-13016-cim-data.html",
+    "code": "13216",
+    "sha": "e5cc7e548543cd0f3643b90ffebcf10cfff93830",
+    "title": "Prix des ventes immobilières à Marseille 13016 : que disent les données ?",
+    "links": 3,
+    "cog_name": "Marseille 16e Arrondissement",
+    "candidate_sha256": "362fcc19cba78eeb8a9a457c3693333973bffb195286260b48f7d23161851238",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-aix-en-provence-cim-data.html",
+    "code": "13001",
+    "sha": "c9addee3e57999c96a72d2356144d48e02f8a722",
+    "title": "Prix des ventes immobilières à Aix-en-Provence : que disent les données ?",
+    "links": 3,
+    "cog_name": "Aix-en-Provence",
+    "candidate_sha256": "06dee4e38811f19a83eb08bb4f836d1900234c351e3e3c918e0b030d67aac948",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-aubagne-cim-data.html",
+    "code": "13005",
+    "sha": "9ee43c55857efb75608c5c416cb2769e6349d078",
+    "title": "Prix des ventes immobilières à Aubagne : ce que montrent les transactions",
+    "links": 3,
+    "cog_name": "Aubagne",
+    "candidate_sha256": "2af04aa935b2fc83151b3c9b3d7bb748e7e0df65df04ee64cb7556e4fc91bc48",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-la-ciotat-cim-data.html",
+    "code": "13028",
+    "sha": "51c24f1bd78da8e3063cd5b06baa7720e21b1589",
+    "title": "Prix des ventes immobilières à La Ciotat : que disent les données ?",
+    "links": 3,
+    "cog_name": "La Ciotat",
+    "candidate_sha256": "430e23bfa2fdb3b17fecaad500e7b54a3b0e4adbcaac41770fbb7771725bbbf9",
+    "changed_links": 3
+  },
+  {
+    "path": "marche-realise-saint-remy-de-provence-cim-data.html",
+    "code": "13100",
+    "sha": "52a5c57e6e7a7372bb9b0abcceed5a1549419464",
+    "title": "Ventes immobilières à Saint-Rémy-de-Provence : prix et comparables",
+    "links": 3,
+    "cog_name": "Saint-Rémy-de-Provence",
+    "candidate_sha256": "6f19fb5a2479671920a660f2c56ad0b55b45644b2e59c8ace000448a94b6e470",
+    "changed_links": 3
+  }
+]
