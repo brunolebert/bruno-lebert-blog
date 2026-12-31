@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),x=require('../../cim-marche-apparent.js');
+const today='2026-12-31',b={kind:'Appartement',source:'Particulier',price:'240000',surface:'60',date:'2026-12-30',area:'Quartier',url:'https://example.com/annonce?token=private#tracking'};
+const r=x.normalize(b,today);assert.equal(x.unit(r),4000);assert.equal(r.url,'https://example.com/annonce');assert.equal(x.isOld(r,today),false);
+assert.throws(()=>x.normalize({...b,price:''},today));assert.throws(()=>x.normalize({...b,surface:'0'},today));assert.throws(()=>x.normalize({...b,kind:'Garage'},today));assert.throws(()=>x.normalize({...b,date:'2027-01-01'},today));assert.throws(()=>x.normalize({...b,date:'2026-11-31'},today));assert.throws(()=>x.normalize({...b,url:'javascript:alert(1)'},today));assert.throws(()=>x.normalize({...b,url:'https://login:password@example.com/'},today));assert.throws(()=>x.normalize({...b,area:'<script>'},today));
+const two=[r,x.normalize({...b,price:300000,url:'',area:'Autre quartier'},today),x.normalize({...b,date:'2026-10-30',price:600000},today),x.normalize({...b,kind:'Maison'},today)];
+assert.deepEqual(x.summaries(two,today),[{kind:'Appartement',n:2,median:4500},{kind:'Maison',n:1,median:null}]);
+const csv=x.exportCsv([{...r,area:'=1+1'}],'13205',today);assert(csv.startsWith('\ufeff'));assert(csv.includes('"\'=1+1"'));assert(!csv.includes('token=private'));assert(csv.includes('240000')&&csv.includes('4000'));
+assert(x.codeOK('13205')&&x.codeOK('2A004')&&!x.codeOK('bad'));
+console.log('PASS marché apparent : prix demandé, date, saisie privée, lien propre, médiane par type, ancienneté, CSV sécurisé');

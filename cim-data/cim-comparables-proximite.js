@@ -615,6 +615,7 @@ function init(){
     const left=document.querySelector(".left");
     if(left)left.prepend(panel);
   }
+  window.CIMMarcheApparent?.mount(panel,selected);
   selectedKey=window.CIMInitialAddressKey??null;
   update();
 }
