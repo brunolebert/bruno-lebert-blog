@@ -39,3 +39,5 @@ require("./check-activites-adresse.cjs");
 require("./check-demographie-iris.cjs");
 
 require("./check-propriete-morale.cjs");
+
+require("./check-guide.cjs");
