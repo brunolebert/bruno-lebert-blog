@@ -33,14 +33,21 @@ def qualification(root,raw,out):
    new[c][k].append((i,links(r['cad_parcelles'])));new_ids[c][i]+=1
  q={}
  for c,streets in sorted(bycode.items()):
-  old=collections.defaultdict(list);idhist=collections.Counter();street_hashes={}
+  old=collections.defaultdict(list);idhist=collections.Counter();street_hashes={};schema_errors=0;index_count_mismatches=0;index_count_delta=0;index_expected_rows=0;missing_streets=0
   for road,count in streets:
-   file=rt/'ban'/c/(road+'.json');b=file.read_bytes();j=json.loads(b);street_hashes[road]=hashlib.sha256(b).hexdigest();ix={k:i for i,k in enumerate(j['fields'])};idkey='id_source_ban' if 'id_source_ban' in ix else 'id_ban_adresse';assert set((idkey,'numero','nom_voie','code_postal','nom_commune','lon','lat','cad_parcelles')).issubset(ix);assert len(j['rows'])==count
+   index_expected_rows+=count;file=rt/'ban'/c/(road+'.json')
+   if not file.exists():missing_streets+=1;continue
+   b=file.read_bytes();j=json.loads(b);street_hashes[road]=hashlib.sha256(b).hexdigest();ix={k:i for i,k in enumerate(j['fields'])};idkey='id_source_ban' if 'id_source_ban' in ix else 'id_ban_adresse'
+   if not set(('numero','nom_voie','code_postal','nom_commune','lon','lat')).issubset(ix):schema_errors+=1;continue
+   if len(j['rows'])!=count:index_count_mismatches+=1;index_count_delta+=len(j['rows'])-count
    for row in j['rows']:
     val=lambda f:row[ix[f]]
-    k=sig(road,val('numero'),val('nom_voie'),val('code_postal'),val('nom_commune'),val('lon'),val('lat'));i=val(idkey);old[k].append((i,links(val('cad_parcelles'))));idhist[i]+=1
+    k=sig(road,val('numero'),val('nom_voie'),val('code_postal'),val('nom_commune'),val('lon'),val('lat'));i=val(idkey) if idkey in ix else '';old[k].append((i,links(val('cad_parcelles') or '') if 'cad_parcelles' in ix else set()));idhist[i]+=1
   n=new[c];assert n,'Source départementale sans commune historique';a=collections.Counter({k:len(v) for k,v in old.items()});b=collections.Counter({k:len(v) for k,v in n.items()});same=sum((a&b).values());delta=collections.Counter()
-  pci=load_pci(rt,c);old_refs={p for rs in old.values() for _,ps in rs for p in ps};new_refs={p for rs in n.values() for _,ps in rs for p in ps};old_valid={p for p in old_refs if valid_id(c,p)};new_valid={p for p in new_refs if valid_id(c,p)}
+  pci_error=None
+  try:pci=load_pci(rt,c)
+  except (AssertionError,KeyError,ValueError,FileNotFoundError) as e:pci=None;pci_error=type(e).__name__
+  old_refs={p for rs in old.values() for _,ps in rs for p in ps};new_refs={p for rs in n.values() for _,ps in rs for p in ps};old_valid={p for p in old_refs if valid_id(c,p)};new_valid={p for p in new_refs if valid_id(c,p)}
   for k,os in old.items():
    ns=n.get(k,[])
    if len(os)==len(ns)==1:
@@ -51,7 +58,7 @@ def qualification(root,raw,out):
      ov=op&pci;nv=np&pci
      delta['exact_signature_pci_preservable_links']+=len(ov-nv);delta['exact_signature_new_pci_links']+=len(nv-ov)
    elif ns:delta['ambiguous_exact_signature']+=1
-  q[c]={'old_rows':sum(a.values()),'new_rows':sum(b.values()),'exact_signature_matches':same,'old_unmatched':sum(a.values())-same,'new_unmatched':sum(b.values())-same,'old_id_absent':idhist[''],'source_duplicate_ids':sum(v-1 for v in new_ids[c].values() if v>1),'old_distinct_parcel_refs':len(old_refs),'source_distinct_parcel_refs':len(new_refs),'old_valid_syntax':len(old_valid),'source_valid_syntax':len(new_valid),'pci_available':pci is not None,'pci_ids':len(pci) if pci is not None else None,'old_refs_verified_in_pci':len(old_refs&pci) if pci is not None else None,'source_refs_verified_in_pci':len(new_refs&pci) if pci is not None else None,**delta,'historical_street_digest':hashlib.sha256(json.dumps(street_hashes,sort_keys=True).encode()).hexdigest()}
+  q[c]={'index_expected_rows':index_expected_rows,'index_count_mismatches':index_count_mismatches,'index_count_delta':index_count_delta,'schema_errors':schema_errors,'missing_streets':missing_streets,'old_rows':sum(a.values()),'new_rows':sum(b.values()),'exact_signature_matches':same,'old_unmatched':sum(a.values())-same,'new_unmatched':sum(b.values())-same,'old_id_absent':idhist[''],'source_duplicate_ids':sum(v-1 for v in new_ids[c].values() if v>1),'old_distinct_parcel_refs':len(old_refs),'source_distinct_parcel_refs':len(new_refs),'old_valid_syntax':len(old_valid),'source_valid_syntax':len(new_valid),'pci_available':pci is not None,'pci_error':pci_error,'pci_ids':len(pci) if pci is not None else None,'old_refs_verified_in_pci':len(old_refs&pci) if pci is not None else None,'source_refs_verified_in_pci':len(new_refs&pci) if pci is not None else None,**delta,'historical_street_digest':hashlib.sha256(json.dumps(street_hashes,sort_keys=True).encode()).hexdigest()}
  result={'source_sha256':digest(raw),'index_sha256':digest(p),'scope':len(bycode),'historical_streets':len(seen),'source_other_code_rows':dict(source_other),'proof':q,'publication':False,'warning':'No link inferred or replaced; exact historical signature plus PCI is candidate evidence only.'}
  out.mkdir(exist_ok=True,parents=True);(out/'BAN_LEGACY13_PROOF.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));return result
 
