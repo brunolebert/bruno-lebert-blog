@@ -24,12 +24,13 @@ jobs:
           trap 'kill "$PID" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/cim-data/explorateur.html -o /dev/null && break; sleep 1; done
           NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_VIDEO_DIR="$RUNNER_TEMP/cim-video" node cim-data/maintenance/quality/record-guide.cjs
-          ffmpeg -hide_banner -loglevel error -i "$RUNNER_TEMP/cim-video/guide-cim-data.webm" -an -c:v libx264 -preset fast -crf 26 -movflags +faststart "$RUNNER_TEMP/cim-video/guide-cim-data.mp4"
-          ffprobe -v error -show_entries format=duration,size -of json "$RUNNER_TEMP/cim-video/guide-cim-data.mp4"
+          test -s "$RUNNER_TEMP/cim-video/guide-cim-data.webm"
+          wc -c "$RUNNER_TEMP/cim-video/guide-cim-data.webm"
+          cat "$RUNNER_TEMP/cim-video/proof.json"
       - uses: actions/upload-artifact@v4
         with:
           name: cim-guide-capture
           path: |
-            ${{ runner.temp }}/cim-video/guide-cim-data.mp4
+            ${{ runner.temp }}/cim-video/guide-cim-data.webm
             ${{ runner.temp }}/cim-video/proof.json
           retention-days: 3
