@@ -458,6 +458,12 @@ await go(ctx,cfg.name+' démographie Insee : âge, revenus, PCS, territoire et a
 
 });
 
+await go(ctx,cfg.name+' Démographie IRIS : quartiers nommés, seuils et commune sans IRIS',async p=>{
+ const hits=[];p.on('request',r=>{if(new URL(r.url()).pathname.includes('/demographie/iris/'))hits.push(r.url())});
+ const open=async code=>{await p.goto(exp+'?territoire='+code,{waitUntil:'domcontentloaded'});const d=p.locator('[data-cim-demographie]');await d.locator('summary').first().click();await p.waitForFunction(()=>document.querySelector('[data-cim-demographie]')?.dataset.state==='ready',undefined,{timeout:20000});const iris=d.locator('[data-cim-demographie-iris]');await iris.waitFor();return iris;};
+ let d=await open('13205');assert.equal(hits.length,0);await d.locator('summary').first().click();await p.waitForFunction(()=>document.querySelector('[data-cim-demographie-iris]')?.dataset.state==='ready',undefined,{timeout:20000});const select=d.getByRole('combobox',{name:'Secteur statistique IRIS'});await select.selectOption('132050101');let txt=(await d.innerText()).replace(/\s/g,'');assert(txt.includes('BrunBrandis')&&txt.includes('2600')&&txt.includes('géographiestatistique2025')&&txt.includes('jamaiscellesdesoccupants'));await d.getByText('Répartition par âge',{exact:true}).click();assert((await d.innerText()).includes('Non publié ici'));assert.equal(hits.length,2);
+ d=await open('13036');await d.locator('summary').first().click();await p.waitForFunction(()=>document.querySelector('[data-cim-demographie-iris]')?.dataset.state==='unavailable',undefined,{timeout:20000});assert((await d.innerText()).includes('statistiques communales restent consultables'));assert.equal(d.getByRole('combobox').count?await d.getByRole('combobox').count():-1,0);
+});
 await go(ctx,cfg.name+' Sitadel : quatre catégories, filtre territorial et consultation à la demande',async p=>{
  const ids={
  '8b35affb-55fc-4c1f-915b-7750f974446a':['NUM_DAU','ETAT_DAU'],

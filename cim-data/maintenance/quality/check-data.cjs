@@ -35,3 +35,5 @@ require("./check-ma-position.cjs");
 require("./check-camera-fullscreen.cjs");
 
 require("./check-activites-adresse.cjs");
+
+require("./check-demographie-iris.cjs");
