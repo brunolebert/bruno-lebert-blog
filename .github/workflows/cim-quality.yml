@@ -15,6 +15,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [ordinateur, mobile]
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -23,6 +27,7 @@ jobs:
         with:
           node-version: '22'
       - name: Vérifier données et scripts
+        if: matrix.device == 'ordinateur'
         run: |
           node cim-data/maintenance/quality/check-capacity.cjs
           node cim-data/maintenance/quality/check-data.cjs
@@ -58,12 +63,14 @@ jobs:
           npm --prefix "$RUNNER_TEMP/cim-qa" install --no-audit --no-fund playwright@1.56.1
           "$RUNNER_TEMP/cim-qa/node_modules/.bin/playwright" install --with-deps chromium
       - name: Recette fonctionnelle du candidat isolé
+        env:
+          CIM_QA_DEVICE: ${{ matrix.device }}
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/cim-qa-http.log" 2>&1 &
           PID=$!
           trap 'kill "$PID" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/cim-data/explorateur.html -o /dev/null && break; sleep 1; done
           NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 node cim-data/maintenance/quality/check-ui.cjs
-          NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 node cim-data/maintenance/quality/check-real-address.cjs
+          if [ "$CIM_QA_DEVICE" = ordinateur ]; then NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 node cim-data/maintenance/quality/check-real-address.cjs; fi
 
 

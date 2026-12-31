@@ -23,6 +23,10 @@ concurrency:
 jobs:
   public:
     if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-tempo-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-ecln-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-dvf-officiel-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-habitat-'')'
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [ordinateur, mobile]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -38,11 +42,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node cim-data/maintenance/quality/wait-pages.cjs
       - name: Comparer la version effectivement servie
+        if: matrix.device == 'ordinateur'
         env:
           CIM_BASE: https://conseil-immobilier-marseille.fr
           CIM_EXPECTED_SHA: ${{ github.sha }}
         run: node cim-data/maintenance/quality/check-live-version.cjs
       - name: Disponibilité du blog et des pages du sitemap
+        if: matrix.device == 'ordinateur'
         env:
           CIM_BASE: https://conseil-immobilier-marseille.fr
         run: node cim-data/maintenance/quality/check-live-http.cjs
@@ -51,9 +57,11 @@ jobs:
           npm --prefix "$RUNNER_TEMP/cim-watch" install --no-audit --no-fund playwright@1.56.1
           "$RUNNER_TEMP/cim-watch/node_modules/.bin/playwright" install --with-deps chromium
       - name: Recette publique ordinateur et mobile simulé
+        env:
+          CIM_QA_DEVICE: ${{ matrix.device }}
         run: |
           NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr node cim-data/maintenance/quality/check-ui.cjs
-          NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr node cim-data/maintenance/quality/check-real-address.cjs
+          if [ "$CIM_QA_DEVICE" = ordinateur ]; then NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr node cim-data/maintenance/quality/check-real-address.cjs; fi
   freshness:
     if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/post-publication-')
     runs-on: ubuntu-24.04
