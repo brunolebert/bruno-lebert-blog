@@ -1,0 +1,1149 @@
+{
+  "source_sha256": {
+    "69": "cf37c27d06e6872e3063e8831310e7b7df820248a819f7dceb0efe597052b69a",
+    "93": "e6ac28bb14ed077c5f5a6612c395a6f6d295323ff4f38ea33406b3dbaf4cb826",
+    "94": "75e33c9eae41bddd25e9d707977aa3380a1b307ac4391b7e5fbdef802a876650"
+  },
+  "pci_edition": "2026-09-01",
+  "communes": {
+    "69003": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 61,
+      "updated_rows": 60,
+      "total_link_occurrences": 61
+    },
+    "69029": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 151,
+      "updated_rows": 125,
+      "total_link_occurrences": 151
+    },
+    "69033": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 3,
+      "updated_rows": 2,
+      "total_link_occurrences": 3
+    },
+    "69040": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 23,
+      "updated_rows": 16,
+      "total_link_occurrences": 23
+    },
+    "69044": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 56,
+      "updated_rows": 56,
+      "total_link_occurrences": 56
+    },
+    "69046": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 155,
+      "updated_rows": 145,
+      "total_link_occurrences": 155
+    },
+    "69063": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 1020,
+      "updated_rows": 612,
+      "total_link_occurrences": 1020
+    },
+    "69068": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 14,
+      "updated_rows": 13,
+      "total_link_occurrences": 14
+    },
+    "69069": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 127,
+      "updated_rows": 108,
+      "total_link_occurrences": 127
+    },
+    "69071": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 45,
+      "updated_rows": 42,
+      "total_link_occurrences": 45
+    },
+    "69072": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 136,
+      "updated_rows": 129,
+      "total_link_occurrences": 136
+    },
+    "69081": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 48,
+      "updated_rows": 46,
+      "total_link_occurrences": 48
+    },
+    "69085": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 122,
+      "updated_rows": 98,
+      "total_link_occurrences": 122
+    },
+    "69087": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 238,
+      "updated_rows": 231,
+      "total_link_occurrences": 238
+    },
+    "69088": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 52,
+      "updated_rows": 36,
+      "total_link_occurrences": 52
+    },
+    "69089": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 16,
+      "updated_rows": 16,
+      "total_link_occurrences": 16
+    },
+    "69091": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 169,
+      "updated_rows": 136,
+      "total_link_occurrences": 169
+    },
+    "69096": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 27,
+      "updated_rows": 25,
+      "total_link_occurrences": 27
+    },
+    "69100": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 31,
+      "updated_rows": 29,
+      "total_link_occurrences": 31
+    },
+    "69116": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 56,
+      "updated_rows": 55,
+      "total_link_occurrences": 56
+    },
+    "69117": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 20,
+      "updated_rows": 18,
+      "total_link_occurrences": 20
+    },
+    "69127": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 66,
+      "updated_rows": 65,
+      "total_link_occurrences": 66
+    },
+    "69142": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 25,
+      "updated_rows": 25,
+      "total_link_occurrences": 25
+    },
+    "69143": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 91,
+      "updated_rows": 75,
+      "total_link_occurrences": 91
+    },
+    "69163": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 378,
+      "updated_rows": 361,
+      "total_link_occurrences": 378
+    },
+    "69168": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 75,
+      "updated_rows": 66,
+      "total_link_occurrences": 75
+    },
+    "69191": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 292,
+      "updated_rows": 201,
+      "total_link_occurrences": 292
+    },
+    "69194": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 255,
+      "updated_rows": 214,
+      "total_link_occurrences": 255
+    },
+    "69199": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 10,
+      "updated_rows": 9,
+      "total_link_occurrences": 10
+    },
+    "69202": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 43,
+      "updated_rows": 43,
+      "total_link_occurrences": 43
+    },
+    "69204": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 63,
+      "updated_rows": 56,
+      "total_link_occurrences": 63
+    },
+    "69205": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 60,
+      "updated_rows": 50,
+      "total_link_occurrences": 60
+    },
+    "69207": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 10,
+      "updated_rows": 7,
+      "total_link_occurrences": 10
+    },
+    "69233": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 55,
+      "updated_rows": 32,
+      "total_link_occurrences": 55
+    },
+    "69244": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 33,
+      "updated_rows": 32,
+      "total_link_occurrences": 33
+    },
+    "69250": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 52,
+      "updated_rows": 51,
+      "total_link_occurrences": 52
+    },
+    "69256": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 214,
+      "updated_rows": 205,
+      "total_link_occurrences": 214
+    },
+    "69259": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 250,
+      "updated_rows": 216,
+      "total_link_occurrences": 250
+    },
+    "69260": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 137,
+      "updated_rows": 121,
+      "total_link_occurrences": 137
+    },
+    "69271": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 172,
+      "updated_rows": 165,
+      "total_link_occurrences": 172
+    },
+    "69273": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 57,
+      "updated_rows": 39,
+      "total_link_occurrences": 57
+    },
+    "69275": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 121,
+      "updated_rows": 110,
+      "total_link_occurrences": 121
+    },
+    "69276": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 52,
+      "updated_rows": 39,
+      "total_link_occurrences": 52
+    },
+    "69278": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 275,
+      "updated_rows": 233,
+      "total_link_occurrences": 275
+    },
+    "69279": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 193,
+      "updated_rows": 172,
+      "total_link_occurrences": 193
+    },
+    "69282": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 99,
+      "updated_rows": 83,
+      "total_link_occurrences": 99
+    },
+    "69283": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 104,
+      "updated_rows": 91,
+      "total_link_occurrences": 104
+    },
+    "69284": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 28,
+      "updated_rows": 27,
+      "total_link_occurrences": 28
+    },
+    "69286": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 209,
+      "updated_rows": 185,
+      "total_link_occurrences": 209
+    },
+    "69290": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 411,
+      "updated_rows": 344,
+      "total_link_occurrences": 411
+    },
+    "69292": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 12,
+      "updated_rows": 11,
+      "total_link_occurrences": 12
+    },
+    "69293": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 148,
+      "updated_rows": 122,
+      "total_link_occurrences": 148
+    },
+    "69296": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 94,
+      "updated_rows": 88,
+      "total_link_occurrences": 94
+    },
+    "93001": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 1487,
+      "updated_rows": 1284,
+      "total_link_occurrences": 1487
+    },
+    "93005": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 366,
+      "updated_rows": 363,
+      "total_link_occurrences": 366
+    },
+    "93006": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 601,
+      "updated_rows": 467,
+      "total_link_occurrences": 601
+    },
+    "93008": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 45,
+      "updated_rows": 45,
+      "total_link_occurrences": 45
+    },
+    "93013": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 7,
+      "updated_rows": 7,
+      "total_link_occurrences": 7
+    },
+    "93014": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 27,
+      "updated_rows": 25,
+      "total_link_occurrences": 27
+    },
+    "93015": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 362,
+      "updated_rows": 322,
+      "total_link_occurrences": 362
+    },
+    "93027": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 66,
+      "updated_rows": 66,
+      "total_link_occurrences": 66
+    },
+    "93030": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 14,
+      "updated_rows": 14,
+      "total_link_occurrences": 14
+    },
+    "93031": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 49,
+      "updated_rows": 48,
+      "total_link_occurrences": 49
+    },
+    "93032": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 1623,
+      "updated_rows": 1526,
+      "total_link_occurrences": 1623
+    },
+    "93039": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 2,
+      "updated_rows": 2,
+      "total_link_occurrences": 2
+    },
+    "93045": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 81,
+      "updated_rows": 79,
+      "total_link_occurrences": 81
+    },
+    "93046": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 39,
+      "updated_rows": 39,
+      "total_link_occurrences": 39
+    },
+    "93047": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 125,
+      "updated_rows": 122,
+      "total_link_occurrences": 125
+    },
+    "93048": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 3,
+      "updated_rows": 2,
+      "total_link_occurrences": 3
+    },
+    "93049": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 147,
+      "updated_rows": 144,
+      "total_link_occurrences": 147
+    },
+    "93050": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 105,
+      "updated_rows": 100,
+      "total_link_occurrences": 105
+    },
+    "93057": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 39,
+      "updated_rows": 39,
+      "total_link_occurrences": 39
+    },
+    "93061": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 15,
+      "updated_rows": 15,
+      "total_link_occurrences": 15
+    },
+    "93062": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 21,
+      "updated_rows": 20,
+      "total_link_occurrences": 21
+    },
+    "93063": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 62,
+      "updated_rows": 56,
+      "total_link_occurrences": 62
+    },
+    "93064": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 137,
+      "updated_rows": 137,
+      "total_link_occurrences": 137
+    },
+    "93070": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 50,
+      "updated_rows": 46,
+      "total_link_occurrences": 50
+    },
+    "93071": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 69,
+      "updated_rows": 67,
+      "total_link_occurrences": 69
+    },
+    "93072": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 53,
+      "updated_rows": 52,
+      "total_link_occurrences": 53
+    },
+    "93074": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 14,
+      "updated_rows": 14,
+      "total_link_occurrences": 14
+    },
+    "93077": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 56,
+      "updated_rows": 56,
+      "total_link_occurrences": 56
+    },
+    "93078": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 113,
+      "updated_rows": 113,
+      "held_field_changes": 1,
+      "held_links_related": 0,
+      "total_link_occurrences": 113
+    },
+    "93079": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 32,
+      "updated_rows": 32,
+      "total_link_occurrences": 32
+    },
+    "94001": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 22,
+      "updated_rows": 21,
+      "total_link_occurrences": 22
+    },
+    "94002": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 58,
+      "updated_rows": 58,
+      "total_link_occurrences": 58
+    },
+    "94003": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 63,
+      "updated_rows": 63,
+      "total_link_occurrences": 63
+    },
+    "94004": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 20,
+      "updated_rows": 20,
+      "total_link_occurrences": 20
+    },
+    "94011": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 85,
+      "updated_rows": 77,
+      "total_link_occurrences": 85
+    },
+    "94015": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 57,
+      "updated_rows": 55,
+      "total_link_occurrences": 57
+    },
+    "94016": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 51,
+      "updated_rows": 49,
+      "total_link_occurrences": 51
+    },
+    "94017": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 461,
+      "updated_rows": 454,
+      "total_link_occurrences": 461
+    },
+    "94018": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 26,
+      "updated_rows": 26,
+      "total_link_occurrences": 26
+    },
+    "94019": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 119,
+      "updated_rows": 119,
+      "total_link_occurrences": 119
+    },
+    "94021": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 68,
+      "updated_rows": 68,
+      "total_link_occurrences": 68
+    },
+    "94022": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 104,
+      "updated_rows": 103,
+      "total_link_occurrences": 104
+    },
+    "94028": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 475,
+      "updated_rows": 469,
+      "total_link_occurrences": 475
+    },
+    "94033": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 7396,
+      "updated_rows": 5633,
+      "total_link_occurrences": 7396
+    },
+    "94034": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 86,
+      "updated_rows": 85,
+      "total_link_occurrences": 86
+    },
+    "94037": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 67,
+      "updated_rows": 66,
+      "total_link_occurrences": 67
+    },
+    "94038": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 82,
+      "updated_rows": 79,
+      "total_link_occurrences": 82
+    },
+    "94041": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 216,
+      "updated_rows": 201,
+      "total_link_occurrences": 216
+    },
+    "94042": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 70,
+      "updated_rows": 69,
+      "total_link_occurrences": 70
+    },
+    "94043": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 25,
+      "updated_rows": 25,
+      "total_link_occurrences": 25
+    },
+    "94044": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 148,
+      "updated_rows": 146,
+      "total_link_occurrences": 148
+    },
+    "94046": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 70,
+      "updated_rows": 70,
+      "total_link_occurrences": 70
+    },
+    "94048": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 447,
+      "updated_rows": 401,
+      "total_link_occurrences": 447
+    },
+    "94052": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 52,
+      "updated_rows": 51,
+      "total_link_occurrences": 52
+    },
+    "94053": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 120,
+      "updated_rows": 119,
+      "total_link_occurrences": 120
+    },
+    "94054": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 64,
+      "updated_rows": 64,
+      "total_link_occurrences": 64
+    },
+    "94055": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 58,
+      "updated_rows": 56,
+      "total_link_occurrences": 58
+    },
+    "94056": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 179,
+      "updated_rows": 179,
+      "total_link_occurrences": 179
+    },
+    "94058": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 90,
+      "updated_rows": 89,
+      "total_link_occurrences": 90
+    },
+    "94065": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 77,
+      "updated_rows": 76,
+      "total_link_occurrences": 77
+    },
+    "94067": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 12,
+      "updated_rows": 12,
+      "total_link_occurrences": 12
+    },
+    "94069": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 13,
+      "updated_rows": 13,
+      "total_link_occurrences": 13
+    },
+    "94070": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 44,
+      "updated_rows": 44,
+      "total_link_occurrences": 44
+    },
+    "94071": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 393,
+      "updated_rows": 386,
+      "total_link_occurrences": 393
+    },
+    "94073": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 134,
+      "updated_rows": 130,
+      "total_link_occurrences": 134
+    },
+    "94074": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 87,
+      "updated_rows": 83,
+      "total_link_occurrences": 87
+    },
+    "94075": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 176,
+      "updated_rows": 174,
+      "total_link_occurrences": 176
+    },
+    "94076": {
+      "source_added_ids": 0,
+      "source_removed_ids": 6,
+      "new_links": 85,
+      "updated_rows": 79,
+      "held_field_changes": 133,
+      "held_links_related": 2,
+      "total_link_occurrences": 85
+    },
+    "94077": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 118,
+      "updated_rows": 117,
+      "total_link_occurrences": 118
+    },
+    "94078": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 75,
+      "updated_rows": 72,
+      "total_link_occurrences": 75
+    },
+    "94079": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 5098,
+      "updated_rows": 4368,
+      "total_link_occurrences": 5098
+    },
+    "94080": {
+      "source_added_ids": 0,
+      "source_removed_ids": 0,
+      "new_links": 35,
+      "updated_rows": 35,
+      "total_link_occurrences": 35
+    }
+  },
+  "files": {
+    "group-69-00.json.gz": {
+      "sha256": "38cbc3449010b094ec45beb7f299aa1fcb15eb78f28102940098ea995eeaafa4",
+      "bytes": 767780,
+      "parent_sha256": "80c9ce8ac3b207de71b7d1a0004357c6de51b3c5c87e7bad1deae19299486aaa",
+      "changed_members": [
+        "69003",
+        "69029",
+        "69033",
+        "69040",
+        "69044",
+        "69046",
+        "69063",
+        "69068",
+        "69069",
+        "69071",
+        "69072",
+        "69081",
+        "69085",
+        "69087",
+        "69088",
+        "69089",
+        "69091",
+        "69096",
+        "69100",
+        "69116",
+        "69117",
+        "69127",
+        "69142",
+        "69143",
+        "69163",
+        "69168",
+        "69191",
+        "69194",
+        "69199"
+      ],
+      "preserved_members": [
+        "69034",
+        "69149",
+        "69153"
+      ]
+    },
+    "group-69-01.json.gz": {
+      "sha256": "73abd7931005c0d1c12251f0861c5c7e2daa4501fbd72df49e86f2b1f24f0b8a",
+      "bytes": 732859,
+      "parent_sha256": "3132b42762ce690b25a7a1f0fd0cc292ae40505da8c18fe76f6d28bd6d8b1074",
+      "changed_members": [
+        "69202",
+        "69204",
+        "69205",
+        "69207",
+        "69233",
+        "69244",
+        "69250",
+        "69256",
+        "69259",
+        "69260",
+        "69271",
+        "69273",
+        "69275",
+        "69276",
+        "69278"
+      ],
+      "preserved_members": [
+        "69266"
+      ]
+    },
+    "group-69-02.json.gz": {
+      "sha256": "8e18e08ab8b2a6ba8b404515fbedb3f21db93d1e71b84afd6f2caa79550b043a",
+      "bytes": 415600,
+      "parent_sha256": "90b035ea265adc5989cc9f1ba8a4346037ac0e4574715a93e4fc5b1635cf350f",
+      "changed_members": [
+        "69279",
+        "69282",
+        "69283",
+        "69284",
+        "69286",
+        "69290",
+        "69292",
+        "69293",
+        "69296"
+      ],
+      "preserved_members": []
+    },
+    "group-93-00.json.gz": {
+      "sha256": "7802842d8f2349781df87abcb3d3e213327cd9356f5a8523ff42e4150ec90c17",
+      "bytes": 711351,
+      "parent_sha256": "836c847f894fd921e9d5da69bfaea28f0f03e32e5a7e0c0d5dab8730acf9925d",
+      "changed_members": [
+        "93001",
+        "93005",
+        "93006",
+        "93008",
+        "93013",
+        "93014"
+      ],
+      "preserved_members": [
+        "93007",
+        "93010"
+      ]
+    },
+    "group-93-01.json.gz": {
+      "sha256": "0e25c910c09db641a3f73ce7adaa68082f6d271b63d8539d97a78801390ddcf6",
+      "bytes": 686405,
+      "parent_sha256": "79b23ecf44824c44a6e04924c37449b5a210d733a208d692cb8275c6a429caca",
+      "changed_members": [
+        "93015",
+        "93027",
+        "93030",
+        "93031",
+        "93032",
+        "93039",
+        "93045",
+        "93046"
+      ],
+      "preserved_members": [
+        "93029",
+        "93033"
+      ]
+    },
+    "group-93-02.json.gz": {
+      "sha256": "996f5be0472cbb5dd481d83f75ef4a31643ba9fa1d48ddaa76e642bde5460ed0",
+      "bytes": 654786,
+      "parent_sha256": "3578e6a32c0c51d730a3a68698f0234887c9e50530fa71d9e87ee9820d68cf42",
+      "changed_members": [
+        "93047",
+        "93048",
+        "93049",
+        "93050"
+      ],
+      "preserved_members": [
+        "93051",
+        "93053",
+        "93055"
+      ]
+    },
+    "group-93-03.json.gz": {
+      "sha256": "40c59c23e9aa8dbf882c7aa1a46c9efdbb64f6a690f684a73ce2545a813e5674",
+      "bytes": 654598,
+      "parent_sha256": "1608f91480151f358eb3918d3f4293226493c1b932b32d6d9024b2c2a4bb7c27",
+      "changed_members": [
+        "93057",
+        "93061",
+        "93062",
+        "93063",
+        "93064",
+        "93070",
+        "93071",
+        "93072"
+      ],
+      "preserved_members": [
+        "93066"
+      ]
+    },
+    "group-93-04.json.gz": {
+      "sha256": "cedbde36237ee25e9b1c5732d009a1b9ec9cccfd3bd1207a1c33a726e49bb750",
+      "bytes": 348760,
+      "parent_sha256": "a418f9d844ca9a702002a930a78da0d84be7bd980bcd40b6c960ac3d518a9aeb",
+      "changed_members": [
+        "93074",
+        "93077",
+        "93078",
+        "93079"
+      ],
+      "preserved_members": [
+        "93073"
+      ]
+    },
+    "group-94-00.json.gz": {
+      "sha256": "d0e281c2fd6b7dc3201b96a7bcd0baef3135938b3197a68897b9d32b3a5aa93b",
+      "bytes": 733036,
+      "parent_sha256": "abb32a0a725e20010e67ad5a17e2f4d9a77ee5b0b2f1f73f54cbf90779c47f67",
+      "changed_members": [
+        "94001",
+        "94002",
+        "94003",
+        "94004",
+        "94011",
+        "94015",
+        "94016",
+        "94017",
+        "94018",
+        "94019",
+        "94021",
+        "94022",
+        "94028"
+      ],
+      "preserved_members": []
+    },
+    "group-94-01.json.gz": {
+      "sha256": "a9404698819f1666c1f8a8ef6b5cf3bddf3bb7f91dc71f29eddeed4111082489",
+      "bytes": 778939,
+      "parent_sha256": "ea595b9afdc27b75c8705957ee4425d53b9454b30a7506d8a0ae3b8b9ecf5c54",
+      "changed_members": [
+        "94033",
+        "94034",
+        "94037",
+        "94038",
+        "94041",
+        "94042",
+        "94043",
+        "94044",
+        "94046",
+        "94048",
+        "94052",
+        "94053",
+        "94054",
+        "94055"
+      ],
+      "preserved_members": [
+        "94047"
+      ]
+    },
+    "group-94-02.json.gz": {
+      "sha256": "e4c01375f26e57cdc88ac3a3f635ce89458452ec69bf6dddde6ede05ade94291",
+      "bytes": 717700,
+      "parent_sha256": "f73845e6060be265c72eb9ada43be0c31150d7c5968d58928a805af813fa1b3a",
+      "changed_members": [
+        "94056",
+        "94058",
+        "94065",
+        "94067",
+        "94069",
+        "94070",
+        "94071",
+        "94073",
+        "94074",
+        "94075"
+      ],
+      "preserved_members": [
+        "94059",
+        "94060",
+        "94068"
+      ]
+    },
+    "group-94-03.json.gz": {
+      "sha256": "1bf3887dd763abc941e3b5daaf5b89472e5faf0f3a1cf3acec796f4a85713af3",
+      "bytes": 551827,
+      "parent_sha256": "1bc7a4e9b0a91b67490dda7214ee6cda59d28b2f8f9d6f556e87e9eb84edb8b6",
+      "changed_members": [
+        "94076",
+        "94077",
+        "94078",
+        "94079",
+        "94080"
+      ],
+      "preserved_members": [
+        "94081"
+      ]
+    }
+  },
+  "held_source_changes": {
+    "source_added_ids": 0,
+    "source_removed_ids": 6,
+    "held_field_changes": 139,
+    "held_links_related": 2
+  },
+  "existing_refs_missing_from_official_pci": 0,
+  "publication": false,
+  "note": "Exact existing address IDs and all other fields preserved, only source declared links verified in official PCI index added. Held position and identity changes not applied."
+}

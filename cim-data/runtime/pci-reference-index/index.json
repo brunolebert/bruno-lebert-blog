@@ -10,6 +10,36 @@
       "ids": 162332,
       "bytes": 434857,
       "purpose": "membership verification only; not a map polygon or title of ownership"
+    },
+    "69": {
+      "file": "69.json.gz",
+      "sha256": "828bc347156903d1fab24df4aacc68386d7c215c5c416dd33e646eac264416de",
+      "edition": "2026-09-01",
+      "source_sha256": "9de39249623de890224764c8a0653e8f2a43ae29a073518b099165238a2be842",
+      "codes": 66,
+      "ids": 280568,
+      "bytes": 739362,
+      "purpose": "membership verification only; not a map polygon or title of ownership"
+    },
+    "93": {
+      "file": "93.json.gz",
+      "sha256": "c9e9571c5ddef0b3b684120917a9e0076249a1f16045f1ff893cf4bd202b7444",
+      "edition": "2026-09-01",
+      "source_sha256": "e276500b4f29d190f8b2bf580a0b0b90a1a70b328149c5dbe49e033130df92e1",
+      "codes": 39,
+      "ids": 232982,
+      "bytes": 617230,
+      "purpose": "membership verification only; not a map polygon or title of ownership"
+    },
+    "94": {
+      "file": "94.json.gz",
+      "sha256": "ccd9ed8740bded427287f971eb6a5e9a5eaab6c1923f289c314535511443ebd3",
+      "edition": "2026-09-01",
+      "source_sha256": "517d3aaf25fc135b27138579d2b9a76d8e80cb643f4cd53841002e6a3a99596c",
+      "codes": 47,
+      "ids": 212935,
+      "bytes": 567319,
+      "purpose": "membership verification only; not a map polygon or title of ownership"
     }
   }
 }

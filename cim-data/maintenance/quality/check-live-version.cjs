@@ -63,6 +63,7 @@ const anchors=['runtime/territory-index.json','runtime/territory-index-extra.jso
 for(const f of anchors){assert(fs.existsSync(path.join(root,f)),'Référence locale absente '+f);paths.add(f);}
 const cad=JSON.parse(fs.readFileSync(path.join(root,'runtime/cadastre-catalogue.v1.json'),'utf8'));
 const ban=JSON.parse(fs.readFileSync(path.join(root,'runtime/ban-bundles/catalog.json'),'utf8'));
+if(ban.qualification_pci_reference_69_93_94_20261231){for(const f of ban.qualification_pci_reference_69_93_94_20261231.files){assert(/^group-(69|93|94)-[0-9]{2}\.json\.gz$/.test(f));paths.add('runtime/ban-bundles/'+f);}for(const d of ['69','93','94'])paths.add('runtime/pci-reference-index/'+d+'.json.gz');}
 if(ban.qualification_pci_reference_92_20261231){for(const f of ban.qualification_pci_reference_92_20261231.files){assert(/^group-92-[0-9]{2}\.json\.gz$/.test(f));paths.add('runtime/ban-bundles/'+f);}paths.add('runtime/pci-reference-index/index.json');paths.add('runtime/pci-reference-index/92.json.gz');}
 if(ban.qualification_groupes_20261231)for(const f of ban.qualification_groupes_20261231.files){assert(/^group-[0-9A-Z]{2,3}-[0-9]{2}\.json\.gz$/.test(f));const p='runtime/ban-bundles/'+f;assert(fs.existsSync(path.join(root,p)));paths.add(p);}
 if(ban.actualisation_33_20261231)for(const [code,meta] of Object.entries(ban.territoires)){if(!code.startsWith('33'))continue;const f='runtime/ban-bundles/'+(meta.file||code+'.json.gz');assert(fs.existsSync(path.join(root,f)));paths.add(f);}
