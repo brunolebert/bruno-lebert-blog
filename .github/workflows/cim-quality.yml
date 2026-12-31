@@ -74,6 +74,7 @@ jobs:
           node cim-data/maintenance/quality/check-pages-guard.cjs
           node cim-data/maintenance/quality/check-peb.cjs
           python cim-data/maintenance/insee-parc/test-stage.py
+          python3 cim-data/maintenance/ban-semantic/test-stage.py
           node cim-data/maintenance/quality/check-vendor.cjs
           python3 cim-data/maintenance/quality/check-arrondissement-pages.py
           python3 cim-data/maintenance/quality/check-quarter-pages.py

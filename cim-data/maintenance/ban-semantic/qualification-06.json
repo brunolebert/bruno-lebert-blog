@@ -1,0 +1,43 @@
+{
+  "source_sha256": "076c61ec888d3964c11b1479a484f42c9026428d10ea3b491969b0d221a96ec6",
+  "source_etag": "85d6dc18cf583ba3c8e21511b333fe0f",
+  "source_last_modified": "2026-12-31",
+  "proof": {
+    "06004": {
+      "raw_links": 12960,
+      "valid_links": 12886,
+      "rejected_syntax_or_pci": 74,
+      "addresses": 12549,
+      "street_count": 559,
+      "parcel_keys": 9886,
+      "row_exact": true,
+      "reverse_exact": true,
+      "output_unchanged": true,
+      "installed_sha256": "3e687c130c25f6e31a1b4b9019acdb11528dfd7cb3ad93bd173879ec1e993aea"
+    },
+    "06088": {
+      "raw_links": 200,
+      "valid_links": 0,
+      "rejected_syntax_or_pci": 200,
+      "addresses": 29369,
+      "street_count": 1419,
+      "parcel_keys": 0,
+      "row_exact": true,
+      "reverse_exact": true,
+      "output_unchanged": true,
+      "installed_sha256": "c2d2187b6383af14cbfd8f0ccb1666a69049ee889c92431a8621fa9c21ca433e"
+    },
+    "06029": {
+      "raw_links": 0,
+      "valid_links": 0,
+      "rejected_syntax_or_pci": 0,
+      "addresses": 13163,
+      "street_count": 568,
+      "parcel_keys": 0,
+      "row_exact": true,
+      "reverse_exact": true,
+      "output_unchanged": true,
+      "installed_sha256": "68d6fd044b802a6d3e86f8a7ccf1bb5a54c12282cd2bb3f2bcdeedfde149860c"
+    }
+  }
+}
