@@ -13,6 +13,7 @@ on:
       - 'cim-qa/actualisation-ecln-*'
       - 'cim-qa/actualisation-dvf-officiel-*'
       - 'cim-qa/actualisation-habitat-*'
+      - 'cim-qa/actualisation-fiscalite-*'
       - 'main'
 permissions:
   contents: read
@@ -22,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   public:
-    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-tempo-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-ecln-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-dvf-officiel-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-habitat-'')'
+    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-tempo-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-ecln-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-dvf-officiel-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-habitat-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-fiscalite-'')'
     strategy:
       fail-fast: false
       matrix:
@@ -349,5 +350,49 @@ jobs:
             ${{ runner.temp }}/habitat-candidate/HABITAT_REFRESH_MANIFEST.json
             ${{ runner.temp }}/habitat-candidate/habitat/
             ${{ runner.temp }}/habitat-candidate/GUIDE_ANIL_A_QUALIFIER.pdf
+          if-no-files-found: error
+          retention-days: 7
+
+  fiscalite-candidate:
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/actualisation-fiscalite-')
+    concurrency:
+      group: cim-fiscalite-candidate
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tester source, licence et données manquantes
+        run: python cim-data/maintenance/fiscalite/test-stage.py
+      - name: Vérifier l’édition fiscale officielle
+        id: source
+        run: python cim-data/maintenance/fiscalite/stage.py --check cim-data
+      - name: Vérifier si le candidat a déjà été produit
+        if: steps.source.outputs.changed == 'true'
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINGERPRINT: ${{ steps.source.outputs.fingerprint }}
+        run: |
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=fiscalite-candidat-$FINGERPRINT&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id')
+          if [ -n "$found" ]; then echo "build=false" >> "$GITHUB_OUTPUT"; echo "Candidat existant : $found"; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Préparer les taux communaux en isolation
+        if: steps.existing.outputs.build == 'true'
+        env:
+          CIM_FISCALITE_FINGERPRINT: ${{ steps.source.outputs.fingerprint }}
+        run: python cim-data/maintenance/fiscalite/stage.py cim-data "$RUNNER_TEMP/fiscalite-candidate"
+      - name: Conserver le candidat pour qualification, sans publication
+        if: steps.existing.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fiscalite-candidat-${{ steps.source.outputs.fingerprint }}
+          path: |
+            ${{ runner.temp }}/fiscalite-candidate/FISCALITE_REFRESH_MANIFEST.json
+            ${{ runner.temp }}/fiscalite-candidate/fiscalite-communes/
           if-no-files-found: error
           retention-days: 7

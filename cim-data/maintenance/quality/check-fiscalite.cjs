@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..'),dir=path.join(root,'fiscalite-communes'),api=require(path.join(root,'cim-fiscalite.js')),idx=JSON.parse(fs.readFileSync(path.join(dir,'index.json')));
+assert(api.validIndex(idx));const codes=new Set(),rows={};let sum=0;
+for(const [k,part] of Object.entries(idx.parts)){assert.match(k,/^\d$/);const b=fs.readFileSync(path.join(dir,k+'.json.gz'));assert.equal(b.length,part.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),part.sha256);const g=JSON.parse(zlib.gunzipSync(b));assert.equal(Object.keys(g.rows).length,part.rows);for(const code of Object.keys(g.rows)){assert(api.codeOK(code)&&code[0]===k&&!codes.has(code));codes.add(code);rows[code]=api.row(idx,g,code);++sum;}}
+assert.equal(sum,idx.rows);assert.equal(sum+idx.excluded_codes.length,idx.source_rows);
+assert.equal(api.commune('13205'),'13055');assert.equal(api.commune('75101'),'75056');assert.equal(api.commune('69389'),'69123');assert.equal(api.commune('13036'),'13036');
+if(idx.year===2025){assert.equal(sum,34874);assert.equal(rows['13036'].tfb,32800);assert.equal(rows['13036'].teom,12000);assert.equal(rows['13036'].majoration,60000);assert.equal(rows['13036'].prev,32790);assert.equal(rows['13011'].tfb,26270);assert.equal(rows['13055'].tfb,47870);assert.equal(rows['75056'].tfb,21210);assert.equal(rows['69123'].tfb,32820);assert.equal(rows['33063'].tfb,49540);assert.equal(rows['44109'].tfb,53370);assert.equal(rows['44043'].teom,null);assert.equal(rows['44043'].majoration,null);assert(!rows['97501']);}
+assert.equal(api.row(idx,{schema:'cim-fiscalite-group-1',year:idx.year,rows:{}},'99999'),null);assert.throws(()=>api.row(idx,{schema:'cim-fiscalite-group-1',year:idx.year,rows:{'99999':['X',0,0,0,-1,0,null,0,null]}},'99999'));
+console.log('PASS fiscalité locale DGFiP : données communales, exactitude des taux, absence distincte de zéro, empreintes');
