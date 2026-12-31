@@ -66,6 +66,8 @@ jobs:
           node cim-data/maintenance/quality/check-municipal-odbl.cjs
           node cim-data/maintenance/quality/check-municipal-odbl-freshness.cjs
           node cim-data/maintenance/quality/check-lille-municipal-freshness.cjs
+          node cim-data/maintenance/quality/check-angers-municipal.cjs
+          node cim-data/maintenance/quality/check-dijon-municipal.cjs
           node cim-data/maintenance/quality/check-insee-parc.cjs
           node cim-data/maintenance/quality/check-insee-pages.cjs
           python cim-data/maintenance/insee-parc/test-stage.py
