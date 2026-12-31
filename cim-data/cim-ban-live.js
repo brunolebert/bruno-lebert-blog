@@ -17,9 +17,7 @@ function urlFor(query){
 }
 function decode(data,query){
  const q=parts(query);if(!q||data?.type!=='FeatureCollection'||!Array.isArray(data.features)||data.features.length>15)throw Error('Résultats IGN invalides');
- const found=[],seen=new Set(),streetFallback=[];
- const stop=new Set(['de','du','des','d','la','le','les','l']);const queryTerms=new Set(normal(q.q).replace(/^\d+\s*(?:bis|ter|quater)?\b\s*/,'').split(' ').filter(x=>x&&!stop.has(x)));
-
+ const found=[],seen=new Set();
  for(const f of data.features){
   const p=f?.properties,g=point(f?.geometry);if(!g||p?._type!=='address'||!codeOK(p.citycode)||!text(p.city,100)||!/^\d{5}$/.test(p.postcode)||!Number.isFinite(p.score)||p.score<.60||p.score>1||q.postcode&&p.postcode!==q.postcode)continue;
   const label=text(p.label);if(!label)continue;
@@ -29,13 +27,12 @@ function decode(data,query){
   }else if(p.type==='municipality'){
    if(q.number||p.citycode!==p.id)continue;
   }else if(p.type==='street'){
-   if(!text(p.street,100))continue;
-   if(q.number){const streetTerms=normal(p.street).split(' ').filter(x=>x&&!stop.has(x));if(p.score<.65||!streetTerms.length||!streetTerms.every(x=>queryTerms.has(x)))continue;}
+   if(q.number||!text(p.street,100))continue;
   }else continue;
   const key=p.type+'|'+p.citycode+'|'+label+'|'+g.join(',')+'|'+String(p.id);if(seen.has(key))continue;seen.add(key);
-  const item={type:p.type,code:p.citycode,commune:p.city,postcode:p.postcode,number:p.type==='housenumber'?p.housenumber:'',street:p.street||'',id:p.id,label,lon:g[0],lat:g[1],score:p.score,uncertain:p.score<.85};if(q.number&&p.type==='street')streetFallback.push({...item,streetOnly:true});else found.push(item);
+  found.push({type:p.type,code:p.citycode,commune:p.city,postcode:p.postcode,number:p.housenumber||'',street:p.street||'',id:p.id,label,lon:g[0],lat:g[1],score:p.score,uncertain:p.score<.85});
  }
- return (found.length?found:streetFallback).sort((a,b)=>b.score-a.score).slice(0,8);
+ return found.sort((a,b)=>b.score-a.score).slice(0,8);
 }
 function decodeCommune(d,code){
  if(!codeOK(code)||d?.code!==code||!text(d.nom,100)||!point(d.centre)||d.bbox?.type!=='Polygon'||!Array.isArray(d.bbox.coordinates?.[0]))throw Error('Commune officielle non confirmée');

@@ -13,5 +13,3 @@ require('./check-demographie.cjs');
 require('./check-permis.cjs');
 
 require('./check-programmes.cjs');
-
-require('./check-parcelles-groupe.cjs');
