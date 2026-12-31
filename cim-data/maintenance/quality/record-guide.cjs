@@ -3,10 +3,10 @@ const fs=require('node:fs/promises');
 const assert=require('node:assert/strict');
 const out=process.env.CIM_VIDEO_DIR||'video';
 (async()=>{
-  const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+  const browser=await chromium.launch({headless:true,...(process.env.CIM_QA_BROWSER==='chrome'?{channel:'chrome'}:{}),args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
   const ctx=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1,locale:'fr-FR',timezoneId:'Europe/Paris',recordVideo:{dir:out,size:{width:1280,height:720}}});
   const p=await ctx.newPage(); const video=p.video();
-  async function caption(s){await p.evaluate(s=>{let e=document.getElementById('cim-video-caption');if(!e){e=document.createElement('div');e.id='cim-video-caption';e.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483647;pointer-events:none;background:rgba(15,35,51,.93);color:white;border-radius:12px;padding:12px 20px;font:600 19px/1.35 system-ui;max-width:85%;text-align:center;box-shadow:0 2px 10px #0005';document.body.append(e)}e.textContent=s},s)}
+  async function caption(s){await p.evaluate(s=>{let e=document.getElementById('cim-video-caption');if(!e){e=document.createElement('div');e.id='cim-video-caption';e.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483647;pointer-events:none;background:rgba(15,35,51,.93);color:white;border-radius:12px;padding:12px 20px;font:600 19px/1.35 system-ui;max-width:85%;text-align:center;box-shadow:0 2px 10px #0005';document.body.append(e)}const parent=document.querySelector('dialog[open]')||document.body;if(e.parentElement!==parent)parent.append(e);e.textContent=s},s)}
   async function step(text,ms=2500){await caption(text);await p.waitForTimeout(ms);console.log('PASS',text)}
   try{
     await p.goto((process.env.CIM_BASE||'http://127.0.0.1:8765')+'/cim-data/explorateur.html',{waitUntil:'domcontentloaded'});

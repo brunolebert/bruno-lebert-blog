@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: bash cim-data/maintenance/quality/prepare-browser.sh "$RUNNER_TEMP/cim-qa"
+      - run: '"$RUNNER_TEMP/cim-qa/node_modules/.bin/playwright" install ffmpeg'
       - name: Enregistrer les interactions réelles
         run: |
           mkdir -p "$RUNNER_TEMP/cim-video"
