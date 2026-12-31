@@ -51,12 +51,12 @@ const postalIndexPromise=CIM317Fetch(root+"index-codes-postaux.json?v=20261231-b
   return response.json();
  });
 const banCache=new Map(),bundleCache=new Map();
-const bundleCatalog=CIM317Fetch(root+"ban-bundles/catalog.json?v=20261231-ban-quarantine1").then(r=>{if(!r.ok)throw Error("Catalogue BAN");return r.json();}).catch(()=>({territoires:{}}));
+const bundleCatalog=CIM317Fetch(root+"ban-bundles/catalog.json?v=20261231-ban-final54-links1").then(r=>{if(!r.ok)throw Error("Catalogue BAN");return r.json();}).catch(()=>({territoires:{}}));
 async function getBundle(code){
  const catalog=await bundleCatalog,meta=catalog.territoires?.[code];if(!meta)return null;
  const key=meta.file||code+".json.gz";
  if(!bundleCache.has(key)){
-  bundleCache.set(key,CIM317Fetch(root+"ban-bundles/"+key+"?v=20261231-ban-quarantine1").then(async r=>{
+  bundleCache.set(key,CIM317Fetch(root+"ban-bundles/"+key+"?v=20261231-ban-final54-links1").then(async r=>{
    if(!r.ok)throw Error("Dossier BAN HTTP "+r.status);
    const b=new Uint8Array(await r.arrayBuffer());
    const j=await window.CIMGzip.json(b);

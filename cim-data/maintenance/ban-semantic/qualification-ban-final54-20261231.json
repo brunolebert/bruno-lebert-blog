@@ -1,0 +1,520 @@
+{
+  "schema": "cim-ban-final54-add-only-1",
+  "publication": false,
+  "sources": {
+    "33": {
+      "source": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-33.csv.gz",
+      "bytes": 27488891,
+      "sha256": "88da767b6de9eeb76caba9596be6390fed0931e8cf52f96312f9e0962a13aa7b",
+      "reused_snapshot": true
+    },
+    "44": {
+      "source": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-44.csv.gz",
+      "bytes": 23583071,
+      "sha256": "0175137a9f05a1fa3f98b5d826fc76e7073a48afb67d268bb9df419329e79318",
+      "etag": "\"39fa97f9e0c598a7ed0e693f8d757cff\"",
+      "last_modified": "Thu, 31 Dec 2026 01:49:01 GMT"
+    },
+    "83": {
+      "source": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-83.csv.gz",
+      "bytes": 16111289,
+      "sha256": "0053b3e90d9aaf8b84607c52543ed781a3a0998332c5e941ea7a0733efe6d571",
+      "etag": "\"bef9e4f3f6ea87aa529bf40826b81eee\"",
+      "last_modified": "Thu, 31 Dec 2026 01:49:35 GMT"
+    },
+    "84": {
+      "source": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-84.csv.gz",
+      "bytes": 10033743,
+      "sha256": "beb1a1806279e19f265dde565b8d1fbcf1663e5c3668cf474da53022e94bd5f8",
+      "etag": "\"d49acf94b43fe493ee04fdede395cadf\"",
+      "last_modified": "Thu, 31 Dec 2026 01:49:36 GMT"
+    },
+    "91": {
+      "source": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-91.csv.gz",
+      "bytes": 11429159,
+      "sha256": "9535f609ddfe07a2a6b1d96f64be3eb113b8b572c41bf2ccab59e44a2c5840a5",
+      "etag": "\"58a7c334e4b7bcc2fc93c72c8988aa28\"",
+      "last_modified": "Thu, 31 Dec 2026 01:49:39 GMT"
+    },
+    "95": {
+      "source": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-95.csv.gz",
+      "bytes": 9682554,
+      "sha256": "a6c6fc93b00ef40368b497dc8451b71d1f2395e3e129c632614a2f2d71ad3618",
+      "etag": "\"ac1aabf0ef1b202eaaafa3100652ba18\"",
+      "last_modified": "Thu, 31 Dec 2026 01:49:40 GMT"
+    }
+  },
+  "communes": {
+    "33003": {
+      "original_identity_sha256": "dd18cbd7011425708c15f18bea15bab50fc41e77a4d7709b72aa52c6b0e4bef1",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 6086,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33004": {
+      "original_identity_sha256": "a589b30c31abcc046d7c467dc44a9196f6de89f5672de0be6304ffdbba479ca5",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 1215,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33013": {
+      "original_identity_sha256": "14b332cece07c579990c5cafd6ecfd26a744da8004d593af0475fc4c34fefe9c",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 2863,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33032": {
+      "original_identity_sha256": "0b3cb6b538636be6197099df9f7dbe6c00d4aca4c634e91188413111e771afbe",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 2854,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33039": {
+      "original_identity_sha256": "3a2195faeccd2d8b63d9d83ac9deb36f7fdcd41ed82273fddeadfa6c0b8cae4a",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 9454,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33056": {
+      "original_identity_sha256": "394e389387dc1c81a0fa74923348a4bac5508539bb9edfca2daa83957744135f",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 5522,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33065": {
+      "original_identity_sha256": "078fa8b96f8f5a9027e15372bbc475ce29d4771526d09bc7a229243023212afc",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 1423,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33069": {
+      "original_identity_sha256": "6480990db14b097d1609353f30faaa4dde6b5cb62007bd4d64b857fe43ab4936",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 7265,
+      "ambiguous_source_ids": 1,
+      "ambiguous_historical_ids_retained": 1,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33075": {
+      "original_identity_sha256": "822cf67f21036a0eb1da3d761f1cf5987128a23e189235fbba9e311207443408",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 4867,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33096": {
+      "original_identity_sha256": "9f2bb658d61a6aacbc0e15351545304c4825c455179c3d6f97069ba9330437b6",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 2868,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33119": {
+      "original_identity_sha256": "5462fbb5c3228deb2bac8e461bf8c8a0338497845cae74ac02ecee0d963d7831",
+      "file": "group-33-00.json.gz",
+      "original_addresses": 5285,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33162": {
+      "original_identity_sha256": "4fbac07c3fcd584809c712f46ba06b885a09ae7b4c846972136165ccab9862ac",
+      "file": "group-33-01.json.gz",
+      "original_addresses": 6718,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33167": {
+      "original_identity_sha256": "2c068161825c6823042ffbfecd61b537f620ebcb2ed32f8d475b1b9d845de47c",
+      "file": "group-33-01.json.gz",
+      "original_addresses": 4689,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33192": {
+      "original_identity_sha256": "2c00fc3d0bd2ebf072212b33cba9d9f2114defe7f30cc1271470ae6371f4cc80",
+      "file": "group-33-01.json.gz",
+      "original_addresses": 6702,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33200": {
+      "original_identity_sha256": "7f83cf18c602c912300b52844c91aef4132c9638de4ca07a1282c0fd69e38f67",
+      "file": "group-33-01.json.gz",
+      "original_addresses": 3774,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33249": {
+      "original_identity_sha256": "9e70de1bac5155f5504a568ce4681579905cabff09232240370de573fbda33ec",
+      "file": "group-33-01.json.gz",
+      "original_addresses": 3836,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33273": {
+      "original_identity_sha256": "5d6e656c73c8a5a6492b53982ae7e59166f932c456fb552c475b340dad0bcc98",
+      "file": "group-33-01.json.gz",
+      "original_addresses": 2619,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33312": {
+      "original_identity_sha256": "562667e0cb8d3df80d94d9b90307fe1774968670ff5f6ddc1a6fc53c999bee02",
+      "file": "group-33-01.json.gz",
+      "original_addresses": 3320,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33376": {
+      "original_identity_sha256": "5f5747ddb33e7254f3845f2831e41e2a95b0e5075bfa4cd72a166727f3f87e00",
+      "file": "group-33-02.json.gz",
+      "original_addresses": 3244,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33434": {
+      "original_identity_sha256": "84571ed4b4073ba3a505ec7019a2107f2b31a542e039e8e79c6b54b9dc514cbb",
+      "file": "group-33-02.json.gz",
+      "original_addresses": 825,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33449": {
+      "original_identity_sha256": "2371522ba7c4b0394272754ce7add9ea47db2dbd00566c6d8cd989e634329cb6",
+      "file": "group-33-02.json.gz",
+      "original_addresses": 12875,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33487": {
+      "original_identity_sha256": "d858025946529a904c14ddd96f758251836fcb5ff63125d072d1a2819a7f93cd",
+      "file": "group-33-02.json.gz",
+      "original_addresses": 427,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33519": {
+      "original_identity_sha256": "74a1c6c6e04bf3028170ffb30812f235ae1045791e7608ae9ad9ae37c2723e90",
+      "file": "group-33-02.json.gz",
+      "original_addresses": 4568,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "33550": {
+      "original_identity_sha256": "3a45a12986e7ace1a0f535205eb995bd4207794f93505ce6a32dc3b5c41c8678",
+      "file": "group-33-03.json.gz",
+      "original_addresses": 11769,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44009": {
+      "original_identity_sha256": "b98539c03337b1407d3ec5296307a9784266abfbb0f958270eabd2456d72c596",
+      "file": "group-44-00.json.gz",
+      "original_addresses": 3740,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44018": {
+      "original_identity_sha256": "473d7b154c83caa781e68407c024249fa9c26284b5a5b720de66cfd4281d93af",
+      "file": "group-44-00.json.gz",
+      "original_addresses": 3287,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44020": {
+      "original_identity_sha256": "e2547a53ffb0232bb77403f17bf900f03d2bd45bc9b500bf7bbf1788da44275d",
+      "file": "group-44-00.json.gz",
+      "original_addresses": 7702,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44024": {
+      "original_identity_sha256": "3f7dfc959738629b1d02c58125a44f2ef043cfe3564c0348d567524c5311e3f9",
+      "file": "group-44-00.json.gz",
+      "original_addresses": 1211,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44026": {
+      "original_identity_sha256": "73a5f6c29d17d3dcf9fc2456c8e06985575aebabcd4b70741aeaeac31e38b200",
+      "file": "group-44-00.json.gz",
+      "original_addresses": 7248,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44035": {
+      "original_identity_sha256": "7af0e132d607bc821b2a4e6cf7bfe0f9f34bf24aa761ef29dff0b15f6dd0646e",
+      "file": "group-44-00.json.gz",
+      "original_addresses": 7237,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44047": {
+      "original_identity_sha256": "71732bd7466ad2c235bf0d2c88b8e3e2439ebe0f8f5e855da94482b2ed312908",
+      "file": "group-44-00.json.gz",
+      "original_addresses": 8682,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44074": {
+      "original_identity_sha256": "d9ef092a3b7b616e3ba74b1e86921bcb63da6eb931270cc5c96289d6a5ac4bd4",
+      "file": "group-44-00.json.gz",
+      "original_addresses": 1632,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44094": {
+      "original_identity_sha256": "75553ed1c8a637ce43e2a2898df49f9b93e6caf50967eb62b18388b78cf35d0e",
+      "file": "group-44-00.json.gz",
+      "original_addresses": 1492,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44101": {
+      "original_identity_sha256": "5158906db36d08a4249c338b07c28bebe663d17670cd2e04b26b5e86d9009d97",
+      "file": "group-44-00.json.gz",
+      "original_addresses": 2715,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44120": {
+      "original_identity_sha256": "189ce85dc44f2afdafb57f1fdc1e133611b516646175f0733800884e504d51e0",
+      "file": "group-44-01.json.gz",
+      "original_addresses": 2210,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44150": {
+      "original_identity_sha256": "6bc9a0fc63ea5c37bdb5e1af8dcc75e36002fc3fbadc9a4a5edb663b0869bef1",
+      "file": "group-44-01.json.gz",
+      "original_addresses": 1823,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44166": {
+      "original_identity_sha256": "47b6d5d38e3231d2c6aaa124ccc97d4e0695462d2c9d8ec5f548a377254a69c1",
+      "file": "group-44-01.json.gz",
+      "original_addresses": 2486,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44171": {
+      "original_identity_sha256": "2f763fbf0092294fa7d3d0a3440d9c85bfe3b3882eb0bd86f8aee1bc54f70863",
+      "file": "group-44-01.json.gz",
+      "original_addresses": 886,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44172": {
+      "original_identity_sha256": "eb2a098cc1c17bbf8392699002c8f371f298f717f1c6a758d246c469cd4b5283",
+      "file": "group-44-01.json.gz",
+      "original_addresses": 5166,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44190": {
+      "original_identity_sha256": "62de9a9ff0d802a8970643972ddda70b1a2261354bc336b087a7ac1cbde54915",
+      "file": "group-44-01.json.gz",
+      "original_addresses": 8816,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44194": {
+      "original_identity_sha256": "020bf769180ac412a21579be59e9ee01cad73b1c55c3405ba3ea2a3a62b65a95",
+      "file": "group-44-01.json.gz",
+      "original_addresses": 3474,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44198": {
+      "original_identity_sha256": "ad32659e8334fd47960054ccacd919fbadfa2b73cb9b907545125f2440772d8d",
+      "file": "group-44-01.json.gz",
+      "original_addresses": 3784,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44204": {
+      "original_identity_sha256": "c4e54e8810264f85d688bd155d00a1a1cce22f3e06a4f3c79266429c61de1d0e",
+      "file": "group-44-02.json.gz",
+      "original_addresses": 3598,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "44215": {
+      "original_identity_sha256": "85969b350c52959d8e3b6b42abdc58b50dfaf23aedea5a94a2ac90da384a82a2",
+      "file": "group-44-02.json.gz",
+      "original_addresses": 10658,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "83120": {
+      "original_identity_sha256": "1b305b0c721d72af99e243b96bae81b94e6368a249757a48584651d6f06045ea",
+      "file": "group-83-00.json.gz",
+      "original_addresses": 1987,
+      "links": 91,
+      "enriched_addresses": 88,
+      "ambiguous_source_ids": 10,
+      "ambiguous_historical_ids_retained": 10,
+      "old_ids_missing_in_source": 0,
+      "parcels": 78
+    },
+    "84007": {
+      "original_identity_sha256": "1f51ba5a4313cd1e209514bcc3da0739060bff55f7753576f0eb5802a14373c3",
+      "file": "group-84-00.json.gz",
+      "original_addresses": 22984,
+      "ambiguous_source_ids": 1,
+      "ambiguous_historical_ids_retained": 1,
+      "old_ids_missing_in_source": 0,
+      "parcels": 0
+    },
+    "84089": {
+      "original_identity_sha256": "c86f8f5ac75c5d3529b7bc4e3d64562a64dfdd4962ec65cc65968fcb31304b32",
+      "file": "group-84-00.json.gz",
+      "original_addresses": 9148,
+      "links": 3087,
+      "enriched_addresses": 2200,
+      "ambiguous_source_ids": 27,
+      "ambiguous_historical_ids_retained": 27,
+      "old_ids_missing_in_source": 0,
+      "parcels": 2812
+    },
+    "91027": {
+      "original_identity_sha256": "c8eea764359a1d0fe5bf6787f39a73322697ac43d183bc6172f3161efc95d2b3",
+      "file": "group-91-00.json.gz",
+      "original_addresses": 7147,
+      "links": 262,
+      "enriched_addresses": 239,
+      "old_ids_missing_in_source": 0,
+      "parcels": 213
+    },
+    "91326": {
+      "original_identity_sha256": "d7d9547713205f07bc6c9cb78a4abb7a9e376167a576b4ae71bc2943cab25bcc",
+      "file": "group-91-00.json.gz",
+      "original_addresses": 2979,
+      "links": 36,
+      "enriched_addresses": 36,
+      "old_ids_missing_in_source": 0,
+      "parcels": 32
+    },
+    "91432": {
+      "original_identity_sha256": "aed9cf34a86ef9fcec4a497c936be7a74209a17864ff4c951732fcdaec47fe7a",
+      "file": "group-91-00.json.gz",
+      "original_addresses": 4210,
+      "links": 5,
+      "enriched_addresses": 5,
+      "ambiguous_source_ids": 6,
+      "ambiguous_historical_ids_retained": 6,
+      "old_ids_missing_in_source": 0,
+      "parcels": 5
+    },
+    "91479": {
+      "original_identity_sha256": "69347dc2018e9f939d36237bfee9ba2579a3ac85dc5ac6f05e0d0a8dd7437a19",
+      "file": "group-91-00.json.gz",
+      "original_addresses": 3103,
+      "links": 91,
+      "enriched_addresses": 91,
+      "old_ids_missing_in_source": 0,
+      "parcels": 82
+    },
+    "91589": {
+      "original_identity_sha256": "1b1e29dedd65b080a79113e1ef98ad8aabcc9b4680924dd3b00c94525792cfa5",
+      "file": "group-91-00.json.gz",
+      "original_addresses": 10849,
+      "links": 225,
+      "enriched_addresses": 212,
+      "old_ids_missing_in_source": 0,
+      "parcels": 187
+    },
+    "91687": {
+      "original_identity_sha256": "60cc37beaad8263a7ad8bb66c325138ab6c9b92006afe6b1c60fe94379aaecbe",
+      "file": "group-91-00.json.gz",
+      "original_addresses": 5845,
+      "links": 94,
+      "enriched_addresses": 91,
+      "ambiguous_source_ids": 1,
+      "ambiguous_historical_ids_retained": 1,
+      "old_ids_missing_in_source": 0,
+      "parcels": 90
+    },
+    "95018": {
+      "original_identity_sha256": "e135c4dee4a1397b455d9d37f8d25a951739b907ec088336ee0d71e669b8eb6f",
+      "file": "group-95-00.json.gz",
+      "original_addresses": 19785,
+      "ambiguous_source_ids": 30,
+      "ambiguous_historical_ids_retained": 30,
+      "links": 126,
+      "enriched_addresses": 110,
+      "old_ids_missing_in_source": 0,
+      "parcels": 120
+    }
+  },
+  "files": {
+    "group-83-00.json.gz": {
+      "old_sha256": "e67726c6251e343273f592c63dad6f0e93d198c68f9f328cfdf4d576c6457a9e",
+      "new_sha256": "b566e1e3b263c48894a431c7f4091a576a99992d7993dd7fc035b3cad64fca59",
+      "changed_members": [
+        "83120"
+      ],
+      "preserved_members": []
+    },
+    "group-95-00.json.gz": {
+      "old_sha256": "86333b5232ad5e5b1ec0c609d57315b26b30a7b7e84ada2a40deb6cbb644abc8",
+      "new_sha256": "87e457101169cbed0aa69aeb1e5875d578d8d2f574482bf1847d1af8390c44f4",
+      "changed_members": [
+        "95018"
+      ],
+      "preserved_members": []
+    },
+    "group-84-00.json.gz": {
+      "old_sha256": "204ca6beae66296e977e17497823d6e0eb3851be0ad4beda673333510a3744a7",
+      "new_sha256": "0171f3fbf7863571a0a902a226c12b060521d77821807b1bc3caa12197c628b5",
+      "changed_members": [
+        "84089"
+      ],
+      "preserved_members": [
+        "84007"
+      ]
+    },
+    "group-91-00.json.gz": {
+      "old_sha256": "ea14e53058829fe5e78ded90f788bd16de4e7dcaca358397e1015e98c5155aad",
+      "new_sha256": "a2b78a2f8f28cbdd16b5ff5f7a654da6bfa89ec256c3690ac2ce751dd3df2fd8",
+      "changed_members": [
+        "91027",
+        "91326",
+        "91432",
+        "91479",
+        "91589",
+        "91687"
+      ],
+      "preserved_members": []
+    }
+  },
+  "totals": {
+    "original_addresses": 290952,
+    "old_ids_missing_in_source": 0,
+    "parcels": 3619,
+    "ambiguous_source_ids": 76,
+    "ambiguous_historical_ids_retained": 76,
+    "links": 4017,
+    "enriched_addresses": 3072
+  },
+  "changed_communes": [
+    "83120",
+    "84089",
+    "91027",
+    "91326",
+    "91432",
+    "91479",
+    "91589",
+    "91687",
+    "95018"
+  ]
+}

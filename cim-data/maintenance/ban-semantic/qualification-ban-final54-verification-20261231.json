@@ -1,0 +1,42 @@
+{
+  "status": "PASS_EXACT_ADD_ONLY_AND_SOURCE",
+  "counts": {
+    "rows_verified": 65053,
+    "links": 4017,
+    "addresses_enriched": 3072,
+    "changed_communes": 9,
+    "unchanged_members": 1
+  },
+  "ambiguous_ids_held": 76,
+  "no_link_communes": {
+    "no raw source link": 41,
+    "raw but no exact PCI": 4
+  },
+  "fixtures": [
+    {
+      "code": "84089",
+      "slug": "rue-daigues",
+      "id": "84089_0028_00007",
+      "number": "7",
+      "address": "7 Rue d’Aigues 84120 Pertuis",
+      "idu": "84089000CC0226"
+    },
+    {
+      "code": "91027",
+      "slug": "sentier-ancien-petit-mons",
+      "id": "91027_0230_00001",
+      "number": "1",
+      "address": "1 Sentier Ancien Petit Mons 91200 Athis-Mons",
+      "idu": "910270000K0571"
+    },
+    {
+      "code": "95018",
+      "slug": "rue-dauvergne",
+      "id": "95018_0440_00020",
+      "number": "20",
+      "address": "20 Rue d’Auvergne 95100 Argenteuil",
+      "idu": "95018000AC1010"
+    }
+  ],
+  "proof_sha256": "60ddc5cf3a9365c544abc19fb7d226c9b16182ef731ee637b3fbce62c0a7c204"
+}
