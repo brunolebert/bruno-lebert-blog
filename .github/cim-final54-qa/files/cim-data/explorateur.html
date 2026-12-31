@@ -1,0 +1,2339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<link rel="icon" type="image/png" href="assets/logo-bruno-lebert.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>CIM Data : prix immobiliers, ventes réalisées et cadastre en France</title>
+<meta name="description" content="Avec CIM Data, recherchez une adresse, un code postal ou une ville. Explorez les ventes immobilières historiques, les prix au m², le cadastre et les informations disponibles sur le bien.">
+<link rel="canonical" href="https://conseil-immobilier-marseille.fr/cim-data/explorateur.html">
+
+<link
+ rel="stylesheet"
+ href="vendor/leaflet-1.9.4/leaflet.css">
+
+<style>
+:root{
+ --navy:#17243a;
+ --blue:#1b63c6;
+ --blue2:#427ecb;
+ --blueSoft:#eaf2fc;
+ --ink:#20252b;
+ --muted:#68727e;
+ --line:#dde2e8;
+ --soft:#f6f7f9;
+ --panel:#fff;
+ --green:#287b58;
+ --orange:#c7791b;
+ --red:#bb3c3c;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+ margin:0;
+ height:100%;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ color:var(--ink);
+ background:#eef1f4;
+}
+
+button,input,select{
+ font:inherit;
+}
+
+.app{
+ height:100vh;
+ display:grid;
+ grid-template-rows:70px minmax(0,1fr);
+}
+
+.topbar{
+ display:flex;
+ align-items:center;
+ gap:16px;
+ background:white;
+ border-bottom:1px solid var(--line);
+ padding:10px 16px;
+ position:relative;
+ z-index:2000;
+}
+
+.brand{
+ min-width:225px;
+}
+
+.brand-title{
+ font-size:18px;
+ font-weight:850;
+ color:var(--navy);
+}
+
+.brand-sub{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:2px;
+}
+
+.search-wrap{
+ position:relative;
+ flex:1;
+ max-width:750px;
+}
+
+.search{
+ width:100%;
+ height:46px;
+ border:1px solid #afb7c2;
+ border-radius:9px;
+ padding:0 46px 0 15px;
+ background:white;
+ outline:none;
+}
+
+.search:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px rgba(27,99,198,.10);
+}
+
+.search-button{
+ position:absolute;
+ top:5px;
+ right:5px;
+ height:36px;
+ width:36px;
+ border:0;
+ border-radius:7px;
+ background:var(--blue);
+ color:white;
+ cursor:pointer;
+}
+
+.suggestions{
+ position:absolute;
+ top:50px;
+ left:0;
+ right:0;
+ display:none;
+ max-height:360px;
+ overflow:auto;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:9px;
+ box-shadow:0 10px 35px rgba(0,0,0,.16);
+}
+
+.suggestion{
+ display:block;
+ width:100%;
+ padding:11px 13px;
+ text-align:left;
+ border:0;
+ border-bottom:1px solid #eee;
+ background:white;
+ cursor:pointer;
+}
+
+.suggestion:hover{
+ background:#f5f8fc;
+}
+
+.suggestion strong{
+ display:block;
+}
+
+.suggestion small{
+ display:block;
+ margin-top:3px;
+ color:var(--muted);
+}
+
+.source-chip{
+ margin-left:auto;
+ white-space:nowrap;
+ border:1px solid var(--line);
+ border-radius:999px;
+ padding:7px 10px;
+ font-size:11px;
+ color:var(--muted);
+}
+
+.workspace{
+ min-height:0;
+ display:grid;
+ grid-template-columns:310px minmax(400px,1fr) 405px;
+}
+
+.left{
+ min-height:0;
+ overflow:auto;
+ background:white;
+ border-right:1px solid var(--line);
+}
+
+.right{
+ min-height:0;
+ overflow:auto;
+ background:white;
+ border-left:1px solid var(--line);
+}
+
+.section{
+ padding:14px;
+ border-bottom:1px solid #e9edf1;
+}
+
+.section-title{
+ font-size:11px;
+ font-weight:850;
+ text-transform:uppercase;
+ letter-spacing:.07em;
+ color:#525e6b;
+ margin-bottom:10px;
+}
+
+.kpi-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px;
+}
+
+.kpi{
+ border:1px solid var(--line);
+ border-radius:9px;
+ padding:9px;
+ background:var(--soft);
+}
+
+.kpi-value{
+ font-size:18px;
+ line-height:1.1;
+ font-weight:850;
+ color:var(--navy);
+}
+
+.kpi-label{
+ margin-top:4px;
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.25;
+}
+
+.range{
+ margin-top:10px;
+ padding:10px;
+ border-radius:9px;
+ background:var(--blueSoft);
+}
+
+.range-main{
+ font-size:16px;
+ font-weight:850;
+ color:#164b91;
+}
+
+.range-sub{
+ margin-top:4px;
+ font-size:11px;
+ line-height:1.35;
+ color:#536477;
+}
+
+.layer-row{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ margin:8px 0;
+}
+
+.layer-row input{
+ width:17px;
+ height:17px;
+}
+
+.layer-label{
+ font-size:13px;
+ font-weight:650;
+}
+
+.layer-note{
+ margin-left:26px;
+ margin-top:-5px;
+ font-size:10px;
+ color:var(--muted);
+}
+
+.years{
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+}
+
+.year-chip{
+ display:flex;
+ gap:5px;
+ align-items:center;
+ border:1px solid var(--line);
+ padding:6px 8px;
+ border-radius:8px;
+ font-size:12px;
+}
+
+.type-select{
+ width:100%;
+ padding:8px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:white;
+}
+
+.chart-row{
+ display:grid;
+ grid-template-columns:38px 1fr 64px;
+ align-items:center;
+ gap:7px;
+ margin:7px 0;
+ font-size:11px;
+}
+
+.chart-track{
+ height:8px;
+ border-radius:999px;
+ background:#e7ebef;
+ overflow:hidden;
+}
+
+.chart-bar{
+ height:100%;
+ background:var(--blue2);
+ border-radius:999px;
+}
+
+.chart-value{
+ text-align:right;
+ font-weight:750;
+}
+
+.iris-row{
+ padding:8px 0;
+ border-top:1px solid #edf0f3;
+}
+
+.iris-name{
+ font-size:12px;
+ font-weight:750;
+}
+
+.iris-meta{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:3px;
+ line-height:1.4;
+}
+
+.map-wrap{
+ min-width:0;
+ position:relative;
+}
+
+#map{
+ width:100%;
+ height:100%;
+ min-height:500px;
+ background:#dfe5e9;
+}
+
+.map-top{
+ position:absolute;
+ z-index:900;
+ top:12px;
+ left:12px;
+ right:12px;
+ pointer-events:none;
+ display:flex;
+ gap:8px;
+ justify-content:space-between;
+}
+
+.map-chip{
+ background:rgba(255,255,255,.95);
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:8px 10px;
+ box-shadow:0 2px 8px rgba(0,0,0,.08);
+ font-size:11px;
+}
+
+.map-legend{
+ position:absolute;
+ z-index:900;
+ left:12px;
+ bottom:25px;
+ background:rgba(255,255,255,.96);
+ border:1px solid var(--line);
+ border-radius:9px;
+ padding:9px;
+ font-size:10px;
+ box-shadow:0 3px 12px rgba(0,0,0,.10);
+}
+
+.legend-item{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ margin:4px 0;
+}
+
+.legend-dot{
+ width:10px;
+ height:10px;
+ border-radius:50%;
+}
+
+.right-head{
+ padding:15px 16px 12px;
+ border-bottom:1px solid var(--line);
+}
+
+.eyebrow{
+ font-size:10px;
+ color:var(--muted);
+ text-transform:uppercase;
+ letter-spacing:.08em;
+ font-weight:850;
+}
+
+.right h2{
+ margin:4px 0 2px;
+ font-size:21px;
+ color:var(--navy);
+}
+
+.right-sub{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.tabs{
+ display:flex;
+ gap:5px;
+ flex-wrap:wrap;
+ padding:10px 14px;
+ border-bottom:1px solid var(--line);
+}
+
+.tab{
+ border:1px solid var(--line);
+ border-radius:7px;
+ padding:7px 9px;
+ background:white;
+ font-size:11px;
+ font-weight:750;
+ cursor:pointer;
+}
+
+.tab.active{
+ background:var(--blueSoft);
+ border-color:#a8c4eb;
+ color:#144e96;
+}
+
+.detail{
+ padding:14px;
+}
+
+.detail-kpis{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ margin-bottom:12px;
+}
+
+.detail-kpi{
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:8px;
+}
+
+.detail-kpi strong{
+ display:block;
+ font-size:14px;
+}
+
+.detail-kpi span{
+ display:block;
+ margin-top:3px;
+ font-size:9px;
+ color:var(--muted);
+}
+
+.sale{
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:11px;
+ margin:9px 0;
+ background:white;
+}
+
+.sale-top{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+}
+
+.sale-price{
+ font-size:17px;
+ font-weight:850;
+ color:var(--navy);
+}
+
+.sale-date{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.sale-ratio{
+ display:inline-block;
+ margin-top:7px;
+ padding:5px 7px;
+ border-radius:6px;
+ background:#edf5ff;
+ color:#164d91;
+ font-size:11px;
+ font-weight:800;
+}
+
+.sale-warning{
+ display:inline-block;
+ margin-top:7px;
+ padding:5px 7px;
+ border-radius:6px;
+ background:#f5f1eb;
+ color:#7d5b26;
+ font-size:10px;
+}
+
+.locals{
+ margin-top:8px;
+ font-size:11px;
+ line-height:1.5;
+}
+
+.parcel{
+ margin-top:8px;
+ font-size:10px;
+ color:var(--muted);
+ word-break:break-word;
+}
+
+.callout{
+ padding:10px;
+ border-left:3px solid var(--blue);
+ background:#f5f8fd;
+ font-size:11px;
+ line-height:1.45;
+ margin:10px 0;
+}
+
+.pending{
+ margin:8px 0;
+ padding:10px;
+ border:1px dashed #bdc5ce;
+ border-radius:9px;
+ color:var(--muted);
+ font-size:11px;
+}
+
+.latest-list{
+ max-height:300px;
+ overflow:auto;
+}
+
+.latest-row{
+ display:grid;
+ grid-template-columns:42px 1fr auto;
+ gap:7px;
+ align-items:center;
+ padding:8px 0;
+ border-top:1px solid #edf0f3;
+ cursor:pointer;
+}
+
+.latest-row:hover{
+ background:#f8fafc;
+}
+
+.latest-number{
+ font-weight:850;
+ color:var(--blue);
+}
+
+.latest-meta{
+ font-size:10px;
+ color:var(--muted);
+}
+
+.latest-value{
+ font-size:11px;
+ font-weight:750;
+}
+
+.reference-badge{
+ display:inline-block;
+ padding:4px 7px;
+ border-radius:999px;
+ background:#fff0f0;
+ color:#a82929;
+ font-size:10px;
+ font-weight:850;
+ margin-left:5px;
+}
+
+.leaflet-tooltip.address-tooltip{
+ background:white;
+ border:1px solid #cad1d9;
+ color:#28323d;
+ font-size:11px;
+ box-shadow:0 2px 8px rgba(0,0,0,.13);
+}
+
+@media(max-width:1150px){
+ .workspace{
+   grid-template-columns:270px minmax(400px,1fr);
+ }
+
+ .right{
+   grid-column:1/-1;
+   border-left:0;
+   border-top:1px solid var(--line);
+   max-height:48vh;
+ }
+
+ #map{
+   min-height:65vh;
+ }
+}
+
+@media(max-width:760px){
+ .app{
+   height:auto;
+   display:block;
+ }
+
+ .topbar{
+   flex-wrap:wrap;
+   height:auto;
+ }
+
+ .brand{
+   width:100%;
+ }
+
+ .source-chip{
+   display:none;
+ }
+
+ .workspace{
+   display:block;
+ }
+
+ .left{
+   border-right:0;
+ }
+
+ #map{
+   height:68vh;
+ }
+
+ .right{
+   max-height:none;
+ }
+
+ .detail-kpis{
+   grid-template-columns:1fr 1fr;
+ }
+}
+
+/* Maintenir les commandes de carte hors des volets ; sur petit écran fermer le volet pour accéder à sa carte. */
+@media (min-width:1100px){.cim328-volets:has(>.right:not([hidden])) #map .leaflet-right{right:326px}.cim328-volets:has(>.left:not([hidden])) #map .leaflet-left{left:326px}.cim328-volets:has(>.left:not([hidden])) #cimPriceLegendCompact2026{left:334px!important}}
+@media (max-width:1099px){.cim328-volets:has(>.right:not([hidden])) #map .leaflet-right{visibility:hidden}.cim328-volets:has(>.left:not([hidden])) #map .leaflet-left{visibility:hidden}.cim328-volets:has(>.left:not([hidden])) #cimPriceLegendCompact2026{visibility:hidden}}
+</style>
+
+<style>
+:root{--cim-red:#FF3B30;--cim-blue:#007AFF;
+--cim-orange:#FF9500;--cim-navy:#0A3A8F}
+button:focus-visible,input:focus-visible{
+  outline:2px solid var(--cim-blue);outline-offset:2px}
+</style>
+<script src="cim-runtime-adapter.js"></script>
+
+
+<style>
+.cim-price-legend{
+  background:rgba(255,255,255,.97);
+  box-shadow:0 2px 12px #0A3A8F33;
+  border:1px solid #0A3A8F33;
+  border-radius:9px;
+  padding:11px 13px;
+  width:min(325px,60vw);
+  font:12px/1.4 system-ui,sans-serif;
+  color:#142640
+}
+.cim-price-title{font-weight:800;margin-bottom:7px}
+.cim-price-gradient{
+  height:12px;border-radius:8px;
+  background:linear-gradient(to right,#377eb8 0%,
+   #55a868 33%,#e39c37 66%,#c44e52 100%)
+}
+.cim-price-values{
+  display:flex;justify-content:space-between;
+  gap:8px;flex-wrap:wrap;margin-top:7px;
+  font-size:10px;font-weight:700
+}
+.cim-price-explainer{
+  font-size:10px;color:#51647b;margin-top:7px
+}
+</style>
+
+<style>
+.cim-parcel-control{
+  width:min(335px,65vw);background:#fff;
+  padding:11px 13px;border:1px solid #cbd5e1;
+  border-radius:9px;box-shadow:0 3px 12px #14264033;
+  font:12px/1.4 system-ui,sans-serif;color:#172b48
+}
+.cim-parcel-label{font-weight:800;display:flex;align-items:center;gap:7px}
+.cim-parcel-label input{accent-color:#007AFF}
+.cim-parcel-gradient{
+  height:13px;border-radius:5px;margin:9px 0 5px;
+  background:linear-gradient(to right,#208f78,#65bf54,#e9e751,#ffad32,#e64b43)
+}
+.cim-parcel-scale{display:flex;justify-content:space-between;gap:5px;font-size:10px}
+.cim-parcel-status{font-weight:700;margin-top:8px}
+.cim-parcel-note{font-size:10px;color:#536277;margin-top:5px}
+</style>
+
+<style id="cimCarteEpureeStyle">
+/* Les fonctions restent actives : seuls les encarts
+   cartographiques redondants sont masqués. */
+.cim-price-legend,
+.cim-quartier-prices,
+.cim-parcel-control,
+.cim-parcel-navigation {
+  display:none!important;
+}
+.cim-layers-sidebar {
+  margin:12px 0;
+  padding:12px;
+  border:1px solid #d7e0e9;
+  border-radius:9px;
+  background:#f7f9fc;
+  color:#172b48;
+  font:12px/1.45 system-ui,sans-serif;
+}
+.cim-layers-sidebar strong {
+  display:block;
+  margin-bottom:8px;
+  font-size:13px;
+}
+.cim-sidebar-gradient {
+  height:10px;
+  border-radius:6px;
+  background:linear-gradient(
+    90deg,#289782,#77ba6a,#e1d968,#f2aa61,#df766c
+  );
+}
+.cim-sidebar-scale {
+  margin:7px 0 10px;
+  font-size:11px;
+  color:#52637b;
+}
+.cim-sidebar-toggle {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+.cim-sidebar-toggle input {
+  accent-color:#007AFF;
+}
+#cimLayersStatus {
+  display:block;
+  margin-top:8px;
+  color:#53647a;
+}
+</style>
+
+
+<style id="cimNoFloatingAddress">
+.address-tooltip,.leaflet-tooltip.address-tooltip{display:none!important}
+</style>
+
+<style id="cimNearbyMapClean">
+.map-top,.map-legend{display:none!important}
+</style>
+
+<style id="cimLayoutThreeZones">
+@media(min-width:960px){
+  .workspace{
+    grid-template-columns:250px minmax(0,1fr) 300px!important;
+  }
+  .right{
+    grid-column:auto!important;
+    border-top:0!important;
+    border-left:1px solid var(--line)!important;
+    max-height:none!important;
+  }
+  .left,.right{min-width:0}
+  #map{min-height:0;height:100%}
+}
+@media(min-width:960px) and (max-width:1200px){
+  .workspace{
+    grid-template-columns:225px minmax(0,1fr) 275px!important;
+  }
+}
+#cimNearbyComparables{
+  border:0!important;
+  border-radius:0!important;
+  margin:0!important;
+  padding:14px!important;
+  background:#fff!important;
+}
+#cimNearbyMedian{
+  background:#e8f0ff!important;
+  border:2px solid #0A3A8F!important;
+}
+.cim-fold{
+  margin:0 12px 10px;
+  border:1px solid #dde5ee;
+  border-radius:9px;
+  background:white;
+  overflow:hidden;
+}
+.cim-fold>summary{
+  cursor:pointer;
+  padding:11px;
+  color:#173c6d;
+  font-size:12px;
+  font-weight:750;
+}
+.cim-fold[open]>summary{
+  border-bottom:1px solid #dde5ee;
+}
+.cim-fold>.section{
+  padding:10px;
+  border:0;
+}
+.cim-dossier details{
+  border-bottom:1px solid #e1e7ee;
+}
+.cim-dossier summary{
+  cursor:pointer;
+  padding:13px 15px;
+  font-size:13px;
+  font-weight:750;
+  color:#183c66;
+}
+.cim-dossier .cim-dossier-content{
+  padding:0 15px 13px;
+  font-size:12px;
+  line-height:1.5;
+  color:#56677b;
+}
+#cimSelectedComparable{
+  margin:10px 12px;
+}
+.right-head h2{
+  font-size:17px!important;
+  overflow-wrap:anywhere;
+}
+</style>
+<link rel="stylesheet" href="cim-dossier-territorial.css">
+<style id="cimSiteNavigationStyle">
+.cim-site-nav{display:flex;gap:9px;align-items:center;flex-wrap:wrap;flex:none;margin-left:auto;order:3}
+.cim-site-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border:1px solid #d3e2f2;border-radius:9px;background:#f6faff;color:#0a3a8f;font-size:12px;font-weight:750;text-decoration:none;white-space:nowrap}
+.cim-site-link:hover{background:#e7f3ff;border-color:#a9c9e9}
+.cim-site-link:focus-visible{outline:3px solid #1b63c6;outline-offset:3px}
+@media(max-width:1150px){.topbar{flex-wrap:wrap}.cim-site-nav{margin-left:auto}}
+@media(max-width:760px){.cim-site-nav{order:1;width:100%;margin:0;justify-content:flex-start}.cim-site-link{flex:1;min-width:125px}.search-wrap{order:2;max-width:none;width:100%}}
+</style>
+<style id="cim328-volets-preview">
+.workspace.cim328-volets{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;min-height:0;overflow:hidden}
+.cim328-volets .cim328-menu-row{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:1101}
+.cim328-volets .cim328-menu-row button{min-height:44px;padding:9px 14px;border:1px solid #7d9bbf;border-radius:12px;background:#fff;color:#123d70;font-size:13px;font-weight:750;cursor:pointer;pointer-events:auto;box-shadow:0 3px 12px #16324c33}
+.cim328-volets .cim328-menu-row button[aria-expanded="true"]{background:#0a3a8f;color:#fff}
+.cim328-volets .cim328-menu-row button:focus-visible{outline:3px solid #144fa7;outline-offset:2px}
+.cim328-volets .map-wrap{grid-row:1;grid-column:1;min-width:0;min-height:0}
+.cim328-volets #map{height:100%!important;min-height:0!important}
+.cim328-volets>.left,.cim328-volets>.right{position:absolute!important;top:60px;bottom:0;max-height:none!important;margin:0;z-index:1100;overflow:auto;box-shadow:0 6px 24px #10203330;background:white;width:min(326px,calc(100% - 24px));min-width:0}
+.cim328-volets>.left{left:0;border-right:1px solid var(--line)}
+.cim328-volets>.right{right:0;border-left:1px solid var(--line)}
+.cim328-volets>aside[hidden]{display:none!important}
+.cim328-volets #map .leaflet-top{top:60px}
+.cim328-volets .map-top{top:60px}
+.cim328-volets .cim-panel-dismiss{position:sticky;top:0;width:100%;min-height:44px;z-index:8;border:0;border-bottom:1px solid #dce7f2;background:#f4f8fc;color:#163d67;font-weight:750;cursor:pointer;text-align:center}
+.cim328-volets button:focus-visible{outline:3px solid #144fa7;outline-offset:-3px}
+@media (max-width:760px){.cim328-volets>.left,.cim328-volets>.right{width:min(360px,calc(100% - 16px))}}
+@media(max-width:760px){.workspace.cim328-volets{height:max(440px,74dvh);min-height:440px}}
+@media(max-width:600px){.cim328-volets .cim328-menu-row button{font-size:12px;padding:6px 9px}.cim328-volets>.left,.cim328-volets>.right{width:min(360px,calc(100% - 16px));}}
+
+body.cim-home-national .topbar{justify-content:center;gap:16px}
+body.cim-home-national .topbar>.cim-site-nav,body.cim-home-national .cim328-menu-row,body.cim-home-national .map-top,body.cim-home-national .map-legend{display:none!important}
+body.cim-home-national .topbar .search-wrap{flex:1;max-width:750px;width:100%}
+body.cim-home-national .map-wrap{grid-column:1;grid-row:1}
+
+#cim-home-intro{display:none}body.cim-home-national.cim-map-exploring #cim-home-intro{display:none!important}body.cim-home-national #cim-home-intro{position:absolute;display:block;z-index:910;left:50%;top:12px;transform:translateX(-50%);width:min(540px,calc(100% - 130px));padding:10px 15px;background:#fffefbF5;border:1px solid #d5e0eb;border-radius:14px;box-shadow:0 6px 24px #20354a25;color:#234260;text-align:center;pointer-events:auto;font:13px/1.35 system-ui}.cim-home-head{font-size:15px;font-weight:800;color:#133653}.cim-home-hint{margin:4px 0 7px;font-size:12px;color:#425b72}.cim-home-cities{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}.cim-home-cities button{background:#edf5fb;color:#123f71;border:1px solid #bfd4e5;min-height:32px;padding:5px 9px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}.cim-home-cities button:hover{background:#dcecff}.cim-home-cities button:focus-visible{outline:2px solid #123f71}.cim-home-national #map .leaflet-top{top:12px}.cim-home-national #map .leaflet-top.leaflet-left{left:0}.cim-home-national #map .leaflet-top.leaflet-right{right:0} @media(max-width:760px){#cim-home-intro .cim-home-hint{display:none}body.cim-home-national #cim-home-intro{top:8px;width:calc(100% - 100px);padding:7px}.cim-home-head{font-size:12px}.cim-home-cities button{font-size:10px;min-height:28px;padding:3px 6px}body.cim-home-national .brand{min-width:0}body.cim-home-national .brand-sub{display:none}}
+</style>
+<meta name="robots" content="noindex,follow">
+<script>window.CIM317Fetch=(input,init)=>fetch(input,init);</script>
+</head>
+
+<body class="cim-home-national">
+
+
+
+<div class="app">
+
+<header class="topbar">
+
+ <div class="brand" style="display:flex;align-items:center;gap:10px">
+  <img src="assets/logo-bruno-lebert.png" alt="Symbole Bruno Lebert"
+       width="48" height="48" style="object-fit:contain;flex:none">
+  <div>
+    <h1 class="brand-title" style="margin:0">CIM Data</h1>
+    <div class="brand-sub">Prix immobiliers · Ventes signées · Comparables</div>
+  </div>
+</div>
+
+ <nav class="cim-site-nav" aria-label="Navigation vers le site et les dossiers immobiliers"><a class="cim-site-link" href="../index.html">← Retour au site</a><a class="cim-site-link" href="./">Marchés par ville</a><a class="cim-site-link cim-site-guides" href="../bibliotheque-immobilier-marseille.html">Dossiers et conseils</a></nav>
+
+ <div class="search-wrap">
+   <input
+     id="search"
+     class="search"
+     autocomplete="off"
+     aria-label="Rechercher une ville, quartier ou adresse" placeholder="Ville, quartier ou adresse…">
+
+   <button
+     id="searchButton"
+     class="search-button"
+     type="button"
+     aria-label="Rechercher">→</button>
+
+   <div id="suggestions" class="suggestions"></div>
+ </div>
+
+
+</header>
+
+<div class="workspace cim328-volets">
+<div class="cim328-menu-row" role="group" aria-label="Volets de la carte">
+<button id="cim328-open-left" type="button" aria-controls="cim328-left" aria-expanded="false">❯ Ventes et filtres</button>
+<button id="cim328-open-right" type="button" aria-controls="cim328-right" aria-expanded="false">Dossier immobilier ❮</button>
+</div>
+
+
+
+<aside class="left" id="cim328-left" hidden aria-label="Ventes et filtres"><button class="cim-panel-dismiss" id="cim328-close-left" type="button">❮ Fermer les filtres</button>
+
+ <div class="section">
+   <div class="section-title">Exploration immobilière</div>
+
+   <div class="kpi-grid">
+     <div class="kpi">
+       <div id="kpiMutations" class="kpi-value"></div>
+       <div class="kpi-label">comparables calculés</div>
+     </div>
+
+     <div class="kpi">
+       <div id="kpiAddresses" class="kpi-value"></div>
+       <div class="kpi-label">numéros géolocalisés</div>
+     </div>
+
+     <div class="kpi">
+       <div id="kpiSimple" class="kpi-value"></div>
+       <div class="kpi-label">comparables exploitables</div>
+     </div>
+
+     <div class="kpi">
+       <div class="kpi-value">2021–25</div>
+       <div class="kpi-label">période DVF locale</div>
+     </div>
+   </div>
+
+   <div class="range">
+     <div id="streetMedian" class="range-main"></div>
+     <div id="streetRange" class="range-sub"></div>
+   </div>
+ </div>
+
+ <div class="section">
+   <div class="section-title">Couches & filtres</div>
+
+   <div class="layer-row">
+     <input id="showSales" type="checkbox" checked>
+     <div class="layer-label">Afficher les comparables du rayon</div>
+   </div>
+
+   <div class="layer-note">
+     Un point représente une position cadastrale comportant un ou plusieurs comparables du rayon choisi.
+   </div>
+
+   <div style="height:10px"></div>
+
+   <div class="years" id="years"></div>
+
+   <div style="height:10px"></div>
+
+   <select id="typeFilter" class="type-select" style="display:none" aria-hidden="true" tabindex="-1">
+     <option value="all">Tous types</option>
+     <option value="Appartement">Appartement</option>
+     <option value="Maison">Maison</option>
+     <option value="simple">Mutations simples uniquement</option>
+   </select>
+ </div>
+
+ <div class="section">
+   <div class="section-title">Évolution €/m²</div>
+   <div id="yearChart"></div>
+
+   <div class="layer-note" style="margin:8px 0 0">
+     Médiane des comparables calculés uniquement.
+     Ce n’est pas une estimation de valeur actuelle.
+   </div>
+ </div>
+
+ <div class="section">
+   <div class="section-title">Derniers comparables disponibles</div>
+   <div id="latestSales" class="latest-list"></div>
+ </div>
+
+ <div class="section">
+   <div class="section-title">Segments IRIS du boulevard</div>
+   <div id="irisList"></div>
+ </div>
+
+</aside>
+
+<main class="map-wrap">
+
+ <div id="map"></div><section id="cim-home-intro" aria-label="Explorer les marchés"><div class="cim-home-head">Explorez les marchés immobiliers</div><div class="cim-home-hint">Prix réels · Historique des ventes · Quartiers · Cadastre · DPE · Fibre</div><div class="cim-home-cities"><button type="button" data-cim-home-city="Paris">Paris</button><button type="button" data-cim-home-city="Lyon">Lyon</button><button type="button" data-cim-home-city="Marseille">Marseille</button><button type="button" data-cim-home-city="Bordeaux">Bordeaux</button><button type="button" data-cim-home-city="Nantes">Nantes</button><button type="button" data-cim-home-city="Eyragues">Eyragues</button><button type="button" data-cim-home-city="Les Baux-de-Provence">Les Baux</button><button type="button" data-cim-home-city="Saint-Rémy-de-Provence">Saint-Rémy</button></div><details class="cim-home-feature" id="cim-feature-tip" style="margin-top:6px;border:1px solid #d5e0eb;border-radius:9px;padding:5px 7px;background:#edf5fb"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:#174e83">Le saviez-vous ? Les nouveautés de CIM Data</summary><p style="font-size:12px;margin:6px 0 2px;color:#294c65;line-height:1.35">☀ <strong>Course du soleil :</strong> ouvrez Couches pour découvrir la vue 3D, adaptée à votre appareil.<br>🏪 <strong>À proximité :</strong> recherchez une adresse et ouvrez Équipements à proximité ou Internet dans la commune, partout où les sources officielles disposent de données.<br>🗺 <strong>Cadastre :</strong> zoomez pour consulter les contours disponibles, y compris via l’IGN dans les communes non stockées.<br>🔎 <strong>Recherche nationale :</strong> si une adresse n’est pas trouvée localement, choisissez Rechercher dans toute la France (IGN).<br>🏘 <strong>Parc social :</strong> les Couches distinguent les zones statistiques et les bâtiments repérés en 2026 ; le dossier donne les chiffres territoriaux publiés.</p></details><details class="cim-home-more" style="margin-top:7px"><summary style="cursor:pointer;font-size:12px;font-weight:650;color:#164b82">Autres grandes villes et destinations</summary><div style="display:flex;flex-wrap:wrap;gap:5px;max-height:150px;overflow:auto;padding:6px 0"><a href="?territoire=31555" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Toulouse</a><a href="?territoire=06088" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Nice</a><a href="?territoire=34172" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Montpellier</a><a href="?territoire=67482" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Strasbourg</a><a href="?territoire=59350" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Lille</a><a href="?territoire=35238" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Rennes</a><a href="?territoire=51454" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Reims</a><a href="?territoire=83137" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Toulon</a><a href="?territoire=42218" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Saint-Étienne</a><a href="?territoire=76351" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Le Havre</a><a href="?territoire=69266" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Villeurbanne</a><a href="?territoire=49007" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Angers</a><a href="?territoire=21231" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Dijon</a><a href="?territoire=97411" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Saint-Denis (La Réunion)</a><a href="?territoire=38185" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Grenoble</a><a href="?territoire=06029" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Cannes</a><a href="?territoire=06004" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Antibes</a><a href="?territoire=83119" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Saint-Tropez</a><a href="?territoire=44131" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Pornic</a><a href="?territoire=44055" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">La Baule-Escoublac</a><a href="?territoire=33009" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Arcachon</a><a href="?territoire=64122" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Biarritz</a><a href="?territoire=14220" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Deauville</a><a href="?territoire=74056" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Chamonix-Mont-Blanc</a><a href="?territoire=74173" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Megève</a><a href="?territoire=73227" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Courchevel</a><a href="?territoire=73304" style="display:inline-block;padding:5px 8px;line-height:1.2;color:#163d59;text-decoration:none;background:#eef5fb;border:1px solid #d5e0eb;border-radius:8px;font-size:11px">Val-d&#x27;Isère</a></div></details><small id="cim-home-coverage" style="display:block;margin-top:5px;color:#53687d">Données selon les territoires couverts.</small><div class="cim-home-news" style="font-size:11px;margin-top:4px;color:#425b72">CIM Data s’enrichit en permanence. Revenez bientôt découvrir de nouvelles données, de nouvelles couches et de nouvelles fonctionnalités. <a href="mailto:support.conseilimmobilier@gmail.com?subject=Suggestion%20CIM%20Data" style="font-weight:750;color:#164b82">Suggérer une amélioration</a></div></section>
+
+ <div class="map-top">
+   <div class="map-chip">
+     <strong>Boulevard Chave · Marseille</strong><br>
+     données historiques DVF
+   </div>
+
+   <div id="visibleCount" class="map-chip"></div>
+ </div>
+
+ <div class="map-legend">
+   <strong>Comparable calculé · €/m²</strong>
+
+   <div class="legend-item">
+     <span class="legend-dot" style="background:#377eb8"></span>
+     sous Q1
+   </div>
+
+   <div class="legend-item">
+     <span class="legend-dot" style="background:#55a868"></span>
+     Q1 → médiane
+   </div>
+
+   <div class="legend-item">
+     <span class="legend-dot" style="background:#e39c37"></span>
+     médiane → Q3
+   </div>
+
+   <div class="legend-item">
+     <span class="legend-dot" style="background:#c44e52"></span>
+     au-dessus de Q3
+   </div>
+
+   <div class="legend-item">
+     <span class="legend-dot" style="background:#8e98a3"></span>
+     pas de ratio simple
+   </div>
+ </div>
+
+</main>
+
+<aside class="right" id="cim328-right" hidden aria-label="Dossier immobilier"><button class="cim-panel-dismiss" id="cim328-close-right" type="button">Fermer le dossier ❯</button>
+
+ <div class="right-head">
+   <div class="eyebrow">Adresse sélectionnée</div>
+
+   <h2 id="detailTitle"></h2>
+
+   <div id="detailSubtitle" class="right-sub"></div>
+ </div>
+
+ <div class="tabs">
+   <button class="tab active" data-tab="sales">Ventes</button>
+   <button class="tab" data-tab="market">Marché</button>
+   <button class="tab" data-tab="building">Immeuble</button>
+   <button class="tab" data-tab="sources">Sources</button>
+ </div>
+
+ <div id="detail" class="detail"></div>
+
+</aside>
+
+</div>
+</div>
+
+<script src="vendor/leaflet-1.9.4/leaflet.js"></script>
+
+<script>
+(async function(){
+try{
+
+const DATA = await loadCimPilotData();
+
+const mutationsByKey = new Map(
+  DATA.mutations.map(m => [m.key, m])
+);
+
+const addressesByKey = new Map(
+  DATA.addresses.map(a => [a.key, a])
+);
+
+const yearsActive = new Set(
+  Object.keys(DATA.street.stats.yearly).map(Number)
+);
+
+let currentAddressKey = null;
+let currentTab = "sales";
+let markerLayer = null;
+let markersByAddress = new Map();
+
+const q1 = DATA.street.stats.q1_m2;
+const med = DATA.street.stats.median_m2;
+const q3 = DATA.street.stats.q3_m2;
+
+function euro(value){
+  if(value === null || value === undefined) return "—";
+
+  return Number(value).toLocaleString(
+    "fr-FR",
+    {
+      maximumFractionDigits:0
+    }
+  ) + " €";
+}
+
+function euroM2(value){
+  if(value === null || value === undefined) return "—";
+
+  return Number(value).toLocaleString(
+    "fr-FR",
+    {
+      maximumFractionDigits:0
+    }
+  ) + " €/m²";
+}
+
+function dateFR(value){
+  if(!value) return "—";
+
+  const p = value.split("-");
+
+  if(p.length !== 3) return value;
+
+  return p[2] + "/" + p[1] + "/" + p[0];
+}
+
+function median(values){
+  const arr = values
+    .filter(v => Number.isFinite(Number(v)))
+    .map(Number)
+    .sort((a,b)=>a-b);
+
+  if(!arr.length) return null;
+
+  const mid = Math.floor(arr.length/2);
+
+  if(arr.length % 2) return arr[mid];
+
+  return (arr[mid-1] + arr[mid]) / 2;
+}
+
+function markerColor(value){
+  if(value === null || value === undefined){
+    return "#8e98a3";
+  }
+
+  if(value < q1) return "#377eb8";
+  if(value < med) return "#55a868";
+  if(value <= q3) return "#e39c37";
+
+  return "#c44e52";
+}
+
+function addressMutations(address){
+  return address.mutations
+    .map(k => mutationsByKey.get(k))
+    .filter(Boolean)
+    .sort((a,b)=>b.date.localeCompare(a.date));
+}
+
+function mutationVisible(m){
+  if(!yearsActive.has(Number(m.year))) return false;
+
+  const filter = document.getElementById("typeFilter").value;
+
+  if(filter === "all") return true;
+
+  if(filter === "simple"){
+    return m.simple === true;
+  }
+
+  return m.simple_type === filter;
+}
+
+function visibleMutationsForAddress(address){
+  return addressMutations(address).filter(mutationVisible);
+}
+
+function addressRatio(address){
+  const values = visibleMutationsForAddress(address)
+    .filter(m => m.simple && m.ratio_m2)
+    .map(m => m.ratio_m2);
+
+  return median(values);
+}
+
+function addressLabel(address){
+  return (
+    address.key
+    + " Boulevard Chave, "
+    + address.code_postal
+    + " Marseille"
+  );
+}
+
+// ------------------------------------------------------------
+// MAP
+// ------------------------------------------------------------
+
+const map = L.map(
+  "map",
+  {
+    zoomControl:false,zoomSnap:.25,zoomDelta:.5
+  }
+);
+
+// Contrôle de zoom CIM Data : commandes explicites et accessibles.
+(function installCimZoom(){
+ const control=L.control({position:"topright"});
+ control.onAdd=function(){
+  const wrapper=L.DomUtil.create("div","leaflet-bar cim-zoom-control");
+  wrapper.style.cssText="background:#fff;position:relative;z-index:1100";
+  function button(symbol,label,delta){
+   const el=L.DomUtil.create("a","",wrapper);
+   el.href="#";
+   el.textContent=symbol;
+   el.title=label;
+   el.setAttribute("role","button");
+   el.setAttribute("aria-label",label);
+   el.style.cssText="display:flex;align-items:center;justify-content:center;width:34px;height:34px;font:bold 22px system-ui;text-decoration:none;color:#173451;background:white;cursor:pointer";
+   L.DomEvent.on(el,"click",function(event){
+    L.DomEvent.stop(event);
+    const before=map.getZoom();
+    const min=map.getMinZoom();
+    const max=map.getMaxZoom();
+    const target=Math.max(min,Math.min(max,before+delta));
+    if(target!==before)map.setZoom(target,{animate:false});
+    window.CIMZoomLastAction={
+     action:delta>0?"plus":"moins",
+     before,
+     requested:target,
+     after:map.getZoom(),
+     min,max
+    };
+   });
+  }
+  button("+","Zoom avant",1);
+  button("−","Zoom arrière",-1);
+  L.DomEvent.disableClickPropagation(wrapper);
+  L.DomEvent.disableScrollPropagation(wrapper);
+  return wrapper;
+ };
+ control.addTo(map);
+ window.CIMZoomControl=control;
+})();
+
+L.control.scale({
+  imperial:false,
+  position:"bottomright"
+}).addTo(map);
+
+
+
+markerLayer = L.layerGroup().addTo(map);
+window.CIMLegacyMarkerLayer=markerLayer;
+
+function installPriceLegend(){
+  const control = L.control({position:"topleft"});
+  control.onAdd = function(){
+    const div = L.DomUtil.create("div","cim-price-legend");
+    const medianValue = DATA.street.stats.median_m2;
+    const q1Value = DATA.street.stats.q1_m2;
+    const q3Value = DATA.street.stats.q3_m2;
+    const format = v => Number.isFinite(Number(v))
+      ? Math.round(Number(v)).toLocaleString("fr-FR")+" €/m²" : "—";
+    div.innerHTML = `
+      <div class="cim-price-title">Prix au m² · comparables calculés</div>
+      <div class="cim-price-gradient"></div>
+      <div class="cim-price-values">
+        <span>Q1 : ${format(q1Value)}</span>
+        <span>Médiane : ${format(medianValue)}</span>
+        <span>Q3 : ${format(q3Value)}</span>
+      </div>
+      <div class="cim-price-explainer">
+        Couleur des points : position par rapport aux quartiles du boulevard.
+        Ce n'est pas encore une carte de secteurs colorés.
+      </div>`;
+    L.DomEvent.disableClickPropagation(div);
+    return div;
+  };
+  control.addTo(map);
+}
+installPriceLegend();
+
+
+function renderMarkers(){
+
+  markerLayer.clearLayers();
+
+  if(window.CIMSelectedTerritory){
+    document.getElementById("visibleCount").textContent=
+      "Vue territoriale";
+    return;
+  }
+  if(window.CIMNearbyMapActive){
+    document.getElementById("visibleCount").textContent=
+      "Comparables de proximité";
+    return;
+  }
+  markersByAddress.clear();
+
+  const show = document.getElementById("showSales").checked;
+
+  if(!show){
+    document.getElementById("visibleCount").textContent =
+      "Points masqués";
+    return;
+  }
+
+  let visibleAddresses = 0;
+
+  for(const address of DATA.addresses){
+
+    const visible = visibleMutationsForAddress(address);
+
+    if(!visible.length) continue;
+
+    visibleAddresses++;
+
+    const ratio = addressRatio(address);
+    const is194 = false;
+
+    const marker = L.circleMarker(
+      [address.latitude, address.longitude],
+      {
+        radius:is194 ? 9 : 5.5,
+        weight:is194 ? 3 : 1.5,
+        color:is194 ? "#8d1f1f" : "#ffffff",
+        fillColor:is194 ? "#e74c3c" : markerColor(ratio),
+        fillOpacity:.88
+      }
+    );
+
+    marker.bindTooltip(
+      "<strong>"
+      + addressLabel(address)
+      + "</strong><br>"
+      + visible.length
+      + " comparable(s)"
+      + (
+        ratio
+        ? "<br>Médiane simple : " + euroM2(ratio)
+        : "<br>Pas de ratio simple"
+      ),
+      {
+        className:"address-tooltip",
+        direction:"top"
+      }
+    );
+
+    marker.on("click",()=>{
+      selectAddress(address.key, false);
+    });
+
+    marker.addTo(markerLayer);
+    markersByAddress.set(address.key, marker);
+  }
+
+  document.getElementById("visibleCount").textContent =
+    visibleAddresses.toLocaleString("fr-FR")
+    + " adresses visibles";
+}
+
+function fitStreet(){
+
+  const points = DATA.addresses
+    .filter(a => a.latitude && a.longitude)
+    .map(a => [a.latitude,a.longitude]);
+
+  if(points.length){
+    map.fitBounds(
+      L.latLngBounds(points),
+      {
+        padding:[35,35]
+      }
+    );
+  }
+}
+
+function selectAddress(key, recenter=true){
+
+  const address = addressesByKey.get(key);
+
+  if(!address) return;
+
+  window.CIMExternalAddress=null;
+  window.CIMSelectedTerritory=null;
+  document.body.classList.remove(
+    "cim-universal-mode","cim-territory-mode"
+  );
+  document.getElementById("cimTerritoryDossier")?.remove();
+
+  currentAddressKey = key;
+  document.body.classList.remove("cim-home-national");
+
+  if(recenter){
+    map.stop();
+    map.setView(
+      [address.latitude,address.longitude],
+      18,
+      {animate:false}
+    );
+  }
+
+  const marker = markersByAddress.get(key);
+
+  if(marker){
+    /* Informations affichées dans le panneau droit. */
+  }
+
+  renderDetail();
+  window.dispatchEvent(new CustomEvent(
+    "cim:address-selected",{detail:{key}}
+  ));
+}
+
+// ------------------------------------------------------------
+// SEARCH
+// ------------------------------------------------------------
+
+const search = document.getElementById("search");
+const suggestions = document.getElementById("suggestions");
+
+function normalize(v){
+  return String(v || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[’']/g," ")
+    .replace(/-/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function searchMatches(){
+
+  const q = normalize(search.value);
+
+  if(!q) return [];
+
+  const items = [];
+
+  if(
+    "boulevard chave".includes(q)
+    || q.includes("boulevard chave")
+    || q === "chave"
+  ){
+    items.push({
+      type:"street",
+      label:"Boulevard Chave — vue d’ensemble",
+      meta:
+        DATA.street.stats.mutations_total
+        + " mutations · "
+        + DATA.street.stats.adresses_geolocalisees
+        + " numéros"
+    });
+  }
+
+  DATA.addresses.forEach(address=>{
+
+    const text = normalize(
+      addressLabel(address)
+    );
+
+    if(
+      text.includes(q)
+      || normalize(address.key).startsWith(q)
+    ){
+      items.push({
+        type:"address",
+        key:address.key,
+        label:addressLabel(address),
+        meta:
+          address.nb_mutations
+          + " comparable(s)"
+          + (
+            address.median_ratio_m2
+            ? " · " + euroM2(address.median_ratio_m2)
+            : ""
+          )
+      });
+    }
+  });
+
+  return items.slice(0,18);
+}
+
+function showSuggestions(){
+
+  const items = searchMatches();
+
+  suggestions.innerHTML = "";
+
+  if(!items.length){
+    suggestions.style.display = "none";
+    return;
+  }
+
+  items.forEach(item=>{
+
+    const button = document.createElement("button");
+    button.className = "suggestion";
+    button.type = "button";
+
+    button.innerHTML =
+      "<strong>" + item.label + "</strong>"
+      + "<small>" + item.meta + "</small>";
+
+    button.onclick = ()=>{
+
+      suggestions.style.display = "none";
+
+      if(item.type === "street"){
+        search.value = "Boulevard Chave";
+        fitStreet();
+        renderStreetDetail();
+      }
+      else{
+        search.value = item.label;
+        selectAddress(item.key,true);
+      }
+    };
+
+    suggestions.appendChild(button);
+  });
+
+  suggestions.style.display = "block";
+}
+
+function runSearch(){
+
+  const items = searchMatches();
+
+  if(!items.length){
+    return;
+  }
+
+  const first = items[0];
+
+  suggestions.style.display = "none";
+
+  if(first.type === "street"){
+    fitStreet();
+    renderStreetDetail();
+  }
+  else{
+    selectAddress(first.key,true);
+  }
+}
+
+search.addEventListener(
+  "input",
+  showSuggestions
+);
+
+search.addEventListener(
+  "focus",
+  showSuggestions
+);
+
+search.addEventListener(
+  "keydown",
+  event=>{
+    if(event.key === "Enter"){
+      runSearch();
+    }
+  }
+);
+
+document.getElementById("searchButton")
+  .addEventListener("click",runSearch);
+
+document.addEventListener(
+  "click",
+  event=>{
+    if(!event.target.closest(".search-wrap")){
+      suggestions.style.display = "none";
+    }
+  }
+);
+
+// ------------------------------------------------------------
+// STREET KPIs
+// ------------------------------------------------------------
+
+document.getElementById("kpiMutations").textContent =
+  DATA.street.stats.mutations_total.toLocaleString("fr-FR");
+
+document.getElementById("kpiAddresses").textContent =
+  DATA.street.stats.adresses_geolocalisees.toLocaleString("fr-FR");
+
+document.getElementById("kpiSimple").textContent =
+  DATA.street.stats.mutations_simples.toLocaleString("fr-FR");
+
+document.getElementById("streetMedian").textContent =
+  "Médiane simple : "
+  + euroM2(DATA.street.stats.median_m2);
+
+document.getElementById("streetRange").textContent =
+  "50 % des comparables calculés : "
+  + euroM2(DATA.street.stats.q1_m2)
+  + " à "
+  + euroM2(DATA.street.stats.q3_m2);
+
+// ------------------------------------------------------------
+// YEARS
+// ------------------------------------------------------------
+
+const yearsEl = document.getElementById("years");
+
+Object.keys(DATA.street.stats.yearly).forEach(year=>{
+
+  const label = document.createElement("label");
+  label.className = "year-chip";
+
+  label.innerHTML =
+    '<input type="checkbox" checked value="'
+    + year
+    + '"> '
+    + year;
+
+  const input = label.querySelector("input");
+
+  input.addEventListener("change",()=>{
+
+    if(input.checked){
+      yearsActive.add(Number(year));
+    }
+    else{
+      yearsActive.delete(Number(year));
+    }
+
+    refreshFilteredUI();
+  });
+
+  yearsEl.appendChild(label);
+});
+
+document.getElementById("typeFilter")
+  .addEventListener("change",refreshFilteredUI);
+
+document.getElementById("showSales")
+  .addEventListener("change",renderMarkers);
+
+// ------------------------------------------------------------
+// YEAR CHART
+// ------------------------------------------------------------
+
+function renderYearChart(){
+
+  const chart = document.getElementById("yearChart");
+
+  const values = Object.values(
+    DATA.street.stats.yearly
+  )
+  .map(x=>x.median_m2)
+  .filter(Boolean);
+
+  const max = Math.max(...values,1);
+
+  chart.innerHTML = "";
+
+  Object.entries(
+    DATA.street.stats.yearly
+  ).forEach(([year,s])=>{
+
+    const row = document.createElement("div");
+    row.className = "chart-row";
+
+    const width = s.median_m2
+      ? Math.max(
+          4,
+          Math.round(s.median_m2/max*100)
+        )
+      : 0;
+
+    row.innerHTML =
+      "<div>" + year + "</div>"
+      + '<div class="chart-track">'
+      + '<div class="chart-bar" style="width:'
+      + width
+      + '%"></div></div>'
+      + '<div class="chart-value">'
+      + (
+          s.median_m2
+          ? Number(s.median_m2).toLocaleString("fr-FR")
+          : "—"
+        )
+      + "</div>";
+
+    chart.appendChild(row);
+  });
+}
+
+// ------------------------------------------------------------
+// LATEST SALES
+// ------------------------------------------------------------
+
+function renderLatest(){
+
+  const target = document.getElementById("latestSales");
+
+  const visible = DATA.mutations
+    .filter(mutationVisible)
+    .slice()
+    .sort((a,b)=>b.date.localeCompare(a.date))
+    .slice(0,18);
+
+  target.innerHTML = "";
+
+  visible.forEach(m=>{
+
+    const row = document.createElement("div");
+    row.className = "latest-row";
+
+    row.innerHTML =
+      '<div class="latest-number">'
+      + m.numero
+      + "</div>"
+      + "<div>"
+      + "<strong>"
+      + dateFR(m.date)
+      + "</strong>"
+      + '<div class="latest-meta">'
+      + (
+          m.simple_type
+          ? m.simple_type
+          : "mutation complexe"
+        )
+      + (
+          m.simple_surface
+          ? " · " + m.simple_surface + " m²"
+          : ""
+        )
+      + "</div></div>"
+      + '<div class="latest-value">'
+      + euro(m.value)
+      + "</div>";
+
+    row.onclick = ()=>{
+      selectAddress(
+        (
+          m.numero
+          + (
+              m.suffixe
+              ? " " + m.suffixe
+              : ""
+            )
+        ).trim(),
+        true
+      );
+    };
+
+    target.appendChild(row);
+  });
+}
+
+// ------------------------------------------------------------
+// IRIS CONTEXT
+// ------------------------------------------------------------
+
+function renderIris(){
+
+  const target = document.getElementById("irisList");
+
+  target.innerHTML = "";
+
+  DATA.iris_context
+    .filter(x=>x.affichage_autorise === "OUI")
+    .forEach(x=>{
+
+      const row = document.createElement("div");
+      row.className = "iris-row";
+
+      row.innerHTML =
+        '<div class="iris-name">'
+        + x.iris
+        + " · "
+        + x.quartier
+        + "</div>"
+        + '<div class="iris-meta">'
+        + Number(x.median_m2).toLocaleString("fr-FR")
+        + " €/m² · "
+        + x.volume
+        + " ventes · "
+        + x.fiabilite
+        + "<br>Q1–Q3 : "
+        + Number(x.q1_m2).toLocaleString("fr-FR")
+        + "–"
+        + Number(x.q3_m2).toLocaleString("fr-FR")
+        + " €/m²"
+        + "</div>";
+
+      target.appendChild(row);
+    });
+}
+
+// ------------------------------------------------------------
+// DETAIL PANEL
+// ------------------------------------------------------------
+
+function setTabs(){
+
+  document.querySelectorAll(".tab").forEach(btn=>{
+
+    btn.classList.toggle(
+      "active",
+      btn.dataset.tab === currentTab
+    );
+  });
+}
+
+function localText(local){
+
+  let text = local.type || "Local";
+
+  if(local.surface){
+    text += " · " + Number(local.surface) + " m²";
+  }
+
+  if(local.pieces){
+    text += " · " + Number(local.pieces) + " pièce(s)";
+  }
+
+  return text;
+}
+
+function renderSales(address){
+
+  const mutations = addressMutations(address);
+
+  let html = "";
+
+  if(false){
+    html += `
+      <div class="callout">
+        <strong>Adresse de référence du pilote.</strong><br>
+        Le 194 Boulevard Chave est identifié dans les DVF
+        avec sa transaction, sa parcelle et ses coordonnées.
+      </div>`;
+  }
+
+  mutations.forEach(m=>{
+
+    html += `
+      <div class="sale">
+
+        <div class="sale-top">
+          <div>
+            <div class="sale-price">${euro(m.value)}</div>
+            <div class="sale-date">${dateFR(m.date)}</div>
+          </div>
+
+          <div class="sale-date">
+            ${m.id_mutation || ""}
+          </div>
+        </div>
+
+        ${
+          m.simple && m.ratio_m2
+          ? `
+            <div class="sale-ratio">
+              ${euroM2(m.ratio_m2)}
+              · comparable calculé
+            </div>`
+          : `
+            <div class="sale-warning">
+              mutation complexe — ratio €/m² non affiché
+            </div>`
+        }
+
+        <div class="locals">
+          ${m.locaux.map(localText).join("<br>")}
+        </div>
+
+        <div class="parcel">
+          Parcelle(s) :
+          ${
+            m.parcelles.length
+            ? m.parcelles.join(" · ")
+            : "non renseignée"
+          }
+        </div>
+
+      </div>`;
+  });
+
+  return html;
+}
+
+function renderMarket(address){
+
+  const mutations = addressMutations(address);
+
+  const ratios = mutations
+    .filter(m=>m.simple && m.ratio_m2)
+    .map(m=>m.ratio_m2);
+
+  const addrMedian = median(ratios);
+
+  const surfaces = mutations
+    .filter(m=>m.simple_surface)
+    .map(m=>m.simple_surface);
+
+  const types = {};
+
+  mutations.forEach(m=>{
+    if(m.simple_type){
+      types[m.simple_type] =
+        (types[m.simple_type] || 0) + 1;
+    }
+  });
+
+  return `
+    <div class="detail-kpis">
+
+      <div class="detail-kpi">
+        <strong>${mutations.length}</strong>
+        <span>comparable(s)</span>
+      </div>
+
+      <div class="detail-kpi">
+        <strong>${addrMedian ? euroM2(addrMedian) : "—"}</strong>
+        <span>médiane comparables calculés</span>
+      </div>
+
+      <div class="detail-kpi">
+        <strong>${surfaces.length ? Math.round(median(surfaces)) + " m²" : "—"}</strong>
+        <span>surface médiane simple</span>
+      </div>
+
+    </div>
+
+    <div class="callout">
+      Boulevard Chave :
+      <strong>${euroM2(DATA.street.stats.median_m2)}</strong>
+      en médiane sur les comparables calculés exploitables,
+      avec un intervalle Q1–Q3 de
+      <strong>${euroM2(DATA.street.stats.q1_m2)}</strong>
+      à
+      <strong>${euroM2(DATA.street.stats.q3_m2)}</strong>.
+    </div>
+
+    <div class="pending">
+      Cette comparaison repose sur des comparables calculés à partir de données historiques.
+      Elle ne constitue ni une estimation du logement sélectionné
+      ni une valeur actuelle garantie.
+    </div>
+  `;
+}
+
+function renderBuilding(address){
+
+  const mutations = addressMutations(address);
+
+  const parcels = [
+    ...new Set(
+      mutations.flatMap(m=>m.parcelles)
+    )
+  ];
+
+  return `
+    <div class="detail-kpis">
+
+      <div class="detail-kpi">
+        <strong>${parcels.length}</strong>
+        <span>parcelle(s) DVF</span>
+      </div>
+
+      <div class="detail-kpi">
+        <strong>${mutations.length}</strong>
+        <span>historique comparable(s)</span>
+      </div>
+
+    </div>
+
+    <div class="sale">
+      <strong>Parcelles identifiées</strong>
+
+      <div class="parcel" style="font-size:12px">
+        ${
+          parcels.length
+          ? parcels.join("<br>")
+          : "Aucune parcelle renseignée"
+        }
+      </div>
+    </div>
+
+    <div class="pending">
+      <strong>Cadastre</strong><br>
+      Géométrie de parcelle à raccorder au prochain lot.
+    </div>
+
+    <div class="pending">
+      <strong>Copropriété & syndic</strong><br>
+      RNIC non encore importé dans BLOG DATA API.
+    </div>
+
+    <div class="pending">
+      <strong>DPE · Urbanisme · Risques</strong><br>
+      Couches prévues mais non activées tant que leur
+      rapprochement adresse/parcelle n'est pas validé.
+    </div>
+  `;
+}
+
+function renderSources(){
+
+  return `
+    <div class="callout">
+      <strong>Source principale</strong><br>
+      DVF géolocalisées — data.gouv.fr —
+      fichiers départementaux des Bouches-du-Rhône,
+      millésimes 2021 à 2025.
+    </div>
+
+    <div class="sale">
+      <strong>Règle de lecture</strong>
+
+      <div class="locals">
+        La valeur foncière correspond à une mutation.
+        Certaines mutations regroupent plusieurs locaux,
+        dépendances ou lots.
+      </div>
+    </div>
+
+    <div class="sale">
+      <strong>Prix au m² affiché</strong>
+
+      <div class="locals">
+        Le ratio prix/surface n'est calculé que lorsque
+        la mutation comporte exactement un local résidentiel
+        exploitable. Les mutations complexes ne reçoivent
+        volontairement aucun prix au m².
+      </div>
+    </div>
+
+    <div class="pending">
+      Fond de carte du prototype :
+      OpenStreetMap.
+      Le fournisseur de tuiles de production n'est pas encore choisi.
+    </div>
+  `;
+}
+
+function renderDetail(){
+
+  if(window.CIMSelectedTerritory)return;
+
+  const address = addressesByKey.get(
+    currentAddressKey
+  );
+
+  if(!address){
+    renderStreetDetail();
+    return;
+  }
+
+  const mutations = addressMutations(address);
+
+  document.getElementById("detailTitle").innerHTML =
+    addressLabel(address)
+    + (
+        false
+        ? '<span class="reference-badge">PILOTE</span>'
+        : ""
+      );
+
+  document.getElementById("detailSubtitle").textContent =
+    mutations.length
+    + " comparable(s) calculé(s) associé(s)";
+
+  let html = "";
+
+  if(currentTab === "sales"){
+    html = renderSales(address);
+  }
+  else if(currentTab === "market"){
+    html = renderMarket(address);
+  }
+  else if(currentTab === "building"){
+    html = renderBuilding(address);
+  }
+  else{
+    html = renderSources();
+  }
+
+  document.getElementById("detail").innerHTML = html;
+}
+
+function renderStreetDetail(){
+
+  currentAddressKey = null;
+
+  document.getElementById("detailTitle").textContent =
+    "Boulevard Chave";
+
+  document.getElementById("detailSubtitle").textContent =
+    DATA.street.stats.mutations_total
+    + " mutations · "
+    + DATA.street.stats.adresses_geolocalisees
+    + " numéros géolocalisés";
+
+  document.getElementById("detail").innerHTML = `
+    <div class="detail-kpis">
+
+      <div class="detail-kpi">
+        <strong>${DATA.street.stats.mutations_total}</strong>
+        <span>mutations</span>
+      </div>
+
+      <div class="detail-kpi">
+        <strong>${DATA.street.stats.adresses_geolocalisees}</strong>
+        <span>numéros</span>
+      </div>
+
+      <div class="detail-kpi">
+        <strong>${euroM2(DATA.street.stats.median_m2)}</strong>
+        <span>médiane simple</span>
+      </div>
+
+    </div>
+
+    <div class="callout">
+      Clique sur un point de la carte ou recherche
+      un numéro pour ouvrir l'historique réel de cette adresse.
+    </div>
+
+    <div class="sale">
+      <strong>50 % central des comparables calculés</strong>
+      <div class="locals">
+        ${euroM2(DATA.street.stats.q1_m2)}
+        à
+        ${euroM2(DATA.street.stats.q3_m2)}
+      </div>
+    </div>
+
+    <div class="pending">
+      Les agrégats décrivent les comparables disponibles pour ce boulevard.
+      Ils ne représentent pas une estimation actuelle de chaque immeuble.
+    </div>
+  `;
+}
+
+document.querySelectorAll(".tab").forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+    currentTab = btn.dataset.tab;
+    setTabs();
+
+    if(currentAddressKey){
+      renderDetail();
+    }
+    else{
+      renderStreetDetail();
+    }
+  });
+});
+
+// ------------------------------------------------------------
+// FILTER REFRESH
+// ------------------------------------------------------------
+
+function refreshFilteredUI(){
+  if(document.body.classList.contains("cim-home-national"))return;
+  renderMarkers();
+  renderLatest();
+
+  if(currentAddressKey){
+    renderDetail();
+  }
+}
+
+// ------------------------------------------------------------
+// INITIALISATION
+// ------------------------------------------------------------
+
+setTabs();
+document.body.classList.add("cim-home-national");
+document.getElementById("detailTitle").textContent="France métropolitaine";
+document.getElementById("detailSubtitle").textContent="Choisissez un territoire ou recherchez une adresse.";
+document.getElementById("detail").textContent="";
+document.getElementById("visibleCount").textContent="Vue nationale";
+search.value="";
+map.fitBounds([[41.2,-5.4],[51.2,9.65]],{padding:[12,12],maxZoom:7,animate:false});
+if(map.getSize().x>=1000&&map.getSize().y>=650&&map.getZoom()<6.25)map.setView([46.5,2.1],6.25,{animate:false});
+map.on("zoomend",()=>document.body.classList.toggle("cim-map-exploring",map.getZoom()>8));
+window.CIMMap=map; window.CIMData=DATA;
+window.CIMSelectAddress=selectAddress;
+window.CIMInitialAddressKey=null;
+window.CIMInitialView="national";
+window.addEventListener("cim:address-selected",()=>document.body.classList.remove("cim-home-national"));
+window.addEventListener("cim:territory-selected",()=>document.body.classList.remove("cim-home-national"));
+ window.dispatchEvent(new Event("cim:ready"));
+
+}catch(error){
+  console.error("CIM Data — adaptateur",error);
+  const note=document.createElement("div");
+  note.setAttribute("role","alert");
+  note.style.cssText="padding:18px;background:#fff2ef;color:#8a1e16";
+  note.textContent="Données CIM Data indisponibles : "+error.message;
+  document.body.prepend(note);
+}
+})();
+</script>
+
+<script src="cim-gzip.js?v=20261231-1"></script>
+<script src="cim-parcels-price.js?v=20261231-gzip1"></script>
+<script src="cim-quartiers-prix.js?v=20261230-quartier-direct1"></script>
+
+<script src="cim-cadastre-live.js?v=20261231-1"></script>
+<script src="cim-cadastre-marseille.js?v=20261231-couverture430"></script>
+<script src="cim-carte-epuree.js"></script>
+<script src="cim-dvf-live.js?v=20261230-actes2"></script>
+<script src="cim-marche-apparent.js?v=20261231-1"></script>
+<script src="cim-comparables-proximite.js?v=20261231-apparent1"></script>
+
+<script id="cimLayoutController">
+(function(){
+"use strict";
+if(window.CIMLayoutThreeZonesReady)return;
+window.CIMLayoutThreeZonesReady=true;
+const left=document.querySelector(".left");
+const right=document.querySelector(".right");
+if(!left||!right)return;
+
+const sections=[...left.children].filter(
+  node=>node.classList?.contains("section")
+);
+const advanced=document.createElement("details");
+advanced.className="cim-fold";
+const summary=document.createElement("summary");
+summary.textContent="Indicateurs et filtres complémentaires";
+advanced.append(summary);
+for(const section of sections)advanced.append(section);
+left.append(advanced);
+
+// Les anciens gabarits « à collecter » sont remplacés par des dossiers effectivement renseignés.
+const tabs=right.querySelector(".tabs");
+const detail=right.querySelector("#detail");
+if(tabs&&detail){
+  const history=document.createElement("details");
+  history.className="cim-fold";
+  history.style.margin="10px";
+  const head=document.createElement("summary");
+  head.textContent="Ventes, marché et sources disponibles";
+  history.append(head);
+  tabs.before(history);
+  history.append(tabs,detail);
+}
+
+const nearby=document.getElementById("cimNearbyComparables");
+if(nearby&&nearby.parentElement!==left){
+  left.prepend(nearby);
+}
+window.CIMMap?.invalidateSize();
+})();
+</script>
+
+<script src="cim-navigation-territoriale.js"></script>
+<script src="cim-ban-live.js?v=20261231-ambiguite2"></script>
+<script src="cim-partage.js?v=20261231-ban33-1"></script>
+<script src="cim-municipal-prices.js?v=20261231-5"></script>
+<script src="cim-ban-parcel-reference.js?v=20261231-provence1"></script>
+<script src="cim-recherche-universelle.js?v=20261231-provence65"></script>
+<script src="cim-couches-cartographiques.js?v=20261231-transport1"></script>
+<script src="cim-fond-local.js"></script>
+<script src="cim-bpe.js?v=20261231-gzip1"></script>
+<script src="cim-transport.js?v=20261231-1"></script>
+<script src="cim-transit-local.js?v=20261231-1"></script>
+<script src="cim-proximite.js?v=20261231-transit1"></script>
+<script src="cim-rpls.js?v=20261231-gzip1"></script>
+<script src="cim-rpls-commune.js?v=20261231-1"></script>
+<script src="cim-social-buildings.js?v=20261231-gzip1"></script>
+<script src="cim-departements.js?v=20261231-1"></script>
+<script src="cim-couches-publiques.js?v=20261231-municipal1"></script>
+<script src="cim-ombres-plan.js?v=20261231-1"></script>
+<script src="cim-solaire-fallback.js?v=20261231-ombres1"></script>
+<script src="cim-solaire-3d.js?v=20261231-ombres1"></script>
+<script src="cim-solaire.js?v=20261231-ombres1"></script>
+<script src="cim-dossier-territorial.js?v=20261231-dossier1"></script>
+<script id="cim328-volets-control">
+(function(){
+ const l=document.getElementById('cim328-left'),r=document.getElementById('cim328-right'),lb=document.getElementById('cim328-open-left'),rb=document.getElementById('cim328-open-right');
+ if(!l||!r||!lb||!rb)return;
+ const narrow=()=>window.matchMedia('(max-width:760px)').matches;
+ function show(side,on){const p=side==='left'?l:r,b=side==='left'?lb:rb;if(on)document.body.classList.remove('cim-home-national');if(on&&narrow()){const other=side==='left'?'right':'left';show(other,false)}if(p.hidden===!on)return;p.hidden=!on;b.setAttribute('aria-expanded',String(on));b.textContent=side==='left'?(on?'❮ Masquer les filtres':'❯ Ventes et filtres'):(on?'Masquer le dossier ❯':'Dossier immobilier ❮');}
+ lb.addEventListener('click',()=>show('left',l.hidden));rb.addEventListener('click',()=>show('right',r.hidden));
+ document.getElementById('cim328-close-left').addEventListener('click',()=>{show('left',false);lb.focus()});
+ document.getElementById('cim328-close-right').addEventListener('click',()=>{show('right',false);rb.focus()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!r.hidden){show('right',false);rb.focus()}else if(!l.hidden){show('left',false);lb.focus()}}});
+ window.addEventListener('resize',()=>{if(narrow()&&!l.hidden&&!r.hidden)show('left',false)});
+ for(const name of ['cim:address-selected','cim:parcel-requested','cim:dossier-address','cim:territory-selected'])window.addEventListener(name,()=>show('right',true));
+ window.addEventListener('cim:reset-selection',()=>{show('left',false);show('right',false);document.body.classList.add('cim-home-national')});
+ document.querySelectorAll('[data-cim-home-city]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();if(window.CIMQuickCity){window.CIMQuickCity(btn.dataset.cimHomeCity);return;}const input=document.getElementById('search');input.value=btn.dataset.cimHomeCity;input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));}));
+ window.CIM328Volets={show};
+})();
+</script>
+<script src="cim-rnic.js?v=20261231-gzip1"></script>
+<script src="cim-peb.js?v=20261231-1"></script>
+<script src="cim-risques-urbanisme.js?v=20261231-peb1"></script>
+<script src="cim-banplus.js?v=20261231-banplus-address1"></script>
+<script src="cim-batiments.js?v=20261230-bati1"></script>
+<script src="cim-fibre-commune.js?v=20261231-1"></script>
+<script src="cim-dvf-official.js?v=20261231-1"></script>
+<script src="cim-habitat.js?v=20261231-1"></script>
+<script src="cim-fiscalite.js?v=20261231-1"></script>
+<script src="cim-insee-parc.js?v=20261231-1"></script>
+<script src="cim-ecln.js?v=20261231-1"></script>
+<script src="cim-adresse-services.js?v=20261231-1"></script>
+<script src="cim-alpilles-public.js?v=20261231-couverture430"></script>
+</body>
+</html>
+
+
+

@@ -657,3 +657,61 @@ jobs:
           path: ${{ runner.temp }}/ban-semantic-groups/94/
           if-no-files-found: error
           retention-days: 7
+
+  final54-candidate-build:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/cim-qa/actualisation-ban-final54-build-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduire les 54 sources communales officielles
+        env:
+          CIM_FINAL_CACHE: ${{ runner.temp }}/cim-final54-cache
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/cim-qa/actualisation-ban-final54-build-20261231'
+          mkdir -p "$CIM_FINAL_CACHE/raw" "$CIM_FINAL_CACHE/generated"
+          cp cim-data/runtime/cadastre-catalogue.v1.json "$CIM_FINAL_CACHE/base-catalogue.json"
+          cp cim-data/runtime/territoires-navigation.json "$CIM_FINAL_CACHE/navigation.json"
+          python .github/cim-final54-qa/fetch-pinned.py
+          python .github/cim-final54-qa/build-communes.py
+          python .github/cim-final54-qa/verify-communes.py
+      - name: Construire uniquement la branche candidate sans workflow modifié
+        env:
+          CIM_FINAL_CACHE: ${{ runner.temp }}/cim-final54-cache
+        run: |
+          set -euo pipefail
+          BASE=11ef6ddc1d84ba9743e59fd2d47552604eedf487
+          TARGET=refs/heads/cim-qa/final54-data-candidate-20261231
+          test "$GITHUB_REF" = 'refs/heads/cim-qa/actualisation-ban-final54-build-20261231'
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          test -z "$(git ls-remote --heads origin "$TARGET")"
+          git worktree add --detach "$RUNNER_TEMP/cim-result" "$BASE"
+          python .github/cim-final54-qa/assemble-target.py "$RUNNER_TEMP/cim-result"
+          cd "$RUNNER_TEMP/cim-result"
+          git add --pathspec-from-file="$CIM_FINAL_CACHE/paths.txt"
+          git diff --cached --name-only | LC_ALL=C sort > "$CIM_FINAL_CACHE/staged.txt"
+          LC_ALL=C sort "$CIM_FINAL_CACHE/paths.txt" | cmp - "$CIM_FINAL_CACHE/staged.txt"
+          test -z "$(git diff --cached --name-only -- .github)"
+          test -z "$(git diff --cached --name-only --diff-filter=D)"
+          node cim-data/maintenance/quality/check-cadastre-extension.cjs
+          node cim-data/maintenance/quality/check-cadastre-provence.cjs
+          node cim-data/maintenance/quality/check-cadastre-final54.cjs
+          node cim-data/maintenance/quality/check-cadastre-registry.cjs
+          node cim-data/maintenance/quality/check-cadastre-shared-recovery.cjs
+          node cim-data/maintenance/quality/check-capacity.cjs
+          git diff --cached --stat | tail -1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'CIM Data : 430 territoires sélectionnés, 487485 nouveaux contours exacts'
+          echo "CANDIDATE_COMMIT=$(git rev-parse HEAD)"
+          git push origin "HEAD:$TARGET"

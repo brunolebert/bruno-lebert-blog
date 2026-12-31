@@ -1,0 +1,385 @@
+{
+  "edition": "2026-09-01",
+  "license": "Licence Ouverte v2.0",
+  "units": {
+    "33003": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33003/cadastre-33003-parcelles.json.gz",
+      "bytes": 928457,
+      "sha256": "48adde15a28c5efcbb42bc5df013bfc4505a874b9e868c4624a5c8c437bf9ee9",
+      "etag": "\"94ce571c1095967a5f1b1223049dc184\"",
+      "last_modified": "Tue, 29 Sep 2026 23:46:59 GMT"
+    },
+    "33004": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33004/cadastre-33004-parcelles.json.gz",
+      "bytes": 244288,
+      "sha256": "4e636d400a16cb6b32e8f548a0bd31c1e87838f558ce3de01237c4ac3d6351a3",
+      "etag": "\"426da96948135ab3175662a9fe6d2e26\"",
+      "last_modified": "Tue, 29 Sep 2026 23:47:00 GMT"
+    },
+    "33013": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33013/cadastre-33013-parcelles.json.gz",
+      "bytes": 507708,
+      "sha256": "f2af4e53d0b154ba50b401770f4d56c3feb5c970d9755199adc0d3b02908e1f5",
+      "etag": "\"19a4e5997a23212314663a2662cc8b02\"",
+      "last_modified": "Tue, 29 Sep 2026 23:47:08 GMT"
+    },
+    "33032": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33032/cadastre-33032-parcelles.json.gz",
+      "bytes": 541306,
+      "sha256": "43432cb1fa54da2f9150a1164527263b70b222fab7d6e597fe212abb7d5a6694",
+      "etag": "\"11a110fb6a4cd0c08454cf6937514b07\"",
+      "last_modified": "Tue, 29 Sep 2026 23:47:17 GMT"
+    },
+    "33039": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33039/cadastre-33039-parcelles.json.gz",
+      "bytes": 1092117,
+      "sha256": "aff39c202d7d2541ea85b5447b7e5e5cb216b215f0a0ad5baa209355afe91a6d",
+      "etag": "\"c5cf8e0c54fe8d34f5900b0939c64c0a\"",
+      "last_modified": "Tue, 29 Sep 2026 23:47:21 GMT"
+    },
+    "33056": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33056/cadastre-33056-parcelles.json.gz",
+      "bytes": 1087513,
+      "sha256": "2552dc1e891255e31e9e7d128b877bc7f29a8659682f9179657fbe4b7faa7cc0",
+      "etag": "\"95b0e1bd2676590234818fb4e317a429\"",
+      "last_modified": "Tue, 29 Sep 2026 23:47:29 GMT"
+    },
+    "33065": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33065/cadastre-33065-parcelles.json.gz",
+      "bytes": 361412,
+      "sha256": "4c756b926b4cba8549b7590a57d018546f0133359d964ca219afd669381033e1",
+      "etag": "\"5e337b2c10548232770ff4769d632129\"",
+      "last_modified": "Tue, 29 Sep 2026 23:47:34 GMT"
+    },
+    "33069": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33069/cadastre-33069-parcelles.json.gz",
+      "bytes": 626338,
+      "sha256": "9e9d39b10968fd2d1839b6c2a3932174b039e3a369e843e9f89aaca3b7b3fa10",
+      "etag": "\"44b731976f33b68c51be2373729526bc\"",
+      "last_modified": "Tue, 29 Sep 2026 23:47:35 GMT"
+    },
+    "33075": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33075/cadastre-33075-parcelles.json.gz",
+      "bytes": 708454,
+      "sha256": "4813e354627cb7cf7bad8eee39a22c6b05054b3a3c3849d089c3ada1f0e4b801",
+      "etag": "\"802876612934e12380c9ccc671cb0a8b\"",
+      "last_modified": "Tue, 29 Sep 2026 23:47:38 GMT"
+    },
+    "33096": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33096/cadastre-33096-parcelles.json.gz",
+      "bytes": 327618,
+      "sha256": "42e8dc3b5e34857fb514a5f6680418329bc6841b1ae0088f33f14f35e8174d27",
+      "etag": "\"7f320a1a85f7b3ab314a670b8257e6bc\"",
+      "last_modified": "Tue, 29 Sep 2026 23:47:47 GMT"
+    },
+    "33119": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33119/cadastre-33119-parcelles.json.gz",
+      "bytes": 515169,
+      "sha256": "588134efc5d315fe100981026220549e379eda3fc296599c28e1de3fcd5e5d60",
+      "etag": "\"49e20538abc33a006a1919929011430e\"",
+      "last_modified": "Tue, 29 Sep 2026 23:47:58 GMT"
+    },
+    "33162": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33162/cadastre-33162-parcelles.json.gz",
+      "bytes": 837752,
+      "sha256": "20d650683d51b39d1b7c431a8bab8d36ffe67cec8f87fd7a3213fdfd5478c683",
+      "etag": "\"c171dac3b04d2782b2000d9a433bd191\"",
+      "last_modified": "Tue, 29 Sep 2026 23:48:15 GMT"
+    },
+    "33167": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33167/cadastre-33167-parcelles.json.gz",
+      "bytes": 612526,
+      "sha256": "80103bf58a5b14e145860d86c54e1f9aad489d960e800adcd3df0d41ec8e5ab5",
+      "etag": "\"aacdabbf460cb1b502798bba39755767\"",
+      "last_modified": "Tue, 29 Sep 2026 23:48:18 GMT"
+    },
+    "33192": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33192/cadastre-33192-parcelles.json.gz",
+      "bytes": 1078848,
+      "sha256": "558947923757b6173aad1dec51cd9f53d66d19faae808b7a522efa7eeb938ac9",
+      "etag": "\"b2d145fd8871de5d653ea9ef3b3d23c4\"",
+      "last_modified": "Tue, 29 Sep 2026 23:48:29 GMT"
+    },
+    "33200": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33200/cadastre-33200-parcelles.json.gz",
+      "bytes": 468409,
+      "sha256": "0bdb3cebf423aac06ffcf71ef1776aad8ccd26fbdd3bf56a7eab6a3260c09514",
+      "etag": "\"13f77b74129524186ee4f38a5963e016\"",
+      "last_modified": "Tue, 29 Sep 2026 23:48:33 GMT"
+    },
+    "33249": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33249/cadastre-33249-parcelles.json.gz",
+      "bytes": 663217,
+      "sha256": "fb4f76e696e4ff4ae2b857fd2e5fbb1bd155c12561b277f9cb3ef676950c4284",
+      "etag": "\"c2655c95071f9353bc10e36034796962\"",
+      "last_modified": "Tue, 29 Sep 2026 23:49:01 GMT"
+    },
+    "33273": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33273/cadastre-33273-parcelles.json.gz",
+      "bytes": 392059,
+      "sha256": "3bd2d2d48edac8654cb261a28fe32fff4deca66aa9fd182c34947828da92266d",
+      "etag": "\"ed3a28aca6c698b192ee15318b68755a\"",
+      "last_modified": "Tue, 29 Sep 2026 23:49:09 GMT"
+    },
+    "33312": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33312/cadastre-33312-parcelles.json.gz",
+      "bytes": 512048,
+      "sha256": "819a5a39457ba7638ed65d82e09be24835956b24bfec4208d0b688d32c792b17",
+      "etag": "\"38271e21fcc625a67464829e7158b8dd\"",
+      "last_modified": "Tue, 29 Sep 2026 23:49:29 GMT"
+    },
+    "33376": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33376/cadastre-33376-parcelles.json.gz",
+      "bytes": 772472,
+      "sha256": "dd5e7bcafd942d68a4d0998fc064cc129d6de425cc65446d35f51492ad8c5d45",
+      "etag": "\"efde48f7f2d215f2318ffe669938f01e\"",
+      "last_modified": "Tue, 29 Sep 2026 23:49:58 GMT"
+    },
+    "33434": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33434/cadastre-33434-parcelles.json.gz",
+      "bytes": 192316,
+      "sha256": "b5fcbab0af15471d463518e63898e4578143cb76ca0644fd3a19ede2be4f32ea",
+      "etag": "\"53624720e1d8c02133873268462f62c7\"",
+      "last_modified": "Tue, 29 Sep 2026 23:50:19 GMT"
+    },
+    "33449": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33449/cadastre-33449-parcelles.json.gz",
+      "bytes": 1893777,
+      "sha256": "9021e739db48fd17ce65826edb72de613fb84f675e4f4e1cf82a659a67f5ad34",
+      "etag": "\"1c1c4183c8dab60fcd0fca845ea0f196\"",
+      "last_modified": "Tue, 29 Sep 2026 23:50:26 GMT"
+    },
+    "33487": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33487/cadastre-33487-parcelles.json.gz",
+      "bytes": 227176,
+      "sha256": "fb1a02b24354b7173e2708e955991362d5d89d81322ea7cdbd8b195f37cdb73f",
+      "etag": "\"b4d6d4dcc62c7362bb0188737c1f6c9a\"",
+      "last_modified": "Tue, 29 Sep 2026 23:50:37 GMT"
+    },
+    "33519": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33519/cadastre-33519-parcelles.json.gz",
+      "bytes": 782886,
+      "sha256": "c520b8f12d085c3d065b1f52c563764d93aee58783398e75c6dcf9bc7fb08189",
+      "etag": "\"aa8d3abc9bfc0b4a698a07165521d7b0\"",
+      "last_modified": "Tue, 29 Sep 2026 23:50:49 GMT"
+    },
+    "33550": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/33/33550/cadastre-33550-parcelles.json.gz",
+      "bytes": 1328651,
+      "sha256": "c6a9a40485731357016ea62acb632161aaff412b84e57eb14c0a5017d927f220",
+      "etag": "\"429d27d2d38a4fd4383c6cede5587907\"",
+      "last_modified": "Tue, 29 Sep 2026 23:51:03 GMT"
+    },
+    "44009": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44009/cadastre-44009-parcelles.json.gz",
+      "bytes": 664351,
+      "sha256": "fc5090b980ddfc083b83939e2fd15c325d23e96583680dc240c7a88088454c12",
+      "etag": "\"7bb335a555c7e85c887f0c69806d257a\"",
+      "last_modified": "Wed, 30 Sep 2026 00:15:04 GMT"
+    },
+    "44018": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44018/cadastre-44018-parcelles.json.gz",
+      "bytes": 521192,
+      "sha256": "826201bee6daae201ad1f6dc063deb2dd7a76362122c2fe1cafeb827a0e99122",
+      "etag": "\"d5b039f0f885567ae63534fe9cfefb07\"",
+      "last_modified": "Wed, 30 Sep 2026 00:15:07 GMT"
+    },
+    "44020": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44020/cadastre-44020-parcelles.json.gz",
+      "bytes": 1587680,
+      "sha256": "5c40e33fd6c532f3edcb1077c4ac314b21c12cb0b07e8dba7c958a0d0b9a21e8",
+      "etag": "\"5c138662b19dd10ec6029b98c4a3409e\"",
+      "last_modified": "Wed, 30 Sep 2026 00:15:08 GMT"
+    },
+    "44024": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44024/cadastre-44024-parcelles.json.gz",
+      "bytes": 344329,
+      "sha256": "fdac8f2adfdfe445658c49bf954d2471f098e30e5f81d1074c0c2f3d10a86595",
+      "etag": "\"83b0c04d2a3ff2fd76fe95427e835ef6\"",
+      "last_modified": "Wed, 30 Sep 2026 00:15:11 GMT"
+    },
+    "44026": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44026/cadastre-44026-parcelles.json.gz",
+      "bytes": 1190437,
+      "sha256": "c63aa255d11e02d92c8f725fbd6fe3195b3ef287d29f8ddaad68c21fc7dda03f",
+      "etag": "\"a34efe8f2550ea89d0eeb3c6d67edcde\"",
+      "last_modified": "Wed, 30 Sep 2026 00:15:13 GMT"
+    },
+    "44035": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44035/cadastre-44035-parcelles.json.gz",
+      "bytes": 1363705,
+      "sha256": "5fff76d92a5576b9c8bb39051875d7368a2e30d6300933b22fb58d852681592e",
+      "etag": "\"da7c7050ce06bc8d9e7678fe436d9bd9\"",
+      "last_modified": "Wed, 30 Sep 2026 00:15:20 GMT"
+    },
+    "44047": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44047/cadastre-44047-parcelles.json.gz",
+      "bytes": 1746894,
+      "sha256": "98b72dd86eb932968f2d219ee09910eb142b4b907d1cc1b4deaa8037f7ea07ec",
+      "etag": "\"d4219a4778f96352e9b80d9c67219d88\"",
+      "last_modified": "Wed, 30 Sep 2026 00:15:26 GMT"
+    },
+    "44074": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44074/cadastre-44074-parcelles.json.gz",
+      "bytes": 280619,
+      "sha256": "3de9cb5b3408059ca1d92754a4efa08ed49e1cd8f69c1539f602e95d8264dbab",
+      "etag": "\"4b805faa4f7c1f524ba74242b35ad74b\"",
+      "last_modified": "Wed, 30 Sep 2026 00:15:43 GMT"
+    },
+    "44094": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44094/cadastre-44094-parcelles.json.gz",
+      "bytes": 434477,
+      "sha256": "14576b70812d9e749b220161c0295491fd675ed931cc951a97905afee9265600",
+      "etag": "\"576cf7f8d4265f89cc0f7cd8cc725104\"",
+      "last_modified": "Wed, 30 Sep 2026 00:15:56 GMT"
+    },
+    "44101": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44101/cadastre-44101-parcelles.json.gz",
+      "bytes": 397170,
+      "sha256": "18cabd599eb388061399e364c39cea2a15d118eb7a2d173f24584677f2706544",
+      "etag": "\"704110e95c79cd5be3856f89315021df\"",
+      "last_modified": "Wed, 30 Sep 2026 00:16:01 GMT"
+    },
+    "44120": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44120/cadastre-44120-parcelles.json.gz",
+      "bytes": 599751,
+      "sha256": "f98aee8b1e85d71e5a3a2b044432f5d80516d98ea2606d100ff96aa73c98d7a2",
+      "etag": "\"9eca04340c6cf533a3440d51b2a6a051\"",
+      "last_modified": "Wed, 30 Sep 2026 00:16:11 GMT"
+    },
+    "44150": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44150/cadastre-44150-parcelles.json.gz",
+      "bytes": 582338,
+      "sha256": "31044214812fde7ce53ae76379f864540920678f4a4151d188121d4b700df35d",
+      "etag": "\"6b2213ae1ecf6154eb4f825cd2d0c7a1\"",
+      "last_modified": "Wed, 30 Sep 2026 00:16:31 GMT"
+    },
+    "44166": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44166/cadastre-44166-parcelles.json.gz",
+      "bytes": 562292,
+      "sha256": "61ae1aaf7e9d38f00d6243f0a0725529d68f0048159dd1e167fbb4ede120f4f2",
+      "etag": "\"1b7731fb6f099a4b9ffcb50e5a356ebe\"",
+      "last_modified": "Wed, 30 Sep 2026 00:16:42 GMT"
+    },
+    "44171": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44171/cadastre-44171-parcelles.json.gz",
+      "bytes": 181551,
+      "sha256": "d941a435199ea524bb886d4cfc36ba169cab5dc087f53955d30833de750be834",
+      "etag": "\"6e1d54881a97164c6297682bfd0c05c7\"",
+      "last_modified": "Wed, 30 Sep 2026 00:16:44 GMT"
+    },
+    "44172": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44172/cadastre-44172-parcelles.json.gz",
+      "bytes": 683093,
+      "sha256": "3abc4b2da893feb222de7f3e935e8334c7b29e5e1a7bedce0ca64821bae04bd2",
+      "etag": "\"034adc41fdf41217ec07bca50d06344e\"",
+      "last_modified": "Wed, 30 Sep 2026 00:16:44 GMT"
+    },
+    "44190": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44190/cadastre-44190-parcelles.json.gz",
+      "bytes": 993755,
+      "sha256": "f7cd25aeda09ce31d9ea3a145b32f240c0343afa5a8d39e337a5494d54c7ed25",
+      "etag": "\"d682f6d14b4dfa3e45d74b3ed0dc7281\"",
+      "last_modified": "Wed, 30 Sep 2026 00:16:54 GMT"
+    },
+    "44194": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44194/cadastre-44194-parcelles.json.gz",
+      "bytes": 764093,
+      "sha256": "7a0058f824033455735ce7054cbc3cad9d298ddcd48b84ead85313c917e9e124",
+      "etag": "\"b691dcb516ad8f39c5a59550c21e0958\"",
+      "last_modified": "Wed, 30 Sep 2026 00:16:55 GMT"
+    },
+    "44198": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44198/cadastre-44198-parcelles.json.gz",
+      "bytes": 665573,
+      "sha256": "b5e98bd0c616c427d2e5e04b875d2305a6c18a8f1e5c64314497b680e5b8a8fc",
+      "etag": "\"7e30bcaaa8a2c3beaad242086059fce2\"",
+      "last_modified": "Wed, 30 Sep 2026 00:16:57 GMT"
+    },
+    "44204": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44204/cadastre-44204-parcelles.json.gz",
+      "bytes": 556649,
+      "sha256": "6775107583425e224f88b8f2a90d32e902a6592a801bd594232f3551b0e69b74",
+      "etag": "\"31815c054f3e5e832deb5bd02d2b0003\"",
+      "last_modified": "Wed, 30 Sep 2026 00:17:02 GMT"
+    },
+    "44215": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/44/44215/cadastre-44215-parcelles.json.gz",
+      "bytes": 2399461,
+      "sha256": "0e45f6582d86336666902d74b84dd01f92c25f27bcc138db0affa2e2054e710d",
+      "etag": "\"cfe485207b265bcf10c9cbbbd53d233e\"",
+      "last_modified": "Wed, 30 Sep 2026 00:17:10 GMT"
+    },
+    "83120": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/83/83120/cadastre-83120-parcelles.json.gz",
+      "bytes": 325005,
+      "sha256": "d0119d900ef358f4b90c083b9177def2027f8763c68efb6762f1c0c4535648c2",
+      "etag": "\"8e0f5a24cede21eea6f4ae2d991d691e\"",
+      "last_modified": "Wed, 30 Sep 2026 01:33:13 GMT"
+    },
+    "84007": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/84/84007/cadastre-84007-parcelles.json.gz",
+      "bytes": 2486686,
+      "sha256": "48470db675fb41a79ce59cfb86a17dd02abbffa49422e6b4182848370028fd99",
+      "etag": "\"52f6f34bc255b7bee0806748f31c92ed\"",
+      "last_modified": "Wed, 30 Sep 2026 01:33:30 GMT"
+    },
+    "84089": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/84/84089/cadastre-84089-parcelles.json.gz",
+      "bytes": 1760605,
+      "sha256": "a3a7d1004be0097a4de3eea559faa82ea4c4240d9a4b590ffaae169d6921699e",
+      "etag": "\"9983110afe626e7e835108ab0b56059a\"",
+      "last_modified": "Wed, 30 Sep 2026 01:33:58 GMT"
+    },
+    "91027": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/91/91027/cadastre-91027-parcelles.json.gz",
+      "bytes": 515907,
+      "sha256": "c74d4fa62a544728dcb3d3b6da080aff3586894d85d56b10a92770d385df97e9",
+      "etag": "\"7eadfcb1ef0f20497f0d2cbe177a65a7\"",
+      "last_modified": "Wed, 30 Sep 2026 01:43:29 GMT"
+    },
+    "91326": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/91/91326/cadastre-91326-parcelles.json.gz",
+      "bytes": 223321,
+      "sha256": "61cf52ac156222cee853de0837e307bf11a6a018feae7da9c87d2a35433751f3",
+      "etag": "\"b5d96dbee0a09407c60b94ad27da2110\"",
+      "last_modified": "Wed, 30 Sep 2026 01:43:50 GMT"
+    },
+    "91432": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/91/91432/cadastre-91432-parcelles.json.gz",
+      "bytes": 338308,
+      "sha256": "75182c132fd12f0599c464c5fb7c214867b41b87e105a67449df92ba44e6b877",
+      "etag": "\"c111ba7095b14b5cdba95d24b01e203a\"",
+      "last_modified": "Wed, 30 Sep 2026 01:43:56 GMT"
+    },
+    "91479": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/91/91479/cadastre-91479-parcelles.json.gz",
+      "bytes": 201817,
+      "sha256": "bcca4ff4e99cbec0dc5bf79506be596454054728db705bffabba8c032659a1a8",
+      "etag": "\"744d0f31678672e00a400081fa726635\"",
+      "last_modified": "Wed, 30 Sep 2026 01:43:59 GMT"
+    },
+    "91589": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/91/91589/cadastre-91589-parcelles.json.gz",
+      "bytes": 711858,
+      "sha256": "2a9ec7603e9d24404b28882f49b17563b4e0f484e04b82f299648684cc1e9a21",
+      "etag": "\"f0c0d92246f55cc6423f57d8f1a29f73\"",
+      "last_modified": "Wed, 30 Sep 2026 01:44:06 GMT"
+    },
+    "91687": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/91/91687/cadastre-91687-parcelles.json.gz",
+      "bytes": 470960,
+      "sha256": "36a9a61de9d971897233d482a055e5536bc1d3d2a7d7e4b677e2bdc5a0620689",
+      "etag": "\"e0ee59a1c1826c5b94707073bc3d2f6b\"",
+      "last_modified": "Wed, 30 Sep 2026 01:44:13 GMT"
+    },
+    "95018": {
+      "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/communes/95/95018/cadastre-95018-parcelles.json.gz",
+      "bytes": 1774994,
+      "sha256": "d4f85a3f6d997432b90e97145f6c9cfd23d8b71f20b119351c98e0b85da5c52a",
+      "etag": "\"0c7668158a2a97e12241b74ba73876ff\"",
+      "last_modified": "Wed, 30 Sep 2026 01:44:47 GMT"
+    }
+  },
+  "source_bytes": 42031388
+}
