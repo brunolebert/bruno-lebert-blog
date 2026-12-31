@@ -10,6 +10,7 @@ from build import build
 DATASET='64998de5926530ebcecc7b15';PRODUCER='646b7187b50b2a93b1ae3d45';API='https://www.data.gouv.fr/api/1/datasets/'+DATASET+'/'
 BASE='https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/dvf/'
 GEO='https://geo.api.gouv.fr/communes?fields=nom,code'
+DEPT_GEO='https://geo.api.gouv.fr/departements?fields=nom,code'
 def stamp(v):return datetime.datetime.fromisoformat(v.replace('Z','+00:00'))
 def describe(j):
  assert j['id']==DATASET and j['organization']['id']==PRODUCER and j['license']=='lov2','Identité/licence non conforme'
@@ -20,7 +21,7 @@ def describe(j):
  assert abs((stamp(out[0]['last_modified'])-stamp(out[1]['last_modified'])).total_seconds())<=600,'Éditions totales/mensuelles incohérentes'
  return {'total':out[0],'monthly':out[1]}
 def receive(url,maxsize):
- assert url in (API,GEO,BASE+'stats_whole_period.csv')
+ assert url in (API,GEO,DEPT_GEO,BASE+'stats_whole_period.csv')
  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'CIM Data qualification'}),timeout=55) as r:
   assert r.geturl()==url,'Redirection non qualifiée';b=r.read(maxsize+1);assert len(b)<=maxsize
  return b
@@ -53,9 +54,9 @@ def stage(root,out):
  old=json.loads((root/'dvf-official/index.json').read_text());m,meta=discover();fp=fingerprint(m);expected=os.environ.get('CIM_DVF_OFFICIAL_FINGERPRINT');assert not expected or expected==fp
  if not changed(m,old):print('AUCUN SIGNAL DVF officiel ; aucune donnée téléchargée');return
  assert not out.exists();proof=period(m['monthly']);assert proof['end']>=old['period_end'],'Fenêtre antérieure'
- raw=receive(m['total']['url'],45_000_000);assert len(raw)==m['total']['filesize'];geo=receive(GEO,5_000_000)
+ raw=receive(m['total']['url'],45_000_000);assert len(raw)==m['total']['filesize'];geo=receive(GEO,5_000_000);dept_geo=receive(DEPT_GEO,100_000)
  latest,_=discover();assert latest==m,'Nouvelle publication pendant la collecte'
- index=build(raw,geo,meta,out/'dvf-official',proof)
+ index=build(raw,geo,meta,out/'dvf-official',proof,dept_geo)
  manifest={'status':'CANDIDAT_NON_PUBLIE_A_QUALIFIER','fingerprint':fp,'source':m,'source_sha256':index['source_sha256'],'period_proof':proof,'count':index['count'],'qualified':index['with_at_least_one_price'],'anomalies':index['source_anomalies'],'requires_review':True};(out/'DVF_OFFICIAL_REFRESH_MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2));print(json.dumps(manifest,ensure_ascii=False))
 if __name__=='__main__':
  if sys.argv[1]=='--check':

@@ -16,7 +16,12 @@ def kind(r,t):
  n,mean,median=map(int,(n,mean,median));anomaly=mean>100000 or median>100000
  # Do not expose a price below the program's threshold, or a zero rounded price.
  return [n,mean if n>=30 and 0<mean<=100000 else None,median if n>=30 and 0<median<=100000 else None,'prix_source_hors_borne' if anomaly else None]
-def build(raw,geo_raw,meta,out,proof):
+def departments(rows,nation,names,edition,start,end,rid):
+ assert len(rows)==len(names)==101 and set(rows)==set(names) and nation['echelle_geo']=='nation'
+ assert all(re.fullmatch(r'(?:[0-9]{2,3}|2[AB])',k) and v for k,v in names.items())
+ def vals(r):return [kind(r,'appartement')[:3],kind(r,'maison')[:3]]
+ return {'schema':'cim-dvf-departements-1','edition':edition,'period_start':start,'period_end':end,'source':'https://www.data.gouv.fr/datasets/statistiques-dvf','resource_id':rid,'threshold':30,'license':'Licence Ouverte / Open Licence 2.0','national':vals(nation),'rows':{k:[names[k],*vals(rows[k])] for k in sorted(rows)},'fields':['nom département','appartement[nombre,moyenne,mediane]','maison[nombre,moyenne,mediane]']}
+def build(raw,geo_raw,meta,out,proof,dept_geo=None):
  assert meta['id']=='64998de5926530ebcecc7b15' and meta['license']=='lov2' and meta['organization']['name']=='data.gouv.fr'
  src=[r for r in meta['resources'] if r['title']=='Statistiques totales DVF' and r['url']=='https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/dvf/stats_whole_period.csv'];assert len(src)==1 and src[0]['filesize']==len(raw)
  rsrc=src[0];edition=rsrc['last_modified'][:10];assert re.fullmatch(r'20\d{2}-\d{2}-\d{2}',edition)
@@ -24,8 +29,12 @@ def build(raw,geo_raw,meta,out,proof):
  monthly=[r for r in meta['resources'] if r['title']=='Statistiques mensuelles DVF' and r['url']==proof['monthly_source_url']];assert len(monthly)==1 and (monthly[0]['id'],monthly[0]['filesize'],monthly[0]['last_modified'])==(proof['monthly_resource_id'],proof['monthly_source_bytes'],proof['monthly_last_modified'])
  start,end=proof['start'],proof['end'];assert re.fullmatch(r'20\d{2}-(?:01|07)-01',start) and re.fullmatch(r'20\d{2}-(?:06-30|12-31)',end) and start<end
  geolist=json.loads(geo_raw);current={r['code']:r['nom'] for r in geolist};assert len(current)==len(geolist) and all(valid_code(k) and isinstance(v,str) and v for k,v in current.items())
- parts=collections.defaultdict(dict);seen=set();counts=collections.Counter()
+ parts=collections.defaultdict(dict);seen=set();counts=collections.Counter();deptrows={};nation=None
  for r in csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))):
+  if dept_geo is not None and r['echelle_geo']=='departement':
+   c=r['code_geo'];assert c not in deptrows;deptrows[c]=r
+  if dept_geo is not None and r['echelle_geo']=='nation':
+   assert nation is None;nation=r
   if r['echelle_geo']!='commune':continue
   code=r['code_geo'];assert valid_code(code) and code not in seen;seen.add(code)
   if code not in current:continue
@@ -41,6 +50,9 @@ def build(raw,geo_raw,meta,out,proof):
  for d,rows in sorted(parts.items()):
   data=js({'schema':'cim-dvf-official-group-1','edition':edition,'rows':{k:rows[k] for k in sorted(rows)}});(out/(d+'.json')).write_bytes(data);catalogue[d]={'count':len(rows),'sha256':sha(data),'bytes':len(data)}
  index={'schema':'cim-dvf-official-index-1','edition':edition,'period_start':start,'period_end':end,'period_proof':proof,'source':'https://www.data.gouv.fr/datasets/statistiques-dvf','resource_url':rsrc['url'],'resource_id':rsrc['id'],'resource_last_modified':rsrc['last_modified'],'source_sha256':sha(raw),'source_bytes':len(raw),'license':'Licence Ouverte / Open Licence 2.0','cog_source':'https://geo.api.gouv.fr/communes?fields=nom,code','cog_sha256':sha(geo_raw),'cog_count':len(current),'source_commune_codes':len(seen),'historical_or_noncurrent_codes_excluded':len(seen-set(current)),'current_without_source_row':len(set(current)-seen),'count':sum(map(len,parts.values())),**counts,'parts':catalogue,'threshold':30,'fields':['commune','appartement[nombre,moyenne,mediane,anomalie]','maison[nombre,moyenne,mediane,anomalie]'],'method':'data.gouv.fr / DGFiP : mutations monobien hors dépendance, ventes, VEFA et adjudications, source annonce prix/m² <=100000, mais quelques prix hors borne sont présents ; CIM masque les valeurs non qualifiées. Méthode et période distinctes des statistiques CIM semestrielles. Aucun prix sous 30 transactions, aucune transaction ou section individuelle.'}
+ if dept_geo is not None:
+  current_deps=json.loads(dept_geo);names={r['code']:r['nom'] for r in current_deps};assert len(names)==len(current_deps)==101
+  (out/'departements.json').write_bytes(js(departments(deptrows,nation,names,edition,start,end,rsrc['id'])))
  (out/'index.json').write_bytes(js(index));return index
 if __name__=='__main__':
  result=build(Path(sys.argv[1]).read_bytes(),Path(sys.argv[2]).read_bytes(),json.loads(Path(sys.argv[3]).read_text()),Path(sys.argv[4]),json.loads(Path(sys.argv[5]).read_text()));print(json.dumps({k:v for k,v in result.items() if k!='parts'},ensure_ascii=False))

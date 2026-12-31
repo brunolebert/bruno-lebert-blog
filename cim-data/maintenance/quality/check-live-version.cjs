@@ -47,6 +47,7 @@ if(fs.existsSync(communalIndex)){const index=JSON.parse(fs.readFileSync(communal
 if(fs.existsSync(path.join(root,'marches/alpilles.html'))){for(const file of ['marches/alpilles.html','index.html','sitemap-marches.xml','../sitemap.xml','../sitemap-gsc.xml'])paths.add(file);}
 if(fs.existsSync(path.join(root,'ecln/departements.json')))paths.add('ecln/departements.json');
 for(const kind of ['abc','loyers']){const f=path.join(root,'habitat',kind,'index.json');if(fs.existsSync(f)){const z=JSON.parse(fs.readFileSync(f,'utf8'));assert.equal(z.schema,'cim-'+(kind==='abc'?'abc':'loyers')+'-index-1');paths.add('habitat/'+kind+'/index.json');for(const code of Object.keys(z.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(code));paths.add('habitat/'+kind+'/'+code+'.json.gz');}}}
+for(const f of ['dvf-official/departements.json','prix-departements/contours-1000m.geojson.gz','prix-departements/README.txt'])paths.add(f);
 const dvfIndex=path.join(root,'dvf-official/index.json');if(fs.existsSync(dvfIndex)){const index=JSON.parse(fs.readFileSync(dvfIndex,'utf8'));assert.equal(index.schema,'cim-dvf-official-index-1');paths.add('dvf-official/index.json');for(const code of Object.keys(index.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(code));paths.add('dvf-official/'+code+'.json');}}
 
 const qpvIndex=JSON.parse(fs.readFileSync(path.join(root,'runtime/qpv/cim-index-spatial.json'),'utf8'));

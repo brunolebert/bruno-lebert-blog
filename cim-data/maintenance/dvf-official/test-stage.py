@@ -1,6 +1,6 @@
 import unittest
 from stage import describe,changed,period,fingerprint,DATASET,PRODUCER,BASE
-from build import kind
+from build import kind,departments
 RES=[{'title':'Statistiques totales DVF','url':BASE+'stats_whole_period.csv','format':'csv','id':'whole','filesize':30643518,'last_modified':'2026-10-21T10:26:57+00:00'},{'title':'Statistiques mensuelles DVF','url':BASE+'stats_dvf.csv','format':'csv','id':'monthly','filesize':271826428,'last_modified':'2026-10-21T10:26:56+00:00'}]
 META={'id':DATASET,'organization':{'id':PRODUCER},'license':'lov2','resources':RES,'temporal_coverage':{'start':'2018-07-01','end':'2023-06-30'}}
 M=describe(META)
@@ -24,4 +24,10 @@ class Test(unittest.TestCase):
   self.assertEqual(kind({'nb_ventes_whole_maison':'85','moy_prix_m2_whole_maison':'585309','med_prix_m2_whole_maison':'3449'},'maison'),[85,None,3449,'prix_source_hors_borne'])
   self.assertEqual(kind({'nb_ventes_whole_maison':'22','moy_prix_m2_whole_maison':'10614','med_prix_m2_whole_maison':'8182'},'maison'),[22,None,None,None])
   self.assertEqual(kind({'nb_ventes_whole_maison':'','moy_prix_m2_whole_maison':'','med_prix_m2_whole_maison':''},'maison'),[None,None,None,None])
+ def test_departments(self):
+  names={str(i).zfill(2):'Dept '+str(i) for i in range(1,102)}
+  row={f'{a}_whole_{t}':v for t in ('appartement','maison') for a,v in [('nb_ventes','100'),('moy_prix_m2','3000'),('med_prix_m2','2900')]}
+  rows={k:row for k in names};r=departments(rows,{**row,'echelle_geo':'nation'},names,'2026-10-21','2021-07-01','2026-06-30','fixture')
+  self.assertEqual(len(r['rows']),101);self.assertEqual(r['national'],[[100,3000,2900],[100,3000,2900]])
+  with self.assertRaises(AssertionError):departments({**rows,'XXX':row},{**row,'echelle_geo':'nation'},names,'2026-10-21','2021-07-01','2026-06-30','fixture')
 if __name__=='__main__':unittest.main()
