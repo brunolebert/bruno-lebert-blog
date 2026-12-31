@@ -2436,12 +2436,12 @@ window.CIMMap?.invalidateSize();
 </script>
 
 <script src="cim-navigation-territoriale.js"></script>
-<script src="cim-ban-live.js?v=20261231-ambiguite2"></script>
+<script src="cim-ban-live.js?v=20261231-voie1"></script>
 <script src="cim-partage.js?v=20261231-ban33-1"></script>
 <script src="cim-municipal-prices.js?v=20261231-5"></script>
 <script src="cim-ban-parcel-reference.js?v=20261231-provence1"></script>
 <script src="cim-permis.js?v=20261231-1"></script>
-<script src="cim-recherche-universelle.js?v=20261231-terrain2"></script>
+<script src="cim-recherche-universelle.js?v=20261231-voie2"></script>
 <script src="cim-couches-cartographiques.js?v=20261231-terrain2"></script>
 <script src="cim-programmes-neufs.js?v=20261231-2"></script>
 <script src="cim-fond-local.js?v=20261231-ux2"></script>
@@ -2466,12 +2466,12 @@ window.CIMMap?.invalidateSize();
  const narrow=()=>window.matchMedia('(max-width:760px), (max-height:500px) and (orientation:landscape)').matches;
  const workspace=r.closest('.workspace');let sheetSize=36;const setSheetSize=n=>{sheetSize=Math.max(26,Math.min(88,Math.round(n)));workspace.style.setProperty('--cim-dossier-size',sheetSize+'%');};
  // A territory fitBounds must use the full map viewport, then the drawer may resize it without changing zoom.
- let splitFrame=0;function prepareFullMap(){cancelAnimationFrame(splitFrame);workspace.classList.remove('cim-dossier-split');window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true});}function syncSplit(){cancelAnimationFrame(splitFrame);if(r.hidden||!narrow()){workspace.classList.remove('cim-dossier-split');return;}splitFrame=requestAnimationFrame(()=>{if(!r.hidden&&narrow()){workspace.classList.add('cim-dossier-split');window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true});}});}
+ let splitFrame=0;function prepareFullMap(){cancelAnimationFrame(splitFrame);workspace.classList.remove('cim-dossier-split');window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true});}function syncSplit(){cancelAnimationFrame(splitFrame);if(r.hidden||!narrow()){workspace.classList.remove('cim-dossier-split');splitFrame=requestAnimationFrame(()=>{splitFrame=requestAnimationFrame(()=>{if(r.hidden||!narrow())window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true});});});return;}splitFrame=requestAnimationFrame(()=>{if(!r.hidden&&narrow()){workspace.classList.add('cim-dossier-split');window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true});}});}
  document.getElementById('cimSheetSmaller')?.addEventListener('click',()=>setSheetSize(sheetSize>64?58:sheetSize>36?36:26));document.getElementById('cimSheetLarger')?.addEventListener('click',()=>setSheetSize(sheetSize<58?58:88));
  const grip=document.getElementById('cimSheetGrip');let sheetPointer=null;grip?.addEventListener('pointerdown',e=>{if(!narrow())return;sheetPointer=e.pointerId;grip.setPointerCapture?.(e.pointerId)});grip?.addEventListener('pointermove',e=>{if(sheetPointer!==e.pointerId)return;const rect=workspace.getBoundingClientRect(),land=window.matchMedia('(max-height:500px) and (orientation:landscape)').matches;setSheetSize(100*(land?(rect.right-e.clientX)/rect.width:(rect.bottom-e.clientY)/rect.height))});for(const evt of ['pointerup','pointercancel','lostpointercapture'])grip?.addEventListener(evt,()=>{sheetPointer=null});
  if(typeof ResizeObserver==='function'){const wrap=workspace.querySelector('.map-wrap');let frame=0;if(wrap)new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true}))}).observe(wrap);}
  const mapReturn=document.getElementById('cimTerrainCarte');const refreshMapReturn=()=>{if(mapReturn)mapReturn.hidden=l.hidden&&r.hidden;};
- mapReturn?.addEventListener('click',()=>{show('left',false);show('right',false);lb.focus();});
+ mapReturn?.addEventListener('click',()=>{show('left',false);show('right',false);lb.focus({preventScroll:true});});
  function show(side,on){const p=side==='left'?l:r,b=side==='left'?lb:rb;if(on)document.body.classList.remove('cim-home-national');if(on&&narrow()){const other=side==='left'?'right':'left';show(other,false)}if(p.hidden===!on)return;if(on&&side==='right'&&narrow())setSheetSize(36);p.hidden=!on;b.setAttribute('aria-expanded',String(on));b.textContent=side==='left'?(on?'Masquer la liste ×':'☷ Liste des ventes'):(on?'Masquer le dossier ❯':'Dossier immobilier ❮');refreshMapReturn();syncSplit();}
  lb.addEventListener('click',()=>show('left',l.hidden));rb.addEventListener('click',()=>show('right',r.hidden));
  document.getElementById('cim328-close-left').addEventListener('click',()=>{show('left',false);lb.focus()});
@@ -2500,6 +2500,7 @@ window.CIMMap?.invalidateSize();
 <script src="cim-ecln.js?v=20261231-1"></script>
 <script src="cim-adresse-services.js?v=20261231-1"></script>
 <script src="cim-alpilles-public.js?v=20261231-terrain2"></script>
+<script src="cim-parcelles-groupe.js?v=20261231-3"></script>
 <script id="cim-terrain-navigation">
 (()=>{const header=document.querySelector('.topbar'),nav=document.getElementById('cimMobileNavToggle'),intro=document.getElementById('cim-home-intro'),dismiss=document.getElementById('cimHomeDismiss');
 if(!header||!nav||!intro||!dismiss)return;
