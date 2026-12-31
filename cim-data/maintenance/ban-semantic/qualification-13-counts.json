@@ -1,0 +1,365 @@
+{
+  "index_sha256": "6846c94ace4a2d6a31c6538b61ca2dd562ffeab7fc88adc996d01e71ef6ca69a",
+  "navigation_sha256": "05b4aa9770f9a5927ef81f7626f6fa84f68f878508d0ea5aa708b5075acbdf88",
+  "codes": 134,
+  "street_files": 31794,
+  "old_total": 460802,
+  "actual_total": 460724,
+  "street_count_diff": [
+    {
+      "code": "13027",
+      "slug": "avenue-de-la-gare",
+      "old_count": 8,
+      "actual_count": 11,
+      "file_sha256": "50ce103f079dac4aab44ee1f1cbf5f5de3443e77c07acb00af8b9c4dcd02e952"
+    },
+    {
+      "code": "13027",
+      "slug": "avenue-leo-lagrange",
+      "old_count": 19,
+      "actual_count": 22,
+      "file_sha256": "93874aaeaab8d975b91944991c7cea0219581d0bc74506c7022d607b6912752b"
+    },
+    {
+      "code": "13027",
+      "slug": "chemin-de-saint-christophe",
+      "old_count": 11,
+      "actual_count": 12,
+      "file_sha256": "490996da008120cfb439ee9297bdfd2f69498765a265c5845e0ea73aad32feac"
+    },
+    {
+      "code": "13027",
+      "slug": "lotissement-honorine",
+      "old_count": 7,
+      "actual_count": 8,
+      "file_sha256": "73fa60bfccecfd9e37762c331ddc2ca9594883c51e82a5b2b9a6744fd618e739"
+    },
+    {
+      "code": "13027",
+      "slug": "rue-marius-chabaud",
+      "old_count": 14,
+      "actual_count": 15,
+      "file_sha256": "3e5aa9c6437cd63dfa286f9c762d670f2920ee9b5416a5b6193417a034cd328e"
+    },
+    {
+      "code": "13027",
+      "slug": "rue-pierre-brossolette",
+      "old_count": 66,
+      "actual_count": 69,
+      "file_sha256": "7bd26918fe3045f6f46cd1572011a3bb67afc83055e864616db5c3d006ba7d66"
+    },
+    {
+      "code": "13036",
+      "slug": "avenue-marx-dormoy",
+      "old_count": 17,
+      "actual_count": 15,
+      "file_sha256": "6f803149d8e8009d2108751329c54565a10753363c2f592710f566cc91378dcc"
+    },
+    {
+      "code": "13036",
+      "slug": "chemin-de-la-sabliere",
+      "old_count": 37,
+      "actual_count": 38,
+      "file_sha256": "1a1426eab3ddc1158ffce107ae6a98ba925f652370091298693b664c717951b0"
+    },
+    {
+      "code": "13036",
+      "slug": "draille-des-craux-de-la-malgue",
+      "old_count": 7,
+      "actual_count": 10,
+      "file_sha256": "0800c9204915abe0a97d624ef2a06f1a51e114a747aa0ec1ba8884647b33b398"
+    },
+    {
+      "code": "13036",
+      "slug": "impasse-de-l-arc-en-ciel",
+      "old_count": 7,
+      "actual_count": 8,
+      "file_sha256": "95a4cf8dc36cf0fa3b5186ebecb8aeca25f48a624a08e1c6ca035b8e851bc303"
+    },
+    {
+      "code": "13052",
+      "slug": "allee-jouse-d-arbaud",
+      "old_count": 27,
+      "actual_count": 26,
+      "file_sha256": "dd0e3bb1ecf67392f733b10786efcb0d08090b55cc762df650e9d97a7d6ec35f"
+    },
+    {
+      "code": "13052",
+      "slug": "chemin-des-plaines",
+      "old_count": 2,
+      "actual_count": 1,
+      "file_sha256": "d5e46b486fba352dad643c58b20c4c7e2df611ed51d22b918969b640215bc43b"
+    },
+    {
+      "code": "13052",
+      "slug": "route-d-eyragues",
+      "old_count": 18,
+      "actual_count": 19,
+      "file_sha256": "7030202652ccd5be0b93d4f2041efb1ca8881ae1eb5702019cd8aa31f891c18f"
+    },
+    {
+      "code": "13052",
+      "slug": "saint-jean",
+      "old_count": 8,
+      "actual_count": 6,
+      "file_sha256": "e9099f1ce28107350ac8eebec1fb1d8da45224edb00de2dd2490c7bf0bbae0ef"
+    },
+    {
+      "code": "13058",
+      "slug": "avenue-frederic-mistral",
+      "old_count": 15,
+      "actual_count": 14,
+      "file_sha256": "909ea2fd51ffdb6dab06582eec3e17c3df508b1c54f27b5e42058d0b95ea2683"
+    },
+    {
+      "code": "13058",
+      "slug": "chemin-de-la-pinede",
+      "old_count": 24,
+      "actual_count": 23,
+      "file_sha256": "a932543d2b00b4db22114c78f48e823aa439789c66783d4124c9a4ab6cb32bb0"
+    },
+    {
+      "code": "13058",
+      "slug": "route-de-saint-remy",
+      "old_count": 27,
+      "actual_count": 26,
+      "file_sha256": "5c03a7c24a05892bbd5330d9f55a87c23fe34da8be153ae3d1b3d4759879c5f9"
+    },
+    {
+      "code": "13058",
+      "slug": "rue-de-l-encierro",
+      "old_count": 19,
+      "actual_count": 18,
+      "file_sha256": "43195feb95da8ad52deb31508a45f798a18be40ef03b67f418fda3e48244ee02"
+    },
+    {
+      "code": "13065",
+      "slug": "avenue-roger-salengro",
+      "old_count": 81,
+      "actual_count": 79,
+      "file_sha256": "9faa1b9e38f1bbdbf430fd0ea40afc5c5ee904c2e40d57ba21b6081478dba1d2"
+    },
+    {
+      "code": "13068",
+      "slug": "chemin-du-grava",
+      "old_count": 38,
+      "actual_count": 36,
+      "file_sha256": "9397a61ad5b9dff75e2623ec8aae655a3d870a7f447bd2350bd4e9d1b771ef49"
+    },
+    {
+      "code": "13068",
+      "slug": "route-de-brunelly",
+      "old_count": 31,
+      "actual_count": 33,
+      "file_sha256": "c4f6b007d52e3725803bc9894cbf613c513910d7f073721ee148563981ed04bc"
+    },
+    {
+      "code": "13076",
+      "slug": "avenue-des-vergers",
+      "old_count": 45,
+      "actual_count": 46,
+      "file_sha256": "72bddc91adfefc76a3a9bb9641d16ffbaa6e1424f0e34830c309bd34754e77fc"
+    },
+    {
+      "code": "13094",
+      "slug": "avenue-de-la-republique",
+      "old_count": 47,
+      "actual_count": 48,
+      "file_sha256": "432f4b6f985bdfa151420e1a7b1b866528e5b9adae78b5a7919006bfa0d83093"
+    },
+    {
+      "code": "13094",
+      "slug": "avenue-du-stade-joseph-veran",
+      "old_count": 26,
+      "actual_count": 25,
+      "file_sha256": "7a4ab9a991090e873c340dd4a33daa1d4d597aa104a262b0d5a9ad412508cb74"
+    },
+    {
+      "code": "13094",
+      "slug": "avenue-frederic-mistral",
+      "old_count": 4,
+      "actual_count": 5,
+      "file_sha256": "cd381679b444618b302206e96339ce972e0f1c24c32f5713f7010e277fa9f201"
+    },
+    {
+      "code": "13094",
+      "slug": "impasse-jean-giono",
+      "old_count": 5,
+      "actual_count": 4,
+      "file_sha256": "a57565af38523c40c119efa41f6d658643d84fd7aa03ccf438fd3c44e7c9e7c5"
+    },
+    {
+      "code": "13100",
+      "slug": "avenue-du-marechal-de-lattre-de-tassigny",
+      "old_count": 14,
+      "actual_count": 15,
+      "file_sha256": "76fc1fc2c77d5783ef85404bcbcbd2dbc60f0d8a42d9f9211e6d3acd72c2de38"
+    },
+    {
+      "code": "13100",
+      "slug": "avenue-du-souvenir-francais",
+      "old_count": 18,
+      "actual_count": 19,
+      "file_sha256": "dbb34b18d367bccfd0d194a36f04ad5183e0171b63ec2015d424c0530c430234"
+    },
+    {
+      "code": "13100",
+      "slug": "avenue-pierre-barbier",
+      "old_count": 34,
+      "actual_count": 32,
+      "file_sha256": "5f6fd3e6c2373c1deeb972f01a2dd333127cf2017d71f328f8f1b7b1e2951d1b"
+    },
+    {
+      "code": "13100",
+      "slug": "chemin-de-baldouin",
+      "old_count": 8,
+      "actual_count": 1,
+      "file_sha256": "39d52e53244aac09734cf357cb6f27c49fee4500a04c37b2a9ab4ab9a46407d6"
+    },
+    {
+      "code": "13100",
+      "slug": "chemin-de-la-pistole",
+      "old_count": 3,
+      "actual_count": 1,
+      "file_sha256": "98b449fdbb075457ce3835f4db61827ce2fd18c02a1773a9328306894ed5d6fe"
+    },
+    {
+      "code": "13100",
+      "slug": "chemin-de-lagoy",
+      "old_count": 7,
+      "actual_count": 1,
+      "file_sha256": "c40bd014e08c5a8a9edcf5f61cea818059ae9419a0ab97e130355e0083a71018"
+    },
+    {
+      "code": "13100",
+      "slug": "chemin-de-mussargues",
+      "old_count": 2,
+      "actual_count": 1,
+      "file_sha256": "35a408399a6d9dd2e5256ea8480b3f1fe62a58b7875f21fe6c72afccbc28dabc"
+    },
+    {
+      "code": "13100",
+      "slug": "chemin-de-peirieres-vieilles",
+      "old_count": 7,
+      "actual_count": 1,
+      "file_sha256": "344785e1fe196b37e2bd9ab4b9c8ec441cc6e60209566f80ecd1decc41ffd3bd"
+    },
+    {
+      "code": "13100",
+      "slug": "chemin-de-pierredon",
+      "old_count": 2,
+      "actual_count": 1,
+      "file_sha256": "5d8753a12b02508f7b95ee901906b31130a95982815034169cc2c844c11d80ba"
+    },
+    {
+      "code": "13100",
+      "slug": "chemin-de-saint-pierre",
+      "old_count": 3,
+      "actual_count": 1,
+      "file_sha256": "7be310f6e9467f93f032c9aa231fb2316483c9246ca69410751bb73a269709c2"
+    },
+    {
+      "code": "13100",
+      "slug": "chemin-des-carrieres",
+      "old_count": 10,
+      "actual_count": 7,
+      "file_sha256": "13d6741aef46889f63148496ff2d6e0903afa4dcd5c9981529b1b183e23ac5de"
+    },
+    {
+      "code": "13100",
+      "slug": "chemin-du-vieux-mas-de-sarret",
+      "old_count": 11,
+      "actual_count": 1,
+      "file_sha256": "959e36e9994fbc18be370bc5608fd84034669a780d567ae2edc574f7071061f5"
+    },
+    {
+      "code": "13100",
+      "slug": "chemin-nai-et-de-figuieres-folles",
+      "old_count": 15,
+      "actual_count": 10,
+      "file_sha256": "4f7fb426f1ee8f6af99545f4893079ebd9efd915aadc9b9dada3967b21147b10"
+    },
+    {
+      "code": "13100",
+      "slug": "impasse-theodore-aubanel",
+      "old_count": 17,
+      "actual_count": 15,
+      "file_sha256": "cfa024ac08ba4d4efcc8eb440444c2dee8d59a4e37190e44b73969262f0d9e7f"
+    },
+    {
+      "code": "13100",
+      "slug": "quartier-saint-bernard",
+      "old_count": 27,
+      "actual_count": 26,
+      "file_sha256": "32ae24ea52627abd92844ce1c063d13b1511aa1f99e484f707f414cd28321977"
+    },
+    {
+      "code": "13100",
+      "slug": "rd-31-dite-route-de-molleges",
+      "old_count": 27,
+      "actual_count": 1,
+      "file_sha256": "3b4c47471740ae7d4244a73956f7a3e9e2eb518720bbd1c31761a778b81ffa81"
+    },
+    {
+      "code": "13100",
+      "slug": "rd-31b",
+      "old_count": 5,
+      "actual_count": 1,
+      "file_sha256": "84064cac4bbd16bcab7dda608a13fadf19e6f18bda665becba9aae16b3fbfe93"
+    },
+    {
+      "code": "13100",
+      "slug": "rd-99-dite-route-d-orgon",
+      "old_count": 67,
+      "actual_count": 61,
+      "file_sha256": "8a702021d8e6454d48f21d2a01ecf325cb0f246a5221e2858ca24795d14fb2ae"
+    },
+    {
+      "code": "13100",
+      "slug": "rue-de-pfarrkirchen",
+      "old_count": 5,
+      "actual_count": 3,
+      "file_sha256": "9737b3397125f100339c1b5aed53e9c41b5bc6336538dcb66ebe7f30173e653b"
+    },
+    {
+      "code": "13100",
+      "slug": "rue-jean-proal",
+      "old_count": 23,
+      "actual_count": 22,
+      "file_sha256": "c83c37072155a0f855342085d934fa346deb32d43b4678e12b1a86ddc700f370"
+    }
+  ],
+  "navigation_diff": [
+    {
+      "code": "13027",
+      "old_count": 5763,
+      "actual_count": 5775
+    },
+    {
+      "code": "13036",
+      "old_count": 1959,
+      "actual_count": 1962
+    },
+    {
+      "code": "13052",
+      "old_count": 1232,
+      "actual_count": 1229
+    },
+    {
+      "code": "13058",
+      "old_count": 1369,
+      "actual_count": 1365
+    },
+    {
+      "code": "13100",
+      "old_count": 4893,
+      "actual_count": 4808
+    }
+  ],
+  "publication": false,
+  "candidate_sha256": {
+    "territory-index.json": "4b2aeadd1ebc210ba304ac12aac699a10453ba77bcdba147bd3a55fa1fbb25e0",
+    "territoires-navigation.json": "594f2639fdf14477496171422c302a5763d6053d89488d3a146ba09e15bda59c"
+  },
+  "note": "46 counts and 5 municipal summaries corrected to historical bytes; no addresses, street names, coordinates or cadastral associations changed."
+}

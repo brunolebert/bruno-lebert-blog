@@ -12,7 +12,7 @@ const normal=s=>String(s||"").normalize("NFD")
  .replace(/[-’']/g," ").replace(/\s+/g," ").trim();
 
 function readTerritoryIndex(name,optional=false){
- return CIM317Fetch(root+name+(name==="territory-index-extra.json"?"?v=20261230-ban":name.endsWith(".json.gz")?"?v=20261231-ban33-1":"")).then(async r=>{
+ return CIM317Fetch(root+name+(name==="territory-index.json"?"?v=20261231-ban13-counts1":name==="territory-index-extra.json"?"?v=20261230-ban":name.endsWith(".json.gz")?"?v=20261231-ban33-1":"")).then(async r=>{
   if(optional&&r.status===404)return null;
   if(!r.ok)throw Error("Index territorial HTTP "+r.status);
   if(!name.endsWith(".json.gz"))return r.json();
@@ -38,7 +38,7 @@ const indexPromise=Promise.all([
  }));
 })).then(rows=>[...new Map(rows.map(r=>[r.code+"|"+r.slug,r])).values()]);
 const territoryDataPromise=CIM317Fetch(
- root+"territoires-navigation.json?v=20261231-ban33-1"
+ root+"territoires-navigation.json?v=20261231-ban13-counts1"
 ).then(r=>{
  if(!r.ok)throw Error("Referentiel territorial HTTP "+r.status);
  return r.json();
@@ -559,7 +559,7 @@ function init(){
     }catch{if(active())message("Adresse demandée indisponible.");}
   }else if(validCode(t)){
     try{
-     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261231-ban33-1").then(r=>r.json());if(!active())return;
+     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261231-ban13-counts1").then(r=>r.json());if(!active())return;
      const parent={75056:["Paris",75101,20],13055:["Marseille",13201,16],69123:["Lyon",69381,9]}[t];
      if(parent){
        const codes=new Set(Array.from({length:parent[2]},(_,i)=>String(parent[1]+i)));
