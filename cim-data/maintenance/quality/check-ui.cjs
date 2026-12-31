@@ -29,6 +29,18 @@ if(cfg.name==='mobile')await go(ctx,'mobile portrait et paysage : menu entièrem
  }
  await p.getByRole('button',{name:'Vue France'}).click();await p.waitForFunction(()=>document.querySelector('#cimPriceLegendCompact2026')?.dataset.scope==='national',{}, {timeout:30000});
 });
+if(cfg.name==='mobile')await go(ctx,'mobile terrain : petit écran, navigation, conseils, légende et couches escamotables',async p=>{
+ for(const size of [{width:320,height:568},{width:375,height:667},{width:430,height:932},{width:667,height:375}]){
+  await p.setViewportSize(size);await p.goto(exp,{waitUntil:'domcontentloaded'});await p.locator(legend).waitFor({state:'visible',timeout:30000});
+  const search=p.locator('#search'),nav=p.locator('#cimMobileNavToggle'),menu=p.locator('#cimLayersMenu'),dismiss=p.locator('#cimHomeDismiss');
+  assert(await nav.isVisible()&&await search.isVisible());await nav.click();assert(await p.locator('#cimSiteNavigation').isVisible());await nav.click();assert(!await p.locator('#cimSiteNavigation').isVisible());
+  if(await dismiss.isVisible()){await dismiss.click();assert(!await p.locator('#cim-feature-tip').isVisible());await dismiss.click();assert(await p.locator('#cim-feature-tip').isVisible());}
+  const l=p.locator(legend);await l.getByRole('button',{name:'Masquer la légende ×'}).click();assert(!await l.locator('#cimPriceLegendBody').isVisible());await l.getByRole('button',{name:'Afficher la légende +'}).click();assert(await l.locator('#cimPriceLegendBody').isVisible());
+  await p.getByRole('button',{name:/Couches ▾/}).click();await menu.waitFor();const bounds=await menu.boundingBox();assert(bounds&&bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<=size.width+1&&bounds.y+bounds.height<=size.height+1,'Menu entièrement dans le viewport');
+  await menu.evaluate(x=>x.scrollTop=x.scrollHeight);assert(await menu.evaluate(x=>Math.abs(x.scrollHeight-x.clientHeight-x.scrollTop)<3),'Dernière couche accessible');
+  await p.getByRole('button',{name:'Fermer les couches'}).click();assert(!await menu.isVisible());assert(await search.isVisible());
+ }
+});
 await go(ctx,cfg.name+' ventes et prix en tête du dossier, comparables autour de la parcelle',async p=>{
  await city(p,'13036','Eyragues','commune');const pr=p.locator('[data-cim-priority-market]');await pr.getByRole('heading',{name:/Prix des ventes réalisées/}).waitFor();assert(await p.evaluate(()=>{const x=document.querySelector('[data-cim-priority-market]'),f=document.querySelector('[data-cim-fiscalite]');return !!(x&&f&&x.compareDocumentPosition(f)&Node.DOCUMENT_POSITION_FOLLOWING);}));
  await p.getByRole('button',{name:'Explorer les parcelles'}).click();if(cfg.name==='mobile'){const close=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await close.isVisible())await close.click();}

@@ -265,16 +265,32 @@ function control(){
 
   container.append(button,menu);
 
+  const narrowMenu=()=>matchMedia("(max-width:760px), (max-height:500px) and (orientation:landscape)").matches;
   function fitMenu(){
+    const mobile=narrowMenu();
+    if(mobile&&menu.parentNode!==document.body)document.body.append(menu);
+    else if(!mobile&&menu.parentNode!==container)container.append(menu);
     if(menu.hidden)return;
-    menu.style.top="calc(100% + 5px)";
     const mapBox=map.getContainer().getBoundingClientRect();
-    const viewportBottom=(window.visualViewport?.offsetTop||0)+(window.visualViewport?.height||window.innerHeight);
+    const vv=window.visualViewport;
+    const viewportTop=vv?.offsetTop||0, viewportLeft=vv?.offsetLeft||0;
+    const viewportBottom=viewportTop+(vv?.height||window.innerHeight);
+    const viewportRight=viewportLeft+(vv?.width||window.innerWidth);
     const attr=map.getContainer().querySelector(".leaflet-control-attribution");
-    const bottom=Math.min(mapBox.bottom-(attr?.getBoundingClientRect().height||0)-8,viewportBottom-8);
-    let room=bottom-menu.getBoundingClientRect().top;
-    if(room<135){menu.style.top="0px";room=bottom-menu.getBoundingClientRect().top;}
-    menu.style.maxHeight=Math.max(48,Math.floor(room))+"px";
+    const bottom=Math.min(mapBox.bottom-(attr?.getBoundingClientRect().height||0)-6,viewportBottom-6);
+    if(mobile){
+      const top=Math.max(mapBox.top+6,viewportTop+6);
+      const left=Math.max(mapBox.left+6,viewportLeft+6);
+      const width=Math.min(340,Math.max(100,Math.min(mapBox.right-6,viewportRight-6)-left));
+      Object.assign(menu.style,{position:"fixed",top:top+"px",left:left+"px",width:width+"px",maxWidth:"none",maxHeight:Math.max(44,Math.floor(bottom-top))+"px",zIndex:"3500"});
+      menu.classList.add("cim-touch-layer-sheet");
+    }else{
+      menu.classList.remove("cim-touch-layer-sheet");
+      Object.assign(menu.style,{position:"absolute",top:"calc(100% + 5px)",left:"0",width:"235px",maxWidth:"calc(100vw - 40px)",zIndex:"1000"});
+      let room=bottom-menu.getBoundingClientRect().top;
+      if(room<135){menu.style.top="0px";room=bottom-menu.getBoundingClientRect().top;}
+      menu.style.maxHeight=Math.max(48,Math.floor(room))+"px";
+    }
   }
   function setOpen(open){
     menu.hidden=!open;
@@ -285,14 +301,16 @@ function control(){
 
   button.addEventListener("click",()=>setOpen(menu.hidden));
   document.addEventListener("pointerdown",event=>{
-    if(!container.contains(event.target))setOpen(false);
+    if(!container.contains(event.target)&&!menu.contains(event.target))setOpen(false);
   });
-  container.addEventListener("keydown",event=>{
+  const escapeMenu=event=>{
     if(event.key==="Escape"){
       setOpen(false);
       button.focus();
     }
-  });
+  };
+  container.addEventListener("keydown",escapeMenu);
+  menu.addEventListener("keydown",escapeMenu);
 
   const leafletControl=window.L.control({position:"topleft"});
   leafletControl.onAdd=()=>container;
@@ -304,6 +322,8 @@ function control(){
   if(typeof ResizeObserver==="function")new ResizeObserver(fitMenu).observe(map.getContainer());
   window.L.DomEvent.disableClickPropagation(container);
   window.L.DomEvent.disableScrollPropagation(container);
+  window.L.DomEvent.disableClickPropagation(menu);
+  window.L.DomEvent.disableScrollPropagation(menu);
 
   checkbox.addEventListener("change",()=>{
     active=checkbox.checked;
