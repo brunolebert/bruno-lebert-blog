@@ -30,7 +30,8 @@ async function load(kind,request=fetch){
 if(typeof module!=='undefined'&&module.exports){module.exports={SOURCES,project,load,site};return}
 function init(){
  const map=window.CIMMap,menu=document.querySelector('#cimLayersMenu'),L=window.L;
- if(!map||!menu||!L||document.querySelector('#cimNewProgramsLayer'))return;
+ if(document.querySelector('#cimNewProgramsLayer'))return true;
+ if(!map||!menu||!L)return false;
  const el=(tag,txt)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;return e};
  const section=el('section');section.id='cimNewProgramsLayer';section.style.cssText='border-top:1px solid #dce4ee;margin-top:8px;padding:8px 0';
  const label=el('label'),check=el('input');check.type='checkbox';check.id='cimNewProgramsEnabled';label.append(check,document.createTextNode(' Programmes neufs (couverture locale)'));section.append(label);
@@ -57,6 +58,10 @@ function init(){
  async function start(){const token=++generation;results={};errors=[];status.textContent='Recherche dans les sources officielles…';for(const kind of Object.keys(SOURCES)){try{const x=await load(kind);if(token!==generation||!check.checked)return;results[kind]=x}catch(e){if(token!==generation)return;errors.push(SOURCES[kind].label+' : données temporairement indisponibles');}render()}}
  check.addEventListener('change',()=>{body.hidden=!check.checked;if(check.checked)start();else{generation++;clear()}});
  refresh.addEventListener('click',start);filter.addEventListener('change',render);map.on('moveend',render);
+ return true;
 }
-if(window.CIMMap)init();window.addEventListener('cim:ready',init);document.addEventListener('DOMContentLoaded',init);
+let observer=null,timer=null;
+function boot(){if(init()){observer?.disconnect();if(timer)clearTimeout(timer);observer=null;return true}return false}
+if(!boot()&&typeof MutationObserver==='function'){observer=new MutationObserver(boot);observer.observe(document.documentElement,{childList:true,subtree:true});timer=setTimeout(()=>{observer?.disconnect();observer=null;},30000);}
+window.addEventListener('cim:ready',boot);document.addEventListener('DOMContentLoaded',boot);
 })();
