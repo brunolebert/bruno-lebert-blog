@@ -159,7 +159,7 @@ async function searchNational(query,token){
   if(!results.length){message("Aucun résultat suffisamment précis. Ajoutez le code postal ou le numéro.");return;}
   for(const r of results){
    const label=r.type==="municipality"?r.commune+" · "+r.postcode:r.label;
-   let hint=r.type==="municipality"?"Commune · IGN":r.type==="street"?"Voie · précisez le numéro":"Adresse BAN · parcelle à confirmer";
+   let hint=r.type==="municipality"?"Commune · IGN":r.type==="street"?(r.streetOnly?"Numéro non trouvé · localiser la voie (pas le logement)":"Voie · précisez le numéro"):"Adresse BAN · parcelle à confirmer";
    if(r.uncertain)hint+=" · Correspondance indicative, à vérifier";
    const b=option(label,hint,()=>selectNational(r,t));b.dataset.cimIgnChoice="";
   }
@@ -171,10 +171,10 @@ async function selectNational(r,token){
  if(r.type==="housenumber"){
   displayAddress({numero:r.number,nom_voie:r.street,code_postal:r.postcode,nom_commune:r.commune,lon:r.lon,lat:r.lat,id_source_ban:r.id,cad_parcelles:"",liveBan:true},{code:r.code,commune:r.commune,slug:r.street});return;
  }
- if(r.type==="street"){
+ if(r.type==="street"&&!r.streetOnly){
   ++serial;cancelLiveSearch();input.value=r.street+" "+r.postcode+" "+r.commune;message("Précisez le numéro de rue, puis relancez la recherche.");return;
  }
- if(r.type!=="municipality")return;
+ if(r.type!=="municipality"&&!r.streetOnly)return;
  cancelLiveSearch();const t=++serial,controller=new AbortController();liveSearchAbort=controller;const timer=setTimeout(()=>controller.abort(),12000);
  message("Localisation de la commune…");
  try{
@@ -182,6 +182,12 @@ async function selectNational(r,token){
   if(t!==serial)return;
   const item=local||await window.CIMBanLive.commune(r.code,controller.signal);if(t!==serial)return;
   displayTerritory(item);
+  if(r.streetOnly){
+   const b=item.emprise;if(!Array.isArray(b)||r.lon<b[0]||r.lon>b[2]||r.lat<b[1]||r.lat>b[3]){message("Point de voie non confirmé dans la commune.");return;}
+   window.CIMMap?.setView([r.lat,r.lon],17,{animate:false});input.value=r.street+" "+r.commune;
+   const title=document.getElementById("detailTitle"),sub=document.getElementById("detailSubtitle");if(title)title.textContent=r.street+" · "+r.commune;if(sub)sub.textContent="Numéro non référencé par l’IGN · position approximative de la voie";
+   const dossier=document.getElementById("cimTerritoryDossier");if(dossier){const note=document.createElement("p");note.textContent="La carte est centrée sur la voie, pas sur un numéro ni un logement. Sélectionnez vous-même le contour cadastral du bien.";note.className="cim-street-fallback-note";dossier.prepend(note);}
+  }
  }catch(e){if(t===serial){message("Emprise officielle de cette commune indisponible.");liveOption(input.value,t);}}
  finally{clearTimeout(timer);if(liveSearchAbort===controller)liveSearchAbort=null;}
 }
@@ -192,8 +198,9 @@ function matches(q,all){
    .replace(/[,;]/g," ")
    .split(" ").filter(Boolean);
  if(!terms.length)return [];
- return all.filter(s=>terms.every(t=>s.hay.includes(t)))
-   .sort((a,b)=>{
+ let rows=all.filter(s=>terms.every(t=>s.hay.includes(t)));
+ if(!rows.length){const significant=terms.filter(t=>!['de','du','des','d','la','le','les','l'].includes(t));if(significant.length>=2)rows=all.filter(s=>significant.every(t=>s.hay.includes(t)));}
+ return rows.sort((a,b)=>{
      const aa=a.voie.startsWith(terms[0])?0:1;
      const bb=b.voie.startsWith(terms[0])?0:1;
      return aa-bb||a.commune.localeCompare(b.commune,"fr");
@@ -450,7 +457,7 @@ async function suggest(){
       for(const a of candidates){
         const id=String(a.id_source_ban||a.id_ban_adresse||"")+"|"+[a.numero,a.lat,a.lon,a.cad_parcelles].join("|");
         if(seen.has(id))continue;seen.add(id);if(seen.size>8)break;
-        option(addressLabel(a),"Adresse BAN · "+referenceLabel(a,s.code),()=>displayAddress(a,s));
+        option(addressLabel(a),(normal(a.numero)===number?"Adresse BAN · ":"Autre numéro proposé · ")+referenceLabel(a,s.code),()=>displayAddress(a,s));
       }
      }catch(e){console.warn("BAN",s.code,s.slug,e);}
    }));
