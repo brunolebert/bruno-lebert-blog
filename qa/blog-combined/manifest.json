@@ -860,67 +860,100 @@
   {
     "path": "estimation-appartement-marseille-13001.html",
     "kind": "compact",
-    "base_sha256": "ea89e85c587380993fc6a224fe6afaec787ef33ffea04a705ab815cf6a70000d",
-    "candidate_sha256": "ffc4c74bba603bc8f00d2a997d86ede65e7f2f6a504eb1fd973d7be04c6c9ec2"
+    "base_sha256": "04fe7e7b4ae749f5e8940f9abf94553683f7648fd7b78a9f9af5be102e543b95",
+    "candidate_sha256": "ffc4c74bba603bc8f00d2a997d86ede65e7f2f6a504eb1fd973d7be04c6c9ec2",
+    "intermediate_sha256": "ea89e85c587380993fc6a224fe6afaec787ef33ffea04a705ab815cf6a70000d",
+    "base_inverse_verified": true,
+    "market_module_sha256": "80ac6903318051882c5bfa2eb48fd9c7312084781c978dd015f64f1962e23587"
   },
   {
     "path": "estimation-appartement-marseille-13002.html",
     "kind": "compact",
-    "base_sha256": "8428763b7713bd85bbb9680f11ff5cceb3688fdc8dd2a7f417a68f026a44c59c",
-    "candidate_sha256": "db4580d4c852e4aafc806dd57f46cc78c42697c81e4ca0b6b69dc058497fcd6a"
+    "base_sha256": "0b015f71fcd470beb351c7bfeaa433afbe53efb1c35560c85e4164e5a8bf4cc7",
+    "candidate_sha256": "db4580d4c852e4aafc806dd57f46cc78c42697c81e4ca0b6b69dc058497fcd6a",
+    "intermediate_sha256": "8428763b7713bd85bbb9680f11ff5cceb3688fdc8dd2a7f417a68f026a44c59c",
+    "base_inverse_verified": true,
+    "market_module_sha256": "3fcd5259f3901b5f6e9bb8324cc0da61256cd2410cdcdde3c0ef92b9452f926e"
   },
   {
     "path": "estimation-appartement-marseille-13003.html",
     "kind": "compact",
-    "base_sha256": "231c7ba2c1bbfb65080baa0ef358a0281f94e24ab70406bfd36d15d41f7ae278",
-    "candidate_sha256": "9e9aca5854c1c5b680caa930f939b48317adcac2de5d1a9b6f92eef7d58d541f"
+    "base_sha256": "e104f42ce4480fb8796d90f398867433a04fa591fa04b745394a423494dfca3d",
+    "candidate_sha256": "9e9aca5854c1c5b680caa930f939b48317adcac2de5d1a9b6f92eef7d58d541f",
+    "intermediate_sha256": "231c7ba2c1bbfb65080baa0ef358a0281f94e24ab70406bfd36d15d41f7ae278",
+    "base_inverse_verified": true,
+    "market_module_sha256": "bc73204248aeaffa4a33035c0f865a81bcf08f9e739e840b762f02899642c2d7"
   },
   {
     "path": "estimation-appartement-marseille-13009.html",
     "kind": "compact",
-    "base_sha256": "056050fce37ba67558c4abb9bcecd2b57f8fc39dd1517b4acc6367e7f85f9fd2",
-    "candidate_sha256": "88c27406aa1e5cdc1b8dc08c9aaaadcbd59ede97c62c47c622b491d6c11acb17"
+    "base_sha256": "6d6fd74d2470f5cc33d13c730ba19449c77694c389b0df814b368dea968c0071",
+    "candidate_sha256": "88c27406aa1e5cdc1b8dc08c9aaaadcbd59ede97c62c47c622b491d6c11acb17",
+    "intermediate_sha256": "056050fce37ba67558c4abb9bcecd2b57f8fc39dd1517b4acc6367e7f85f9fd2",
+    "base_inverse_verified": true,
+    "market_module_sha256": "6662afdb8e4eb773d1237e5334be2ba6819e911e59695bea780c2cdc5ab98211"
   },
   {
     "path": "estimation-appartement-marseille-13010.html",
     "kind": "compact",
-    "base_sha256": "3b92aef4ea1c1244e2e37a07230508a54ccd10b6242bd8bda2f87f306ddb5692",
-    "candidate_sha256": "b4a374bf3eab707fe19901170e9f1ab72f5f6c55ce55edca6a5d26f41f5dbb29"
+    "base_sha256": "b38504735824bd30cd145628449fdf5a6d841e9fdd870b7c43b2611e09fdba34",
+    "candidate_sha256": "b4a374bf3eab707fe19901170e9f1ab72f5f6c55ce55edca6a5d26f41f5dbb29",
+    "intermediate_sha256": "3b92aef4ea1c1244e2e37a07230508a54ccd10b6242bd8bda2f87f306ddb5692",
+    "base_inverse_verified": true,
+    "market_module_sha256": "c1192b6fee10d1807093ecad2c4d155b6ec9bb619034a95b56de6f5b19ea4159"
   },
   {
     "path": "estimation-appartement-marseille-13011.html",
     "kind": "compact",
-    "base_sha256": "ad9a16db691d5bd10f089b3d77c36c1bebc96752e654e1dc41ab6fb3e1074621",
-    "candidate_sha256": "5b5dc3ba61f9f4b356b32d695fc50f442f6e6762e02256c0bed3ee8b140058f4"
+    "base_sha256": "c13e438f2d15ff64718278d812c9334b611deec2c78b369e6014621bf01bdae9",
+    "candidate_sha256": "5b5dc3ba61f9f4b356b32d695fc50f442f6e6762e02256c0bed3ee8b140058f4",
+    "intermediate_sha256": "ad9a16db691d5bd10f089b3d77c36c1bebc96752e654e1dc41ab6fb3e1074621",
+    "base_inverse_verified": true,
+    "market_module_sha256": "7d5450b6a9d3d115d9e736163d3667d0c079bdfe489d942ca7c0f4870e4b6dd9"
   },
   {
     "path": "estimation-appartement-marseille-13012.html",
     "kind": "compact",
-    "base_sha256": "af8a47e14e72ebf55704bebd6c6d5a5fa0be8a1aac0e869ecd0dfe182f3bc867",
-    "candidate_sha256": "6b4c7f7b1aac00841511f23146a4bbcc62d41d26f070982eb85ca69a436adb1c"
+    "base_sha256": "f7d8fc96e7b0ace9e86b70b03c1fe12bf0ab4953652ed2d4054fc841613b9c50",
+    "candidate_sha256": "6b4c7f7b1aac00841511f23146a4bbcc62d41d26f070982eb85ca69a436adb1c",
+    "intermediate_sha256": "af8a47e14e72ebf55704bebd6c6d5a5fa0be8a1aac0e869ecd0dfe182f3bc867",
+    "base_inverse_verified": true,
+    "market_module_sha256": "02cdb3540fab56e1f77e0505851f505767225c31e2442916ce7da9d738c2c694"
   },
   {
     "path": "estimation-appartement-marseille-13013.html",
     "kind": "compact",
-    "base_sha256": "bebe5a0cf188c34fee9830f9b4772ccd0331f23d21b3b19b22aaef61d5afa202",
-    "candidate_sha256": "2c8b09101c46c48a1e9dde551f15722c0d2049e2336a9d11c6ae964c6bf32ffb"
+    "base_sha256": "7a83a1ec8a9a13e21b8ac3127003a9a5b2e7a3665b53b1cd3fb46dec01197cae",
+    "candidate_sha256": "2c8b09101c46c48a1e9dde551f15722c0d2049e2336a9d11c6ae964c6bf32ffb",
+    "intermediate_sha256": "bebe5a0cf188c34fee9830f9b4772ccd0331f23d21b3b19b22aaef61d5afa202",
+    "base_inverse_verified": true,
+    "market_module_sha256": "641760db3d255c861087688c6ba4fbbe6ded8bcd937e56b6b41571b65da53a37"
   },
   {
     "path": "estimation-appartement-marseille-13014.html",
     "kind": "compact",
-    "base_sha256": "21b36c86ddcbd52f67a86d010bcc082072eddced15d2d8f5bc66499f2f960d76",
-    "candidate_sha256": "b03e85dfdd3da5b7f68e52844901908879eeb3af50866cde29568238bd9aaa8c"
+    "base_sha256": "bc0d4f10cd7eedc219b432fda80c9fc23b74382adb8b6272f01403b07dfcbe17",
+    "candidate_sha256": "b03e85dfdd3da5b7f68e52844901908879eeb3af50866cde29568238bd9aaa8c",
+    "intermediate_sha256": "21b36c86ddcbd52f67a86d010bcc082072eddced15d2d8f5bc66499f2f960d76",
+    "base_inverse_verified": true,
+    "market_module_sha256": "84f0d6457c743411303b46779d08ed65ae04af2f01744e1bdab9929e28831999"
   },
   {
     "path": "estimation-appartement-marseille-13015.html",
     "kind": "compact",
-    "base_sha256": "bcce6a2f5e67eeb4b2457dd753f6e149fa3b842ef3b149b677393a0673c660d8",
-    "candidate_sha256": "992d6789bd620110fdcdd0c6a518139b1ff0e710b0244a4a9e50c2100c037f30"
+    "base_sha256": "a6c4ab9fa392038d7ec94e26ca7119b37212a9968715018b0c89e2abbfe663e2",
+    "candidate_sha256": "992d6789bd620110fdcdd0c6a518139b1ff0e710b0244a4a9e50c2100c037f30",
+    "intermediate_sha256": "bcce6a2f5e67eeb4b2457dd753f6e149fa3b842ef3b149b677393a0673c660d8",
+    "base_inverse_verified": true,
+    "market_module_sha256": "ac4a987ab5ba9071acb5b4a8fbf5ee7d73b1fd428b8b264e4425a64989974526"
   },
   {
     "path": "estimation-appartement-marseille-13016.html",
     "kind": "compact",
-    "base_sha256": "8076158bef209539a2b56168c9ab7b372ca03cc255a22f647cc2a26bfb35a633",
-    "candidate_sha256": "4eb25efe865a7629dc707d26cf223cd0e5945db2805aaad958c09896df320617"
+    "base_sha256": "eb6485137590e1a52e8371d09e3187fd5deae29a2bf7646ba8720697a1484cbf",
+    "candidate_sha256": "4eb25efe865a7629dc707d26cf223cd0e5945db2805aaad958c09896df320617",
+    "intermediate_sha256": "8076158bef209539a2b56168c9ab7b372ca03cc255a22f647cc2a26bfb35a633",
+    "base_inverse_verified": true,
+    "market_module_sha256": "32f34fc624c2cd065c5199e0d79f00a9280697db799010d32e0aff42b83cae33"
   }
 ]
