@@ -2476,16 +2476,16 @@ window.CIMMap?.invalidateSize();
  mapReturn?.addEventListener('click',()=>{show('left',false);show('right',false);lb.focus({preventScroll:true});});
  function show(side,on){const p=side==='left'?l:r,b=side==='left'?lb:rb;if(on)document.body.classList.remove('cim-home-national');if(on&&narrow()){const other=side==='left'?'right':'left';show(other,false)}if(p.hidden===!on)return;if(on&&side==='right'&&narrow())setSheetSize(36);p.hidden=!on;b.setAttribute('aria-expanded',String(on));b.textContent=side==='left'?(on?'Masquer la liste ×':'☷ Liste des ventes'):(on?'Masquer le dossier ❯':'Dossier immobilier ❮');refreshMapReturn();syncSplit();}
  lb.addEventListener('click',()=>show('left',l.hidden));rb.addEventListener('click',()=>show('right',r.hidden));
- document.getElementById('cim328-close-left').addEventListener('click',()=>{show('left',false);lb.focus()});
- document.getElementById('cim328-close-right').addEventListener('click',()=>{show('right',false);rb.focus()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!r.hidden){show('right',false);rb.focus()}else if(!l.hidden){show('left',false);lb.focus()}}});
+ document.getElementById('cim328-close-left').addEventListener('click',()=>{show('left',false);lb.focus({preventScroll:true})});
+ document.getElementById('cim328-close-right').addEventListener('click',()=>{show('right',false);rb.focus({preventScroll:true})});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!r.hidden){show('right',false);rb.focus({preventScroll:true})}else if(!l.hidden){show('left',false);lb.focus({preventScroll:true})}}});
  window.addEventListener('resize',()=>{if(narrow()&&!l.hidden&&!r.hidden)show('left',false);syncSplit()});
  for(const name of ['cim:address-selected','cim:parcel-requested','cim:dossier-address'])window.addEventListener(name,()=>show('right',true));
  window.addEventListener('cim:territory-selected',()=>{if(narrow())prepareFullMap();show('right',true);syncSplit()});
  window.addEventListener('cim:reset-selection',()=>{show('left',false);show('right',false);document.body.classList.add('cim-home-national')});
  document.querySelectorAll('[data-cim-home-city]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();if(window.CIMQuickCity){window.CIMQuickCity(btn.dataset.cimHomeCity);return;}const input=document.getElementById('search');input.value=btn.dataset.cimHomeCity;input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));}));
  if(typeof ResizeObserver==='function'){const header=document.querySelector('.topbar');if(header)new ResizeObserver(()=>window.CIMMap?.invalidateSize({pan:false,debounceMoveend:true})).observe(header);}
- window.CIM328Volets={show};
+ window.CIM328Volets={show,mapOnly(){if(!narrow())return false;show('left',false);show('right',false);prepareFullMap();rb.focus({preventScroll:true});return true;}};
 })();
 </script>
 <script src="cim-rnic.js?v=20261231-gzip1"></script>
@@ -2501,7 +2501,7 @@ window.CIMMap?.invalidateSize();
 <script src="cim-insee-parc.js?v=20261231-demographie1"></script>
 <script src="cim-ecln.js?v=20261231-1"></script>
 <script src="cim-adresse-services.js?v=20261231-1"></script>
-<script src="cim-alpilles-public.js?v=20261231-terrain2"></script>
+<script src="cim-alpilles-public.js?v=20261231-touchmap1"></script>
 <script src="cim-parcelles-groupe.js?v=20261231-3"></script>
 <script id="cim-terrain-navigation">
 (()=>{const header=document.querySelector('.topbar'),nav=document.getElementById('cimMobileNavToggle'),intro=document.getElementById('cim-home-intro'),dismiss=document.getElementById('cimHomeDismiss');
