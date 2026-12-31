@@ -15,3 +15,5 @@ require('./check-permis.cjs');
 require('./check-programmes.cjs');
 
 require('./check-parcelles-groupe.cjs');
+
+require('./check-solaire-camera.cjs');
