@@ -23,6 +23,7 @@ for(const match of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)){
  paths.add(relative);
 }
 assert(paths.size>=10,'Périmètre de comparaison incomplet');
+for(const name of ['index.html','prix-m2-marseille-par-arrondissement.html','estimation-immobiliere-marseille-prix-m2.html','bibliotheque-immobilier-marseille.html'])paths.add('../'+name);
 // All published ARCEP communal shards are small enough to verify exhaustively.
 // Read from the checked-out exact reference, not a mutable live catalogue.
 const fibreDir=path.join(root,'fibre-communes');

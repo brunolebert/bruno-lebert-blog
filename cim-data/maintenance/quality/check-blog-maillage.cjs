@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const assert=require('node:assert/strict');
+const base=process.env.CIM_BASE||'http://127.0.0.1:8765';
+const targets=['/','/prix-m2-marseille-par-arrondissement.html','/estimation-immobiliere-marseille-prix-m2.html','/bibliotheque-immobilier-marseille.html'];
+(async()=>{const browser=await chromium.launch({headless:true,...(process.env.CIM_QA_BROWSER==='chrome'?{channel:'chrome'}:{})});
+try{for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:320,height:568}]){const ctx=await browser.newContext({viewport,locale:'fr-FR'});
+for(const path of targets){const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(String(e)));const res=await p.goto(base+path,{waitUntil:'domcontentloaded'});assert.equal(res.status(),200);
+const hub=p.locator('a[href="cim-data/"]');assert.equal(await hub.count(),1);await hub.scrollIntoViewIfNeeded();assert(await hub.isVisible());assert((await hub.innerText()).trim().length>4);
+const width=await p.evaluate(()=>({page:document.documentElement.scrollWidth,inner:innerWidth}));assert(width.page<=width.inner+2,JSON.stringify(width));
+await hub.click();await p.waitForURL(/\/cim-data\/$/);assert(await p.locator('h1').first().isVisible());assert.equal(errors.length,0,errors.join(';'));
+console.log('PASS',viewport.width,path,'-> portail CIM Data');await p.close();}await ctx.close();}}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

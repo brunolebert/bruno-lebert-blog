@@ -1,0 +1,32 @@
+name: Blog - Contrôle des liens vers CIM Data
+on:
+  push:
+    branches:
+      - 'cim-qa/blog-maillage-20261231'
+      - 'main'
+    paths:
+      - index.html
+      - prix-m2-marseille-par-arrondissement.html
+      - estimation-immobiliere-marseille-prix-m2.html
+      - bibliotheque-immobilier-marseille.html
+      - cim-data/maintenance/quality/check-blog-maillage.cjs
+      - .github/workflows/blog-maillage.yml
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash cim-data/maintenance/quality/prepare-browser.sh "$RUNNER_TEMP/cim-qa"
+      - name: Vérifier les quatre parcours sur ordinateur et mobile
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/blog-maillage-http.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 node cim-data/maintenance/quality/check-blog-maillage.cjs
