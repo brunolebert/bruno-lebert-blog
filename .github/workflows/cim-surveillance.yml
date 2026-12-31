@@ -567,3 +567,49 @@ jobs:
           path: ${{ runner.temp }}/ban-semantic-group/
           if-no-files-found: error
           retention-days: 7
+
+
+  ban-group-expansion-qualification:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/cim-qa/actualisation-ban-expansion-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tester le rapprochement sémantique
+        run: python cim-data/maintenance/ban-semantic/test-group.py
+      - name: Qualifier six départements, sans publication
+        run: |
+          set -u
+          mkdir -p "$RUNNER_TEMP/ban-expansion"
+          failed=0
+          for dep in 44 69 75 92 93 94; do
+            export CIM_BAN_DEP="$dep"
+            dir="$RUNNER_TEMP/ban-expansion/$dep"; mkdir -p "$dir"
+            echo "=== BAN DEPARTEMENT $dep ==="
+            if python .github/cim-qa/stage-group-expansion.py --check cim-data > "$dir/metadata.json"; then
+              cat "$dir/metadata.json"
+              export CIM_BAN_EXPECTED=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["fingerprint"])' "$dir/metadata.json")
+              if python .github/cim-qa/stage-group-expansion.py --stage cim-data "$dir" > "$dir/stage.log" 2>&1; then
+                python - "$dir/BAN_GROUP_PROOF.json" <<'PY'
+          import json,sys,collections
+          p=json.load(open(sys.argv[1]));values=list(p['proof'].values())
+          print(json.dumps({'department':p['department'],'scope':p['scope'],'source_sha256':p['source_sha256'],'statuses':dict(collections.Counter(v['status'] for v in values)),'old':sum(v['old_addresses'] for v in values),'new':sum(v['new_addresses'] for v in values),'added':sum(v['added'] for v in values),'removed':sum(v['removed'] for v in values),'changed':sum(v['changed'] for v in values),'new_aliases':sum(v['new_aliases'] for v in values),'candidate_files':len(p['candidate_files'])}))
+          PY
+              else tail -12 "$dir/stage.log"; failed=1; fi
+            else failed=1; fi
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ban-expansion-proof-${{ github.sha }}
+          path: ${{ runner.temp }}/ban-expansion/
+          if-no-files-found: warn
+          retention-days: 7
