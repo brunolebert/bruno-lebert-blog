@@ -15,10 +15,14 @@ function project(kind,r){
  if(ly)return {kind,id,name,commune,lat:p.lat,lon:p.lon,address:text(r.adresse),type:'Accession BRS',rooms:'',access:'BRS',promoter:text(r.operateur),website:null,asOf:/^\d{4}-\d{2}-\d{2}$/.test(text(r.datemaj))?text(r.datemaj):'',status:'Commercialisation signalée par la Métropole, disponibilité à confirmer'};
  return {kind,id,name,commune,lat:p.lat,lon:p.lon,address:n?text(r.adresse):'',type:n?'Accession abordable':text(r.forme_urbaine),rooms:n?'':text(r.type_logmt),access:n?text(r.formule_accession):'',promoter:n?text(r.promoteur):'',website:n?site(r.site_internet):null};
 }
+const LYON_SNAPSHOT='programmes/lyon-brs-secours.json';
+function lyonCatalogue(j){const src=SOURCES.lyon,total=j?.totalFeatures??j?.numberMatched;if(j?.type!=='FeatureCollection'||!Array.isArray(j.features)||!Number.isSafeInteger(total)||total!==j.features.length||total>1000)throw Error('Catalogue lyonnais incomplet');const rows=[],seen=new Set();for(const f of j.features){const p=project('lyon',f);if(p&&!seen.has(p.id)){seen.add(p.id);rows.push(p)}}const processed=rows.map(r=>r.asOf).filter(Boolean).sort().at(-1)||'';return {rows,raw:total,processed,source:src};}
+function parseLyonSnapshot(s,now=Date.now()){const src=SOURCES.lyon;if(s?.schema!==1||s.source!==src.api||s.metadata_source!==src.metadata||s.publisher!==src.label||s.licence!=='lov2'||!/^\d{4}-\d{2}-\d{2}$/.test(s.collected)||!(/^[a-f0-9]{64}$/.test(s.raw_sha256))||!(/^[a-f0-9]{64}$/.test(s.metadata_sha256)))throw Error('Copie lyonnaise non qualifiée');const age=(now-Date.parse(s.collected))/86400000;if(!Number.isFinite(age)||age< -1||age>30)throw Error('Copie lyonnaise trop ancienne');return {...lyonCatalogue(s.catalogue),fallback:true,collected:s.collected};}
+async function loadWithFallback(kind,request=fetch){try{return await load(kind,request);}catch(e){if(kind!=='lyon'||String(e?.message).includes('Métadonnées, source ou licence modifiées'))throw e;const r=await request(LYON_SNAPSHOT+'?v=20261231-1',{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined});if(!r.ok)throw e;return parseLyonSnapshot(await r.json());}}
 async function load(kind,request=fetch){
  const src=SOURCES[kind];if(!src)throw Error('Source inconnue');
  const get=async u=>{const r=await request(u,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
- if(kind==='lyon'){const meta=await get(src.metadata);if(meta?.organization?.name!==src.label||meta?.license!=='lov2'||!meta?.resources?.some(r=>r.format==='geojson'&&r.url===src.api))throw Error('Métadonnées, source ou licence modifiées');const j=await get(src.api);const total=j.totalFeatures??j.numberMatched;if(j.type!=='FeatureCollection'||!Array.isArray(j.features)||!Number.isSafeInteger(total)||total!==j.features.length||total>1000)throw Error('Catalogue lyonnais incomplet');const rows=[],seen=new Set();for(const f of j.features){const p=project(kind,f);if(p&&!seen.has(p.id)){seen.add(p.id);rows.push(p)}}const processed=rows.map(r=>r.asOf).filter(Boolean).sort().at(-1)||'';return {rows,raw:total,processed,source:src};}
+ if(kind==='lyon'){const meta=await get(src.metadata);if(meta?.organization?.name!==src.label||meta?.license!=='lov2'||!meta?.resources?.some(r=>r.format==='geojson'&&r.url===src.api))throw Error('Métadonnées, source ou licence modifiées');const j=await get(src.api);return lyonCatalogue(j);}
  const meta=await get(src.api),m=meta?.metas?.default;
  if(!m||m.publisher!==src.label||!text(m.license).toLowerCase().includes(kind==='rennes'?'odbl':'ouverte'))throw Error('Métadonnées ou licence modifiées');
  let count=null,raw=[],offset=0;
@@ -30,7 +34,7 @@ async function load(kind,request=fetch){
  const rows=[],seen=new Set();for(const r of raw){const p=project(kind,r);if(!p)continue;const key=JSON.stringify(p);if(!seen.has(key)){seen.add(key);rows.push(p)}}
  return {rows,raw:count,processed:text(m.data_processed),source:src};
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={SOURCES,project,load,site};return}
+if(typeof module!=='undefined'&&module.exports){module.exports={SOURCES,project,load,loadWithFallback,parseLyonSnapshot,LYON_SNAPSHOT,site};return}
 function init(){
  const map=window.CIMMap,menu=document.querySelector('#cimLayersMenu'),L=window.L;
  if(document.querySelector('#cimNewProgramsLayer'))return true;
@@ -50,16 +54,16 @@ function init(){
  function render(){clear();if(!check.checked)return;const all=Object.values(results).flatMap(x=>x.rows);
  const f=filter.value,rows=all.filter(r=>f==='all'||(f==='rennes'?r.kind==='rennes':r.access===f));
  const inView=rows.filter(r=>map.getBounds().contains([r.lat,r.lon]));
- status.textContent=(map.getZoom()<9?'Zoomez sur Rennes, Nantes ou Lyon pour voir les programmes. ':inView.length+' point(s) recensé(s) dans cette vue. ')+Object.values(results).map(x=>x.source.label+' : '+x.rows.length+' enregistrement'+(x.rows.length===1?'':'s')+' (source '+(x.processed.slice(0,10)||'date non renseignée')+').').join(' ')+(errors.length?' '+errors.join(' ; '):'');
+ status.textContent=(map.getZoom()<9?'Zoomez sur Rennes, Nantes ou Lyon pour voir les programmes. ':inView.length+' point(s) recensé(s) dans cette vue. ')+Object.values(results).map(x=>x.source.label+' : '+x.rows.length+' enregistrement'+(x.rows.length===1?'':'s')+' (source '+(x.processed.slice(0,10)||'date non renseignée')+').'+(x.fallback?' Copie officielle vérifiée le '+x.collected.split('-').reverse().join('/')+' ; flux temporairement indisponible.':'')).join(' ')+(errors.length?' '+errors.join(' ; '):'');
  if(map.getZoom()<9)return;group=L.layerGroup().addTo(map);
  for(const r of inView){const box=el('div'),h=el('strong',r.name);box.append(h,el('p',[r.address,r.commune].filter(Boolean).join(' · ')));
- for(const t of [r.type,r.rooms,r.access,r.promoter,r.status,r.asOf?'État de la fiche : '+r.asOf:''].filter(Boolean))box.append(el('div',t));
+ for(const t of [r.type,r.rooms,r.access,r.promoter,r.status,r.asOf?'État de la fiche : '+r.asOf:''].filter(Boolean))box.append(el('div',t));if(results[r.kind]?.fallback)box.append(el('small','Copie officielle vérifiée le '+results[r.kind].collected.split('-').reverse().join('/')+' ; flux temporairement indisponible.')); 
  if(r.website){let a=el('a','Consulter le promoteur');a.href=r.website;a.target='_blank';a.rel='noopener';box.append(a)}
  if(SOURCES[r.kind].sales){const a=el('a','Voir les offres de la Métropole');a.href=SOURCES[r.kind].sales;a.target='_blank';a.rel='noopener';a.style.display='block';box.append(a);}
  const a=el('a','Source : '+SOURCES[r.kind].label);a.href=SOURCES[r.kind].page;a.target='_blank';a.rel='noopener';a.style.display='block';box.append(a,el('small','Disponibilité non vérifiée ; conditions auprès du promoteur.'));
  L.circleMarker([r.lat,r.lon],{radius:8,color:'#fff',weight:2,fillColor:'#773c98',fillOpacity:1,className:'cim-new-program'}).bindTooltip(r.name).bindPopup(box).addTo(group)}
  }
- async function start(){const token=++generation;results={};errors=[];status.textContent='Recherche dans les sources officielles…';for(const kind of Object.keys(SOURCES)){try{const x=await load(kind);if(token!==generation||!check.checked)return;results[kind]=x}catch(e){if(token!==generation)return;errors.push(SOURCES[kind].label+' : données temporairement indisponibles');}render()}}
+ async function start(){const token=++generation;results={};errors=[];status.textContent='Recherche dans les sources officielles…';for(const kind of Object.keys(SOURCES)){try{const x=await loadWithFallback(kind);if(token!==generation||!check.checked)return;results[kind]=x}catch(e){if(token!==generation)return;errors.push(SOURCES[kind].label+' : données temporairement indisponibles');}render()}}
  check.addEventListener('change',()=>{body.hidden=!check.checked;if(check.checked)start();else{generation++;clear()}});
  refresh.addEventListener('click',start);filter.addEventListener('change',render);map.on('moveend',render);
  return true;

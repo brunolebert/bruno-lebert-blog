@@ -38,7 +38,7 @@ async function run(){
   await p.waitForFunction(()=>/Métropole de Lyon : [1-9]\d* enregistrements/.test(document.querySelector('#cimNewProgramsLayer [role=status]')?.textContent||''),undefined,{timeout:60000});
   await p.locator('#cimNewProgramsLayer').getByLabel('Filtrer les programmes neufs').selectOption('BRS');
   await p.evaluate(()=>window.CIMMap.setView([45.76,4.83],10,{animate:false}));await p.waitForFunction(()=>document.querySelectorAll('path.cim-new-program').length>0,undefined,{timeout:15000});
-  console.log('PASS programmes BRS réels Lyon : WFS officiel, points et filtre BRS');
+  const lyonStatus=await p.locator('#cimNewProgramsLayer [role=status]').innerText();if(lyonStatus.includes('Copie officielle vérifiée')){assert(lyonStatus.includes('flux temporairement indisponible'));console.log('PASS programmes BRS Lyon : copie officielle qualifiée (flux indisponible lors du contrôle), points et filtre BRS');}else console.log('PASS programmes BRS réels Lyon : WFS officiel, points et filtre BRS');
 
   assert.equal(errors.length,0,errors.join('\n'));console.log('PASS adresse nationale réelle Clisson, IGN non simulé');console.log(fibres);console.log(nt);
  }finally{await browser.close();}
