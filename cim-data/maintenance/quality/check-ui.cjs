@@ -283,9 +283,9 @@ await go(ctx,cfg.name+' équipements à proximité (BPE réelle)',async p=>{
  await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.radius==='500',{},{timeout:30000});if(current.includes('décembre 2026'))assert((await pane.locator('dl div').filter({has:p.getByText('Gare ferroviaire',{exact:true})}).innerText()).includes('Non repéré'));
  await pane.getByRole('combobox',{name:'Rayon des équipements'}).selectOption('3000');
  await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.radius==='3000',{},{timeout:30000});if(current.includes('décembre 2026'))assert(await pane.locator('dl div').filter({has:p.getByText('Gare ferroviaire',{exact:true})}).locator('[data-metres]').count());
- const qpv=pane.locator('[data-cim-qpv-proximite]');await qpv.getByText('Quartiers prioritaires (QPV)',{exact:true}).click();
+ const qpvHits=[];p.on('request',r=>{if(new URL(r.url()).pathname.includes('/runtime/qpv/part-'))qpvHits.push(new URL(r.url()).pathname)});const qpv=pane.locator('[data-cim-qpv-proximite]');await qpv.getByText('Quartiers prioritaires (QPV)',{exact:true}).click();
  await p.waitForFunction(()=>document.querySelector('[data-cim-qpv-proximite]')?.dataset.state==='ready',{},{timeout:30000});
- const nearest=qpv.locator('[data-qpv-code]').first();assert.equal(await nearest.getAttribute('data-qpv-code'),'QN03108M');assert.equal(await nearest.getAttribute('data-metres'),'530');assert((await qpv.innerText()).includes('Arènes')&&(await qpv.innerText()).includes('ne détermine pas une éligibilité'));
+ assert(qpvHits.length>0&&qpvHits.every(x=>x.endsWith('.json.gz')));const nearest=qpv.locator('[data-qpv-code]').first();assert.equal(await nearest.getAttribute('data-qpv-code'),'QN03108M');assert.equal(await nearest.getAttribute('data-metres'),'530');assert((await qpv.innerText()).includes('Arènes')&&(await qpv.innerText()).includes('ne détermine pas une éligibilité'));
  await qpv.getByText('Quartiers prioritaires (QPV)',{exact:true}).click();
  let transportCalls=0;await p.route('https://data.geopf.fr/wfs?**',async route=>{
   const u=new URL(route.request().url());if(u.searchParams.get('TYPENAMES')!=='BDTOPO_V3:equipement_de_transport')return route.continue();transportCalls++;

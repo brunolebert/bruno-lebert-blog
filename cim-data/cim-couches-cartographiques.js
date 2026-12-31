@@ -29,7 +29,7 @@ function viewport(){
 
 function getIndex(){
   if(!indexPromise){
-    indexPromise=fetch(ROOT+SPATIAL_INDEX).then(response=>{
+    indexPromise=fetch(ROOT+SPATIAL_INDEX+"?v=20261231-qpv-gzip1").then(response=>{
       if(!response.ok)throw Error("Index QPV indisponible");
       return response.json();
     }).catch(error=>{
@@ -41,12 +41,12 @@ function getIndex(){
 }
 
 function getFile(file){
-  if(!/^part-[0-9]+\.json$/.test(file))
+  if(!/^part-[0-9]+\.json(?:\.gz)?$/.test(file))
     return Promise.reject(Error("Fichier QPV invalide"));
   if(!fileCache.has(file)){
-    const promise=fetch(ROOT+file).then(response=>{
+    const promise=fetch(ROOT+file+"?v=20261231-qpv-gzip1").then(async response=>{
       if(!response.ok)throw Error("Fichier QPV indisponible");
-      return response.json();
+      return file.endsWith(".gz")?window.CIMGzip.json(new Uint8Array(await response.arrayBuffer())):response.json();
     }).catch(error=>{
       fileCache.delete(file);
       throw error;
