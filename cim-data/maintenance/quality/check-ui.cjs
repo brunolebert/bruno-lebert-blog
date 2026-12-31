@@ -153,6 +153,16 @@ await go(ctx,cfg.name+' compatibilité sans décompression native : carte, cadas
  assert.equal(await p.locator('script[src*="vendor/fflate-0.8.2/fflate.min.js"]').count(),1);
  if(desktop){await p.getByRole('button',{name:/Couches ▴/}).click();assert(!await lay.isVisible(),'Le menu des couches se referme');await city(p,'31555','Toulouse','secteurs IRIS');await p.getByRole('button',{name:'Explorer les parcelles'}).click();await clickParcel(p,'31555');await p.getByRole('textbox',{name:'Rechercher une ville, quartier ou adresse'}).fill('5 impasse des Clarines Toulouse');await p.getByRole('button',{name:/5 Impasse des Clarines, 31400 Toulouse/}).click();const open=p.getByRole('button',{name:'Explorer les parcelles'});if(await open.isVisible())await open.click();await clickParcel(p,'31555','31555839AK0160');await p.getByText('Adresse de copropriété (RNIC) :',{exact:false}).waitFor();await p.getByText('Syndic :',{exact:false}).first().waitFor();}
 });
+await go(ctx,cfg.name+' recherche saisie avant fin du lien territorial',async p=>{
+ const query='194 boulevard Chave Marseille';let release,seen;const gate=new Promise(r=>release=r),first=new Promise(r=>seen=r);let held=0;
+ await p.route('**/cim-data/runtime/territoires-navigation.json?**',async route=>{held++;seen();await gate;await route.continue();});
+ try{
+  await p.goto(exp+'?territoire=13205',{waitUntil:'domcontentloaded'});await Promise.race([first,new Promise((_,reject)=>setTimeout(()=>reject(Error('Aucune requête territoriale interceptée')),10000))]);
+  const input=p.getByRole('textbox',{name:'Rechercher une ville, quartier ou adresse'});await input.fill(query);assert.equal(await input.inputValue(),query);release();
+  const pick=p.getByRole('button',{name:/194.*Chave.*Parcelle référencée/i});await pick.waitFor({state:'visible',timeout:30000});
+  await p.getByRole('button',{name:/194.*Chave.*Point BAN sans référence cadastrale/i}).waitFor();assert.equal(await input.inputValue(),query);assert(held>=1);await pick.click();await p.getByRole('heading',{name:/194 Boulevard chave/i}).waitFor();
+ }finally{release();}
+});
 await go(ctx,cfg.name+' adresse ancienne : DPE et fibre après confirmation',async p=>{
  const desktop=cfg.name==='ordinateur';let ign=0,ademe=0;await p.addInitScript(()=>{Object.defineProperty(window,'DecompressionStream',{configurable:true,value:undefined});});
  const props={_type:'address',type:'housenumber',label:'194 Boulevard chave 13005 Marseille',citycode:'13205',city:'Marseille',postcode:'13005',housenumber:'194',street:'Boulevard chave',id:'13205_2193_00194',score:.977893636};const hit=properties=>({type:'Feature',geometry:{type:'Point',coordinates:[5.397333,43.295508]},properties});

@@ -541,21 +541,25 @@ function init(){
   }
   if(serial===ticket)message('Parcelle du lien non retrouvée à ce cadrage. La carte reste centrée sur la localisation indiquée.');
  };
+ const directInitialSerial=serial;
  const direct=async()=>{
+  if(serial!==directInitialSerial)return;
+  const ticket=serial,active=()=>ticket===serial;
   const params=new URLSearchParams(location.search);
   const c=params.get("code"),v=params.get("voie"),n=params.get("numero"),t=params.get("territoire"),adr=params.get("adresse")||params.get("q"),ban=params.get("ban");
   const validCode=x=>x&&/^(?:[0-9]{5}|2[AB][0-9]{3})$/.test(x);
   if(validCode(c)&&v&&n&&v.length<160&&n.length<16){
     try{
-     const all=await indexPromise;const wanted=all.filter(x=>x.code===c&&normal(x.slug)===normal(v));
+     const all=await indexPromise;if(!active())return;const wanted=all.filter(x=>x.code===c&&normal(x.slug)===normal(v));
      if(wanted.length!==1){input.value=n+" "+v;await suggest();return;}
      const parcel=params.get("parcelle"),hasPoint=params.has('lat')||params.has('lon'),point=hasPoint?window.CIMShareLink?.coords(params.get('lat'),params.get('lon')):null;const validBan=!ban||window.CIMShareLink?.banOK(ban,c);const a=(await loadStreet(wanted[0])).filter(x=>validBan&&(!hasPoint||point)&&normal(x.numero)===normal(n)&&(!ban||String(x.id_source_ban||x.id_ban_adresse||"")===ban)&&(!parcel||String(x.cad_parcelles||"").replace(/\s/g,"")===parcel.replace(/\s/g,""))&&(ban||!point||Math.abs(Number(x.lat)-point.lat)<=.000000051&&Math.abs(Number(x.lon)-point.lon)<=.000000051));
+     if(!active())return;
      if(a.length===1){displayAddress(a[0],wanted[0]);return;}
      input.value=n+" "+v+" "+wanted[0].commune;await suggest();
-    }catch{message("Adresse demandée indisponible.");}
+    }catch{if(active())message("Adresse demandée indisponible.");}
   }else if(validCode(t)){
     try{
-     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261230-tourisme1").then(r=>r.json());
+     const j=await CIM317Fetch(root+"territoires-navigation.json?v=20261230-tourisme1").then(r=>r.json());if(!active())return;
      const parent={75056:["Paris",75101,20],13055:["Marseille",13201,16],69123:["Lyon",69381,9]}[t];
      if(parent){
        const codes=new Set(Array.from({length:parent[2]},(_,i)=>String(parent[1]+i)));
@@ -564,15 +568,16 @@ function init(){
      }
      let item=j.territoires.find(x=>String(x.code)===t);
      if(!item){
-      const features=await fetch("cim-prix-residentiel.json?v=20261230-tourisme1").then(r=>r.json());
+      const features=await fetch("cim-prix-residentiel.json?v=20261230-tourisme1").then(r=>r.json());if(!active())return;
       const f=features.features.find(x=>String(x.properties.code)===t);
       if(f){const b=L.geoJSON(f).getBounds();item={code:t,commune:f.properties.nom,emprise:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],voies:"non qualifiées",adresses:"non qualifiées"};}
      }
-     if(!item&&window.CIMBanLive&&window.AbortController){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000),ticket=serial;try{item=await window.CIMBanLive.commune(t,controller.signal);if(ticket!==serial)return;}finally{clearTimeout(timeout);}}
+     if(!item&&window.CIMBanLive&&window.AbortController){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);try{item=await window.CIMBanLive.commune(t,controller.signal);if(!active())return;}finally{clearTimeout(timeout);}}
+     if(!active())return;
      if(item){displayTerritory(item);const quarter=params.get("quartier");if(quarter&&quarter.length<=180)window.dispatchEvent(new CustomEvent("cim:quartier-requested",{detail:{code:t,name:quarter}}));const parcel=window.CIMShareLink?.parseParcel(params,t,item.emprise);if(parcel)replayParcel(parcel);else if(params.has('parcelle'))message('Lien cadastral incomplet ou non valide ; choisissez une parcelle sur la carte.');}else message("Territoire demandé indisponible.");
-    }catch{message("Territoire demandé indisponible.");}
+    }catch{if(active())message("Territoire demandé indisponible.");}
   }else if(adr&&adr.length<200){
-    input.value=adr;await suggest();
+    input.value=adr;const ownTicket=serial+1;await suggest();if(serial!==ownTicket||input.value!==adr)return;
     const directMatches=[...suggestions.querySelectorAll("button.suggestion")].filter(x=>normal(x.querySelector("strong")?.textContent)===normal(adr));
     if(directMatches.length===1)directMatches[0].click();
   }
