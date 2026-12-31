@@ -526,3 +526,44 @@ jobs:
           path: ${{ runner.temp }}/ban-semantic/
           if-no-files-found: error
           retention-days: 7
+
+  ban-semantic-group-candidate:
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/actualisation-ban-group-')
+    concurrency:
+      group: cim-ban-semantic-candidate-33
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tester la comparaison sémantique BAN
+        run: python cim-data/maintenance/ban-semantic/test-group.py
+      - name: Identifier la ressource et le périmètre BAN 33
+        id: edition
+        run: python cim-data/maintenance/ban-semantic/stage-group.py --check cim-data
+      - name: Éviter la reconstruction du même candidat
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINGERPRINT: ${{ steps.edition.outputs.fingerprint }}
+        run: |
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ban-semantic-candidat-33-$FINGERPRINT&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id')
+          if [ -n "$found" ]; then echo "build=false" >> "$GITHUB_OUTPUT"; echo "Preuve existante : $found"; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Construire une preuve ou un candidat limité (sans publication)
+        if: steps.existing.outputs.build == 'true'
+        env:
+          CIM_BAN_EXPECTED: ${{ steps.edition.outputs.fingerprint }}
+        run: python cim-data/maintenance/ban-semantic/stage-group.py --stage cim-data "$RUNNER_TEMP/ban-semantic-group"
+      - name: Conserver la preuve et les changements éventuels
+        if: steps.existing.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ban-semantic-candidat-33-${{ steps.edition.outputs.fingerprint }}
+          path: ${{ runner.temp }}/ban-semantic-group/
+          if-no-files-found: error
+          retention-days: 7
