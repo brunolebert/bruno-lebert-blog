@@ -1,0 +1,36 @@
+name: CIM Data - Capture authentique du tutoriel
+on:
+  push:
+    branches:
+      - 'cim-video/guide-v2-20261231'
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash cim-data/maintenance/quality/prepare-browser.sh "$RUNNER_TEMP/cim-qa"
+      - run: '"$RUNNER_TEMP/cim-qa/node_modules/.bin/playwright" install ffmpeg'
+      - name: Enregistrer les interactions réelles
+        run: |
+          mkdir -p "$RUNNER_TEMP/cim-video"
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/cim-video-http.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/cim-data/explorateur.html -o /dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_VIDEO_DIR="$RUNNER_TEMP/cim-video" node cim-data/maintenance/quality/record-guide.cjs
+          test -s "$RUNNER_TEMP/cim-video/guide-cim-data.webm"
+          wc -c "$RUNNER_TEMP/cim-video/guide-cim-data.webm"
+          cat "$RUNNER_TEMP/cim-video/proof.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cim-guide-capture
+          path: |
+            ${{ runner.temp }}/cim-video/guide-cim-data.webm
+            ${{ runner.temp }}/cim-video/proof.json
+          retention-days: 3
