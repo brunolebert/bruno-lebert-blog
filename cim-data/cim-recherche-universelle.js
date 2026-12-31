@@ -70,7 +70,7 @@ async function getBundle(code){
 window.CIMBanBundle={
  async meta(code){return (await bundleCatalog).territoires?.[code]||null;},
  async addressesForParcel(code,idu){
-  const b=await getBundle(code);if(!b)return [];
+  const b=await getBundle(code);if(!b)return window.CIMBanParcelReference?await window.CIMBanParcelReference.addressesForParcel(code,idu):[];
   return (b.byParcel[idu]||[]).map(([sl,i])=>b.streets[sl]?.[i]).filter(Boolean).map(r=>r.slice(0,5));
  },
  async labelsForIds(code,ids){

@@ -4,7 +4,7 @@
 
 let registryPromise=null,pageActive=true;
 async function loadRegistry(){
- const url="runtime/cadastre-catalogue.v1.json?v=20261231-extension173-registry2";
+ const url="runtime/cadastre-catalogue.v1.json?v=20261231-provence65-shared1";
  try{return await getJSON(url);}
  catch(error){
   if(!pageActive||!(error instanceof TypeError||/^HTTP (?:429|5\d\d) /.test(String(error?.message||""))))throw error;
@@ -13,7 +13,7 @@ async function loadRegistry(){
   return getJSON(url);
  }
 }
-function getRegistry(){
+function getRegistryDocument(){
  if(!registryPromise)registryPromise=loadRegistry().then(data=>{
   if(data.version!==1||!data.units||typeof data.units!=="object"||Array.isArray(data.units))throw Error("Catalogue cadastral invalide");
   const valid=Object.entries(data.units).filter(([code,row])=>{
@@ -21,10 +21,12 @@ function getRegistry(){
    return /^(?:[0-9]{5}|2[AB][0-9]{3})$/.test(code)&&(row.index==="cadastre/"+code+"/_index.json"||row.index==="cadastre/"+code+"/index.json")&&Array.isArray(b)&&b.length===4&&b.every(Number.isFinite)&&b[0]>=-180&&b[2]<=180&&b[1]>=-90&&b[3]<=90&&b[0]<=b[2]&&b[1]<=b[3];
   });
   if(!valid.length||valid.length!==Object.keys(data.units).length)throw Error("Entrée de catalogue invalide");
-  return valid;
+  return data;
  }).catch(error=>{registryPromise=null;throw error;});
  return registryPromise;
 }
+window.CIMCadastreRegistry={document:getRegistryDocument};
+function getRegistry(){return getRegistryDocument().then(data=>Object.entries(data.units));}
 const ROOT="runtime/cadastre/";
 const indexes=new Map();
 const cache=new Map();

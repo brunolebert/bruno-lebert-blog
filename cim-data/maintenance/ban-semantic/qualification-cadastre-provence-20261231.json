@@ -1,0 +1,1699 @@
+{
+  "schema": "cim-cadastre-provence-65-1",
+  "publication": false,
+  "department": "13",
+  "source": {
+    "source": "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/departements/13/cadastre-13-parcelles.json.gz",
+    "etag": "\"5d27c71f0ecfaa347bfde2238daef879-16\"",
+    "bytes": 132670241,
+    "last_modified": "Wed, 30 Sep 2026 01:47:39 GMT",
+    "sha256": "7448dac315595533f352b067da9f8c3067a1c2e8d885a7928faa8025b2e613f7"
+  },
+  "geometry": {
+    "dep": "13",
+    "source_features": 960760,
+    "source_sha256": "7448dac315595533f352b067da9f8c3067a1c2e8d885a7928faa8025b2e613f7",
+    "units": {
+      "13003": {
+        "bbox": [
+          5.1166778,
+          43.6901473,
+          5.1951722,
+          43.7294044
+        ],
+        "index": "cadastre/13003/index.json",
+        "rows": 5984,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.160827987841947,
+          43.70531916109428
+        ],
+        "bytes": 505652,
+        "shards": 4,
+        "missing_contenance": 0,
+        "index_sha256": "43570587d961e2718b46082aea8ba17d0310fdc527136087b1ddde8c400616aa",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "1d2ce4bfb9c3c81130acce1b4e22cd986bc832c2f31c81e83adcbab155cf616a",
+          "part-extension-0001.json.gz": "153e586a753e8bd28d59fa17cc95fef611948cf71eed631200ce1060faae033a",
+          "part-extension-0002.json.gz": "7ec11c845333af1607043281a72250460921ae5ce8ab44d7335fc1fe4ede2569",
+          "part-extension-0003.json.gz": "f0ff0e12d8cc93176960380a962d1e4dff1f578f495c5950db3df6cdb31d8459"
+        }
+      },
+      "13007": {
+        "bbox": [
+          5.6068926,
+          43.3168154,
+          5.7050091,
+          43.4018638
+        ],
+        "index": "cadastre/13007/index.json",
+        "rows": 10758,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.64539327333976,
+          43.369993573628456
+        ],
+        "bytes": 1114037,
+        "shards": 7,
+        "missing_contenance": 5,
+        "index_sha256": "ab9f421ed75d99fc8d8e21133488c433dfd10c7a0f836520196a55f969807c82",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "4f2735ce1b2fdff7ed1302f4f1ca6a16879195318647f13828803e4be5290f88",
+          "part-extension-0001.json.gz": "87344002d3e3adfcfc067686a778bafcdd0e4b9e20440f87aba5a038d0c8ed9b",
+          "part-extension-0002.json.gz": "dfa49a114f253c8c1f730ed0dce59fed5921fec5df3c040e585a878594af88e2",
+          "part-extension-0003.json.gz": "3af52b13ae941a4a1706eef048189efda040d655648e54a3525ed75d7db62e28",
+          "part-extension-0004.json.gz": "f1dee6f2c4e00dfee16a2fd9607cd181a429dee3c5864707a18680f8437cf65f",
+          "part-extension-0005.json.gz": "1762f38c48370e0ba7b987f78a97952beee5b5ec96f64e064533dde89e24792a",
+          "part-extension-0006.json.gz": "899fd17e860f444fe2a00d0e14929f88ed14d75c739309a70988aae758b07f17"
+        }
+      },
+      "13008": {
+        "bbox": [
+          5.115737,
+          43.6504694,
+          5.1823648,
+          43.6937803
+        ],
+        "index": "cadastre/13008/index.json",
+        "rows": 1490,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.1559454603174615,
+          43.665377650793666
+        ],
+        "bytes": 233241,
+        "shards": 1,
+        "missing_contenance": 0,
+        "index_sha256": "0203a4d730948f573e9c618a30ca1448306205ee97d3e766fca8065f0b24c99e",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "975ab8f1ca658402924986aacd854e251bfa981f571411d7be211da827410101"
+        }
+      },
+      "13009": {
+        "bbox": [
+          5.1657394,
+          43.592197,
+          5.2587531,
+          43.6456455
+        ],
+        "index": "cadastre/13009/index.json",
+        "rows": 1289,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.180172701657455,
+          43.63014326519335
+        ],
+        "bytes": 172916,
+        "shards": 1,
+        "missing_contenance": 0,
+        "index_sha256": "12003085f101ddba13c6d97b3fa2e88ae89a735a307f3df4880083e9fd8c0162",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "2dfc120430b6d2915f848ef4badc3a676c986ca864f0e04b6260795d82a8abed"
+        }
+      },
+      "13010": {
+        "bbox": [
+          4.7067545,
+          43.8577794,
+          4.7928511,
+          43.9212963
+        ],
+        "index": "cadastre/13010/index.json",
+        "rows": 8879,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.755917345962738,
+          43.90033479937894
+        ],
+        "bytes": 717705,
+        "shards": 6,
+        "missing_contenance": 0,
+        "index_sha256": "84281b7ecafcf74f7fbc17df2f8d221ff9b35e8bfb81c8206410843f440ea8a3",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "45682b3bc45d66f4712a5dfc37d1edfa03fc1d0de3262b33169848bd53c93c5e",
+          "part-extension-0001.json.gz": "07e9f01618577d71024284a6c9c932cf7fbd2c238fcc7fe850cfc9d3536629cb",
+          "part-extension-0002.json.gz": "c5d9c31f677473eab77027b964e4536f86bc426fc14b3cc134a5afabd3437a56",
+          "part-extension-0003.json.gz": "b939b3ca1697d2cad213bc1b940dd590fb88604b5fe2d1d28e5ad2a2504abd66",
+          "part-extension-0004.json.gz": "57a0a1d56aee175324017f3a9083c3e3dc2992af106f86f703205c68187388e0",
+          "part-extension-0005.json.gz": "2553de8b0132180263cd1f9098454dcd284e2748df49bb94d66703515ad485f3"
+        }
+      },
+      "13012": {
+        "bbox": [
+          5.5257878,
+          43.4991404,
+          5.5704655,
+          43.5402735
+        ],
+        "index": "cadastre/13012/index.json",
+        "rows": 1206,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.542110869565215,
+          43.512557895652186
+        ],
+        "bytes": 156054,
+        "shards": 1,
+        "missing_contenance": 0,
+        "index_sha256": "1086cbd401217be9f1678cb6c9cd6cf109da72e6c96086626c518036a9651c58",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "6a4ed8312abb3867c4d5dd202403bde65c12e0c79de532863506a9e1f84c0f17"
+        }
+      },
+      "13013": {
+        "bbox": [
+          5.5576926,
+          43.4035224,
+          5.6113444,
+          43.4427281
+        ],
+        "index": "cadastre/13013/index.json",
+        "rows": 2215,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.589668133462275,
+          43.42515835589943
+        ],
+        "bytes": 280069,
+        "shards": 2,
+        "missing_contenance": 16,
+        "index_sha256": "937847958e9ae37d3259fb9374a5dc4518cbbc9c114e34949bf8ecd5622ca109",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "9bd24ff4fcc758904e54ba45f0676327ab0dcaf3eaa268e214da8dbe538c8426",
+          "part-extension-0001.json.gz": "5f6bc8ad981bdf1e48bc5f00ba5f7b5d22d27484a924491f76f0547e8d73d42f"
+        }
+      },
+      "13014": {
+        "bbox": [
+          5.1143263,
+          43.4545267,
+          5.2066611,
+          43.5402866
+        ],
+        "index": "cadastre/13014/index.json",
+        "rows": 7857,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.166025777677244,
+          43.48991613273013
+        ],
+        "bytes": 894097,
+        "shards": 5,
+        "missing_contenance": 0,
+        "index_sha256": "d74dcee8fe7421ddc6bfa855b99ae5f2fae2176517cfee365337a9b93311ebc0",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "52f79e2d8a05b21be4f3a2c386ecd012ab7161b66a02e5c060f406af5666f933",
+          "part-extension-0001.json.gz": "8fb946cf83943668e89610435d3c548821d8930d487f13415dd7925be3de0f44",
+          "part-extension-0002.json.gz": "14b9f69208f33aac5bf12d5139f533efd57a6f39e1206da2152236f71776de6d",
+          "part-extension-0003.json.gz": "3af7ff378b4e61608360d9be7a6fa7a18c0073685bddf29370372aaea26f6fe7",
+          "part-extension-0004.json.gz": "1d3020da1ea8fa144592e23e86347168e1d8691f12758f98fbbce0d149ffc01f"
+        }
+      },
+      "13016": {
+        "bbox": [
+          5.5817514,
+          43.3765058,
+          5.6704796,
+          43.411934
+        ],
+        "index": "cadastre/13016/index.json",
+        "rows": 6616,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.599335777041928,
+          43.39657535320092
+        ],
+        "bytes": 769608,
+        "shards": 5,
+        "missing_contenance": 116,
+        "index_sha256": "b1fa4c9393d0a5eb2bbd84238331db1132efbd022100dbd27ed6cc0abc1c47af",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "3dc2bda1a786678d5fdc378f1deeb61f6483f3d6e551301b3a66b12e8f654fa6",
+          "part-extension-0001.json.gz": "9d0b23aa176fe6755dba9f1ebd556d58864037c1c2bc7026f9891ef9db268893",
+          "part-extension-0002.json.gz": "1f7e7c91ff10125afda612dd6806808bfe89986d5454e4203c6d85302435ba6d",
+          "part-extension-0003.json.gz": "d4f4eb0430231c211b304d60a5a70384c45787e02e3225087355f3cf0d229ac2",
+          "part-extension-0004.json.gz": "c43e48f46bc1dae5ecb1414a299dfb7b5f6f14d9b9e1642196ae2f07a2f0f995"
+        }
+      },
+      "13017": {
+        "bbox": [
+          4.6625428,
+          43.8447958,
+          4.7301196,
+          43.8993444
+        ],
+        "index": "cadastre/13017/index.json",
+        "rows": 6186,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.693807040200996,
+          43.864910713567866
+        ],
+        "bytes": 541062,
+        "shards": 4,
+        "missing_contenance": 0,
+        "index_sha256": "006df7af071299c10aa627a6d35f6444c23288447a2f377f2b162b5e4a8a0ed6",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "c0d17f90e45b5f26c42f9bf7b983580afbd8bde9741e2f1d5887fc2f46b9d26c",
+          "part-extension-0001.json.gz": "dcd10957ab7cd46a468dc1f4b842f199362a5aab32df5dedb50b76da198c39ef",
+          "part-extension-0002.json.gz": "a3d5a78ce4e5213e845ccc1b352dfe730734c0550af033154c00e7248df2c084",
+          "part-extension-0003.json.gz": "3506a87a0dc2963b9bf38c9365590fa77a9c5b9c0262fa0999b76d8ba08a865f"
+        }
+      },
+      "13021": {
+        "bbox": [
+          5.1313335,
+          43.3266009,
+          5.1857938,
+          43.3664462
+        ],
+        "index": "cadastre/13021/index.json",
+        "rows": 3168,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.155779152322416,
+          43.332805090163966
+        ],
+        "bytes": 332053,
+        "shards": 2,
+        "missing_contenance": 0,
+        "index_sha256": "d060977995a9403f5b08908934f51a330ef95674978a1e6fbd56666b46f6f6e9",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "037f419159694d0d70bb35ff373d1717bfbae5e634abc116ba4c91c656aecc7a",
+          "part-extension-0001.json.gz": "400babfa8d6394df5cbe927ac05d4aba5b8cbd15e601568ee1cf738d30432e35"
+        }
+      },
+      "13024": {
+        "bbox": [
+          5.2234398,
+          43.6937172,
+          5.2688612,
+          43.7451337
+        ],
+        "index": "cadastre/13024/index.json",
+        "rows": 3311,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.244863257587547,
+          43.71962676809341
+        ],
+        "bytes": 266763,
+        "shards": 3,
+        "missing_contenance": 2,
+        "index_sha256": "075b2189ebcacf9f1466ccc7f3a61007df8157258076af4b4221c3a6b7e1ddbb",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "9faf34e1eeade6d33ba8f97d6009e6366a76589109b645c87d2f005b95f83a36",
+          "part-extension-0001.json.gz": "3cd76ba3597cfe6ab2db8d40ad05dfdd3ad89b758f9b4f5eaad7e8d97ae9d2cb",
+          "part-extension-0002.json.gz": "1fc55acb7453341adea6072dc49dbba0f73a214c0c6209f0a06d8bf3448489a0"
+        }
+      },
+      "13025": {
+        "bbox": [
+          5.532781,
+          43.4740602,
+          5.6055011,
+          43.5043884
+        ],
+        "index": "cadastre/13025/index.json",
+        "rows": 2145,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.5739106843403174,
+          43.488138542540014
+        ],
+        "bytes": 237458,
+        "shards": 2,
+        "missing_contenance": 2,
+        "index_sha256": "3ff9b6399b406a02428d7f18d61e26a27b46e504c7dd206c7d14c9c46d0fbebf",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "6c8d0802f60b26b4f1f51d7cdde48fde5a08bebaccde6314048a03e83e4f07f3",
+          "part-extension-0001.json.gz": "3f350bc09121d54bb7eab4917a564062cd560449700f4dd0565ee4dc7a01f5c8"
+        }
+      },
+      "13026": {
+        "bbox": [
+          5.0970266,
+          43.3623518,
+          5.1960764,
+          43.4187487
+        ],
+        "index": "cadastre/13026/index.json",
+        "rows": 8981,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.155752814379329,
+          43.388064389745445
+        ],
+        "bytes": 1004897,
+        "shards": 6,
+        "missing_contenance": 0,
+        "index_sha256": "679dca2f0f1ab5efa635af639d994a39e96bd06d0c0c255b67af153e75b85330",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "fc438602074f2900691b9dc5f6631d8a8ebabd2d1ddc966d72e62603f3840552",
+          "part-extension-0001.json.gz": "489158e1e2e2bc278a6d799465366b0adfc1c972cf723176c3b7193041fc542e",
+          "part-extension-0002.json.gz": "8ef1da5662d6d492baa557d17ed10c1258922f0427faafe5b4c582402243ad4e",
+          "part-extension-0003.json.gz": "0bb52d2990fae72ed177d0deac06705abd99eb305d80e65805163df68700b2fa",
+          "part-extension-0004.json.gz": "979113b5cc6fdb63227e1731e462a9f46cf8cb91c7a3e08effa2280febc3093a",
+          "part-extension-0005.json.gz": "37835be070d223d112871595fa37d26b0821606c8fbee3ba1eb397b3203c9260"
+        }
+      },
+      "13029": {
+        "bbox": [
+          5.0430154,
+          43.5543516,
+          5.1074673,
+          43.598181
+        ],
+        "index": "cadastre/13029/index.json",
+        "rows": 3556,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.072724566863906,
+          43.57153426508877
+        ],
+        "bytes": 619983,
+        "shards": 3,
+        "missing_contenance": 0,
+        "index_sha256": "f992074bff9e573604161332540717eb397be0a4d2e255fae4ec6c9c3e5bf53d",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "00721ec48fa32723d027c1c933c2843a21343fbe5904440026ac5822d24c1fa8",
+          "part-extension-0001.json.gz": "190d83a5851b4bba43e90e4638716a8338db781e2f8dd437ff4de95ff6c4fae3",
+          "part-extension-0002.json.gz": "ec7f7a87307c26955a04522bf080160aedb54fc30b2a9d1ed3ca903d31a520db"
+        }
+      },
+      "13030": {
+        "bbox": [
+          5.6570122,
+          43.2472844,
+          5.762863,
+          43.3174001
+        ],
+        "index": "cadastre/13030/index.json",
+        "rows": 4789,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.701344459149562,
+          43.27458834400391
+        ],
+        "bytes": 420612,
+        "shards": 3,
+        "missing_contenance": 24,
+        "index_sha256": "7835bfa8e67c7089b33d8a431a7b0e4b6afab514887b7e48a9499834b9f51399",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "1c16f84865f6e187593cd8800cab2323613138bd2168be79bf2f8c9ee8369648",
+          "part-extension-0001.json.gz": "3c9f8ea2d8f88fa6f573086937c469750dcb02c1f4cda4330c042bec085f2114",
+          "part-extension-0002.json.gz": "4c2be7235f7846a25dbaae933c92e59ade4e2b8352a6d050b3f66d2c47e4b08e"
+        }
+      },
+      "13031": {
+        "bbox": [
+          5.5868785,
+          43.3661668,
+          5.6100139,
+          43.391392
+        ],
+        "index": "cadastre/13031/index.json",
+        "rows": 2609,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.599810534455125,
+          43.37883165865378
+        ],
+        "bytes": 268780,
+        "shards": 2,
+        "missing_contenance": 5,
+        "index_sha256": "c9ec831eafb771a798fb9efbee93887e415a6f235e1bd2fdd0097c3fcc25856d",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "5f24f7c95e7ea01edb364942bf358ce3b4cc3bab04458a3363788e20ccb13b47",
+          "part-extension-0001.json.gz": "6d1181a4729d6590be68dc3dcd4206d1921eb4e640d4645117498a084e1383ab"
+        }
+      },
+      "13037": {
+        "bbox": [
+          5.1767168,
+          43.5335385,
+          5.2334917,
+          43.5744803
+        ],
+        "index": "cadastre/13037/index.json",
+        "rows": 6016,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.19707035907826,
+          43.5510589212459
+        ],
+        "bytes": 482324,
+        "shards": 4,
+        "missing_contenance": 0,
+        "index_sha256": "03d4893ca24f287710adbfe098ed5d6f144267dc5372e8b077b304aba7249545",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "ee6a79c979c1d6fbd466f01f179631cbf882f9c65a4fe40878a336f59da9885f",
+          "part-extension-0001.json.gz": "def13507a5ad3beb3360ee0ac2bbb67e068a3b930b7763ffb7c7012b61689813",
+          "part-extension-0002.json.gz": "f9b413102f3066ac60d5b836e0c2ff9f9ef89aebef6e4becb9f3c75b824b8572",
+          "part-extension-0003.json.gz": "3a55679a2620bf5999a9305a62432061831a1f6c4dfa2bd682b475ce77b33b3b"
+        }
+      },
+      "13039": {
+        "bbox": [
+          4.8139862,
+          43.3982455,
+          4.9818011,
+          43.5105111
+        ],
+        "index": "cadastre/13039/index.json",
+        "rows": 9578,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.940591050885636,
+          43.45303625863097
+        ],
+        "bytes": 1047529,
+        "shards": 6,
+        "missing_contenance": 0,
+        "index_sha256": "13f585671a6ee7d7f46b332fafa6da3f5f2a0034329c024ec49054d7d6344847",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "a7637245afb12cfb303039aa7709c56913076e7590c4ba2e4565f7e7ffe26ee3",
+          "part-extension-0001.json.gz": "97dbc748864110463530746aa49bd509e6de96f5503eaa2700710e861368eafb",
+          "part-extension-0002.json.gz": "94b715f1fe7892bfb01ae276b7f05f447f635093290d2224f11057a56e7abe17",
+          "part-extension-0003.json.gz": "963c5356a331b3f817ffb26aa027769772ae084b12557c9bb5bb0264b4c375bf",
+          "part-extension-0004.json.gz": "5ee9d2e32e8399c7c4a7302187c148582e0a7afa4ec748df0fffb6d58a3326e6",
+          "part-extension-0005.json.gz": "39358297137bf4f87f48335ee6fc3eb728ec6ec1f4ac7637f8e55e17f3bea3c2"
+        }
+      },
+      "13040": {
+        "bbox": [
+          5.4962154,
+          43.4317819,
+          5.6108489,
+          43.4832643
+        ],
+        "index": "cadastre/13040/index.json",
+        "rows": 9082,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.557098911616832,
+          43.45587093331576
+        ],
+        "bytes": 991893,
+        "shards": 6,
+        "missing_contenance": 2,
+        "index_sha256": "7370e1e45ee9b72358ddc430fd1f30500eb031728058954ea57d02308a132c38",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "aca6c7981d78a2c60e640251036012c0311c967bd73eb5173a60f93b0a47ef02",
+          "part-extension-0001.json.gz": "d73a12c730bedfeba0fb443e2fa37e5484db8e437fd5b9c6dfbde58f75747bde",
+          "part-extension-0002.json.gz": "9a760a04d559c91c30c91533b2ac7a054eccce3fcea989d08d7038bf5528c9d1",
+          "part-extension-0003.json.gz": "b6616d8faae3a1210e60c8ff9e8774df848ef45ed073b0938bf0e0215bc3da57",
+          "part-extension-0004.json.gz": "82692f08698d39c4d0c3ce1b4e2f752c8bcd9a3953e7ee2810bdb44de3095379",
+          "part-extension-0005.json.gz": "f32ea04408c76be8fdf0a3dd1d4d64d16a2b340484e53c6a446e7eca5073b4b3"
+        }
+      },
+      "13044": {
+        "bbox": [
+          4.9887234,
+          43.5915014,
+          5.0973344,
+          43.6427702
+        ],
+        "index": "cadastre/13044/index.json",
+        "rows": 6274,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.063933686638127,
+          43.60981484213027
+        ],
+        "bytes": 747450,
+        "shards": 4,
+        "missing_contenance": 1,
+        "index_sha256": "1825bed6190775f2eb65a9b0c4c0914e0d8604388418d9957c79a73b94344291",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "1ffc70af916ed49b2646233cc7f291c76c8393259b62287e6fa0433ead5113b3",
+          "part-extension-0001.json.gz": "8951ecc5c496deb0190d75ce6d4cee8af8b78c4aca0c4a743eabe1a50f6c8352",
+          "part-extension-0002.json.gz": "feca51a7b96e9789039ff0b07a850e70d795d62be7cd1deda0c106294390b994",
+          "part-extension-0003.json.gz": "2fcabab937aa119d1d3d6faf5f687edb4020829996edac9fc1db92427095ca8e"
+        }
+      },
+      "13046": {
+        "bbox": [
+          5.529287,
+          43.407148,
+          5.5645787,
+          43.4426334
+        ],
+        "index": "cadastre/13046/index.json",
+        "rows": 3271,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.540486986309532,
+          43.43095603095248
+        ],
+        "bytes": 356458,
+        "shards": 3,
+        "missing_contenance": 19,
+        "index_sha256": "990f5db79da3a0c70fd655ec64040851a03373b306ed3156ac941314d5df8d36",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "7b13b8f1f3a0b08e5e2b7913cfbba50e014cbedcb1559a0d610340167709fc9e",
+          "part-extension-0001.json.gz": "8bfb76c5d81b8f832b1cf9ebd913da2c5e13d6b952af657c9a03c6cdea8871b5",
+          "part-extension-0002.json.gz": "e5ae1498ab5ae67bc95c83276644142e7a560d044c2fbbac39af1a6925f991c5"
+        }
+      },
+      "13047": {
+        "bbox": [
+          4.879781,
+          43.4680433,
+          5.0155166,
+          43.623031
+        ],
+        "index": "cadastre/13047/index.json",
+        "rows": 20756,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.97888020333652,
+          43.518344362436686
+        ],
+        "bytes": 2267757,
+        "shards": 13,
+        "missing_contenance": 0,
+        "index_sha256": "7a61d0af474e046ae1ba82ab09230b6c79c7d659057e496e862328ac2a260aec",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "017c0be06332415f698b8b0cd88f1898555db002704a4d45070f749ad9f97e8f",
+          "part-extension-0001.json.gz": "3c1110d0a5648e4a70a6d81fd88a4aa3a76bc4485fa9436a77fa2206dbac3b36",
+          "part-extension-0002.json.gz": "a52f6f3ba37f2068458bbd7c8a8744485e4bf9d868e5d17826a6a632392ee47d",
+          "part-extension-0003.json.gz": "99eafd52b86ba62a98a79351c1031f2549cd6815a375a04abb9e6fe7f6be0c13",
+          "part-extension-0004.json.gz": "9af26681ffa852812ac4ce88bad2bb43a7478fe1f80c1dabf49a87b6674af75b",
+          "part-extension-0005.json.gz": "61063e0487b943d57b5c5c4aac38d31c232dd86fbc3a184205715c3dfd8e58ce",
+          "part-extension-0006.json.gz": "04d586c01d98a4c3f2eb50d032cd6a975f6a2a3d2d10dca11827f4a64d56f03e",
+          "part-extension-0007.json.gz": "aa9ccecf294579b46330b354f1752a3bacebac02bed899e307b378891f4a863d",
+          "part-extension-0008.json.gz": "b13798ea3be6e88012c637114f86d1a74265fbcbda0806c5fd4eeeebdd831fe4",
+          "part-extension-0009.json.gz": "d7157546181f67f6c766be1cfb2ae25317be7db7a5bc7c9ae7187fae3c46ce31",
+          "part-extension-0010.json.gz": "fb8fcf8233fd9971522d126d16bd751632b73e13df706d2ca2021d2919c76605",
+          "part-extension-0011.json.gz": "2f12cdc06008e914a90e51ef5b78f13b09581f54dfc62772fcd9277dcdd9b362",
+          "part-extension-0012.json.gz": "050d9e48add0d3b11e2dd8a3a8db0466be069684d8010cc51eac53c6177418a5"
+        }
+      },
+      "13048": {
+        "bbox": [
+          5.6011665,
+          43.5641777,
+          5.7200011,
+          43.6918345
+        ],
+        "index": "cadastre/13048/index.json",
+        "rows": 10444,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.6381748811594194,
+          43.63417595024155
+        ],
+        "bytes": 1004691,
+        "shards": 7,
+        "missing_contenance": 1,
+        "index_sha256": "e32b97cd9ca123afa9a7c75433282e25ae424465bf59b400fff7d6e85dbb335c",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "fe0d19eb52dfa2802fb5a88dd96a830684d79e49e909e0cf3733cf6b2f089cc4",
+          "part-extension-0001.json.gz": "a767e0968443e5fb822c10394f71525dc12f5d340ebf093966609463ac7fd4a9",
+          "part-extension-0002.json.gz": "4227c2ae6bc5c668a2ab6a99b05a1365aed67722d24c742c276f45f8220fe1ad",
+          "part-extension-0003.json.gz": "cf6780fb57faf12fe132e37a92fc86815049644e02244205e5dee5776517d46f",
+          "part-extension-0004.json.gz": "858101bdd9e64716107cae6dca4df27618e792203c3df7eb07ed1648aeea37a1",
+          "part-extension-0005.json.gz": "9f0feb9eab3dc667bea0fecaaee32cd9e5d215e9fc9e5c022672b1a4a1945691",
+          "part-extension-0006.json.gz": "4f9639bd26605a01e26a6ebc3dbff1542f85227815b2769fcaa65f4bf26cc677"
+        }
+      },
+      "13049": {
+        "bbox": [
+          5.054142,
+          43.6837392,
+          5.1261231,
+          43.7308684
+        ],
+        "index": "cadastre/13049/index.json",
+        "rows": 2171,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.087726898580127,
+          43.70056731338741
+        ],
+        "bytes": 191787,
+        "shards": 2,
+        "missing_contenance": 0,
+        "index_sha256": "96015b346cc118d8dcd5db16008efd300b7b2a1e19121e2036b44fd90fed9106",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "9186db014c8a39c611d8a5d3fd58a8866deb17a28060435b5ec5bcd7dc1f4ba0",
+          "part-extension-0001.json.gz": "60595e6fc20c35d50abf1d940b92e37bd02847e4134d19eb679ba106745433b5"
+        }
+      },
+      "13050": {
+        "bbox": [
+          5.1811388,
+          43.6074734,
+          5.3174351,
+          43.7199532
+        ],
+        "index": "cadastre/13050/index.json",
+        "rows": 13323,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.263029447666756,
+          43.65151244529397
+        ],
+        "bytes": 1328949,
+        "shards": 9,
+        "missing_contenance": 0,
+        "index_sha256": "b5f68b7804e814b782beb68a1994bfe0239a10e06aa2ab10e4e7e186280e3345",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "361f5aabaae3893df6dddf454c3dc4cad70629ef615ee38038838172a1e2a29a",
+          "part-extension-0001.json.gz": "1972ee95f65efce0cccf79f75d6ea2b6eea7bff9469d91df0d49ca822ff57e39",
+          "part-extension-0002.json.gz": "67b5c19fd2698fd95972dd6d9846e139386212cb62907fa277231d1c2b3717c9",
+          "part-extension-0003.json.gz": "5f98e767902a41c3b3e4a987f9c2d748cf7c998c8738932ef030ec8b69f8c95e",
+          "part-extension-0004.json.gz": "3855f66cceab91467e8fa53a7b50bacb4115c9ed440e9cf37c54ed252a1024e9",
+          "part-extension-0005.json.gz": "839f80b896e3b714e07bc60b04ee2ee17378a2de4c4ecd493b679dfd177e026e",
+          "part-extension-0006.json.gz": "a80b707b9c63735c4c7a85858ea5dd8ce07802bc8d7e072687c95b437748d382",
+          "part-extension-0007.json.gz": "4735ab22904b316b5181e43c79e388936a92a5e2eae70d02dc1001285703a92a",
+          "part-extension-0008.json.gz": "9909c3e2fa5c75b7fbceb2d700d6eeefec9d5112cb4d2e3a3c362818c01f8979"
+        }
+      },
+      "13051": {
+        "bbox": [
+          5.0891406,
+          43.52294,
+          5.255792,
+          43.62261
+        ],
+        "index": "cadastre/13051/index.json",
+        "rows": 10609,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.136827659521661,
+          43.58809631498183
+        ],
+        "bytes": 1041451,
+        "shards": 7,
+        "missing_contenance": 0,
+        "index_sha256": "c5d54c37ef39197026e5dbc44e4447c4d0928e72f76470da1e8d7b8757de6b12",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "839e549ee785dc2c1dead17ded65cae43c6f69215c9892c43ab440bec7b0806d",
+          "part-extension-0001.json.gz": "1893c5161086ffc23b869bf64f9c4839eb224d6d9e00bf6dfa106e3cdb632dee",
+          "part-extension-0002.json.gz": "a618219bf3f45dc0dcc195a35cb4bc4c3050779a203bf08815aff2dd555c19e6",
+          "part-extension-0003.json.gz": "773c4e60d42d6f702144239658519383ad29fbe98de2b66461618fc0e61419ca",
+          "part-extension-0004.json.gz": "721436160cf3c0a8373cf34c6676f0f288c7f398d76d128fc4e5eefa3cfe9fd2",
+          "part-extension-0005.json.gz": "46756e11a77954d3ec8be9ced5b93f3db95dae2964685e548a5e4a5ab25565ba",
+          "part-extension-0006.json.gz": "931bb7d56eecd196b6f58a5fcdd1b6aec6a4a4f7d49d09f58a8964feaffb8cd9"
+        }
+      },
+      "13053": {
+        "bbox": [
+          5.1241143,
+          43.6971858,
+          5.2426472,
+          43.7536972
+        ],
+        "index": "cadastre/13053/index.json",
+        "rows": 10429,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.18607311518016,
+          43.72385335587703
+        ],
+        "bytes": 874915,
+        "shards": 7,
+        "missing_contenance": 2,
+        "index_sha256": "5b1b30d518d0a3995d7190a9a3aba6b8651d28a2fe4e9d36b7247cd300e8be52",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "76c91bcc9cfccecd1c973d57f389b13a3359daee195d91086847eb48f4e1f349",
+          "part-extension-0001.json.gz": "1aa4f65b6fd516f64852ef1c14262f113d2bdc2702b1a6e0af859cc851fab0a4",
+          "part-extension-0002.json.gz": "9e7b0b317ca981b892ce3f8074d139373dba1d693e06f41fd35ea5443aced092",
+          "part-extension-0003.json.gz": "de6ffb533e19c946d5b451f7db1fa5cf094f19ac38ee370271ae0c4bcf5ef51f",
+          "part-extension-0004.json.gz": "ef0bacfc0df65f51b4a536217a821a6062fbd6ebfa86d8843d5f6def8f9ccac5",
+          "part-extension-0005.json.gz": "54fdb980df5f4e14b2d0058fe0a8cb9a828fe7bcb4fc8cf91b44930c205da2dd",
+          "part-extension-0006.json.gz": "6d4ac8e19f46ec55d601918f262017b1e0760c5107efa109468d96155c499a22"
+        }
+      },
+      "13054": {
+        "bbox": [
+          5.1717731,
+          43.3926074,
+          5.2639913,
+          43.449075
+        ],
+        "index": "cadastre/13054/index.json",
+        "rows": 12955,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.217844625983811,
+          43.41355206648656
+        ],
+        "bytes": 1289207,
+        "shards": 9,
+        "missing_contenance": 0,
+        "index_sha256": "f06e2198da117a1d286d8a4a2b481096db2245730168e8ddac343cea1a7fef26",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "aac649c53045c576d41e8202d07b5866c009499d781528c64673e99ec812ed0f",
+          "part-extension-0001.json.gz": "6b3624de63db8ae8e3a8bba57836248d5e9bbb5dbd4c7ed2e94d86956c68f217",
+          "part-extension-0002.json.gz": "87c81ecb62f1907330aa5f08a74b95149b327a0434c77429eb5abae8003c2f97",
+          "part-extension-0003.json.gz": "a0b44ecdf554d90a1dc1403ff66006d61702f0f5734d2ca84a8b7807ab16c6e6",
+          "part-extension-0004.json.gz": "7557078e37783a3b7288aa74d4ff536d07678c32bba20f4ffb4a5b84faa0c832",
+          "part-extension-0005.json.gz": "d1942745dde3ebb07ba1c08b0b9d52a6dfa04f3cd782af69d1811aadf271c9bd",
+          "part-extension-0006.json.gz": "fd53c228460e55ee5bd08b64c508b4ffbf096ecafc48a18f2d2db363f36d732a",
+          "part-extension-0007.json.gz": "ac99c768e8bb266ac9f88d6cdc9cbf8545ba140b92722f58d7c666a3bfc7ba23",
+          "part-extension-0008.json.gz": "3873aca89a4ebcef23674ee89b60ab134d006bd38156fa93014d767faacdbe0c"
+        }
+      },
+      "13056": {
+        "bbox": [
+          4.9851121,
+          43.3244598,
+          5.1050416,
+          43.4434928
+        ],
+        "index": "cadastre/13056/index.json",
+        "rows": 22153,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.047630961306805,
+          43.392728968972406
+        ],
+        "bytes": 2580100,
+        "shards": 14,
+        "missing_contenance": 1,
+        "index_sha256": "f75555d3a0c14547efcc36937ba0961ae8b0a2aed816cc5c1afbe583b8335b68",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "415e8f0fca38d08db4417f45511781abfb5df0e024e39925a9b7903a110ccab4",
+          "part-extension-0001.json.gz": "cfab37852449484f5b9f6e4b33e13f6bf7202ba5bcb966b8f43b8f0259552828",
+          "part-extension-0002.json.gz": "e6f178a0f9237d04c1c61117f44173f215cd4132fe8259cd13c4e7d5ef67870a",
+          "part-extension-0003.json.gz": "ce1ce63fc600d1eb6e212c78926203640aa3638bec58188ded24352a2ecc9d26",
+          "part-extension-0004.json.gz": "e22acdc6096c854b52b7b8f1b8e37650a8cdab8cfd06545f67bd3db17b7c6598",
+          "part-extension-0005.json.gz": "c54225a5a4d716c5ec76eaf785e8014ac8358943abf11bec231d5bf861cff8ec",
+          "part-extension-0006.json.gz": "a37abb0907d4d4c2113712bcf3b3df32885b8d46f182f3f24b1ff4ba7723d047",
+          "part-extension-0007.json.gz": "6a50a6c8f02dbaa8425862190ddf6291b64540366c995304d65b7f5cbc6a2fcc",
+          "part-extension-0008.json.gz": "c9679840e1e6c383a4ad57702b5c553925bd4159609b94a804788f7d8d92c479",
+          "part-extension-0009.json.gz": "79b145eff7bd31791f0158ec747018e7a986a192d695a3256f306c32415ede27",
+          "part-extension-0010.json.gz": "af55a9e56611d8892e9400e541aa83861d79fa17f5e46139d4c4f3a688b28c27",
+          "part-extension-0011.json.gz": "8a7a2650f431e416c6c079f0762ba2381d6c9196dbd64fd8ebf2d6f80bddf6cd",
+          "part-extension-0012.json.gz": "9bc025d3086795aace4466c5329475159ca3cc9760bca2ad7644ef58617e2f73",
+          "part-extension-0013.json.gz": "0dad44c8f744976764b31cd09916e1f5cce27d5655b3d71b1825b5f80f3745fa"
+        }
+      },
+      "13057": {
+        "bbox": [
+          4.7544462,
+          43.7810585,
+          4.7726659,
+          43.7961971
+        ],
+        "index": "cadastre/13057/index.json",
+        "rows": 760,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.759634519108282,
+          43.78953510828026
+        ],
+        "bytes": 64611,
+        "shards": 1,
+        "missing_contenance": 0,
+        "index_sha256": "606b0a1399509cf801d73eb550bb6802af5d50dca4cee9dbc5952d30eebbbe86",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "44a7c18097ac256adbff16b5165e69cd2b3bcce8177bda5625abd3d945c79d52"
+        }
+      },
+      "13059": {
+        "bbox": [
+          5.4765843,
+          43.5782702,
+          5.5876757,
+          43.6662963
+        ],
+        "index": "cadastre/13059/index.json",
+        "rows": 5333,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.521057779402805,
+          43.63716626873865
+        ],
+        "bytes": 629196,
+        "shards": 4,
+        "missing_contenance": 1,
+        "index_sha256": "3c685e2f77a9f58141ad07f954135b55ea29dc7fc903fdceeb9b2084767ecf7f",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "af0808cb4c182420b8e6057b55fb09745e8a44a9ccbf71de3c3798a9c8b1daec",
+          "part-extension-0001.json.gz": "6bdfa8d156b2fa2bb19ab09fffaba0d0154501e2f6091145d72bce019adc5e88",
+          "part-extension-0002.json.gz": "3228c9cd9b387b89caa83da996375031431c8bf1fde7a88b91730f584eaf611f",
+          "part-extension-0003.json.gz": "0f35d59bf4506fb30fb258fb9955418ffc417ed6b1a87cd67e7731680bcaf3c9"
+        }
+      },
+      "13060": {
+        "bbox": [
+          5.4635121,
+          43.4632073,
+          5.5369689,
+          43.5126179
+        ],
+        "index": "cadastre/13060/index.json",
+        "rows": 6433,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.496499821265807,
+          43.482468047594864
+        ],
+        "bytes": 668556,
+        "shards": 5,
+        "missing_contenance": 0,
+        "index_sha256": "9711febcdc4ae1aa174599f70e62e8f00ee2eef64f9f77eca1bd05236ebffa61",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "0e2692a56246c0360fef55bc95a005fdbdc1b46005a57e3b4d43493ecf157ee9",
+          "part-extension-0001.json.gz": "ec8425dfbfef22b6d994e7cc50455069e9dd91556e3de7a988b617791246bfd1",
+          "part-extension-0002.json.gz": "0ce7cf083f05327e9e907546652cd94bcd114090c8987abe86fcacfa69e8919e",
+          "part-extension-0003.json.gz": "2364dd631d1d6afb5831f6c83a8c9eca9c36f324154f43f4a92888f656db46a4",
+          "part-extension-0004.json.gz": "68faf4b840d4315cb943ee99ffd86e0789a0410670c8cacf9c9e5b5f86d2aa82"
+        }
+      },
+      "13061": {
+        "bbox": [
+          4.641262,
+          43.8473207,
+          4.6741326,
+          43.8750996
+        ],
+        "index": "cadastre/13061/index.json",
+        "rows": 898,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.652674679611652,
+          43.860440466019426
+        ],
+        "bytes": 118012,
+        "shards": 1,
+        "missing_contenance": 0,
+        "index_sha256": "ae567b8ddf96e4e6c64080139fc301a1c38e702d4bf3d2f42886247a2b96471b",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "b393ecaabfb454255c3b8411bd06706b216c08b5c08a89ff0fa5145c4a0dc9d3"
+        }
+      },
+      "13063": {
+        "bbox": [
+          4.967083,
+          43.5502442,
+          5.0627724,
+          43.6181795
+        ],
+        "index": "cadastre/13063/index.json",
+        "rows": 8821,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.006652740268357,
+          43.58254770250116
+        ],
+        "bytes": 1114996,
+        "shards": 6,
+        "missing_contenance": 0,
+        "index_sha256": "867101350de85ae65367ab756ab67a6c7af05a717c5047ece2d25f15410efd2c",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "819f8cb1a7052c7759efd7f0bc8e03406c105bfc2b392ce13ff3c9b76e75f930",
+          "part-extension-0001.json.gz": "ba35eea82c8565b895f570b5d30d9a8bccaf978e5c3a80ef5eda3c6b81945209",
+          "part-extension-0002.json.gz": "95654c9ed07bc27db2f8fcd7accbda50a65dc07eb9229b1284604f503747a5b6",
+          "part-extension-0003.json.gz": "35982bd4bba97e7033eacf104112562447248eb3d7ef8f2df9436be8ee897c07",
+          "part-extension-0004.json.gz": "0d0a603e7cd91f0efd18a05036e308b1106102a6838df7cb8f04c08ff5105119",
+          "part-extension-0005.json.gz": "618d9e1b30b33e4c6d65ef9857d3f8546d500e67bd6a9af6dfc9bd12cb48a54f"
+        }
+      },
+      "13069": {
+        "bbox": [
+          5.1274026,
+          43.6011678,
+          5.1978889,
+          43.6589783
+        ],
+        "index": "cadastre/13069/index.json",
+        "rows": 8105,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.152723148617506,
+          43.63350450783408
+        ],
+        "bytes": 843669,
+        "shards": 6,
+        "missing_contenance": 0,
+        "index_sha256": "9779396f7c5769bb78e7363ff3d3936c8e9ea1c91bef9516b2eba096969614eb",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "b816478034b41757fac85aef2132a6e2a5b487fab2b4c20fb2553b893cf849e1",
+          "part-extension-0001.json.gz": "16bcf897a83b5b8692412cf9074c077af3222364c4c9dad1422dbd0472e485af",
+          "part-extension-0002.json.gz": "f6a324eac3978722d23d9871e9a73bd9f7c154f843d9005cf39d4eefc52a4d89",
+          "part-extension-0003.json.gz": "ad75eea43e1924071a237a0bf3bcd683fd14bfcfd9c6951558b3831536af988a",
+          "part-extension-0004.json.gz": "0d78beab6ce9f9d4e163392ec210acd8b1b7c10e9a837b6da602651c1e6ab41a",
+          "part-extension-0005.json.gz": "15337c16e13b0e28999789460baee42212dced52f9e3b3fbf02ff2e1bd8e7ad7"
+        }
+      },
+      "13072": {
+        "bbox": [
+          5.5874178,
+          43.4040882,
+          5.6531949,
+          43.4710209
+        ],
+        "index": "cadastre/13072/index.json",
+        "rows": 4586,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.630718911747853,
+          43.44900697650423
+        ],
+        "bytes": 471502,
+        "shards": 3,
+        "missing_contenance": 0,
+        "index_sha256": "8bd582d81b49b38dbe54a1b50a1f63f3e9d4d2e23efa4e09a59362f624dea56d",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "2009ad343946016edb82c0d0a8bffad9e4fd8ad4f8beaa851fb8327371917b5b",
+          "part-extension-0001.json.gz": "85dc3c84c0fa3f0d3aad0dde822574d612e7bf2bcf75807a84e8533b0d4b1402",
+          "part-extension-0002.json.gz": "05f1cd2185be1342fc8e2d5fedb55b7445492aaf9afd68fff57508b34cc3861f"
+        }
+      },
+      "13074": {
+        "bbox": [
+          5.5385983,
+          43.5905043,
+          5.6143525,
+          43.6609042
+        ],
+        "index": "cadastre/13074/index.json",
+        "rows": 5634,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.58517133171029,
+          43.64384533231902
+        ],
+        "bytes": 576077,
+        "shards": 4,
+        "missing_contenance": 1,
+        "index_sha256": "ff0ce2516b05e4562ca2caced8bd197f3738e38bff2f64804cd855b7b522e244",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "0d363bc5f9563a73722cfe45a77b3cd571841faa2c63d9cf4913b59b7f592a32",
+          "part-extension-0001.json.gz": "5695e7792cfbe8306ff13448bde735c2dd537333ac074bdddfef096dbf0744e4",
+          "part-extension-0002.json.gz": "1436b4d69e04068df6789642bab77efea5bd507c208c13abd857b5e06f51b075",
+          "part-extension-0003.json.gz": "57f852081c18e9b55e3d6618bddf6472d99a370d077dad797ab8f3add3eacbf1"
+        }
+      },
+      "13077": {
+        "bbox": [
+          4.9713465,
+          43.3970343,
+          5.0271695,
+          43.4454195
+        ],
+        "index": "cadastre/13077/index.json",
+        "rows": 5313,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.988070222344888,
+          43.412931158975475
+        ],
+        "bytes": 624161,
+        "shards": 4,
+        "missing_contenance": 0,
+        "index_sha256": "c75feaf2d06eecaee81481e087bd17a7879d24711cf870f64300c1749634153d",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "ac1f74e1eda267e4d4e852229fd4532fd7f2b8bb6ce84888e243b376d6f60a21",
+          "part-extension-0001.json.gz": "e4769c9ac98a32f3d8cff54e1a5f95a9f7158636208288d107dbc36b21df4472",
+          "part-extension-0002.json.gz": "bb13a090830c3d7a07d3d82c19270fbae74225f40736ced1d0ebe94b3dd14db5",
+          "part-extension-0003.json.gz": "ef60bdabcb73f8ba7d27f305f86f84de57280a2719ab7d818b7aa773c3c6f124"
+        }
+      },
+      "13078": {
+        "bbox": [
+          4.7359933,
+          43.3296666,
+          4.9168767,
+          43.4794987
+        ],
+        "index": "cadastre/13078/index.json",
+        "rows": 4229,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.810600655456647,
+          43.39015998582257
+        ],
+        "bytes": 440716,
+        "shards": 3,
+        "missing_contenance": 0,
+        "index_sha256": "5857edf51d2ad584bf8a0192f471d65606d2d4c80e83a3fb48445cc3d5d3bac1",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "e665d93562ae0912cd794c037f6e79c63fae418c7e1570548e1630da4df5e2c0",
+          "part-extension-0001.json.gz": "52cd6c691a684ef3af35e38deda148e8e995dadcaa89f5b11e43c1470ef58e5b",
+          "part-extension-0002.json.gz": "1bc462a7b54519c8bef43d945babd03f536304359725fd554ee75651b7f8efd1"
+        }
+      },
+      "13079": {
+        "bbox": [
+          5.6183054,
+          43.4822861,
+          5.7250714,
+          43.556221
+        ],
+        "index": "cadastre/13079/index.json",
+        "rows": 4342,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.673880059880242,
+          43.523178165269464
+        ],
+        "bytes": 504979,
+        "shards": 3,
+        "missing_contenance": 0,
+        "index_sha256": "083367656d316fd19466d0c27a87b66ce4d3a2761d303ecf5bf0589ef85354d8",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "b2ada282ab7a9ff08dda8ce2c896e8d57dd5f7aa6256d38768d7d70a5c6e968f",
+          "part-extension-0001.json.gz": "1c7c2f5ebe7d2b0ef79f8a57f0f138dd8fde7d4357f0324a057b95417cecd3ed",
+          "part-extension-0002.json.gz": "7937fcdb2e051089b5a1afcd6d9758d14c1942c50dace204e47f1b7165fc5214"
+        }
+      },
+      "13080": {
+        "bbox": [
+          5.3923923,
+          43.613859,
+          5.487898,
+          43.6895131
+        ],
+        "index": "cadastre/13080/index.json",
+        "rows": 7104,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.435714177237978,
+          43.65634155015747
+        ],
+        "bytes": 754825,
+        "shards": 5,
+        "missing_contenance": 0,
+        "index_sha256": "4edaf5652135084caecd6f56e25ffa6e588027b627ddad52443215efac0a7cbd",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "f386d5c806044bd80e14085f09ef6b0d8509e7f82a58249bb671d29c34773a57",
+          "part-extension-0001.json.gz": "060c2c0d3f8d1a62bb8518585b4c8c22a6aed6c735f0c7af68300b6505f45b75",
+          "part-extension-0002.json.gz": "c047071c57c784d84d3804611908dc9c6d72acdd7fed355d54ac033078046945",
+          "part-extension-0003.json.gz": "c286ecb23215ea6824b81995c1bf72b1f100e89e65cf56dfcf62063b9811d2d7",
+          "part-extension-0004.json.gz": "adc6391a95f3a203f0f9e162305c249f6893a4f3c16922588b19644765db2535"
+        }
+      },
+      "13081": {
+        "bbox": [
+          5.194066,
+          43.4743597,
+          5.2718938,
+          43.5247039
+        ],
+        "index": "cadastre/13081/index.json",
+        "rows": 7647,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.2277140233145305,
+          43.49528639634744
+        ],
+        "bytes": 866960,
+        "shards": 5,
+        "missing_contenance": 1,
+        "index_sha256": "5a3f87fc97928bb3484dd73db35c3132c18b096141eb19f309a6ff20fae41dbc",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "030348fe1c65f771b4753183f87ca4623ad7d35809f1e313813e07ec0cab6b40",
+          "part-extension-0001.json.gz": "12bca6ce2d3c7d5bb85aa58f929b66fe30b0df12329fcd453daf0d8a6e21ddb5",
+          "part-extension-0002.json.gz": "dd1c708771a472cbdcfcfe24cad99e22cce66f61f070f04a5c41bb6460f78295",
+          "part-extension-0003.json.gz": "b80c7660ddc3f177c7ac9cf1375d098c9e63e8749e0b3752675ee4963dcdee69",
+          "part-extension-0004.json.gz": "80db16bf2dfadf46a2dd7518b230374eaeb2e5f257026d36e514d3370fa7eb22"
+        }
+      },
+      "13082": {
+        "bbox": [
+          5.2980331,
+          43.6215884,
+          5.4112692,
+          43.7127744
+        ],
+        "index": "cadastre/13082/index.json",
+        "rows": 8646,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.344858104525851,
+          43.66392433135777
+        ],
+        "bytes": 996973,
+        "shards": 6,
+        "missing_contenance": 0,
+        "index_sha256": "87f3015831e96e893b25b1f43f99c39f49bae10215005b75c0d2e063793f7974",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "0a2c76a18ff0f7438ac99a2b4c52affd1a5abd78bd13356281736ee36be98af0",
+          "part-extension-0001.json.gz": "2316b8bce3ef4f04d55823df7b48a1cecbbd439d0291826e1fbdc2b655235635",
+          "part-extension-0002.json.gz": "75b59ce6cfa89a94da90cfb82e8d8be7204c40e12ce256df32ec097fa8ac725f",
+          "part-extension-0003.json.gz": "f80411967540b46bad3e53a7053cf2404fb249118364923cf909f0296e28f818",
+          "part-extension-0004.json.gz": "2dd6e478fdd2acf0e85ec6815460cc4f53eaff92c9adafca81f3fca8635040d9",
+          "part-extension-0005.json.gz": "cd5f03ed11df9dba4be4c9d215dea3a55db503ed80846235294a6b8f744d03be"
+        }
+      },
+      "13084": {
+        "bbox": [
+          5.2621404,
+          43.6889816,
+          5.3681053,
+          43.7452096
+        ],
+        "index": "cadastre/13084/index.json",
+        "rows": 5616,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.307028494198312,
+          43.71655296044304
+        ],
+        "bytes": 557474,
+        "shards": 4,
+        "missing_contenance": 0,
+        "index_sha256": "95ab5a8d6843eb788bd8f48f97d1956b21abb594163a15e2531013209bf21639",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "29811c8989f86996b081b3ce65206ef1704d08e5786c03b9545fdd9d75e30da7",
+          "part-extension-0001.json.gz": "04e06da039d096ccbee40f5bb867baadaa6c0894fdaec469054615c348f5c7dc",
+          "part-extension-0002.json.gz": "9ea3e214dc7e0baa0c1a9ecfe2f4b89a47d0d382b17589858f2e6eec416358cb",
+          "part-extension-0003.json.gz": "ff7b615040e9279043759ee06a6f1bd7234feb7ab2a342a8f651cae1acbd8527"
+        }
+      },
+      "13087": {
+        "bbox": [
+          5.5819847,
+          43.4638721,
+          5.6583858,
+          43.5103008
+        ],
+        "index": "cadastre/13087/index.json",
+        "rows": 5519,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.6213861175657,
+          43.48287466320887
+        ],
+        "bytes": 637972,
+        "shards": 4,
+        "missing_contenance": 0,
+        "index_sha256": "04a1c8200abcf1ebe45ad35bb1aa5933a32d02e4d614909d0413e532dc27cd47",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "e866698c96be8fb1bc037310e0e50be516c4ff311881160549f70153d80f5ec6",
+          "part-extension-0001.json.gz": "3cfca6aa0bfa2d804aaee658ded17897fa734799272c36348c0850ffa23920d7",
+          "part-extension-0002.json.gz": "b7ff5dc3f4d942df92c2be27950991b4bc4249d3602e550ae2722f4e1559912b",
+          "part-extension-0003.json.gz": "1c0301c14bf58b27e6bbb4829b72437ed7ee272eac418ddc55c582417d04c0b8"
+        }
+      },
+      "13090": {
+        "bbox": [
+          5.5561745,
+          43.5014193,
+          5.6383406,
+          43.5367574
+        ],
+        "index": "cadastre/13090/index.json",
+        "rows": 722,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.57915882105263,
+          43.51812479999999
+        ],
+        "bytes": 143701,
+        "shards": 1,
+        "missing_contenance": 0,
+        "index_sha256": "255b6b98e4bc1701cdc919ef102a0e77a43764eb71d78a9fc2e325a548961a36",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "db819da8e10674289bfe7c5fe66e43ec833076e7dd6a1b1eeda0d16f90b408f6"
+        }
+      },
+      "13092": {
+        "bbox": [
+          5.0216479,
+          43.5130845,
+          5.1218888,
+          43.569776
+        ],
+        "index": "cadastre/13092/index.json",
+        "rows": 6786,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.039940552050477,
+          43.548241093285235
+        ],
+        "bytes": 1001111,
+        "shards": 5,
+        "missing_contenance": 0,
+        "index_sha256": "5aae48372cc68700625d44a3364f14b0cf2e2611172cd44d91e7f4e7d735060d",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "c95e6208f277a32ce2723403f1ce94ded51ee549fc3acb00643c3230e9586d0a",
+          "part-extension-0001.json.gz": "886f65aa2e6258fef4da6fff09c0d75b1fc14829b009153c65fcc17996815663",
+          "part-extension-0002.json.gz": "795ade85227c25ebc721d4ded7ee46a1c8103863c3b0f433a9f24c50846d94aa",
+          "part-extension-0003.json.gz": "6e079e45d2996703ec30e8ff7632666942a98b8743fdb4f281c83d662bb196f3",
+          "part-extension-0004.json.gz": "5a7c4eba971a5d17eafbdca31090bebefcccf1b11f0ba0bd904c9496335d761f"
+        }
+      },
+      "13093": {
+        "bbox": [
+          5.3652441,
+          43.6760406,
+          5.4116075,
+          43.7066656
+        ],
+        "index": "cadastre/13093/index.json",
+        "rows": 853,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.3956413749999985,
+          43.68537675000002
+        ],
+        "bytes": 106394,
+        "shards": 1,
+        "missing_contenance": 0,
+        "index_sha256": "9829d892bd3e36067943cd360d50a1f0a5034b8bc6734480b50694490a1ebe17",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "3fb58a6f72d80ece9d56287b8bbca245cc6ab54f3d0e7748cd9ea4dccd01484d"
+        }
+      },
+      "13095": {
+        "bbox": [
+          5.4792628,
+          43.5316428,
+          5.5613091,
+          43.5817655
+        ],
+        "index": "cadastre/13095/index.json",
+        "rows": 2322,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.507664026479749,
+          43.54578731152644
+        ],
+        "bytes": 266160,
+        "shards": 2,
+        "missing_contenance": 0,
+        "index_sha256": "52be07a649bbc8a7d81887b6f88755c4e9d2f87ef766dd723461f1b77d64f7c0",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "0e7ae83567565720f447c96ff42662f71a8344f85af40f3413ace4696b9eee07",
+          "part-extension-0001.json.gz": "4999a8d0fe89be592e84dbf675137d4524f4100a31149e1f59354015f61388d1"
+        }
+      },
+      "13096": {
+        "bbox": [
+          4.230316,
+          43.4063531,
+          4.6443686,
+          43.5850359
+        ],
+        "index": "cadastre/13096/index.json",
+        "rows": 7356,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.421731589920955,
+          43.463573624505884
+        ],
+        "bytes": 1720009,
+        "shards": 5,
+        "missing_contenance": 1,
+        "index_sha256": "ce7538df54dc8ca37720c346b139ec7fd483fe50250430da22739c59fe45e219",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "bcdee0660ec80484b0faae0c7ac421ed04ce636988fe545334869b2a29e59f52",
+          "part-extension-0001.json.gz": "7aa0c5747414707f109fc1d590cd6a26c587871f724aa3fdd096f63a670af590",
+          "part-extension-0002.json.gz": "4b2a5b40a365622aba2110d689b4945c21d466d2692f1448ec1c807da9509e13",
+          "part-extension-0003.json.gz": "233bdbbb6f27d6f92662b79300f1ba9bfa819157968a4f836d61de4bde78a1cd",
+          "part-extension-0004.json.gz": "0d24abe75c6dcfe0ef926b9fb7f7699b40158d69e0ae140619b861bd24478899"
+        }
+      },
+      "13097": {
+        "bbox": [
+          4.7487856,
+          43.4947441,
+          4.9886384,
+          43.7263318
+        ],
+        "index": "cadastre/13097/index.json",
+        "rows": 11082,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.8095154959112225,
+          43.6403220040889
+        ],
+        "bytes": 1055157,
+        "shards": 7,
+        "missing_contenance": 0,
+        "index_sha256": "d77e86c4443f0952a917c2225d0cf06fb45029f2e7e2bc44b4a80a3dedb60449",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "42ca0eda7ae95f28fff7ea6e581ed7049f1847587c008828a51d9ef92e737b03",
+          "part-extension-0001.json.gz": "19355eaac550ec19c5943e29ddb0318c72ff7d6d689088c496488417ba89dfcd",
+          "part-extension-0002.json.gz": "54d1b775ec7e73b6dce7f90ff6cea419cc5ad89aef283c4e996b843b4c26c523",
+          "part-extension-0003.json.gz": "425fbabddb1e4d465f2055699188db0f13618bc1021aac8a7029d024d319f534",
+          "part-extension-0004.json.gz": "ada89af1b43ee2cae36f40c62f685a2a1b41161b986cf8eb0e033b74932f052f",
+          "part-extension-0005.json.gz": "887d3800613a36a0a06d22bdd319d7aef834ff77d506cbcd2959df86a663f9f8",
+          "part-extension-0006.json.gz": "0e541cead5902673383ee7d8dd32eaf1b925acaf5f3b6caf3df84917fee42a70"
+        }
+      },
+      "13098": {
+        "bbox": [
+          4.9753074,
+          43.4329854,
+          5.0551627,
+          43.4800544
+        ],
+        "index": "cadastre/13098/index.json",
+        "rows": 5629,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.0155460209205,
+          43.45753512622029
+        ],
+        "bytes": 699661,
+        "shards": 4,
+        "missing_contenance": 0,
+        "index_sha256": "1efb01c9960518ca06241dfaa11f46b7a28487ed6604700a9e1f8f6a50b5caa8",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "fab580fcc1edf5acc3a9b43dde4790f3fa9c73ae826b697605e651791f399565",
+          "part-extension-0001.json.gz": "16358666c12e42d8446905d934c77188369485df0a4ef4bd1817d17a4fa21e42",
+          "part-extension-0002.json.gz": "a022eafd79201ccb2dc31d7648752e7bc8a204e958608198c2769fcfec2c5ba0",
+          "part-extension-0003.json.gz": "a1aff2180ac40e514cb9762395ed12b71a69ca8e84f8b2cc57fe3b649cf5c939"
+        }
+      },
+      "13099": {
+        "bbox": [
+          5.6825462,
+          43.6478173,
+          5.8135052,
+          43.7224128
+        ],
+        "index": "cadastre/13099/index.json",
+        "rows": 2130,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.713486365671641,
+          43.68750682462683
+        ],
+        "bytes": 263333,
+        "shards": 2,
+        "missing_contenance": 0,
+        "index_sha256": "972f340a1fb5567407f48c02554809afa07fea6d0bdaf09fcb45efe5a5441a76",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "06fb5f8deca5569002a634e37f6a3c04b1d3d3567069958d820cdf1001d98ee9",
+          "part-extension-0001.json.gz": "45317234bff7d7b3ddffacc6ebd171dcc14eee4831b49a0c13fd53c06c20e0e8"
+        }
+      },
+      "13104": {
+        "bbox": [
+          5.0882267,
+          43.3282703,
+          5.1434192,
+          43.3660729
+        ],
+        "index": "cadastre/13104/index.json",
+        "rows": 4151,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.112498016904203,
+          43.33403022837246
+        ],
+        "bytes": 484559,
+        "shards": 3,
+        "missing_contenance": 0,
+        "index_sha256": "28216c73d15ddb7b3d9d0571a4b121de746cceda2220eb8845483330ad39c870",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "6d60dde0738518f57cc7f9727a4c8f7a2d065a8cdffefa17de99a62ff49a7086",
+          "part-extension-0001.json.gz": "999554bf56d76d5bbea4f1382f8c1abebdfe52af32170b5c0ac3c58f0bc05ab5",
+          "part-extension-0002.json.gz": "59396da1de55e0dd6fc94e584ca2a7bf49a77379d81fb05519336defd296204b"
+        }
+      },
+      "13105": {
+        "bbox": [
+          5.0181349,
+          43.7083267,
+          5.1279026,
+          43.7704081
+        ],
+        "index": "cadastre/13105/index.json",
+        "rows": 9362,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.080851196905232,
+          43.74466320735026
+        ],
+        "bytes": 798965,
+        "shards": 6,
+        "missing_contenance": 0,
+        "index_sha256": "c78fd14bf97ee0a158720a132f3129c9f2d320ce78c63c5008a4fba57b245682",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "0ef03c25949b8c882c71bb5154d9590e944777f62705cb0b83c22bd50acf0440",
+          "part-extension-0001.json.gz": "a88fe992a8e2ec0fe9a12e396dc050690ae103ae9641b995a2e44c6e12ec620c",
+          "part-extension-0002.json.gz": "681c716234c966490b6591bf89417f638df6f03e27c678f643fdac1c4a60bdc8",
+          "part-extension-0003.json.gz": "599d1b7294c48c1b4702df8427ead5aab7c00c46472de73640f4828164ec10d7",
+          "part-extension-0004.json.gz": "b269fa7dc14b005c84707c30e99b51fd0c6bf4fad6a2137140599e185f9cc9e3",
+          "part-extension-0005.json.gz": "e23bb15cebbad88905e4ae7a40bdbd92af1f4a5b9f8b426729f76fa879dfa7eb"
+        }
+      },
+      "13108": {
+        "bbox": [
+          4.6282439,
+          43.7285672,
+          4.7422165,
+          43.8660088
+        ],
+        "index": "cadastre/13108/index.json",
+        "rows": 11936,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          4.665295011417319,
+          43.80583751240167
+        ],
+        "bytes": 1318695,
+        "shards": 8,
+        "missing_contenance": 1,
+        "index_sha256": "7bc9e901bee29b1aece4638b76697176b7a1ee5cd3a50b6a4386d5450c4add83",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "22e22b9ef14311f04ddcf91bf5de404e2f22d6d6d700b1f6d490a3184af630e1",
+          "part-extension-0001.json.gz": "ecbac4aa254a11ad6194695e143a8c99d81f9f7b72fef88b68a7549762c86375",
+          "part-extension-0002.json.gz": "0d208c9f999647687d408ceaebcf8173ee0d8b9216f4aa3cc81665ac1cc66206",
+          "part-extension-0003.json.gz": "4f1be4939e65289ff493ff46b4a9c9a33781379e9d70273b873118d0123e4a30",
+          "part-extension-0004.json.gz": "a824b7a0e89a7309a6b6a5a48d94d6651eab590e6ad2d9c99cc31be53c60cde5",
+          "part-extension-0005.json.gz": "5a31b2330da721fb112b604fdb67e92108c8c4f79b7633e91af2270698899105",
+          "part-extension-0006.json.gz": "17416a3c4a53c44331b956668e0b7f2ab9af64dc1f19d7fd32004a3f9ccb18c1",
+          "part-extension-0007.json.gz": "a9140008366e9427b5f5138b72dbc5134c2fbdccf96521adb483b30060ec42dc"
+        }
+      },
+      "13109": {
+        "bbox": [
+          5.4763144,
+          43.5048171,
+          5.5342807,
+          43.5388092
+        ],
+        "index": "cadastre/13109/index.json",
+        "rows": 2229,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.498805572427567,
+          43.51420546653351
+        ],
+        "bytes": 290747,
+        "shards": 2,
+        "missing_contenance": 0,
+        "index_sha256": "b97065b0f9a0e1e6874770a5a1fd6d8dd254b042f303ea867e73303292e0c8e5",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "a424a62330502e25a4a86bad5d804f527ceaa8adef9ad931c70efa89716b6d3d",
+          "part-extension-0001.json.gz": "5cc4016b8dcbb737a4c50e740ffbed3f54a318cc7d6041fa0b07f8bfe18fe61e"
+        }
+      },
+      "13110": {
+        "bbox": [
+          5.639063,
+          43.3991338,
+          5.7883416,
+          43.4912901
+        ],
+        "index": "cadastre/13110/index.json",
+        "rows": 8348,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.685238349627656,
+          43.445793624976176
+        ],
+        "bytes": 1175800,
+        "shards": 6,
+        "missing_contenance": 0,
+        "index_sha256": "4b4cc8e2d1a38cd22773015312bf504257091a8d6650299aca10d56b3cc5f930",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "65899105368270033d76f654ee6c5efad2799497c4e9bfe843a57433537dab06",
+          "part-extension-0001.json.gz": "9b29af201c2a9b3e84e49c0e3050eac12d1b5b9d67f985f4ce03bc71240a1383",
+          "part-extension-0002.json.gz": "25bf00d7b3c5d6ea50fc828da9c270879532b1380d32cdf8cb3b47d68a1d7cb0",
+          "part-extension-0003.json.gz": "83d0fb6ef9a7d108e33cf63c53c5787f18f2dfe4bd2892302c043842de482385",
+          "part-extension-0004.json.gz": "a30f7bbebd719fcfcd7f534fd50370c50275fb4e9f925bce4b6632284ff89bd9",
+          "part-extension-0005.json.gz": "93a86e7d83094c44c38ac3815103f53274d80c0319b0ebc021be529b6c439340"
+        }
+      },
+      "13111": {
+        "bbox": [
+          5.534705,
+          43.5294172,
+          5.7066945,
+          43.5943454
+        ],
+        "index": "cadastre/13111/index.json",
+        "rows": 2150,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.596608545454545,
+          43.55603516490482
+        ],
+        "bytes": 288900,
+        "shards": 2,
+        "missing_contenance": 0,
+        "index_sha256": "b74581109f8c1aaa4a86b33395a0b53ff8b9d75197366ac9313a3b9a864ab5ad",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "43db7d3bc7cf8540690aafc6637940146249852826c22a63ec453945881b7322",
+          "part-extension-0001.json.gz": "f634395b509632cf438db12e460a53a0a6bc43eb09de1c6db28f695d2466ff61"
+        }
+      },
+      "13112": {
+        "bbox": [
+          5.1978192,
+          43.495451,
+          5.2940166,
+          43.5473015
+        ],
+        "index": "cadastre/13112/index.json",
+        "rows": 6914,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.252163657665505,
+          43.52807195354242
+        ],
+        "bytes": 799414,
+        "shards": 5,
+        "missing_contenance": 0,
+        "index_sha256": "ae72256c0dcf7bd28aa81f4b5e28dd69b2cc68b554d554c26046ceee4c99bc65",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "5a44425e8ab1608c982fbf0e1afe03dddb67ae41c11ad0f305441fb7432c6a0a",
+          "part-extension-0001.json.gz": "3fdb017d827591e467e1278518d249c1e52a76e41a7dcc6188900f39a28b775d",
+          "part-extension-0002.json.gz": "d9d51a956f0659a3d126bba0107c26e908467f975063cd9438a93b1cb3a7b3a6",
+          "part-extension-0003.json.gz": "a03b6997a63c566f12aab029dcf14c7ee96cf497b8995f953b71c4f548cd5059",
+          "part-extension-0004.json.gz": "307df4e105008fa52ae7d11eb73016ede07a18bb2b30fbe278d56c8315f51c2d"
+        }
+      },
+      "13113": {
+        "bbox": [
+          5.4632443,
+          43.5666892,
+          5.5349617,
+          43.6235211
+        ],
+        "index": "cadastre/13113/index.json",
+        "rows": 6006,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.478393502169215,
+          43.59445877765728
+        ],
+        "bytes": 806770,
+        "shards": 4,
+        "missing_contenance": 0,
+        "index_sha256": "03ffdb8226527cdcbae856c6e0770cc3c6040943d940fca24e1ef228f5a0f21c",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "666b8432daf090b2835a6c2d40dde28223f6ee45f239bb44776a9621f31c0647",
+          "part-extension-0001.json.gz": "7cfc97326ab705bc3a10e3b980ffc4a18f2fadbad39d8eda73acce4eb917c716",
+          "part-extension-0002.json.gz": "4cdba4685121a09f99876c030cc4c52667400dac3af413930348c96cc57d6fcc",
+          "part-extension-0003.json.gz": "f030af7a06e077bad3f11d07e277a63d76bd494294270a0f52ac954bc2d34ddb"
+        }
+      },
+      "13114": {
+        "bbox": [
+          5.2607,
+          43.5143046,
+          5.348388,
+          43.5749004
+        ],
+        "index": "cadastre/13114/index.json",
+        "rows": 6028,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.296282913973806,
+          43.54322250349353
+        ],
+        "bytes": 825441,
+        "shards": 4,
+        "missing_contenance": 0,
+        "index_sha256": "3cf28dbe3d40a180fe8ad740328f0ff99ac9ffe704d7b7c723a7a03f9ad66a1e",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "d45b7ff65fd3afc2f1e3dfd5231bef78f2b3e5635baf7da11becdd0ed17fc840",
+          "part-extension-0001.json.gz": "c2d507641fd96a5d166121b851538cda4d7f55b33cc36f213fefbe8d92fab003",
+          "part-extension-0002.json.gz": "cddb28caa3e4b1a441ba7827c5111055fddc6257efd2edbea7a505b9d1002638",
+          "part-extension-0003.json.gz": "2a6db9bce822e9541f8edf498b856c9cd178a4098b953c3b215652cbd1c3263d"
+        }
+      },
+      "13115": {
+        "bbox": [
+          5.1498152,
+          43.6612912,
+          5.2286665,
+          43.7069981
+        ],
+        "index": "cadastre/13115/index.json",
+        "rows": 3652,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.193636112934365,
+          43.68944227799222
+        ],
+        "bytes": 338315,
+        "shards": 3,
+        "missing_contenance": 0,
+        "index_sha256": "7f967f7e0f5b40a6dfdda9b6c91bfcc641251d3f3c5f168631e85a8521eb3103",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "fd7afb0ca12315333fd88018d28c02626d1b25a1b6755ad6af2e5ff2ae01e74f",
+          "part-extension-0001.json.gz": "8dd39a909023626492fa30bc383060f4eec705811c4857ae1bfd99d595f6f449",
+          "part-extension-0002.json.gz": "d4431d3c4f50b223f9c382f1f5436d65828951c99fcdbac78440c2951b7d8c9e"
+        }
+      },
+      "13118": {
+        "bbox": [
+          5.2260214,
+          43.5360266,
+          5.2857001,
+          43.5814889
+        ],
+        "index": "cadastre/13118/index.json",
+        "rows": 2728,
+        "edition": "2026-09-01",
+        "exploreAnchor": [
+          5.247293839572194,
+          43.557007487299515
+        ],
+        "bytes": 255992,
+        "shards": 2,
+        "missing_contenance": 0,
+        "index_sha256": "3b6918b507eae5c10e088c8ec66fcd9a481807a651388e38117b82191ea45535",
+        "shard_sha256": {
+          "part-extension-0000.json.gz": "a68bf13857fc797c980b41bff153c795e5c403f02098992f24dc35cd5a52768c",
+          "part-extension-0001.json.gz": "8953ef6785ccea3913a0b0a20e20277322200d64393c69ff088404930660f8c1"
+        }
+      }
+    },
+    "total_rows": 407470,
+    "total_bytes": 45249301,
+    "total_shards": 284,
+    "publication": false
+  },
+  "verification": {
+    "dep": "13",
+    "units": 65,
+    "parcels_verified": 407470,
+    "missing_source_contenance": 201,
+    "bytes": 45249301,
+    "shards": 284,
+    "status": "EXACT_GEOMETRY_AND_FIELDS",
+    "publication": false
+  },
+  "ban_reference_verification": {
+    "status": "PASS_OFFICIAL_BAN_PCI_EXACT",
+    "counts": {
+      "addresses": 72815,
+      "links": 91164,
+      "ambiguous": 266
+    },
+    "fixture": {
+      "code": "13047",
+      "idu": "13047000CS0338",
+      "id": "13047_0890_00023",
+      "address": "23 Chemin du Rouquier 13800 Istres",
+      "lon": 4.990685,
+      "lat": 43.511143
+    },
+    "catalogue_sha256": "7ec30622d64eef179ab8cbaa19e2bdb71f29fb5a107476cb257fa6084971d51e"
+  }
+}
