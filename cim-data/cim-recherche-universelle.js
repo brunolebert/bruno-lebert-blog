@@ -574,7 +574,7 @@ function init(){
      }
      if(!item&&window.CIMBanLive&&window.AbortController){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);try{item=await window.CIMBanLive.commune(t,controller.signal);if(!active())return;}finally{clearTimeout(timeout);}}
      if(!active())return;
-     if(item){displayTerritory(item);const quarter=params.get("quartier");if(quarter&&quarter.length<=180)window.dispatchEvent(new CustomEvent("cim:quartier-requested",{detail:{code:t,name:quarter}}));const parcel=window.CIMShareLink?.parseParcel(params,t,item.emprise);if(parcel)replayParcel(parcel);else if(params.has('parcelle'))message('Lien cadastral incomplet ou non valide ; choisissez une parcelle sur la carte.');}else message("Territoire demandé indisponible.");
+     if(item){displayTerritory(item);const municipal=params.get("municipal");if(municipal&&/^\d{1,8}$/.test(municipal))window.dispatchEvent(new CustomEvent("cim:municipal-requested",{detail:{code:t,id:municipal}}));const quarter=params.get("quartier");if(quarter&&quarter.length<=180)window.dispatchEvent(new CustomEvent("cim:quartier-requested",{detail:{code:t,name:quarter}}));const parcel=window.CIMShareLink?.parseParcel(params,t,item.emprise);if(parcel)replayParcel(parcel);else if(params.has('parcelle'))message('Lien cadastral incomplet ou non valide ; choisissez une parcelle sur la carte.');}else message("Territoire demandé indisponible.");
     }catch{if(active())message("Territoire demandé indisponible.");}
   }else if(adr&&adr.length<200){
     input.value=adr;const ownTicket=serial+1;await suggest();if(serial!==ownTicket||input.value!==adr)return;
