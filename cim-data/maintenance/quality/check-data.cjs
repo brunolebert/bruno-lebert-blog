@@ -16,3 +16,5 @@ require('./check-programmes.cjs');
 
 require('./check-parcelles-groupe.cjs');
 require('./check-parcelle-touch.cjs');
+
+require('./check-solaire-camera.cjs');
