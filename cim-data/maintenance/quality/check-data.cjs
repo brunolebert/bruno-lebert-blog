@@ -23,3 +23,5 @@ require('./check-solaire-camera.cjs');
 require('./check-dvf-address.cjs');
 
 require('./check-solaire-align.cjs');
+
+require("./check-patrimoine.cjs");

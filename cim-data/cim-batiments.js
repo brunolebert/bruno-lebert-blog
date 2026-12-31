@@ -42,17 +42,17 @@ async function lookup(parcel){
   const result=parse(await r.json());cache.set(key,result);while(cache.size>40)cache.delete(cache.keys().next().value);return result;
  }finally{clearTimeout(timeout);if(active===ctl)active=null;}
 }
-function mount(parent,parcel,isCurrent){
+function mount(parent,parcel,isCurrent,{eager=false}={}){
  const details=document.createElement('details');details.dataset.cimBatiments='1';details.style.cssText='margin:10px 0;padding:7px 0;border-bottom:1px solid #d5e0eb;color:#25445b';
  const summary=document.createElement('summary');summary.textContent='Bâtiments et caractéristiques (IGN)';summary.style.cssText='font-size:13px;font-weight:650;cursor:pointer;min-height:28px';details.append(summary);
- const body=document.createElement('div');body.setAttribute('aria-live','polite');details.append(body);parent.append(details);
+ const body=document.createElement('div');body.setAttribute('aria-live','polite');details.append(body);const glance=document.createElement('p');glance.style.cssText='font-size:13px;margin:5px 0;color:#25445b';glance.setAttribute('role','status');if(eager){glance.textContent='Bâtiments : recherche IGN…';parent.append(glance);}parent.append(details);
  let loaded=false,busy=false;
  const line=(parent,name,val)=>{const p=document.createElement('p');p.style.cssText='margin:4px 0;font-size:13px';const b=document.createElement('strong');b.textContent=name+' : ';p.append(b,document.createTextNode(val));parent.append(p);};
  const source=()=>{const p=document.createElement('small');p.textContent='IGN BD TOPO® · objets dont le contour intersecte la parcelle (même partiellement). Les données décrivent des objets cartographiques, parfois contigus, pas un logement ni ses limites juridiques. Contours ou attributs peuvent manquer. ';const a=document.createElement('a');a.textContent='Source officielle';a.href='https://www.data.gouv.fr/datasets/bd-topo-r';a.target='_blank';a.rel='noopener noreferrer';p.append(a);body.append(p);};
- details.addEventListener('toggle',async()=>{
-  if(!details.open||loaded||busy||!isCurrent())return;busy=true;body.textContent='Recherche dans la base IGN…';
+ async function load(force=false){
+  if((!details.open&&!force)||loaded||busy||!isCurrent())return;busy=true;body.textContent='Recherche dans la base IGN…';
   try{const result=await lookup(parcel);
-   if(!isCurrent()||!details.isConnected)return;loaded=true;body.replaceChildren();
+   if(!isCurrent()||!details.isConnected)return;loaded=true;body.replaceChildren();if(eager)glance.textContent='Bâtiments : '+result.total+' objet'+(result.total===1?'':'s')+' cartographié'+(result.total===1?'':'s')+' en intersection';
    line(body,'Objets bâtis cartographiés',result.total?String(result.total)+(result.truncated?' (20 affichés maximum)':''):'Aucun contour en intersection dans la source');
    for(let i=0;i<result.rows.length;i++){
     const r=result.rows[i];const box=document.createElement('section');box.style.cssText='padding:8px;margin:6px 0;border:1px solid #d5e0eb;border-radius:8px;background:#f5f8fb';
@@ -65,9 +65,11 @@ function mount(parent,parcel,isCurrent){
     const info=document.createElement('details');const s=document.createElement('summary');s.textContent='Référence et date de la donnée';info.append(s);line(info,'Identifiant IGN',r.id);if(r.date)line(info,'Dernière modification de l’objet',r.date);if(r.nature&&r.nature!=='Indifférenciée')line(info,'Nature',r.nature);if(r.usage2&&r.usage2!=='Indifférencié')line(info,'Autre usage',r.usage2);box.append(info);body.append(box);
    }
    source();
-  }catch(e){if(!isCurrent()||!details.isConnected)return;body.replaceChildren();line(body,'Données indisponibles',/Contour|Géométrie/.test(e.message)?'Contour non compatible avec une interrogation exacte.':'Source non accessible pour le moment. Refermez puis rouvrez pour réessayer.');source();}
+  }catch(e){if(!isCurrent()||!details.isConnected)return;body.replaceChildren();if(eager)glance.textContent='Bâtiments : source IGN indisponible';line(body,'Données indisponibles',/Contour|Géométrie/.test(e.message)?'Contour non compatible avec une interrogation exacte.':'Source non accessible pour le moment. Refermez puis rouvrez pour réessayer.');source();}
   finally{busy=false;}
- });
+ }
+ details.addEventListener('toggle',()=>load());
+ if(eager)load(true);return details;
 }
 const api={wkt,parse,lookup,mount,cancel};if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.CIMBatiments=api;
 })(typeof window!=='undefined'?window:globalThis);
