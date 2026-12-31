@@ -11,3 +11,5 @@ console.log(JSON.stringify({territoires:nav.length,seriesControlees:stats,zonesR
 require('./check-demographie.cjs');
 
 require('./check-permis.cjs');
+
+require('./check-programmes.cjs');

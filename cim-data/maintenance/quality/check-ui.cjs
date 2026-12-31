@@ -41,6 +41,23 @@ if(cfg.name==='mobile')await go(ctx,'mobile terrain : petit écran, navigation, 
   await p.getByRole('button',{name:'Fermer les couches'}).click();assert(!await menu.isVisible());assert(await search.isVisible());
  }
 });
+await go(ctx,cfg.name+' programmes neufs : carte, filtre BRS, contact et source à la demande',async p=>{
+ const rowsR=[{id_sig:1,publication:'oui',nom_prog:'Programme témoin Rennes',commune:'Rennes',geo_point_2d:{lat:48.11,lon:-1.67},forme_urbaine:'Collectif',type_logmt:'T2'}];
+ const rowsN=[{gid:1,nom_commercial:'Programme témoin Nantes',commune:'Nantes',adresse:'Rue A',formule_accession:'BRS',promoteur:'Promoteur témoin',site_internet:'https://example.com/',geo_point_2d:{lat:47.218,lon:-1.554}},{gid:2,nom_commercial:'Programme témoin PSLA',commune:'Nantes',formule_accession:'PSLA',geo_point_2d:{lat:47.22,lon:-1.55}}];
+ let calls=0;
+ for(const [host,kind,rows] of [['data.rennesmetropole.fr','rennes',rowsR],['data.nantesmetropole.fr','nantes',rowsN]])await p.route('https://'+host+'/api/explore/v2.1/catalog/datasets/**',async route=>{
+  calls++;const u=route.request().url();await route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:u.includes('/records?')?{total_count:rows.length,results:rows}:{metas:{default:{publisher:kind==='rennes'?'Rennes Métropole':'Nantes Métropole',license:kind==='rennes'?'Licence ODbL 1.0':'Licence Ouverte-LO',data_processed:'2026-12-30'}}}});
+ });
+ await p.goto(exp+'?territoire=44109',{waitUntil:'domcontentloaded'});await p.locator(legend).waitFor({state:'visible',timeout:30000});
+ const close=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await close.isVisible())await close.click();
+ await p.evaluate(()=>window.CIMMap.setView([47.218,-1.554],14,{animate:false}));
+ assert.equal(calls,0);await p.getByRole('button',{name:/Couches ▾/}).click();const check=p.getByRole('checkbox',{name:'Programmes neufs (couverture locale)'});await check.check();
+ const zone=p.locator('#cimNewProgramsLayer');await p.waitForFunction(()=>document.querySelector('#cimNewProgramsLayer [role=status]')?.textContent.includes('Nantes Métropole : 2 enregistrements'),{},{timeout:20000});assert.equal(calls,4);
+ await zone.getByLabel('Filtrer les programmes neufs').selectOption('BRS');await p.waitForFunction(()=>document.querySelectorAll('path.cim-new-program').length===1,{},{timeout:10000});
+ assert((await zone.innerText()).includes('Disponibilités et conditions à confirmer'));assert.equal(await zone.getByRole('link',{name:/BoRiS/}).getAttribute('href'),'https://boris.beta.gouv.fr/logements-brs-disponibles');
+ await p.getByRole('button',{name:'Fermer les couches'}).click();await p.locator('path.cim-new-program').click();const pop=p.locator('.leaflet-popup-content');await pop.getByText('Programme témoin Nantes',{exact:true}).waitFor();assert.equal(await pop.getByRole('link',{name:'Consulter le promoteur'}).getAttribute('href'),'https://example.com/');assert((await pop.innerText()).includes('BRS'));
+ await p.getByRole('button',{name:/Couches ▾/}).click();await check.uncheck();assert.equal(await p.locator('path.cim-new-program').count(),0);
+});
 await go(ctx,cfg.name+' ventes et prix en tête du dossier, comparables autour de la parcelle',async p=>{
  await city(p,'13036','Eyragues','commune');const pr=p.locator('[data-cim-priority-market]');await pr.getByRole('heading',{name:/Prix des ventes réalisées/}).waitFor();assert(await p.evaluate(()=>{const x=document.querySelector('[data-cim-priority-market]'),f=document.querySelector('[data-cim-fiscalite]');return !!(x&&f&&x.compareDocumentPosition(f)&Node.DOCUMENT_POSITION_FOLLOWING);}));
  await p.getByRole('button',{name:'Explorer les parcelles'}).click();if(cfg.name==='mobile'){const close=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await close.isVisible())await close.click();}

@@ -1,0 +1,5 @@
+# Programmes neufs : sources ouvertes, accès sur demande
+- Rennes Métropole : https://data.rennesmetropole.fr/explore/dataset/programme_immobilier/ — ODbL 1.0, points localisant des programmes en cours selon le champ publication. Accès direct API, aucune copie des données de source dans le dépôt. La date de traitement de l'API est affichée, distincte de la disponibilité commerciale.
+- Nantes Métropole : https://data.nantesmetropole.fr/explore/dataset/244400404_logements-abordables-nantes-metropole/ — Licence Ouverte 2.0, programmes BRS et PSLA, coordonnées et site du promoteur lorsqu'il est renseigné. La présence ne garantit pas la disponibilité d'un lot.
+- BoRiS national BRS : lien vers le service public https://boris.beta.gouv.fr/logements-brs-disponibles seulement, aucune extraction, CGU soumettant la réutilisation à vérification préalable.
+Les sources restent distinctes. Pas de prix, de fiscalité ou d'éligibilité déduits. Hors périmètre, absence de source qualifiée et non absence de programme. Aucune donnée individuelle DVF, donnée privée, connexion payante ou collecte de contact. L'utilisateur ouvre la couche volontairement.
