@@ -238,12 +238,12 @@ function control(){
   const menu=document.createElement("div");
   menu.id="cimLayersMenu";
   menu.hidden=true;
-  menu.style.cssText="position:absolute;top:calc(100% + 5px);left:0;width:235px;max-width:calc(100vw - 40px);background:white;color:#1e293b;border:1px solid #cbd5e1;border-radius:9px;padding:12px;box-shadow:0 5px 20px #0003;box-sizing:border-box;z-index:1000";
+  menu.style.cssText="position:absolute;top:calc(100% + 5px);left:0;width:235px;max-width:calc(100vw - 40px);background:white;color:#1e293b;border:1px solid #cbd5e1;border-radius:9px;padding:12px;box-shadow:0 5px 20px #0003;box-sizing:border-box;z-index:1000;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:200px";
 
   const heading=document.createElement("strong");
   heading.textContent="Couches cartographiques";
   heading.style.cssText="display:block;margin-bottom:10px";
-  menu.append(heading);
+  const close=document.createElement("button");close.type="button";close.textContent="Fermer les couches";close.style.cssText="float:right;padding:4px 7px;border:1px solid #cbd5e1;border-radius:6px;background:#edf5fb;color:#17365d;font-size:11px;cursor:pointer";close.addEventListener("click",()=>{setOpen(false);button.focus();});heading.style.cssText+=";position:sticky;top:0;background:#fff;z-index:1;min-height:28px";heading.append(close);menu.append(heading);
 
   const label=document.createElement("label");
   label.style.cssText="display:flex;align-items:center;gap:9px;cursor:pointer;line-height:1.4";
@@ -265,8 +265,20 @@ function control(){
 
   container.append(button,menu);
 
+  function fitMenu(){
+    if(menu.hidden)return;
+    menu.style.top="calc(100% + 5px)";
+    const mapBox=map.getContainer().getBoundingClientRect();
+    const viewportBottom=(window.visualViewport?.offsetTop||0)+(window.visualViewport?.height||window.innerHeight);
+    const attr=map.getContainer().querySelector(".leaflet-control-attribution");
+    const bottom=Math.min(mapBox.bottom-(attr?.getBoundingClientRect().height||0)-8,viewportBottom-8);
+    let room=bottom-menu.getBoundingClientRect().top;
+    if(room<135){menu.style.top="0px";room=bottom-menu.getBoundingClientRect().top;}
+    menu.style.maxHeight=Math.max(48,Math.floor(room))+"px";
+  }
   function setOpen(open){
     menu.hidden=!open;
+    if(open){fitMenu();requestAnimationFrame(fitMenu);}
     button.setAttribute("aria-expanded",String(open));
     button.textContent=open?"☷ Couches ▴":"☷ Couches ▾";
   }
@@ -285,6 +297,11 @@ function control(){
   const leafletControl=window.L.control({position:"topleft"});
   leafletControl.onAdd=()=>container;
   leafletControl.addTo(map);
+  map.on("resize",fitMenu);
+  window.addEventListener("resize",fitMenu);
+  window.visualViewport?.addEventListener("resize",fitMenu);
+  window.visualViewport?.addEventListener("scroll",fitMenu);
+  if(typeof ResizeObserver==="function")new ResizeObserver(fitMenu).observe(map.getContainer());
   window.L.DomEvent.disableClickPropagation(container);
   window.L.DomEvent.disableScrollPropagation(container);
 
