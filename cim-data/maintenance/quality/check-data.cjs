@@ -37,3 +37,5 @@ require("./check-camera-fullscreen.cjs");
 require("./check-activites-adresse.cjs");
 
 require("./check-demographie-iris.cjs");
+
+require("./check-propriete-morale.cjs");
