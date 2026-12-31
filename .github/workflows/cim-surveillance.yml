@@ -636,3 +636,66 @@ jobs:
           path: ${{ runner.temp }}/ban-semantic-groups/94/
           if-no-files-found: error
           retention-days: 7
+
+
+  cadastre-extension-candidate-build:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/cim-qa/actualisation-ban-cadastre-extension-build-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduire et vérifier les contours PCI officiels exacts
+        env:
+          CIM_PCI_CACHE: ${{ runner.temp }}/cim-pci-cache
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/cim-qa/actualisation-ban-cadastre-extension-build-20261231'
+          mkdir -p "$CIM_PCI_CACHE/cadastre-extension"
+          cp cim-data/runtime/cadastre-catalogue.v1.json "$CIM_PCI_CACHE/current-cadastre-catalogue.json"
+          cp cim-data/runtime/territoires-navigation.json "$CIM_PCI_CACHE/territoires-navigation.json"
+          for dep in 69 92 93 94; do
+            cp "cim-data/runtime/pci-reference-index/$dep.json.gz" "$CIM_PCI_CACHE/$dep.json.gz"
+            case "$dep" in
+              69) sum=9de39249623de890224764c8a0653e8f2a43ae29a073518b099165238a2be842;;
+              92) sum=f6e8cfe1c14593902987812f8d3a72206ddd939fa25b2dc9b1e18381b598558b;;
+              93) sum=e276500b4f29d190f8b2bf580a0b0b90a1a70b328149c5dbe49e033130df92e1;;
+              94) sum=517d3aaf25fc135b27138579d2b9a76d8e80cb643f4cd53841002e6a3a99596c;;
+            esac
+            f="$CIM_PCI_CACHE/cadastre-$dep-20260901.json.gz"
+            curl -fLsS --max-time 180 "https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/departements/$dep/cadastre-$dep-parcelles.json.gz" -o "$f"
+            echo "$sum  $f" | sha256sum --check --strict
+            python .github/cim-qa/build-cadastre-extension.py "$dep"
+            python .github/cim-qa/verify-cadastre-extension.py "$dep"
+          done
+      - name: Construire une branche candidate uniquement, sans publication
+        env:
+          CIM_PCI_CACHE: ${{ runner.temp }}/cim-pci-cache
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/cim-qa/actualisation-ban-cadastre-extension-build-20261231'
+          BASE=6cb49b71fc340c4f38b37c32526d6a23bffbbb77
+          TARGET=refs/heads/cim-qa/cadastre-complet-173-candidate-20261231
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          test -z "$(git ls-remote --heads origin "$TARGET")"
+          git worktree add --detach "$RUNNER_TEMP/cim-result" "$BASE"
+          python .github/cim-qa/assemble-cadastre-extension.py "$RUNNER_TEMP/cim-result"
+          cd "$RUNNER_TEMP/cim-result"
+          git add cim-data/runtime/cadastre cim-data/runtime/cadastre-catalogue.v1.json cim-data/cim-cadastre-marseille.js cim-data/explorateur.html cim-data/maintenance/ban-semantic/qualification-cadastre-extension-20261231.json cim-data/maintenance/quality/check-cadastre-extension.cjs cim-data/maintenance/quality/check-live-version.cjs cim-data/maintenance/quality/check-ui.cjs .github/workflows/cim-quality.yml .github/workflows/cim-surveillance.yml
+          test -z "$(git diff --cached --name-only --diff-filter=D)"
+          node cim-data/maintenance/quality/check-cadastre-extension.cjs
+          node cim-data/maintenance/quality/check-capacity.cjs
+          git diff --cached --stat | tail -1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'CIM Data : 809437 contours PCI officiels, 173 communes, sans suppression'
+          echo "CANDIDATE_COMMIT=$(git rev-parse HEAD)"
+          git push origin "HEAD:$TARGET"
