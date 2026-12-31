@@ -68,6 +68,12 @@ if(fs.existsSync(path.join(root,'prix-iris-extended.json.gz')))paths.add('prix-i
 if(fs.existsSync(path.join(root,'naf-activites.json')))paths.add('naf-activites.json');
 const demoIris=path.join(root,'demographie/iris/index.json');if(fs.existsSync(demoIris)){const z=JSON.parse(fs.readFileSync(demoIris,'utf8'));assert.equal(z.geography,'2025-01-01');paths.add('demographie/iris/index.json');for(const code of Object.keys(z.parts)){assert(/^[0-9]$/.test(code));paths.add('demographie/iris/'+code+'.json.gz');}}
 const propIndex=path.join(root,'propriete-morale/index.json');if(fs.existsSync(propIndex)){const z=JSON.parse(fs.readFileSync(propIndex,'utf8'));assert.equal(z.edition,'2026-01-01');paths.add('propriete-morale/index.json');for(const code of Object.keys(z.groups)){assert(/^\d{2}-\d{3}\.json\.gz$/.test(code));paths.add('propriete-morale/'+code);}}
+
+// Compare exhaustively the new ARCEP IPE shards and the source-specific fallback catalogues.
+const oiIndex=path.join(root,'fibre-quality/oi-index.json');
+if(fs.existsSync(oiIndex)){const z=JSON.parse(fs.readFileSync(oiIndex,'utf8'));assert.equal(z.schema,1);assert.equal(z.edition,'2026_T3');for(const f of ['oi-index.json','oi-names.json','quality.json'])paths.add('fibre-quality/'+f);for(const [dep,m] of Object.entries(z.departements)){assert(/^\\d{2,3}$/.test(dep));assert.equal(m.files.length,m.buckets);for(const k of m.files){assert(Number.isInteger(k));const f='fibre-quality/oi/'+dep+'/'+k+'.json.gz',bytes=fs.readFileSync(path.join(root,f));assert.equal(bytes.length,m.hashes[k].bytes);assert.equal(sha(bytes),m.hashes[k].sha256);paths.add(f);}}}
+if(fs.existsSync(path.join(root,'programmes/nantes-accession-secours.json')))paths.add('programmes/nantes-accession-secours.json');
+const bruitIndex=path.join(root,'bruit-transport/index.json');if(fs.existsSync(bruitIndex)){const z=require(path.join(root,'cim-bruit-transport.js')).validateIndex(JSON.parse(fs.readFileSync(bruitIndex,'utf8')));paths.add('bruit-transport/index.json');paths.add('bruit-transport/README.md');for(const m of Object.values(z.rows)){const f='bruit-transport/'+m.path,bytes=fs.readFileSync(path.join(root,f));assert.equal(bytes.length,m.bytes);assert.equal(sha(bytes),m.sha256);paths.add(f);}}
 const qpvIndex=JSON.parse(fs.readFileSync(path.join(root,'runtime/qpv/cim-index-spatial.json'),'utf8'));
 paths.add('runtime/qpv/cim-index-spatial.json');for(const entry of qpvIndex.files){assert(/^part-[0-9]+\.json$/.test(entry.file));paths.add('runtime/qpv/'+entry.file);}
 // Verify the public catalogs and representative compressed data paths used by every gzip consumer.
@@ -96,7 +102,7 @@ for(const code of ['13205','75101','69381','33063','44109','31555','13036','1301
 }
 for(const f of ['fibre-national/13/7.json.gz','fibre-static/13036/profiles.json.gz','fibre-static/13036/0.json.gz']){assert(fs.existsSync(path.join(root,f)));paths.add(f);}
 
-if(process.env.CIM_LOCAL_ONLY==='1'){for(const file of paths){const f=path.join(root,file);assert(fs.statSync(f).isFile());sha(fs.readFileSync(f));}console.log('PASS '+paths.size+' références physiques du contrôle public présentes sur le candidat.');process.exit(0);}
+if(process.env.CIM_LOCAL_ONLY==='1'){require('./check-new-sources-test.cjs')();for(const file of paths){const f=path.join(root,file);assert(fs.statSync(f).isFile());sha(fs.readFileSync(f));}console.log('PASS '+paths.size+' références physiques du contrôle public présentes sur le candidat.');process.exit(0);}
 async function compare(file){
  const local=fs.readFileSync(path.join(root,file)),expected=sha(local);
  const url=new URL('/cim-data/'+file,base);
