@@ -63,6 +63,8 @@ jobs:
           node cim-data/maintenance/quality/check-solaire-3d.cjs
           node cim-data/maintenance/quality/check-ombres-plan.cjs
           node cim-data/maintenance/quality/check-municipal-freshness.cjs
+          node cim-data/maintenance/quality/check-municipal-odbl.cjs
+          node cim-data/maintenance/quality/check-municipal-odbl-freshness.cjs
           node cim-data/maintenance/quality/check-insee-parc.cjs
           node cim-data/maintenance/quality/check-insee-pages.cjs
           python cim-data/maintenance/insee-parc/test-stage.py
