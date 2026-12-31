@@ -173,6 +173,7 @@ async function nearby(point,radius=3000){
   return rankNearby(await load(searchBounds(point,radius)),point,radius);
 }
 window.CIMQpv={nearby};
+window.CIMGeometry={polygonMetric:geometryMetric,searchBounds};
 
 function makeLayer(features){
   return window.L.geoJSON({

@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),t=require('../../cim-transport.js');
+const p=[1.425874,43.597054],g=(x,y,n=.0002)=>({type:'Polygon',coordinates:[[[x-n,y-n],[x+n,y-n],[x+n,y+n],[x-n,y+n],[x-n,y-n]]]});
+const row=(id,kind,name,x,y)=>({type:'Feature',properties:{cleabs:id,nature:kind,toponyme:name,commune:'TOULOUSE',etat_de_l_objet:'En service'},geometry:g(x,y)});
+const fc=(rows,n=rows.length)=>({type:'FeatureCollection',numberMatched:n,numberReturned:rows.length,features:rows});
+const url=t.urlFor(p,1000);assert.equal(url.origin,'https://data.geopf.fr');assert.equal(url.searchParams.get('TYPENAMES'),'BDTOPO_V3:equipement_de_transport');assert.match(url.searchParams.get('CQL_FILTER'),/etat_de_l_objet='En service'/);assert.throws(()=>t.urlFor(p,3001));assert.throws(()=>t.urlFor([null,43],1000));
+const a=row('a','Station de métro','Patte-d’Oie',p[0]+.002,p[1]),a2=row('b','Station de métro',"Patte-d'Oie",p[0]+.003,p[1]),b=row('c','Station de tramway','Arènes',p[0]+.007,p[1]),c=row('d','Gare routière','Lointain',p[0]+.1,p[1]);
+const rank=t.rank(fc([a,a2,b,c]),p,1000);assert.deepEqual(rank.rows.map(r=>r.id),['a','c']);assert(rank.rows[0].metres>140&&rank.rows[0].metres<160);assert(rank.rows[1].metres>500&&rank.rows[1].metres<600);
+assert.deepEqual(t.rank(fc([],0),p,1000),{incomplete:false,rows:[]});assert.deepEqual(t.rank(fc([a],300),p,1000),{incomplete:true,rows:[]});
+assert.throws(()=>t.rank(fc([{...a,properties:{...a.properties,etat_de_l_objet:'En projet'}}]),p,1000));assert.throws(()=>t.rank({type:'FeatureCollection',features:[a]},p,1000));
+console.log('PASS transports : filtrage IGN, distance emprise, dédoublonnage par nature, rayon, absence et troncature');

@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),p=require('./qpv-source-proof.json'),{compareQpv}=require('./check-qpv-freshness.cjs');
+const res={id:p.resource_id,url:p.source_url,checksum:{type:'sha1',value:p.metadata_sha1},filesize:p.download_bytes,last_modified:'2026-01-16T14:46:55.779Z'};
+const j={id:p.dataset_id,organization:{id:p.producer_id},license:p.license,resources:[res]};
+const h=new Headers({'content-length':String(p.download_bytes),'etag':p.http_etag,'last-modified':p.http_last_modified});
+assert.equal(compareQpv(p,j,h).status,'AUCUN SIGNAL');assert.equal(compareQpv(p,j,null).status,'NON DÉTERMINÉ');
+assert.equal(compareQpv(p,{...j,resources:[]},h).status,'À QUALIFIER');
+assert.equal(compareQpv(p,{...j,license:'unknown'},h).status,'À QUALIFIER');
+assert.equal(compareQpv(p,{...j,resources:[res,{id:'new',title:'Périmètre 2027 GeoJSON',last_modified:'2027-01-16T00:00:00Z'}]},h).status,'À QUALIFIER');
+assert.equal(compareQpv(p,{...j,resources:[{...res,checksum:{type:'sha1',value:'changed'}}]},h).status,'À QUALIFIER');
+let m=new Headers(h);m.set('etag','"changed"');assert.equal(compareQpv(p,j,m).status,'À QUALIFIER');m.delete('etag');assert.equal(compareQpv(p,j,m).status,'NON DÉTERMINÉ');
+console.log('PASS QPV fraîcheur : 8 cas, réserve SHA1 persistée et détection de changement sans téléchargement');

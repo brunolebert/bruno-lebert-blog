@@ -18,7 +18,9 @@ async function check(){
  const dvf=read('MARCHES_DVF_METHODE_20261230.json'),rnic=read('rnic/catalogue.json'),ban=read('runtime/ban-bundles/catalog.json'),cad=read('runtime/cadastre-catalogue.v1.json'),fibre=read('fibre-static/catalog.json'),bpe=read('bpe/catalogue.json'),rpls=read('rpls/catalogue.json');
  const social=fs.existsSync(path.join(root,'social-buildings/index.json'))?read('social-buildings/index.json'):null;
  const communal=fs.existsSync(path.join(root,'rpls-communes/index.json'))?read('rpls-communes/index.json'):null;
+ const qpvProof=fs.existsSync(path.join(root,'maintenance/quality/qpv-source-proof.json'))?read('maintenance/quality/qpv-source-proof.json'):null;
  await Promise.all([
+ ...(qpvProof?[inspect('QPV ANCT',async()=>{const {compareQpv}=require('./check-qpv-freshness.cjs');const j=await dataset(qpvProof.dataset_id);const basic=compareQpv(qpvProof,j,null);if(basic.status==='À QUALIFIER'){add('QPV ANCT',basic.status,basic.detail);return;}const h=await request(qpvProof.source_url,'HEAD');const result=compareQpv(qpvProof,j,h.headers);add('QPV ANCT',result.status,result.detail);})]:[]),
  inspect('DVF géolocalisées',async()=>{const j=await dataset('demandes-de-valeurs-foncieres-geolocalisees');const files=j.resources.filter(r=>/\/full-20\d{2}(?:-s[12])?\.csv\.gz(?:[?#]|$)/i.test(r.url||''));if(!files.length){add('DVF géolocalisées','NON DÉTERMINÉ','Ressources de millésime non reconnues ; schéma à vérifier.');return;}
  const names=files.map(r=>new URL(r.url).pathname.split('/').pop());const installed=Object.keys(dvf.source_sha256||{});const dateRef=newest(files.map(lastDate));const added=names.filter(x=>!installed.includes(x));const missing=installed.filter(x=>!names.includes(x));
  const differing=files.filter(r=>{const n=new URL(r.url).pathname.split('/').pop();return r.checksum?.type==='sha256'&&installed.includes(n)&&r.checksum.value!==dvf.source_sha256[n]});

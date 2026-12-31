@@ -64,5 +64,16 @@
     "cim-index-spatial.json": "330a5cf147e1525bb238a4427ae6e70d267398cd3a5e243c33884cf3016d7091"
   },
   "source_publication": "2026-01-16",
-  "geometry_crs": "OGC:CRS84"
+  "geometry_crs": "OGC:CRS84",
+  "dataset_id": "5a561801c751df42d7fca9b6",
+  "producer_id": "5901f4dfc751df412e7bb92d",
+  "license": "fr-lo",
+  "resource_id": "942d4ee8-8142-4556-8ea1-335537ce1119",
+  "metadata_sha1": "53a343570514e8e7af0b2ef9a8187ee91becfbc5",
+  "download_sha1": "c6694e72fd950c4c710db5b318a8cc2d8c1da1e3",
+  "download_bytes": 8420909,
+  "http_etag": "\"46142021549eee35c80c1ff780879b25\"",
+  "http_last_modified": "Tue, 20 Oct 2026 22:42:55 GMT",
+  "download_md5": "46142021549eee35c80c1ff780879b25",
+  "source_reservation": "SHA1 metadata différent du ZIP délivré ; taille et ETag MD5 correspondent exactement, 1584 codes/noms/géométries comparés avec les fichiers en ligne et 17 communes Mayotte conformément à la mise à jour 2026."
 }
