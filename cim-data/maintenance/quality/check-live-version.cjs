@@ -63,6 +63,7 @@ const anchors=['runtime/territory-index.json','runtime/territory-index-extra.jso
 for(const f of anchors){assert(fs.existsSync(path.join(root,f)),'Référence locale absente '+f);paths.add(f);}
 const cad=JSON.parse(fs.readFileSync(path.join(root,'runtime/cadastre-catalogue.v1.json'),'utf8'));
 const ban=JSON.parse(fs.readFileSync(path.join(root,'runtime/ban-bundles/catalog.json'),'utf8'));
+if(ban.actualisation_33_20261231)for(const [code,meta] of Object.entries(ban.territoires)){if(!code.startsWith('33'))continue;const f='runtime/ban-bundles/'+(meta.file||code+'.json.gz');assert(fs.existsSync(path.join(root,f)));paths.add(f);}
 const rnic=JSON.parse(fs.readFileSync(path.join(root,'rnic/catalogue.json'),'utf8'));
 for(const code of ['13205','75101','69381','33063','44109','31555','13036','13011','06088','67482','13001']){
  if(cad.units[code]){
