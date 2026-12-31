@@ -49,6 +49,8 @@ if(fs.existsSync(path.join(root,'ecln/departements.json')))paths.add('ecln/depar
 for(const kind of ['abc','loyers']){const f=path.join(root,'habitat',kind,'index.json');if(fs.existsSync(f)){const z=JSON.parse(fs.readFileSync(f,'utf8'));assert.equal(z.schema,'cim-'+(kind==='abc'?'abc':'loyers')+'-index-1');paths.add('habitat/'+kind+'/index.json');for(const code of Object.keys(z.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(code));paths.add('habitat/'+kind+'/'+code+'.json.gz');}}}
 const dvfIndex=path.join(root,'dvf-official/index.json');if(fs.existsSync(dvfIndex)){const index=JSON.parse(fs.readFileSync(dvfIndex,'utf8'));assert.equal(index.schema,'cim-dvf-official-index-1');paths.add('dvf-official/index.json');for(const code of Object.keys(index.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(code));paths.add('dvf-official/'+code+'.json');}}
 
+const qpvIndex=JSON.parse(fs.readFileSync(path.join(root,'runtime/qpv/cim-index-spatial.json'),'utf8'));
+paths.add('runtime/qpv/cim-index-spatial.json');for(const entry of qpvIndex.files){assert(/^part-[0-9]+\.json$/.test(entry.file));paths.add('runtime/qpv/'+entry.file);}
 // Verify the public catalogs and representative compressed data paths used by every gzip consumer.
 const anchors=['runtime/territory-index.json','runtime/territory-index-extra.json','runtime/territory-index-national.json.gz','runtime/territoires-navigation.json','runtime/index-codes-postaux.json','runtime/cadastre-catalogue.v1.json','runtime/ban-bundles/catalog.json','rnic/catalogue.json','fibre-national/catalog.json','fibre-static/catalog.json','prix-iris-statistiques.json.gz','rpls/catalogue.json','MARCHES_DVF_2021_2026.json'];
 for(const f of anchors){assert(fs.existsSync(path.join(root,f)),'Référence locale absente '+f);paths.add(f);}

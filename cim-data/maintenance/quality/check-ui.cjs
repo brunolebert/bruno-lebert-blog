@@ -49,12 +49,12 @@ await go(ctx,cfg.name+' recherche IGN explicite hors référentiel',async p=>{
  assert.equal(bpeRequests.length,0,'Aucun catalogue BPE téléchargé avant ouverture');
  await p.waitForFunction(()=>window.CIMCadastreViewport?.liveState==='ok',{},{timeout:35000});
  if(cfg.name==='mobile')await p.evaluate(()=>{window.__cimNativeDecompressionStream=window.DecompressionStream;window.DecompressionStream=undefined;});
- const near=p.locator('[data-cim-proximite]');await near.getByText('Équipements à proximité',{exact:true}).click();await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.state==='ready',{},{timeout:30000});
+ const near=p.locator('[data-cim-proximite]');await near.getByText('Équipements et environnement à proximité',{exact:true}).click();await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.state==='ready',{},{timeout:30000});
  const nearTxt=await near.innerText();assert(nearTxt.includes('Boulangerie')&&nearTxt.includes('Pharmacie')&&nearTxt.includes('Gare ferroviaire'));
  if(nearTxt.includes('décembre 2026')){const getDistance=async label=>await near.locator('dl div').filter({has:p.getByText(label,{exact:true})}).locator('[data-metres]').getAttribute('data-metres');assert.equal(await getDistance('Boulangerie'),'67');assert.equal(await getDistance('Pharmacie'),'8');assert.equal(await getDistance('Gare ferroviaire'),'385');}
  assert.equal(bpeRequests.filter(x=>x.endsWith('/index-spatial.json')).length,1);assert(bpeRequests.filter(x=>x.endsWith('.json.gz')).length>0&&bpeRequests.filter(x=>x.endsWith('.json.gz')).length<=4);assert(!bpeRequests.some(x=>x.endsWith('/catalogue.json')||x.includes('scope-national')));
  if(cfg.name==='mobile'){assert.equal(bpeRequests.filter(x=>x.endsWith('/fflate.min.js')).length,1);assert(await p.evaluate(()=>typeof window.fflate?.gunzipSync==='function'));await p.evaluate(()=>{window.DecompressionStream=window.__cimNativeDecompressionStream;delete window.__cimNativeDecompressionStream;});}else assert(!bpeRequests.some(x=>x.endsWith('/fflate.min.js')));
- await near.getByText('Équipements à proximité',{exact:true}).click();
+ await near.getByText('Équipements et environnement à proximité',{exact:true}).click();
  const close=p.getByRole('button',{name:'Fermer le dossier ❯'});if(cfg.name==='mobile'&&await close.isVisible())await close.click();
  await p.waitForFunction(()=>window.CIMCadastreViewport?.liveState==='ok',{},{timeout:35000});assert(parcels>=1);await clickParcel(p,'44043','44043000AB0123');await p.getByText('Source cadastrale : IGN – Parcellaire Express (PCI), service en ligne',{exact:false}).waitFor();await p.goto(addressLink,{waitUntil:'domcontentloaded'});await p.getByRole('button',{name:/Rechercher dans toute la France \(IGN\)/}).waitFor({state:'visible',timeout:30000});assert.equal(searches,1,'Le lien partagé ne déclenche pas une recherche externe sans action');assert((await p.getByRole('textbox',{name:'Rechercher une ville, quartier ou adresse'}).inputValue()).includes('Clisson'));
 });
@@ -83,7 +83,7 @@ await go(ctx,cfg.name+' dossier lisible et détails techniques repliés',async p
  await p.getByRole('button',{name:/46 Avenue Etienne Billières, 31300 Toulouse/i}).click();
  await p.getByText('Références détaillées de l’adresse',{exact:true}).waitFor();
  const addressRefs=p.locator('#cimUniversalDossier details');assert.equal(await addressRefs.getAttribute('open'),null);await addressRefs.locator('summary').click();assert((await addressRefs.innerText()).includes('46 Avenue Etienne Billières'));await addressRefs.locator('summary').click();
- assert(await p.getByText('Équipements à proximité',{exact:true}).isVisible());
+ assert(await p.getByText('Équipements et environnement à proximité',{exact:true}).isVisible());
 });
 await go(ctx,cfg.name+' cadastre IGN de secours hors catalogue',async p=>{
  let calls=0;
@@ -101,8 +101,8 @@ await go(ctx,cfg.name+' équipements à proximité (BPE réelle)',async p=>{
  await city(p,'31555','Toulouse','secteurs IRIS');
  await p.getByRole('textbox',{name:'Rechercher une ville, quartier ou adresse'}).fill('46 avenue Etienne Billières Toulouse');
  await p.getByRole('button',{name:/46 Avenue Etienne Billières, 31300 Toulouse/i}).click();
- const pane=p.locator('[data-cim-proximite]');await pane.locator('summary').waitFor({state:'visible',timeout:30000});assert.equal(await pane.getAttribute('open'),null);
- await pane.locator('summary').click();await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.state==='ready',{},{timeout:30000});
+ const pane=p.locator('[data-cim-proximite]');await pane.locator(':scope > summary').waitFor({state:'visible',timeout:30000});assert.equal(await pane.getAttribute('open'),null);
+ await pane.locator(':scope > summary').click();await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.state==='ready',{},{timeout:30000});
  const current=await pane.innerText();assert(current.includes('Pharmacie')&&current.includes('École')&&current.includes('à vol d’oiseau'));
  if(current.includes('décembre 2026')){
   const row=pane.locator('dl div').filter({has:p.getByText('Pharmacie',{exact:true})});assert.equal(await row.locator('[data-metres]').getAttribute('data-metres'),'124');
@@ -112,13 +112,17 @@ await go(ctx,cfg.name+' équipements à proximité (BPE réelle)',async p=>{
  await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.radius==='500',{},{timeout:30000});if(current.includes('décembre 2026'))assert((await pane.locator('dl div').filter({has:p.getByText('Gare ferroviaire',{exact:true})}).innerText()).includes('Non repéré'));
  await pane.getByRole('combobox',{name:'Rayon des équipements'}).selectOption('3000');
  await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.radius==='3000',{},{timeout:30000});if(current.includes('décembre 2026'))assert(await pane.locator('dl div').filter({has:p.getByText('Gare ferroviaire',{exact:true})}).locator('[data-metres]').count());
- await pane.locator('summary').click();assert.equal(await pane.getAttribute('open'),null);
+ const qpv=pane.locator('[data-cim-qpv-proximite]');await qpv.getByText('Quartiers prioritaires (QPV)',{exact:true}).click();
+ await p.waitForFunction(()=>document.querySelector('[data-cim-qpv-proximite]')?.dataset.state==='ready',{},{timeout:30000});
+ const nearest=qpv.locator('[data-qpv-code]').first();assert.equal(await nearest.getAttribute('data-qpv-code'),'QN03108M');assert.equal(await nearest.getAttribute('data-metres'),'530');assert((await qpv.innerText()).includes('Arènes')&&(await qpv.innerText()).includes('ne détermine pas une éligibilité'));
+ await qpv.getByText('Quartiers prioritaires (QPV)',{exact:true}).click();
+ await pane.locator(':scope > summary').click();assert.equal(await pane.getAttribute('open'),null);
  if(cfg.name==='mobile'){const close=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await close.isVisible())await close.click();}
  await p.getByRole('button',{name:'Vue France'}).click();await p.getByText('France · repère national',{exact:false}).first().waitFor();assert.equal(await pane.count(),1,'Vue France conserve le dossier par conception');await p.getByRole('button',{name:'Effacer sélection'}).click();await pane.waitFor({state:'detached'});
 });
 if(cfg.name==='ordinateur'){await go(ctx,'Eyragues proximité parcelle',async p=>{
  await city(p,'13036','Eyragues','commune');await p.getByRole('button',{name:'Explorer les parcelles'}).click();await clickParcel(p,'13036');
- const pane=p.locator('[data-cim-proximite]');await pane.locator('summary').click();await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.state==='ready',{},{timeout:30000});
+ const pane=p.locator('[data-cim-proximite]');await pane.locator(':scope > summary').click();await p.waitForFunction(()=>document.querySelector('[data-cim-proximite]')?.dataset.state==='ready',{},{timeout:30000});
  assert((await pane.innerText()).includes('point de référence de la parcelle'));await p.getByRole('button',{name:'Voir les ventes de cette parcelle'}).waitFor();
 });}
 await go(ctx,cfg.name+' carte solaire 3D',async p=>{await p.route('https://data.geopf.fr/wfs?**',async route=>{const u=new URL(route.request().url());if(u.searchParams.get('TYPENAMES')==='BDTOPO_V3:batiment'&&u.searchParams.has('BBOX')){const [w,s,e,n]=u.searchParams.get('BBOX').split(',').map(Number),x=(w+e)/2,y=(s+n)/2;await route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:{numberMatched:1,numberReturned:1,features:[{geometry:{type:'Polygon',coordinates:[[[x-.0001,y-.0001],[x+.0001,y-.0001],[x+.0001,y+.0001],[x-.0001,y+.0001],[x-.0001,y-.0001]]]},properties:{hauteur:26}}]}});}else await route.continue();});await city(p,'31555','Toulouse','secteurs IRIS');await p.getByRole('textbox',{name:'Rechercher une ville, quartier ou adresse'}).fill('46 avenue Etienne Billières Toulouse');await p.getByRole('button',{name:/46 Avenue Etienne Billières, 31300 Toulouse/i}).click();if(cfg.name==='mobile'){const close=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await close.isVisible())await close.click();}await p.getByRole('button',{name:/Couches ▾/}).click();await p.locator('#cimSunEnabled').check();const dialog=p.locator('#cimSolar3DDialog');await dialog.waitFor({state:'visible',timeout:15000});await p.waitForFunction(()=>document.querySelector('#cimSolar3DDialog')?.dataset.buildings==='1',{},{timeout:45000});assert.equal(await dialog.getAttribute('data-map3d'),'ready');assert(await p.locator('#cimSolar3DMap canvas').isVisible());await p.getByRole('button',{name:'Le saviez-vous ?'}).click();assert(await p.locator('#cimSolar3DHelp').isVisible());await p.getByRole('button',{name:'Le saviez-vous ?'}).click();assert(!await p.locator('#cimSolar3DHelp').isVisible());assert((await p.locator('#cimSolar3DStatus').innerText()).includes('1 hauteur IGN connue'));await p.locator('input[aria-label="Date solaire 3D"]').fill('2026-06-21');await p.locator('input[aria-label="Heure solaire 3D"]').fill('720');await p.waitForFunction(()=>document.querySelector('#cimSolar3DStatus')?.textContent.includes('Soleil à '));await p.getByRole('button',{name:'Revenir à la carte 2D'}).click();await dialog.waitFor({state:'detached'});assert(await p.locator('#cimSunEnabled').isChecked());});

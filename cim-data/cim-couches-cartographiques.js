@@ -56,12 +56,13 @@ function getFile(file){
   return fileCache.get(file);
 }
 
-async function load(){
+async function load(area=viewport()){
   const manifest=await getIndex();
-  if(!Array.isArray(manifest.files))
+  if(!Array.isArray(manifest.files)||!Number.isInteger(manifest.count)||manifest.count<=0||
+     manifest.files.some(item=>!/^part-[0-9]+\.json$/.test(item.file)||!Array.isArray(item.bounds)||item.bounds.length!==4||!item.bounds.every(Number.isFinite)||!Number.isInteger(item.count)||item.count<=0)||
+     manifest.files.reduce((sum,item)=>sum+item.count,0)!==manifest.count)
     throw Error("Index QPV invalide");
 
-  const area=viewport();
   const selected=manifest.files.filter(item=>
     intersects(item.bounds,area)
   );
@@ -72,7 +73,8 @@ async function load(){
   const collection=[];
   const seen=new Set();
 
-  for(const obj of parts){
+  for(const [partIndex,obj] of parts.entries()){
+    if(!Array.isArray(obj.rows)||obj.rows.length!==selected[partIndex].count)throw Error("Fichier QPV incomplet");
     const fields=obj.fields||[];
     const code=fields.indexOf("code_qp");
     const name=fields.indexOf("nom_qp");
@@ -90,12 +92,14 @@ async function load(){
         Number(row[west]),Number(row[south]),
         Number(row[east]),Number(row[north])
       ];
-      if(!intersects(bounds,area)||!row[geom])continue;
+      if(!bounds.every(Number.isFinite))throw Error("Limites QPV invalides");
+      if(!intersects(bounds,area))continue;
+      if(!row[geom])throw Error("Contour QPV absent");
 
       const geometry=typeof row[geom]==="string"
         ?JSON.parse(row[geom]):row[geom];
       if(!geometry||!["Polygon","MultiPolygon"].includes(geometry.type))
-        continue;
+        throw Error("Contour QPV invalide");
 
       const key=String(row[code])+"|"+JSON.stringify(geometry);
       if(seen.has(key))continue;
@@ -113,6 +117,62 @@ async function load(){
   }
   return collection;
 }
+
+// Calcul local en mètres, adapté à une recherche de voisinage (3 km maximum).
+// L'appartenance concerne le point de référence, non la parcelle entière.
+const metresPerDegree=Math.PI*6371008.8/180;
+function metricPoint(p,origin){
+  return [(p[0]-origin[0])*metresPerDegree*Math.cos(origin[1]*Math.PI/180),
+          (p[1]-origin[1])*metresPerDegree];
+}
+function segmentDistance(a,b){
+  const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;
+  const t=l?Math.max(0,Math.min(1,-(a[0]*dx+a[1]*dy)/l)):0;
+  return Math.hypot(a[0]+t*dx,a[1]+t*dy);
+}
+function ringMetric(ring,point){
+  if(!Array.isArray(ring)||ring.length<4)throw Error("Contour QPV invalide");
+  const vertices=ring.map(p=>{
+    if(!Array.isArray(p)||p.length<2||!p.slice(0,2).every(Number.isFinite))throw Error("Coordonnées QPV invalides");
+    return metricPoint(p,point);
+  });
+  let inside=false,dist=Infinity;
+  for(let i=0,j=vertices.length-1;i<vertices.length;j=i++){
+    const a=vertices[j],b=vertices[i];dist=Math.min(dist,segmentDistance(a,b));
+    if((a[1]>0)!==(b[1]>0)&&a[0]+(b[0]-a[0])*(-a[1])/(b[1]-a[1])>0)inside=!inside;
+  }
+  return {inside,dist};
+}
+function geometryMetric(g,point){
+  const polys=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:null;
+  if(!Array.isArray(polys)||!polys.length)throw Error("Géométrie QPV invalide");
+  let dist=Infinity,inside=false;
+  for(const polygon of polys){
+    if(!Array.isArray(polygon)||!polygon.length)throw Error("Polygone QPV invalide");
+    const rings=polygon.map(r=>ringMetric(r,point));
+    dist=Math.min(dist,...rings.map(r=>r.dist));
+    if(rings[0].inside&&!rings.slice(1).some(r=>r.inside))inside=true;
+  }
+  return {inside,boundary:dist<=1,metres:inside?0:dist};
+}
+function searchBounds(point,radius){
+  if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite)||Math.abs(point[0])>180||Math.abs(point[1])>=85||!Number.isFinite(radius)||radius<=0||radius>3000)throw Error("Point ou rayon QPV invalide");
+  const dy=(radius+10)/metresPerDegree,dx=(radius+10)/(metresPerDegree*Math.cos((Math.abs(point[1])+dy)*Math.PI/180));
+  return [point[0]-dx,point[1]-dy,point[0]+dx,point[1]+dy];
+}
+function rankNearby(features,point,radius){
+  const rows=[];
+  for(const f of features){
+    const metric=geometryMetric(f.geometry,point);
+    if(metric.metres<=radius)rows.push({...metric,code:f.properties.code,name:f.properties.name});
+  }
+  return rows.sort((a,b)=>a.metres-b.metres||Number(b.inside)-Number(a.inside)||a.code.localeCompare(b.code));
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={geometryMetric,searchBounds,rankNearby};return;}
+async function nearby(point,radius=3000){
+  return rankNearby(await load(searchBounds(point,radius)),point,radius);
+}
+window.CIMQpv={nearby};
 
 function makeLayer(features){
   return window.L.geoJSON({
@@ -252,3 +312,4 @@ if(document.readyState==="loading")
 else
   init();
 })();
+

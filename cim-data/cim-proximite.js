@@ -15,10 +15,33 @@ if(typeof module!=='undefined'&&module.exports){module.exports={pointOf,distance
 function sourceLink(p){
  const a=el('a','Source : Insee – Base permanente des équipements');a.href='https://www.insee.fr/fr/statistiques/8217525';a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:#1263ad;margin-top:8px;font-size:12px';p.append(a);
 }
+function mountQpv(parent,point,parcel,isCurrent){
+ if(!window.CIMQpv?.nearby)return;
+ const d=el('details');d.dataset.cimQpvProximite='';d.style.cssText='border-top:1px solid #d5e0eb;margin:10px 0;padding-top:8px';
+ const summary=el('summary','Quartiers prioritaires (QPV)');summary.style.cssText='font-size:13px;font-weight:700;cursor:pointer;padding:7px 0;min-height:32px';
+ const out=el('div');out.setAttribute('aria-live','polite');d.append(summary,out);parent.append(d);
+ let done=false,seq=0;
+ const source=()=>{const a=el('a','ANCT · contours QPV, édition publiée en janvier 2026');a.href='https://www.data.gouv.fr/datasets/quartiers-prioritaires-de-la-politique-de-la-ville-qpv';a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:#1263ad;margin-top:8px;font-size:12px';out.append(a);};
+ async function render(){const mine=++seq;d.dataset.state='loading';out.replaceChildren(el('p','Recherche des périmètres dans un rayon de 3 km…'));
+  try{
+   const rows=await window.CIMQpv.nearby(point,3000);
+   if(mine!==seq||!isCurrent()||!d.isConnected||!d.open)return;
+   out.replaceChildren();
+   if(!rows.length)out.append(el('p','Aucun périmètre QPV recensé à moins de 3 km dans ce référentiel.'));
+   for(const r of rows.slice(0,5)){
+    const row=el('p');row.style.cssText='font-size:13px;padding:7px 0;margin:0;border-bottom:1px solid #dbe5ed';row.append(el('strong',r.name||'Quartier prioritaire'),el('br'),document.createTextNode(r.boundary?'Au niveau de la limite du périmètre':r.inside?'Point de référence à l’intérieur du périmètre':distanceLabel(r.metres)+' du périmètre'));out.append(row);
+    row.dataset.qpvCode=r.code;row.dataset.metres=String(Math.round(r.metres));
+   }
+   if(rows.length>5)out.append(el('small',rows.length+' périmètres recensés au total dans le rayon ; les cinq plus proches sont affichés.'));
+   out.append(el('p',(parcel?'Calcul depuis le point de référence de la parcelle, pas de toute sa surface. ':'Calcul depuis les coordonnées de l’adresse. ')+'Distance approximative à vol d’oiseau jusqu’au contour. Ce repère cartographique ne détermine pas une éligibilité à une aide ou un avantage fiscal.'));source();d.dataset.state='ready';done=true;
+  }catch(e){if(mine!==seq||!isCurrent()||!d.isConnected||!d.open)return;out.replaceChildren(el('p','Périmètres temporairement indisponibles. Fermez puis rouvrez le volet pour réessayer.'));source();d.dataset.state='error';}
+ }
+ d.addEventListener('toggle',()=>{if(d.open&&!done)render();else if(!d.open)seq++;});
+}
 function mount(parent,{address,parcel},isCurrent){
  const point=pointOf(address,parcel);if(!point||!window.CIMBpe?.nearestAt)return;
  const d=el('details');d.dataset.cimProximite='';d.style.cssText='border-top:1px solid #d5e0eb;margin:12px 0;padding-top:10px;color:#294968';
- const s=el('summary','Équipements à proximité');s.style.cssText='font-size:14px;font-weight:700;cursor:pointer;padding:7px 0;min-height:32px';d.append(s);
+ const s=el('summary','Équipements et environnement à proximité');s.style.cssText='font-size:14px;font-weight:700;cursor:pointer;padding:7px 0;min-height:32px';d.append(s);
  const intro=el('p',parcel?'Autour du point de référence de la parcelle.':'Autour de l’adresse sélectionnée.');intro.style.cssText='font-size:12px;line-height:1.45;margin:5px 0';d.append(intro);
  const l=el('label','Rayon : ');l.style.cssText='display:block;font-size:13px;font-weight:700;margin:7px 0';
  const select=el('select');select.setAttribute('aria-label','Rayon des équipements');select.style.cssText='min-height:40px;padding:6px;border:1px solid #94adc5;background:white;color:#193e60;border-radius:6px;font-size:14px';
@@ -47,6 +70,7 @@ function mount(parent,{address,parcel},isCurrent){
  }
  d.addEventListener('toggle',()=>{if(d.open&&loaded!==Number(select.value))render();else if(!d.open)seq++;});
  select.addEventListener('change',()=>{if(d.open)render();});
+ mountQpv(d,point,parcel,isCurrent);
  parent.append(d);
 }
 window.CIMProximite={mount};
