@@ -627,6 +627,13 @@ await go(ctx,cfg.name+' Bruit Cerema : parcelle, absence de contour, couverture 
  const before=hits.length;await city(p,'31555','Toulouse','secteurs IRIS');await p.getByRole('textbox',{name:'Rechercher une ville, quartier ou adresse'}).fill('46 avenue Etienne Billières Toulouse');await p.getByRole('button',{name:/46 Avenue Etienne Billières, 31300 Toulouse/i}).click();d=p.locator('[data-cim-bruit-transport]');await d.locator(':scope > summary').click();await p.waitForFunction(()=>document.querySelector('[data-cim-bruit-transport]')?.dataset.state==='uncovered');assert((await d.innerText()).includes('n’est pas encore couvert'));assert.equal(hits.length,before);
 });
 
+await go(ctx,cfg.name+' Qualité mobile Arcep : commune parente, intérieur et repli départemental',async p=>{
+ const hits=[];p.on('request',r=>{if(new URL(r.url()).pathname.includes('/mobile-qualite/'))hits.push(r.url())});
+ await city(p,'13205','Marseille','quartiers');let d=p.locator('[data-cim-mobile-qualite]');await d.waitFor({state:'attached'});assert.equal(hits.length,0);await d.locator(':scope > summary').click();await p.waitForFunction(()=>document.querySelector('[data-cim-mobile-qualite]')?.dataset.state==='ready',undefined,{timeout:20000});let txt=await d.innerText();assert(txt.includes('commune entière, non de l’arrondissement')&&txt.includes('pas de mesure à cette adresse')&&txt.includes('96,1 %')&&txt.includes('Bouygues Telecom')&&txt.includes('Orange')&&txt.includes('Free')&&txt.includes('SFR'));assert.equal(hits.length,2);
+ const sit=d.getByRole('combobox',{name:'Situation des mesures mobiles'});await sit.selectOption('ext');assert.equal(await sit.inputValue(),'ext');await sit.selectOption('int');const card=d.locator('section').first();await card.getByText('Détail et échantillons',{exact:true}).click();assert((await card.innerText()).includes('358 mesures valides')&&(await card.innerText()).includes('40 zones de test communes'));await d.getByRole('combobox',{name:'Échelle des mesures mobiles'}).selectOption('d');assert((await d.innerText()).includes('Repère départemental choisi'));
+ await city(p,'13036','Eyragues','commune');d=p.locator('[data-cim-mobile-qualite]');await d.locator(':scope > summary').click();await p.waitForFunction(()=>document.querySelector('[data-cim-mobile-qualite]')?.dataset.state==='ready',undefined,{timeout:20000});txt=await d.innerText();assert(txt.includes('Échantillon communal insuffisant : repère départemental seulement')&&txt.includes('93,5 %'));assert.equal(hits.length,4);
+});
+
 await ctx.close();} } finally {await browser.close();} console.log(JSON.stringify({passed:checks,failed:failures},null,2));if(failures.length||!checks.length)process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1});
 
 
