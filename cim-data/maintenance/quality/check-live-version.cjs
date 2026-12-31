@@ -46,6 +46,7 @@ const communalIndex=path.join(root,'rpls-communes/index.json');
 if(fs.existsSync(communalIndex)){const index=JSON.parse(fs.readFileSync(communalIndex,'utf8'));assert.equal(index.schema,'cim-rpls-commune-index-1');paths.add('rpls-communes/index.json');for(const dep of Object.keys(index.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(dep));paths.add('rpls-communes/'+dep+'.json');}}
 if(fs.existsSync(path.join(root,'marches/alpilles.html'))){for(const file of ['marches/alpilles.html','index.html','sitemap-marches.xml','../sitemap.xml','../sitemap-gsc.xml'])paths.add(file);}
 if(fs.existsSync(path.join(root,'ecln/departements.json')))paths.add('ecln/departements.json');
+for(const kind of ['abc','loyers']){const f=path.join(root,'habitat',kind,'index.json');if(fs.existsSync(f)){const z=JSON.parse(fs.readFileSync(f,'utf8'));assert.equal(z.schema,'cim-'+(kind==='abc'?'abc':'loyers')+'-index-1');paths.add('habitat/'+kind+'/index.json');for(const code of Object.keys(z.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(code));paths.add('habitat/'+kind+'/'+code+'.json.gz');}}}
 const dvfIndex=path.join(root,'dvf-official/index.json');if(fs.existsSync(dvfIndex)){const index=JSON.parse(fs.readFileSync(dvfIndex,'utf8'));assert.equal(index.schema,'cim-dvf-official-index-1');paths.add('dvf-official/index.json');for(const code of Object.keys(index.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(code));paths.add('dvf-official/'+code+'.json');}}
 
 // Verify the public catalogs and representative compressed data paths used by every gzip consumer.

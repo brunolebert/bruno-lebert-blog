@@ -12,6 +12,7 @@ on:
       - 'cim-qa/actualisation-tempo-*'
       - 'cim-qa/actualisation-ecln-*'
       - 'cim-qa/actualisation-dvf-officiel-*'
+      - 'cim-qa/actualisation-habitat-*'
       - 'main'
 permissions:
   contents: read
@@ -21,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   public:
-    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-tempo-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-ecln-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-dvf-officiel-'')'
+    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-tempo-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-ecln-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-dvf-officiel-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-habitat-'')'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -290,5 +291,55 @@ jobs:
           path: |
             ${{ runner.temp }}/dvf-officiel-candidate/DVF_OFFICIAL_REFRESH_MANIFEST.json
             ${{ runner.temp }}/dvf-officiel-candidate/dvf-official/
+          if-no-files-found: error
+          retention-days: 7
+
+  habitat-candidate:
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/actualisation-habitat-')
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [abc, loyers]
+    concurrency:
+      group: cim-habitat-${{ matrix.kind }}-candidate
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tester source, licence, dates et prudence
+        run: python cim-data/maintenance/habitat/test-stage.py
+      - name: Vérifier l’édition officielle
+        id: source
+        run: python cim-data/maintenance/habitat/stage.py ${{ matrix.kind }} --check cim-data
+      - name: Vérifier si le candidat a déjà été produit
+        if: steps.source.outputs.changed == 'true'
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINGERPRINT: ${{ steps.source.outputs.fingerprint }}
+          KIND: ${{ matrix.kind }}
+        run: |
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=habitat-$KIND-candidat-$FINGERPRINT&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id')
+          if [ -n "$found" ]; then echo "build=false" >> "$GITHUB_OUTPUT"; echo "Candidat existant : $found"; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Préparer les seuls repères agrégés en isolation
+        if: steps.existing.outputs.build == 'true'
+        env:
+          CIM_HABITAT_EXPECTED_FINGERPRINT: ${{ steps.source.outputs.fingerprint }}
+        run: python cim-data/maintenance/habitat/stage.py ${{ matrix.kind }} cim-data "$RUNNER_TEMP/habitat-candidate"
+      - name: Conserver le candidat pour qualification, sans publication
+        if: steps.existing.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: habitat-${{ matrix.kind }}-candidat-${{ steps.source.outputs.fingerprint }}
+          path: |
+            ${{ runner.temp }}/habitat-candidate/HABITAT_REFRESH_MANIFEST.json
+            ${{ runner.temp }}/habitat-candidate/habitat/
+            ${{ runner.temp }}/habitat-candidate/GUIDE_ANIL_A_QUALIFIER.pdf
           if-no-files-found: error
           retention-days: 7
