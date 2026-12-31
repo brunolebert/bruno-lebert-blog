@@ -567,3 +567,26 @@ jobs:
           path: ${{ runner.temp }}/ban-semantic-group/
           if-no-files-found: error
           retention-days: 7
+
+
+  ban-legacy13-counts:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/cim-qa/actualisation-ban-legacy13-counts-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compter les lignes des rues historiques sans les modifier
+        run: python .github/cim-qa/legacy13-index-counts.py cim-data "$RUNNER_TEMP/ban-legacy13-counts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ban-legacy13-count-diff-${{ github.sha }}
+          path: ${{ runner.temp }}/ban-legacy13-counts/LEGACY13_COUNT_DIFF.json
+          if-no-files-found: error
+          retention-days: 7
