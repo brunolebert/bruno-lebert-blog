@@ -1,9 +1,22 @@
 
 async function loadCimPilotData(){
   async function load(path){
-    const response = await fetch(path);
-    if(!response.ok) throw new Error(path+" : HTTP "+response.status);
-    const doc = await response.json();
+    let doc;
+    for(let attempt=0;;attempt++){
+      try{
+        const response = await fetch(path);
+        if(!response.ok){
+          const error = new Error(path+" : HTTP "+response.status);
+          error.cimTransient=response.status===429||response.status>=500&&response.status<=599;
+          throw error;
+        }
+        doc=await response.json();
+        break;
+      }catch(error){
+        if(attempt>=2||!(error instanceof TypeError||error?.cimTransient))throw error;
+        await new Promise(resolve=>setTimeout(resolve,attempt===0?250:750));
+      }
+    }
     if(!Array.isArray(doc.fields) || !Array.isArray(doc.rows))
       throw new Error("Format incompatible : "+path);
     return doc.rows.map(row => Object.fromEntries(
