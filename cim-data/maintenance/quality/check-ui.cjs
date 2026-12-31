@@ -366,6 +366,27 @@ await go(ctx,cfg.name+' démographie Insee : âge, revenus, PCS, territoire et a
  b=await open('97501','unavailable');assert((await b.innerText()).includes('ne sont pas des zéros'));
 });
 
+await go(ctx,cfg.name+' Sitadel : quatre catégories, filtre territorial et consultation à la demande',async p=>{
+ const ids={
+ '8b35affb-55fc-4c1f-915b-7750f974446a':['NUM_DAU','ETAT_DAU'],
+ 'f8f0700f-806c-40a7-83b1-f21cf507e7c4':['NUM_DAU','ETAT_DAU'],
+ '96883f50-538b-41f9-a059-c6eb97e6a23a':['NUM_PA','ETAT_PA'],
+ '1a9a2f0c-56fe-4e69-84a7-fbbda2121f02':['NUM_PD','ETAT_PD']};
+ let calls=0;
+ await p.route('https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/**',async route=>{
+  const u=new URL(route.request().url()),id=u.pathname.split('/')[5];const c=ids[id];assert(c,'source inattendue '+u.pathname);calls++;
+  const fields=['COMM','AN_DEPOT','DATE_REELLE_AUTORISATION','ADR_CODPOST_TER','ADR_LIBVOIE_TER','TYPE_DAU','I_EXTENSION','NB_LGT_TOT_CREES',...c,'DENOM_DEM','SIREN_DEM'];
+  let json;
+  if(u.pathname.endsWith('/rows')){
+   assert.equal(u.searchParams.get('COMM'),'eq:13055');assert.equal(u.searchParams.get('ADR_CODPOST_TER'),'eq:13005');assert.equal(u.searchParams.get('AN_DEPOT'),'gte:2025');assert(!u.searchParams.get('columns').includes('_DEM'));
+   json={total:1,page:1,pageSize:'20',data:[{COMM:'13055',ADR_CODPOST_TER:'13005',ADR_LIBVOIE_TER:'RUE DE RECETTE',[c[0]]:'0130552500100',[c[1]]:2,TYPE_DAU:'PC',DATE_REELLE_AUTORISATION:'2025-01-02',I_EXTENSION:true,NB_LGT_TOT_CREES:1}]};
+  }else json={rid:id,millesime:'2026-12',dataset:{license:'fr-lo'},temporal_coverage:{end:'2026-11-30'},date_diffusion:'2026-12-30T07:45:00.000Z',columns:fields.map(name=>({name}))};
+  await route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json});
+ });
+ await city(p,'13205','Marseille','quartiers');const box=p.locator('[data-cim-permis]');await box.locator('summary').first().waitFor();assert.equal(calls,0);await box.locator('summary').first().click();await p.waitForFunction(()=>document.querySelector('[data-cim-permis]')?.dataset.state==='ready',{},{timeout:20000});assert.equal(calls,2);assert((await box.innerText()).includes('Marseille · code postal 13005')&&(await box.innerText()).includes('enregistrement(s) publié(s)'));
+ for(const k of ['locaux','amenager','demolir']){await box.getByRole('combobox',{name:'Type d’autorisation'}).selectOption(k);await p.waitForFunction(()=>document.querySelector('[data-cim-permis]')?.dataset.state==='ready',{},{timeout:20000});}
+ assert.equal(calls,8);assert((await box.innerText()).includes('pas nécessairement de cette parcelle'));assert.equal(await box.getByRole('link',{name:/Source : SDES/}).count(),1);
+});
 await go(ctx,cfg.name+' marchés CIM Data : parc de logements lisible et optionnel',async p=>{
  const desktop=cfg.name==='ordinateur';await p.goto(base+'/cim-data/marches/'+(desktop?'paris-8e-arrondissement':'toulouse')+'.html',{waitUntil:'domcontentloaded'});const b=p.locator('#parc-logements');assert.equal(await b.locator('details').getAttribute('open'),null);assert((await b.locator('p').first().innerText()).replace(/\s/g,'').includes(desktop?'27411logements':'322989logements'));await b.locator('summary').click();assert((await b.innerText()).replace(/\s/g,'').includes(desktop?'35317habitants':'514819habitants'));assert.equal(await b.getByRole('link',{name:/Insee, séries historiques/}).getAttribute('href'),'https://www.insee.fr/fr/statistiques/9003931');await p.getByRole('link',{name:/Ouvrir CIM Data/}).first().click();assert.equal(new URL(p.url()).searchParams.get('territoire'),desktop?'75108':'31555');
  await p.goto(base+'/cim-data/marches/alpilles.html',{waitUntil:'domcontentloaded'});const a=p.locator('#parc-logements');assert.equal(await a.locator('details').getAttribute('open'),null);await a.locator('summary').click();assert.equal(await a.locator('tbody tr').count(),16);const row=a.locator('tr[data-insee-code="13036"]');assert((await row.innerText()).replace(/\s/g,'').includes('42982252'));const baux=a.locator('tr[data-insee-code="13011"]');assert((await baux.innerText()).replace(/\s/g,'').includes('45,3%'));
