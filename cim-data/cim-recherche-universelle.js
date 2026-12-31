@@ -308,7 +308,7 @@ function displayAddress(a,s){
  const id="universal:"+s.code+":"+s.slug+":"+String(a.numero)+":"+String(a.id_source_ban||a.id_ban_adresse||[lat,lon].join(","));
  const external={
    key:id,latitude:lat,longitude:lon,label:addressLabel(a),
-   code:s.code,commune:s.commune,numero:String(a.numero||""),voie:String(a.nom_voie||""),slug:String(s.slug||""),
+   code:s.code,commune:s.commune,numero:String(a.numero||""),voie:String(a.nom_voie||""),slug:String(s.slug||""),postcode:String(a.code_postal||""),
    parcelles:String(a.cad_parcelles||""),banId:String(a.id_source_ban||a.id_ban_adresse||""),liveBan:!!a.liveBan
  };
  window.CIMExternalAddress=external;

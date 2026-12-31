@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {validId,eligible,query,exact,distance}=require('../../cim-adresse-services.js');
+const a={code:'13205',postcode:'13005',commune:'Marseille',numero:'194',voie:'Boulevard chave',longitude:5.397366,latitude:43.295515,banId:''};
+const r={type:'housenumber',code:'13205',postcode:'13005',number:'194',street:'Boulevard chave',id:'13205_2193_00194',label:'194 Boulevard chave 13005 Marseille',lon:5.397333,lat:43.295508,score:.977893636};
+assert(eligible(a));assert.equal(query(a),'194 Boulevard chave 13005 Marseille');
+assert(validId(r.id,a.code));assert(validId('2A004_0220_00001','2A004'));assert(!validId('13205_2193_00194','13204'));assert(!validId('13205_xxx_00194'));
+assert(distance(a,r)<5);
+assert.deepEqual(exact(a,[r]),{status:'exact',address:r});assert.equal(exact(a,[r,{...r,street:'Boulevard CHAVE'}]).status,'exact');
+assert.equal(exact(a,[r,{...r,id:'13205_9943_00194'}]).status,'multiple');assert.equal(exact(a,[]).status,'unmatched');
+for(const change of [{code:'13206'},{postcode:'13006'},{number:'194bis'},{street:'Rue Chave'},{type:'street'},{score:.84},{lon:5.398},{id:'13204_2193_00194'},{lat:NaN}])assert.equal(exact(a,[{...r,...change}]).status,'unmatched',JSON.stringify(change));
+for(const change of [{postcode:''},{numero:'?'},{code:'bad'},{longitude:NaN},{voie:'\nfoo'}])assert(!eligible({...a,...change}));
+assert.equal(exact(a,null).status,'unavailable');assert.equal(exact(a,Array(9).fill(r)).status,'unavailable');
+assert.equal(exact({...a,voie:'Avenue Émile Zola',numero:'12 bis'},[{...r,street:'avenue emile zola',number:'12bis',id:'13205_2193_00012_bis'}]).status,'exact');
+console.log('PASS qualification adresse services : code, postal, numéro, voie, score, distance, ambiguïté et identifiant BAN, aucun choix si non concordant.');
