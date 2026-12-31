@@ -653,3 +653,65 @@ jobs:
           path: ${{ runner.temp }}/ban-semantic-groups/94/
           if-no-files-found: error
           retention-days: 7
+
+  provence-candidate-build:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/cim-qa/actualisation-ban-provence-build-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduire PCI et BAN Provence depuis les sources exactes
+        env:
+          CIM_PCI_CACHE: ${{ runner.temp }}/cim-provence-cache
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/cim-qa/actualisation-ban-provence-build-20261231'
+          mkdir -p "$CIM_PCI_CACHE/cadastre-extension" "$CIM_PCI_CACHE/ban-parcel-reference" "$CIM_PCI_CACHE/release-92/candidate/cim-data/runtime"
+          cp cim-data/runtime/cadastre-catalogue.v1.json "$CIM_PCI_CACHE/current-cadastre-catalogue.json"
+          cp cim-data/runtime/territoires-navigation.json "$CIM_PCI_CACHE/release-92/candidate/cim-data/runtime/territoires-navigation.json"
+          python .github/cim-provence-qa/fetch-sources.py
+          python .github/cim-provence-qa/build-index.py
+          python .github/cim-provence-qa/build-geometry.py 13
+          python .github/cim-provence-qa/verify-geometry.py 13
+          python .github/cim-provence-qa/build-ban-parcel-reference.py
+          python .github/cim-provence-qa/verify-ban-parcel-reference.py
+      - name: Construire uniquement la branche candidate sans workflow modifié
+        env:
+          CIM_PCI_CACHE: ${{ runner.temp }}/cim-provence-cache
+        run: |
+          set -euo pipefail
+          BASE=0b84207b5c071ccf7b8b59ae3b25074e441d3485
+          TARGET=refs/heads/cim-qa/provence-65-data-candidate-20261231
+          test "$GITHUB_REF" = 'refs/heads/cim-qa/actualisation-ban-provence-build-20261231'
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          test -z "$(git ls-remote --heads origin "$TARGET")"
+          git worktree add --detach "$RUNNER_TEMP/cim-result" "$BASE"
+          python .github/cim-provence-qa/assemble-target.py "$RUNNER_TEMP/cim-result"
+          cd "$RUNNER_TEMP/cim-result"
+          git add --pathspec-from-file="$CIM_PCI_CACHE/paths.txt"
+          git diff --cached --name-only | LC_ALL=C sort > "$CIM_PCI_CACHE/staged.txt"
+          LC_ALL=C sort "$CIM_PCI_CACHE/paths.txt" | cmp - "$CIM_PCI_CACHE/staged.txt"
+          test -z "$(git diff --cached --name-only -- .github)"
+          test -z "$(git diff --cached --name-only --diff-filter=D)"
+          node cim-data/maintenance/quality/check-cadastre-extension.cjs
+          node cim-data/maintenance/quality/check-cadastre-provence.cjs
+          node cim-data/maintenance/quality/check-cadastre-registry.cjs
+          node cim-data/maintenance/quality/check-cadastre-shared-recovery.cjs
+          node cim-data/maintenance/quality/check-ban-parcel-reference.cjs
+          node cim-data/maintenance/quality/check-capacity.cjs
+          for f in cim-data/cim-cadastre-marseille.js cim-data/cim-alpilles-public.js cim-data/cim-ban-parcel-reference.js cim-data/cim-recherche-universelle.js cim-data/maintenance/quality/check-ui.cjs cim-data/maintenance/quality/check-live-version.cjs; do node --check "$f"; done
+          git diff --cached --stat | tail -1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'CIM Data : Provence 65 communes, 407470 parcelles et 91164 liens BAN exacts'
+          echo "CANDIDATE_COMMIT=$(git rev-parse HEAD)"
+          git push origin "HEAD:$TARGET"

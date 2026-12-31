@@ -1,0 +1,110 @@
+'use strict';
+const fs=require('node:fs');
+const path=require('node:path');
+const crypto=require('node:crypto');
+const zlib=require('node:zlib');
+const assert=require('node:assert/strict');
+const root=path.resolve('cim-data');
+const base=new URL(process.env.CIM_BASE||'https://conseil-immobilier-marseille.fr');
+const version=process.env.CIM_EXPECTED_SHA||'controle';
+const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const filename='explorateur.html';
+const html=fs.readFileSync(path.join(root,filename),'utf8');
+const paths=new Set([filename]);
+for(const match of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)){
+ const raw=match[1];
+ if(/^(?:https?:|\/\/|#|data:)/i.test(raw)) continue;
+ const relative=raw.split(/[?#]/)[0];
+ if(!/\.(?:js|css)$/i.test(relative))continue;
+ const local=path.resolve(root,relative);
+ assert(local.startsWith(root+path.sep),'Ressource hors périmètre : '+relative);
+ assert(fs.existsSync(local),'Ressource locale absente : '+relative);
+ paths.add(relative);
+}
+assert(paths.size>=10,'Périmètre de comparaison incomplet');
+// All published ARCEP communal shards are small enough to verify exhaustively.
+// Read from the checked-out exact reference, not a mutable live catalogue.
+const fibreDir=path.join(root,'fibre-communes');
+if(fs.existsSync(fibreDir)){
+ const files=fs.readdirSync(fibreDir).filter(x=>/^(?:[0-9]{2,3}|2A|2B|catalogue)\.json$/.test(x)).sort();
+ assert(files.includes('catalogue.json')&&files.length>=100,'Catalogue ARCEP incomplet');
+ for(const f of files) paths.add('fibre-communes/'+f);
+}
+
+const bpeIndex=path.join(root,'bpe/index-spatial.json');
+if(fs.existsSync(bpeIndex)){
+ const index=JSON.parse(fs.readFileSync(bpeIndex,'utf8'));assert.equal(index.schema,'cim-bpe-index-2');
+ paths.add('bpe/index-spatial.json');paths.add('bpe/catalogue.json');
+ for(const name of Object.keys(index.groups)){assert(/^(?:[0-9]{2,3}|2A|2B)-[0-9]{2}\.json\.gz$/.test(name));paths.add('bpe/'+name);}
+ for(const {file} of index.scope_files){assert(/^scope-national\/[0-9]{2}\.json\.gz$/.test(file));paths.add('bpe/'+file);}
+ for(const f of ['fflate.min.js','LICENSE.txt','MANIFEST.json'])paths.add('vendor/fflate-0.8.2/'+f);
+}
+const socialIndex=path.join(root,'social-buildings/index.json');
+if(fs.existsSync(socialIndex)){const index=JSON.parse(fs.readFileSync(socialIndex,'utf8'));assert.equal(index.schema,'cim-social-building-index-1');paths.add('social-buildings/index.json');paths.add('social-buildings/README.txt');for(const file of Object.keys(index.groups)){assert(/^(?:[0-9]{2,3}|2A|2B)-[0-9]{2}\.json\.gz$/.test(file));paths.add('social-buildings/'+file);}}
+const communalIndex=path.join(root,'rpls-communes/index.json');
+if(fs.existsSync(communalIndex)){const index=JSON.parse(fs.readFileSync(communalIndex,'utf8'));assert.equal(index.schema,'cim-rpls-commune-index-1');paths.add('rpls-communes/index.json');for(const dep of Object.keys(index.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(dep));paths.add('rpls-communes/'+dep+'.json');}}
+if(fs.existsSync(path.join(root,'marches/alpilles.html'))){for(const file of ['marches/alpilles.html','index.html','sitemap-marches.xml','../sitemap.xml','../sitemap-gsc.xml'])paths.add(file);}
+if(fs.existsSync(path.join(root,'ecln/departements.json')))paths.add('ecln/departements.json');
+for(const kind of ['abc','loyers']){const f=path.join(root,'habitat',kind,'index.json');if(fs.existsSync(f)){const z=JSON.parse(fs.readFileSync(f,'utf8'));assert.equal(z.schema,'cim-'+(kind==='abc'?'abc':'loyers')+'-index-1');paths.add('habitat/'+kind+'/index.json');for(const code of Object.keys(z.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(code));paths.add('habitat/'+kind+'/'+code+'.json.gz');}}}
+for(const lic of ['lo','odbl']){const dir='transit-'+lic,idx=path.join(root,dir,'index.json');if(fs.existsSync(idx)){const z=JSON.parse(fs.readFileSync(idx,'utf8'));assert.equal(z.schema,'cim-transit-pilot-1');paths.add(dir+'/index.json');for(const code of Object.keys(z.sources)){assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(code));paths.add(dir+'/'+code+'.json.gz');}paths.add(dir+'/README.md');}}
+for(const [city,code] of [['toulouse','31555'],['nice','06088'],['lille','59350'],['dijon','21231']]){const rel='decoupages-municipaux/'+city+'-markets-candidate.json';const full=path.join(root,rel);if(fs.existsSync(full)){require(path.join(root,'cim-municipal-prices.js')).validate(code,JSON.parse(fs.readFileSync(full,'utf8')));paths.add(rel);}}
+if(fs.existsSync(path.join(root,'decoupages-municipaux-odbl/README.txt'))){for(const name of ['montpellier-contours.geojson','montpellier-prix.json','rennes-contours.geojson','rennes-prix.json','angers-contours.geojson','angers-prix.json','README.txt'])paths.add('decoupages-municipaux-odbl/'+name);}
+const ctxManifest=path.join(root,'maintenance/insee-parc/market-context-manifest.json');if(fs.existsSync(ctxManifest)){const c=JSON.parse(fs.readFileSync(ctxManifest,'utf8'));for(const name of Object.keys(c.proof)){assert(/^[a-z0-9-]+\.html$/.test(name));paths.add('marches/'+name);}}
+const inseeParc=path.join(root,'insee-parc/index.json');if(fs.existsSync(inseeParc)){const z=JSON.parse(fs.readFileSync(inseeParc,'utf8'));assert.equal(z.schema,'cim-insee-parc-index-1');paths.add('insee-parc/index.json');for(const code of Object.keys(z.parts)){assert(/^[0-9]$/.test(code));paths.add('insee-parc/'+code+'.json.gz');}paths.add('insee-parc/README.txt');}
+const fiscal=path.join(root,'fiscalite-communes/index.json');if(fs.existsSync(fiscal)){const z=JSON.parse(fs.readFileSync(fiscal,'utf8'));assert.equal(z.schema,'cim-fiscalite-index-1');paths.add('fiscalite-communes/index.json');for(const code of Object.keys(z.parts)){assert(/^[0-9]$/.test(code));paths.add('fiscalite-communes/'+code+'.json.gz');}}
+for(const f of ['dvf-official/departements.json','prix-departements/contours-1000m.geojson.gz','prix-departements/README.txt'])paths.add(f);
+const dvfIndex=path.join(root,'dvf-official/index.json');if(fs.existsSync(dvfIndex)){const index=JSON.parse(fs.readFileSync(dvfIndex,'utf8'));assert.equal(index.schema,'cim-dvf-official-index-1');paths.add('dvf-official/index.json');for(const code of Object.keys(index.parts)){assert(/^(?:[0-9]{2,3}|2A|2B)$/.test(code));paths.add('dvf-official/'+code+'.json');}}
+
+const qpvIndex=JSON.parse(fs.readFileSync(path.join(root,'runtime/qpv/cim-index-spatial.json'),'utf8'));
+paths.add('runtime/qpv/cim-index-spatial.json');for(const entry of qpvIndex.files){assert(/^part-[0-9]+\.json$/.test(entry.file));paths.add('runtime/qpv/'+entry.file);}
+// Verify the public catalogs and representative compressed data paths used by every gzip consumer.
+const anchors=['runtime/territory-index.json','runtime/territory-index-extra.json','runtime/territory-index-national.json.gz','runtime/territoires-navigation.json','runtime/index-codes-postaux.json','runtime/cadastre-catalogue.v1.json','runtime/ban-bundles/catalog.json','rnic/catalogue.json','fibre-national/catalog.json','fibre-static/catalog.json','prix-iris-statistiques.json.gz','rpls/catalogue.json','MARCHES_DVF_2021_2026.json'];
+for(const f of anchors){assert(fs.existsSync(path.join(root,f)),'Référence locale absente '+f);paths.add(f);}
+const cad=JSON.parse(fs.readFileSync(path.join(root,'runtime/cadastre-catalogue.v1.json'),'utf8'));
+if(cad.extension_20261231){const q=JSON.parse(fs.readFileSync(path.join(root,cad.extension_20261231.proof),'utf8'));const full=process.env.CIM_LOCAL_ONLY==='1'||process.env.CIM_FULL_CADASTRE_VERIFY==='1';for(const d of Object.values(q.departments))for(const [c,u] of Object.entries(d.units)){assert(/^\d{5}$/.test(c));const dir='runtime/cadastre/'+c+'/';paths.add(dir+'index.json');const fs=Object.keys(u.shard_sha256);for(const name of (full?fs:[fs[0],fs.at(-1)])){assert(/^part-extension-\d{4}\.json\.gz$/.test(name));paths.add(dir+name);}}}
+if(cad.extension_20261231_provence){const q=JSON.parse(fs.readFileSync(path.join(root,cad.extension_20261231_provence.proof),'utf8'));const full=process.env.CIM_LOCAL_ONLY==='1'||process.env.CIM_FULL_CADASTRE_VERIFY==='1';for(const [c,u] of Object.entries(q.geometry.units)){assert(/^13\d{3}$/.test(c));const dir='runtime/cadastre/'+c+'/';paths.add(dir+'index.json');const names=Object.keys(u.shard_sha256);for(const n of (full?names:[names[0],names.at(-1)]))paths.add(dir+n);}paths.add(cad.extension_20261231_provence.proof);paths.add('runtime/pci-reference-index/13.json.gz');const b=JSON.parse(fs.readFileSync(path.join(root,'runtime/ban-parcel-reference/catalog.json'),'utf8'));paths.add('runtime/ban-parcel-reference/catalog.json');for(const [c,m] of Object.entries(b.territoires)){assert(m.file===c+'.json.gz');paths.add('runtime/ban-parcel-reference/'+m.file);}}
+const ban=JSON.parse(fs.readFileSync(path.join(root,'runtime/ban-bundles/catalog.json'),'utf8'));
+if(ban.qualification_quarantine_links_20261231){const q=ban.qualification_quarantine_links_20261231;for(const f of q.files){assert(/^group-(92|93|94)-[0-9]{2}\.json\.gz$/.test(f));paths.add('runtime/ban-bundles/'+f);}paths.add(q.proof);}
+if(ban.qualification_pci_reference_69_93_94_20261231){for(const f of ban.qualification_pci_reference_69_93_94_20261231.files){assert(/^group-(69|93|94)-[0-9]{2}\.json\.gz$/.test(f));paths.add('runtime/ban-bundles/'+f);}for(const d of ['69','93','94'])paths.add('runtime/pci-reference-index/'+d+'.json.gz');}
+if(ban.qualification_pci_reference_92_20261231){for(const f of ban.qualification_pci_reference_92_20261231.files){assert(/^group-92-[0-9]{2}\.json\.gz$/.test(f));paths.add('runtime/ban-bundles/'+f);}paths.add('runtime/pci-reference-index/index.json');paths.add('runtime/pci-reference-index/92.json.gz');}
+if(ban.qualification_groupes_20261231)for(const f of ban.qualification_groupes_20261231.files){assert(/^group-[0-9A-Z]{2,3}-[0-9]{2}\.json\.gz$/.test(f));const p='runtime/ban-bundles/'+f;assert(fs.existsSync(path.join(root,p)));paths.add(p);}
+if(ban.actualisation_33_20261231)for(const [code,meta] of Object.entries(ban.territoires)){if(!code.startsWith('33'))continue;const f='runtime/ban-bundles/'+(meta.file||code+'.json.gz');assert(fs.existsSync(path.join(root,f)));paths.add(f);}
+const rnic=JSON.parse(fs.readFileSync(path.join(root,'rnic/catalogue.json'),'utf8'));
+for(const code of ['13205','75101','69381','33063','44109','31555','13036','13011','06088','67482','13001']){
+ if(cad.units[code]){
+  const base='runtime/cadastre/'+code+'/',index=base+'index.json';assert(fs.existsSync(path.join(root,index)),'Index public cadastral absent '+code);paths.add(index);
+  const c=JSON.parse(fs.readFileSync(path.join(root,index),'utf8'));assert(c.shards.length>0);
+  for(const item of [c.shards[0],c.shards.at(-1)]){assert(!item.file.includes('/')&&fs.existsSync(path.join(root,base,item.file)));paths.add(base+item.file);}
+ }
+ if(ban.territoires[code]){const f='runtime/ban-bundles/'+(ban.territoires[code].file||code+'.json.gz');assert(fs.existsSync(path.join(root,f)));paths.add(f);}
+ if(rnic.territoires[code]){const f='rnic/'+rnic.territoires[code].file;assert(fs.existsSync(path.join(root,f)));paths.add(f);}
+}
+for(const f of ['fibre-national/13/7.json.gz','fibre-static/13036/profiles.json.gz','fibre-static/13036/0.json.gz']){assert(fs.existsSync(path.join(root,f)));paths.add(f);}
+
+if(process.env.CIM_LOCAL_ONLY==='1'){for(const file of paths){const f=path.join(root,file);assert(fs.statSync(f).isFile());sha(fs.readFileSync(f));}console.log('PASS '+paths.size+' références physiques du contrôle public présentes sur le candidat.');process.exit(0);}
+async function compare(file){
+ const local=fs.readFileSync(path.join(root,file)),expected=sha(local);
+ const url=new URL('/cim-data/'+file,base);
+ url.searchParams.set('cim_qa',version);
+ let last='';
+ for(let attempt=0;attempt<5;attempt++){
+  try{
+   const r=await fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{'Cache-Control':'no-cache','User-Agent':'CIM-Data-Quality/1.0'}});
+   if(!r.ok){last='HTTP '+r.status;await r.body?.cancel();}
+   else {const bytes=Buffer.from(await r.arrayBuffer()),actual=sha(bytes);if(actual===expected)return {file,ok:true,sha:expected};if(file.endsWith('.gz')&&bytes[0]!==31&&local[0]===31&&actual===sha(zlib.gunzipSync(local)))return {file,ok:true,sha:actual,decoded:true};last='SHA servi '+actual+' != '+expected;}
+  }catch(e){last=String(e);}
+  if(attempt<4)await wait(10000);
+ }
+ return {file,ok:false,error:last};
+}
+(async()=>{
+ const items=[...paths],results=[];
+ for(let i=0;i<items.length;i+=4)results.push(...await Promise.all(items.slice(i,i+4).map(compare)));
+ const failures=results.filter(r=>!r.ok);
+ const summary=['## Concordance de la version publique','Référence : '+version, (results.length-failures.length)+'/'+results.length+' fichiers d’entrée et ressources locales conformes à l’octet.',...results.map(r=>'- '+r.file+' : '+(r.ok?'SHA256 '+r.sha+(r.decoded?' (contenu décompressé exact)':''):r.error))].join('\n');
+ console.log(summary);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
+ if(failures.length)throw Error(failures.length+' ressources publiques ne correspondent pas à la référence');
+})().catch(e=>{console.error(e);process.exitCode=1;});
+
+
