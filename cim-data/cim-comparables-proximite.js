@@ -51,7 +51,7 @@ function loadPieces13205(){
  return pieces13205Promise;
 }
 
-let generation=0, radius=100, selectedKey=null,liveRequested=false,liveController=null;
+let generation=0, radius=100, selectedKey=null,liveRequested=false,liveController=null,parcelAnchor=null;
 let layer=null, circle=null, selectedGroup=null;
 let visibleGroups=[], currentMatches=[];
 
@@ -436,7 +436,7 @@ async function update(){
   clear();
   medianBox.replaceChildren();
 
-  if(window.CIMSelectedTerritory){
+  if(window.CIMSelectedTerritory&&!(parcelAnchor&&liveRequested)){
     window.CIMNearbyVisibleMatches=0;
     status.textContent="Sélectionnez une adresse.";
     const count=document.getElementById("visibleCount");
@@ -449,7 +449,7 @@ async function update(){
   }
   const data=window.CIMData;
   const external=window.CIMExternalAddress;
-  const address=(
+  const address=parcelAnchor&&liveRequested?parcelAnchor:(
     external && String(external.key)===String(selectedKey)
   ) ? external :
     data?.addresses?.find(a=>String(a.key)===String(selectedKey));
@@ -620,7 +620,7 @@ function init(){
   update();
 }
 window.addEventListener("cim:territory-selected",()=>{
-  ++generation;
+  parcelAnchor=null;++generation;
   selectedKey=null;liveRequested=false;liveController?.abort();periodWrap.style.display="none";
   clear();
   medianBox.replaceChildren();
@@ -630,7 +630,8 @@ window.addEventListener("cim:territory-selected",()=>{
   if(count)count.textContent="Vue territoriale";
 });
 
-window.addEventListener("cim:parcel-requested",()=>{++generation;selectedKey=null;liveRequested=false;liveController?.abort();periodWrap.style.display="none";clear();medianBox.replaceChildren();window.CIMNearbyVisibleMatches=0;status.textContent="Parcelle sélectionnée. Consultez le dossier immobilier.";});
+window.addEventListener("cim:parcel-requested",e=>{++generation;selectedKey=null;liveRequested=false;liveController?.abort();periodWrap.style.display="none";clear();medianBox.replaceChildren();window.CIMNearbyVisibleMatches=0;const p=e.detail;parcelAnchor=p&&Number.isFinite(p.longitude)&&Number.isFinite(p.latitude)?{code:String(p.code||p.idu?.slice(0,5)||''),longitude:p.longitude,latitude:p.latitude,parcel:true}:null;status.textContent="Parcelle sélectionnée. Consultez les ventes ou chargez les comparables autour de la parcelle.";});
+window.addEventListener('cim:reset-selection',()=>{parcelAnchor=null;selectedKey=null;liveRequested=false;++generation;liveController?.abort();clear();medianBox.replaceChildren();});
 window.addEventListener("cim:parcel-map-selected",()=>{
   selectedGroup=null;
   selected.replaceChildren();
@@ -638,7 +639,7 @@ window.addEventListener("cim:parcel-map-selected",()=>{
 });
 window.addEventListener("cim:ready",init);
 window.addEventListener("cim:address-selected",e=>{
-  selectedKey=e.detail?.key??null;liveRequested=false;liveButton.disabled=false;periodWrap.style.display="none";period.value="all";update();
+  parcelAnchor=null;selectedKey=e.detail?.key??null;liveRequested=false;liveButton.disabled=false;periodWrap.style.display="none";period.value="all";update();
 });
 for(const control of [kind,period,surfaceMin,surfaceMax,priceMin,priceMax]){
  control.addEventListener("change",update);
