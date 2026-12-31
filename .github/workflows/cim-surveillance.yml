@@ -45,11 +45,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node cim-data/maintenance/quality/wait-pages.cjs
+      - name: Déterminer le contrôle complet des contours publiés
+        id: cadastre_mode
+        if: matrix.device == 'ordinateur' && github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          full=1
+          if [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]] && [[ "$BEFORE" != "0000000000000000000000000000000000000000" ]]; then
+            if git cat-file -e "$BEFORE^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$BEFORE"; then
+              if changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- cim-data/runtime/cadastre cim-data/runtime/cadastre-catalogue.v1.json cim-data/cim-cadastre-marseille.js cim-data/maintenance/ban-semantic/qualification-cadastre-extension-20261231.json); then
+                if [[ -z "$changed" ]]; then full=0; fi
+              fi
+            fi
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "Contrôle complet PCI : $full (repli prudent si historique indisponible)"
       - name: Comparer la version effectivement servie
         if: matrix.device == 'ordinateur'
         env:
           CIM_BASE: https://conseil-immobilier-marseille.fr
           CIM_EXPECTED_SHA: ${{ github.sha }}
+          CIM_FULL_CADASTRE_VERIFY: ${{ steps.cadastre_mode.outputs.full || '0' }}
         run: node cim-data/maintenance/quality/check-live-version.cjs
       - name: Disponibilité du blog et des pages du sitemap
         if: matrix.device == 'ordinateur'

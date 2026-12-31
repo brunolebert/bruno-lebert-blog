@@ -45,6 +45,8 @@ jobs:
           node cim-data/maintenance/quality/check-ban-group-links.cjs
           node cim-data/maintenance/quality/check-pci-reference-92.cjs
           node cim-data/maintenance/quality/check-pci-reference-groups.cjs
+          node cim-data/maintenance/quality/check-cadastre-extension.cjs
+          node cim-data/maintenance/quality/check-cadastre-registry.cjs
           node cim-data/maintenance/quality/check-address-services.cjs
           node cim-data/maintenance/quality/check-ecln.cjs
           node cim-data/maintenance/quality/check-dvf-official.cjs
