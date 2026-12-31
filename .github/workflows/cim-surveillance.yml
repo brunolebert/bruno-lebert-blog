@@ -527,13 +527,14 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+
   ban-semantic-group-candidate:
     if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/actualisation-ban-group-')
     concurrency:
-      group: cim-ban-semantic-candidate-33
+      group: cim-ban-semantic-group-candidates
       cancel-in-progress: false
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -541,29 +542,97 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Tester la comparaison sémantique BAN
+      - name: Tester la qualification des groupes et références PCI
         run: python cim-data/maintenance/ban-semantic/test-group.py
-      - name: Identifier la ressource et le périmètre BAN 33
-        id: edition
-        run: python cim-data/maintenance/ban-semantic/stage-group.py --check cim-data
-      - name: Éviter la reconstruction du même candidat
-        id: existing
+      - name: Identifier et qualifier les seules éditions nouvelles
+        id: stage
         env:
           GH_TOKEN: ${{ github.token }}
-          FINGERPRINT: ${{ steps.edition.outputs.fingerprint }}
         run: |
-          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ban-semantic-candidat-33-$FINGERPRINT&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id')
-          if [ -n "$found" ]; then echo "build=false" >> "$GITHUB_OUTPUT"; echo "Preuve existante : $found"; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Construire une preuve ou un candidat limité (sans publication)
-        if: steps.existing.outputs.build == 'true'
-        env:
-          CIM_BAN_EXPECTED: ${{ steps.edition.outputs.fingerprint }}
-        run: python cim-data/maintenance/ban-semantic/stage-group.py --stage cim-data "$RUNNER_TEMP/ban-semantic-group"
-      - name: Conserver la preuve et les changements éventuels
-        if: steps.existing.outputs.build == 'true'
+          set -u
+          failed=0
+          for dep in 13 33 44 69 75 92 93 94; do
+            export CIM_BAN_DEP="$dep"
+            dir="$RUNNER_TEMP/ban-semantic-groups/$dep"; mkdir -p "$dir"
+            echo "=== BAN $dep ==="
+            if ! GITHUB_OUTPUT='' python cim-data/maintenance/ban-semantic/stage-group.py --check cim-data > "$dir/metadata.json"; then failed=1; continue; fi
+            cat "$dir/metadata.json"
+            fp=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["fingerprint"])' "$dir/metadata.json")
+            echo "fp$dep=$fp" >> "$GITHUB_OUTPUT"
+            if ! found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ban-semantic-candidat-$dep-$fp&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id'); then failed=1; continue; fi
+            if [ -n "$found" ]; then echo "Preuve existante $dep : $found"; continue; fi
+            export CIM_BAN_EXPECTED="$fp"
+            if python cim-data/maintenance/ban-semantic/stage-group.py --stage cim-data "$dir" > "$dir/stage.log" 2>&1; then
+              echo "build$dep=true" >> "$GITHUB_OUTPUT"
+              python - "$dir/BAN_GROUP_PROOF.json" <<'PY'
+          import json,sys,collections
+          p=json.load(open(sys.argv[1]));values=list(p['proof'].values())
+          print(json.dumps({'department':p['department'],'scope':p['scope'],'source_sha256':p['source_sha256'],'pci_refresh_required':p.get('pci_refresh_required',False),'previous_pci_edition':p.get('previous_pci_edition'),'new_pci_edition':p.get('new_pci_edition'),'statuses':dict(collections.Counter(v['status'] for v in values)),'old':sum(v['old_addresses'] for v in values),'new':sum(v['new_addresses'] for v in values),'added':sum(v.get('added',0) for v in values),'removed':sum(v.get('removed',0) for v in values),'changed':sum(v.get('changed',0) for v in values),'coordinate_changes':sum(v.get('coordinate_changes',0) for v in values),'candidate_files':len(p['candidate_files']),'held':{c:v.get('held_source_changes',{}) for c,v in p['proof'].items() if any(v.get('held_source_changes',{}).values())},'blocked':{c:{'status':v['status'],'reasons':v.get('reasons',{}),'fields':v.get('conflicting_fields',{})} for c,v in p['proof'].items() if v['status'].startswith('BLOCKED')}}))
+          PY
+            else tail -12 "$dir/stage.log"; failed=1; fi
+          done
+          exit "$failed"
+      - name: Conserver la preuve et les candidats BAN 13
+        if: always() && steps.stage.outputs.build13 == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: ban-semantic-candidat-33-${{ steps.edition.outputs.fingerprint }}
-          path: ${{ runner.temp }}/ban-semantic-group/
+          name: ban-semantic-candidat-13-${{ steps.stage.outputs.fp13 }}
+          path: ${{ runner.temp }}/ban-semantic-groups/13/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Conserver la preuve et les candidats BAN 33
+        if: always() && steps.stage.outputs.build33 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ban-semantic-candidat-33-${{ steps.stage.outputs.fp33 }}
+          path: ${{ runner.temp }}/ban-semantic-groups/33/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Conserver la preuve et les candidats BAN 44
+        if: always() && steps.stage.outputs.build44 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ban-semantic-candidat-44-${{ steps.stage.outputs.fp44 }}
+          path: ${{ runner.temp }}/ban-semantic-groups/44/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Conserver la preuve et les candidats BAN 69
+        if: always() && steps.stage.outputs.build69 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ban-semantic-candidat-69-${{ steps.stage.outputs.fp69 }}
+          path: ${{ runner.temp }}/ban-semantic-groups/69/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Conserver la preuve et les candidats BAN 75
+        if: always() && steps.stage.outputs.build75 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ban-semantic-candidat-75-${{ steps.stage.outputs.fp75 }}
+          path: ${{ runner.temp }}/ban-semantic-groups/75/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Conserver la preuve et les candidats BAN 92
+        if: always() && steps.stage.outputs.build92 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ban-semantic-candidat-92-${{ steps.stage.outputs.fp92 }}
+          path: ${{ runner.temp }}/ban-semantic-groups/92/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Conserver la preuve et les candidats BAN 93
+        if: always() && steps.stage.outputs.build93 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ban-semantic-candidat-93-${{ steps.stage.outputs.fp93 }}
+          path: ${{ runner.temp }}/ban-semantic-groups/93/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Conserver la preuve et les candidats BAN 94
+        if: always() && steps.stage.outputs.build94 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ban-semantic-candidat-94-${{ steps.stage.outputs.fp94 }}
+          path: ${{ runner.temp }}/ban-semantic-groups/94/
           if-no-files-found: error
           retention-days: 7
