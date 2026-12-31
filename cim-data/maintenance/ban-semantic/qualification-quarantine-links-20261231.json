@@ -1,0 +1,403 @@
+{
+  "schema": "cim-ban-quarantine-add-only-1",
+  "publication": false,
+  "source_sha256": {
+    "92": "807c66048402c6b6c95094795b809504a54a15b575343ad71e3cf6628a32ceb4",
+    "93": "e6ac28bb14ed077c5f5a6612c395a6f6d295323ff4f38ea33406b3dbaf4cb826",
+    "94": "75e33c9eae41bddd25e9d707977aa3380a1b307ac4391b7e5fbdef802a876650"
+  },
+  "file_proofs": {
+    "group-92-00.json.gz": {
+      "old_sha256": "3990bb8b9f4b7deebe7ce30598b0dd1f3358c7375fc16ee87a4c379912f3c0fb",
+      "new_sha256": "4754bdea9afa5feed7553abd729c65e0425a8b7e5cabb1ada647d79471948a0d",
+      "members_changed": [
+        "92002",
+        "92004",
+        "92007",
+        "92020",
+        "92022"
+      ],
+      "members_preserved": [
+        "92009",
+        "92012",
+        "92014",
+        "92019"
+      ]
+    },
+    "group-92-01.json.gz": {
+      "old_sha256": "1d64087c80863698df93088fc76434ecccd4f8684fdcf43e1f3e7232152df4db",
+      "new_sha256": "123595fe5f523fa357ba7d4b155c5b49f674ca8d8d612ef10de6174bc519ae5e",
+      "members_changed": [
+        "92025",
+        "92035"
+      ],
+      "members_preserved": [
+        "92023",
+        "92024",
+        "92026",
+        "92032",
+        "92033",
+        "92036",
+        "92040",
+        "92044"
+      ]
+    },
+    "group-92-02.json.gz": {
+      "old_sha256": "d9217278f2605e448f764c38ac60e9831f5733224dde307e94f6a0eea6dc8cdb",
+      "new_sha256": "f0bb70048e70a108068ddef9a2dc5525dd17b09e15097b0d6dc4f93acab932f2",
+      "members_changed": [
+        "92046",
+        "92071"
+      ],
+      "members_preserved": [
+        "92047",
+        "92048",
+        "92049",
+        "92050",
+        "92051",
+        "92060",
+        "92062",
+        "92063",
+        "92064",
+        "92072"
+      ]
+    },
+    "group-93-00.json.gz": {
+      "old_sha256": "7802842d8f2349781df87abcb3d3e213327cd9356f5a8523ff42e4150ec90c17",
+      "new_sha256": "bcc5cec54614351586430aeb1c83a4ad9134b62fd9e301a8168b997d57108c18",
+      "members_changed": [
+        "93007",
+        "93010"
+      ],
+      "members_preserved": [
+        "93001",
+        "93005",
+        "93006",
+        "93008",
+        "93013",
+        "93014"
+      ]
+    },
+    "group-93-02.json.gz": {
+      "old_sha256": "996f5be0472cbb5dd481d83f75ef4a31643ba9fa1d48ddaa76e642bde5460ed0",
+      "new_sha256": "18aa2634a00a514a0e6f3a53af5c554abda93f2702acfcf33fb3dc9b342e610b",
+      "members_changed": [
+        "93051",
+        "93053",
+        "93055"
+      ],
+      "members_preserved": [
+        "93047",
+        "93048",
+        "93049",
+        "93050"
+      ]
+    },
+    "group-93-04.json.gz": {
+      "old_sha256": "cedbde36237ee25e9b1c5732d009a1b9ec9cccfd3bd1207a1c33a726e49bb750",
+      "new_sha256": "8690973c1abed8e53d3b1ec81fcdf3756a4b955c733a9fe88b5873d32590bea9",
+      "members_changed": [
+        "93073"
+      ],
+      "members_preserved": [
+        "93074",
+        "93077",
+        "93078",
+        "93079"
+      ]
+    },
+    "group-94-01.json.gz": {
+      "old_sha256": "a9404698819f1666c1f8a8ef6b5cf3bddf3bb7f91dc71f29eddeed4111082489",
+      "new_sha256": "cc5efc0c04b821116fb41bb28950040cdd5f88bd4fa31bf55e8840a58354deed",
+      "members_changed": [
+        "94047"
+      ],
+      "members_preserved": [
+        "94033",
+        "94034",
+        "94037",
+        "94038",
+        "94041",
+        "94042",
+        "94043",
+        "94044",
+        "94046",
+        "94048",
+        "94052",
+        "94053",
+        "94054",
+        "94055"
+      ]
+    },
+    "group-94-02.json.gz": {
+      "old_sha256": "e4c01375f26e57cdc88ac3a3f635ce89458452ec69bf6dddde6ede05ade94291",
+      "new_sha256": "5b695652f74cd1dd484acf71cfbe3f537300a3a38d683cd96b5487724a4e8387",
+      "members_changed": [
+        "94060"
+      ],
+      "members_preserved": [
+        "94056",
+        "94058",
+        "94059",
+        "94065",
+        "94067",
+        "94068",
+        "94069",
+        "94070",
+        "94071",
+        "94073",
+        "94074",
+        "94075"
+      ]
+    },
+    "group-94-03.json.gz": {
+      "old_sha256": "1bf3887dd763abc941e3b5daaf5b89472e5faf0f3a1cf3acec796f4a85713af3",
+      "new_sha256": "1a8b9b7491624f2913476efb6fe959d42845878487f45ebb1dd36218aefe35ce",
+      "members_changed": [
+        "94081"
+      ],
+      "members_preserved": [
+        "94076",
+        "94077",
+        "94078",
+        "94079",
+        "94080"
+      ]
+    }
+  },
+  "communes": {
+    "92002": {
+      "original_identity_sha256": "aec6f878c1d76dda87f06f7d17a710fe09f07ace8b46178b4b8500289755c763",
+      "file": "group-92-00.json.gz",
+      "links": 1507,
+      "parcellesLiees": 1270,
+      "adresses": 11813,
+      "voies": 499,
+      "ambiguous_ids_held": 6,
+      "source_field_changes_held": 0
+    },
+    "92004": {
+      "original_identity_sha256": "16d88d392a0885a10768f930c795aa0751bc9b538ad3b547c4a46f3b7f4ce537",
+      "file": "group-92-00.json.gz",
+      "links": 269,
+      "parcellesLiees": 175,
+      "adresses": 7137,
+      "voies": 331,
+      "ambiguous_ids_held": 165,
+      "source_field_changes_held": 0
+    },
+    "92007": {
+      "original_identity_sha256": "a563bb06fa73b0bc3a9e8d6f9fc918ea642d1fecaf4eb52c31c25c0b666541e4",
+      "file": "group-92-00.json.gz",
+      "links": 1110,
+      "parcellesLiees": 803,
+      "adresses": 3620,
+      "voies": 235,
+      "ambiguous_ids_held": 9,
+      "source_field_changes_held": 0
+    },
+    "92020": {
+      "original_identity_sha256": "9b426764f6563a0fcd8fad0374da245246cf8d3f3bc40d4c5bf76e6c5e41f29c",
+      "file": "group-92-00.json.gz",
+      "links": 796,
+      "parcellesLiees": 607,
+      "adresses": 3402,
+      "voies": 193,
+      "ambiguous_ids_held": 6,
+      "source_field_changes_held": 0
+    },
+    "92022": {
+      "original_identity_sha256": "920924561dfcf54ed158117907357b629ae2dcc52d90e248a75b4b8c08ff7381",
+      "file": "group-92-00.json.gz",
+      "links": 157,
+      "parcellesLiees": 95,
+      "adresses": 3032,
+      "voies": 136,
+      "ambiguous_ids_held": 1,
+      "source_field_changes_held": 0
+    },
+    "92025": {
+      "original_identity_sha256": "b248c9405d4c07a8c66ada8a6ce04a4ff9891b687b428e93522a14af599bea37",
+      "file": "group-92-01.json.gz",
+      "links": 356,
+      "parcellesLiees": 176,
+      "adresses": 13242,
+      "voies": 494,
+      "ambiguous_ids_held": 3,
+      "source_field_changes_held": 0
+    },
+    "92035": {
+      "original_identity_sha256": "cfeff3bec43d77c20627442587ef2a70bf2f6e63e3063bb6d87e88bfdb5fa145",
+      "file": "group-92-01.json.gz",
+      "links": 26,
+      "parcellesLiees": 26,
+      "adresses": 3051,
+      "voies": 113,
+      "ambiguous_ids_held": 20,
+      "source_field_changes_held": 0
+    },
+    "92046": {
+      "original_identity_sha256": "c90d3f39d897524ac48f678cbe217b8fd86dd8a4b8284afe92c79242027e2515",
+      "file": "group-92-02.json.gz",
+      "links": 31,
+      "parcellesLiees": 20,
+      "adresses": 3703,
+      "voies": 183,
+      "ambiguous_ids_held": 3,
+      "source_field_changes_held": 0
+    },
+    "92071": {
+      "original_identity_sha256": "0caf60827695370547ff37efa42dab78ab1389cdfa288c1d442a01355ca01b57",
+      "file": "group-92-02.json.gz",
+      "links": 1351,
+      "parcellesLiees": 1007,
+      "adresses": 2914,
+      "voies": 163,
+      "ambiguous_ids_held": 51,
+      "source_field_changes_held": 0
+    },
+    "93007": {
+      "original_identity_sha256": "9481aff4dcae6b92cb20f3c00262848a7edebe1031cb2ec4b71433ea97279401",
+      "file": "group-93-00.json.gz",
+      "links": 586,
+      "parcellesLiees": 386,
+      "adresses": 10023,
+      "voies": 409,
+      "ambiguous_ids_held": 1,
+      "source_field_changes_held": 0
+    },
+    "93010": {
+      "original_identity_sha256": "56671be54d495ae37f7435ef12f1ae34b21f61dfebcdb858abbf269de4521a46",
+      "file": "group-93-00.json.gz",
+      "links": 2123,
+      "parcellesLiees": 1520,
+      "adresses": 8258,
+      "voies": 357,
+      "ambiguous_ids_held": 8,
+      "source_field_changes_held": 0
+    },
+    "93051": {
+      "original_identity_sha256": "7d9d08f533959e3fc373f0e518ddeca9c361a38e45b9dfe61e22afe9f3f1c073",
+      "file": "group-93-02.json.gz",
+      "links": 2671,
+      "parcellesLiees": 2033,
+      "adresses": 10318,
+      "voies": 477,
+      "ambiguous_ids_held": 7,
+      "source_field_changes_held": 119
+    },
+    "93053": {
+      "original_identity_sha256": "1b6a514f9a3d0da96d617b50da342fd1297dec003a2a63b50d6c8865c46f1a64",
+      "file": "group-93-02.json.gz",
+      "links": 86,
+      "parcellesLiees": 80,
+      "adresses": 5934,
+      "voies": 268,
+      "ambiguous_ids_held": 2,
+      "source_field_changes_held": 0
+    },
+    "93055": {
+      "original_identity_sha256": "4ef8f2e1cf77f576b0f391ff4e39ba3d0ca455b89bd0aa94dbb4115ff39f60bf",
+      "file": "group-93-02.json.gz",
+      "links": 3816,
+      "parcellesLiees": 2513,
+      "adresses": 3476,
+      "voies": 188,
+      "ambiguous_ids_held": 5,
+      "source_field_changes_held": 0
+    },
+    "93073": {
+      "original_identity_sha256": "9ed5701e49c531e2d1f8b650339729c976798c04fa683e841edc06d007aec3db",
+      "file": "group-93-04.json.gz",
+      "links": 8935,
+      "parcellesLiees": 8139,
+      "adresses": 9426,
+      "voies": 297,
+      "ambiguous_ids_held": 16,
+      "source_field_changes_held": 0
+    },
+    "94047": {
+      "original_identity_sha256": "824296cf59f000cd54a9defe921bdad1dcd50cd9606976a74be941edb4edf2ea",
+      "file": "group-94-01.json.gz",
+      "links": 2386,
+      "parcellesLiees": 1974,
+      "adresses": 1762,
+      "voies": 104,
+      "ambiguous_ids_held": 2,
+      "source_field_changes_held": 0
+    },
+    "94060": {
+      "original_identity_sha256": "c0694f74e6fa90f91e0db796a9850996b80d9764fc749be9e4dc968710a80c9b",
+      "file": "group-94-02.json.gz",
+      "links": 70,
+      "parcellesLiees": 56,
+      "adresses": 3350,
+      "voies": 168,
+      "ambiguous_ids_held": 9,
+      "source_field_changes_held": 0
+    },
+    "94081": {
+      "original_identity_sha256": "9c247a3a1019057ad9c4b3d82a8517c69b29af73245da78e38d231848f231e28",
+      "file": "group-94-03.json.gz",
+      "links": 379,
+      "parcellesLiees": 329,
+      "adresses": 12029,
+      "voies": 454,
+      "ambiguous_ids_held": 19,
+      "source_field_changes_held": 4
+    }
+  },
+  "totals": {
+    "installed_addresses": 116490,
+    "source_ids": 116473,
+    "new_links": 26655,
+    "addresses_enriched": 22936,
+    "ambiguous_ids_quarantined": 333,
+    "historical_conflict_ids_retained": 333,
+    "changed_fields_retained": 123,
+    "unknown_ids_not_added": 2
+  },
+  "verification": {
+    "status": "PASS_EXACT_ADD_ONLY_AND_UNAMBIGUOUS_SOURCE",
+    "counts": {
+      "rows": 116490,
+      "links": 26655,
+      "addresses": 22936,
+      "changed_members": 18,
+      "untouched_members": 67
+    },
+    "fixtures": [
+      {
+        "code": "92002",
+        "slug": "rue-de-l-abbaye",
+        "id": "92002_0011_00001",
+        "number": "1",
+        "address": "1 Rue de l'Abbaye 92160 Antony",
+        "idu": "92002000AK0135",
+        "lon": 2.300271,
+        "lat": 48.753958
+      },
+      {
+        "code": "93007",
+        "slug": "avenue-albert-einstein",
+        "id": "93007_0055_00001",
+        "number": "1",
+        "address": "1 Avenue Albert Einstein 93150 Le Blanc-Mesnil",
+        "idu": "93007000BK0001",
+        "lon": 2.467902,
+        "lat": 48.947795
+      },
+      {
+        "code": "94047",
+        "slug": "rue-antoine-de-saint-exupery",
+        "id": "94047_0004_00001",
+        "number": "1",
+        "address": "1 Rue Antoine de Saint-Exupéry 94520 Mandres-les-Roses",
+        "idu": "94047000AK0548",
+        "lon": 2.53838,
+        "lat": 48.703684
+      }
+    ],
+    "proof_sha256": "87dcafe27971c164da6dd87087bbb81214276147793e6130c77f3c878dac3266"
+  }
+}
