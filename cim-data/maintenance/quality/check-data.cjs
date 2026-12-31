@@ -9,6 +9,7 @@ const cad=read('runtime/cadastre-catalogue.v1.json');const ban=read('runtime/ban
 console.log(JSON.stringify({territoires:nav.length,seriesControlees:stats,zonesRpls:total,secteursPrix:irCount,communesIris:Object.keys(ir.statistics).length,cadastre:nbCad,ban:nbBan},null,2));
 
 require('./check-demographie.cjs');
+require('./check-population-reference.cjs');
 
 require('./check-permis.cjs');
 
