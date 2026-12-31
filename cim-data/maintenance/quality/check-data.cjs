@@ -29,3 +29,7 @@ require("./check-patrimoine.cjs");
 require("./check-iris-extended.cjs");
 
 require("./check-historique-marche.cjs");
+
+require("./check-ma-position.cjs");
+
+require("./check-camera-fullscreen.cjs");
