@@ -24,6 +24,7 @@ for(const match of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)){
 }
 assert(paths.size>=10,'Périmètre de comparaison incomplet');
 if(fs.existsSync(path.join(root,'assets/guide-cim-data.mp4')))paths.add('assets/guide-cim-data.mp4');
+for(const key of ['comparables','syndic','neuf','ar']){const f='assets/guide-'+key+'.mp4';assert(fs.existsSync(path.join(root,f)),'Vidéo de chapitre absente : '+key);paths.add(f);}
 for(const name of ['index.html','prix-m2-marseille-par-arrondissement.html','estimation-immobiliere-marseille-prix-m2.html','bibliotheque-immobilier-marseille.html'])paths.add('../'+name);
 // All published ARCEP communal shards are small enough to verify exhaustively.
 // Read from the checked-out exact reference, not a mutable live catalogue.
