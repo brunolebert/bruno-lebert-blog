@@ -278,6 +278,15 @@ await go(ctx,cfg.name+' découpages municipaux Toulouse et Nice, conservation IR
   await p.getByRole('button',{name:'Vue France'}).click();await p.waitForFunction(()=>document.querySelector('#cimPriceLegendCompact2026')?.textContent.includes('France · repère national')&&document.querySelector('#cimMunicipalLegend')?.hidden,undefined,{timeout:30000});
  }
 });
+
+await go(ctx,cfg.name+' parc de logements Insee : échelle, édition et absence',async p=>{
+ const desktop=cfg.name==='ordinateur';let requests=0;await p.route('**/cim-data/insee-parc/**',async route=>{requests++;await route.continue();});
+ const name='Population et parc de logements (Insee)';const open=async(code,expected,extra=[])=>{await p.goto(exp+'?territoire='+code,{waitUntil:'domcontentloaded'});const pane=p.locator('[data-cim-insee-parc]');await pane.getByText(name,{exact:true}).waitFor();assert.equal(await pane.getAttribute('open'),null);const before=requests;assert.equal(before,0);await pane.getByText(name,{exact:true}).click();await p.waitForFunction(()=>document.querySelector('[data-cim-insee-parc]')?.dataset.state==='ready',undefined,{timeout:20000});const t=(await pane.innerText()).replace(/\s/g,'');assert(t.includes(expected.replace(/\s/g,'')),t);for(const q of extra)assert(t.includes(q.replace(/\s/g,'')),q+' · '+t);assert(t.includes('recensement2023')&&t.includes('2017')&&t.includes('Source:Insee')&&t.includes('n’estpasnécessairementdisponible'));assert(requests>before);requests=0;return pane;};
+ let box=await open(desktop?'13036':'13011',desktop?'Eyragues':'Les Baux-de-Provence',desktop?['4298','2252','7,7 %']:['264','269','45,3 %']);await box.getByText('Comparer avec 2017',{exact:true}).click();assert((await box.innerText()).includes('2017'));
+ box=await open(desktop?'13205':'75108',desktop?'Marseille 5e Arrondissement':'Paris 8e Arrondissement',desktop?['45702','31231','9,5 %','arrondissement municipal']:['35317','27411','13,6 %','arrondissement municipal']);
+ await p.route('https://geo.api.gouv.fr/communes/97501?**',async route=>route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:{code:'97501',nom:'Miquelon-Langlade',centre:{type:'Point',coordinates:[-56.33,46.94]},bbox:{type:'Polygon',coordinates:[[[-56.4,46.9],[-56.25,46.9],[-56.25,47.1],[-56.4,47.1],[-56.4,46.9]]]}}}));
+ await p.goto(exp+'?territoire=97501',{waitUntil:'domcontentloaded'});box=p.locator('[data-cim-insee-parc]');await box.getByText(name,{exact:true}).click();await p.waitForFunction(()=>document.querySelector('[data-cim-insee-parc]')?.dataset.state==='unavailable',undefined,{timeout:20000});assert((await box.innerText()).includes('ni zéro habitant ni zéro logement'));
+});
 await ctx.close();} } finally {await browser.close();} console.log(JSON.stringify({passed:checks,failed:failures},null,2));if(failures.length||!checks.length)process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1});
 
 

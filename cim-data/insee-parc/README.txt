@@ -1,0 +1,4 @@
+Source : Insee, séries historiques du recensement de la population (RP 2023 ; géographie 01/01/2026, page diffusée 13/10/2026, fichier du 03/06/2026).
+https://www.insee.fr/fr/statistiques/9003931
+Licence Ouverte v2.0 : https://www.insee.fr/fr/information/2008466?page=copyright.htm
+Les fichiers sont des statistiques agrégées par commune et arrondissement municipal, uniquement population et catégories de logement, 2017 et 2023, superficie. Aucun enregistrement individuel. Les données source sont conservées à cinq décimales (entier divisé par 100000), arrondies uniquement à l'affichage. Aucune valeur inventée. Les valeurs absentes sont distinctes de zéro. Les comparaisons de population utilisent six années d'écart : le questionnaire de 2018 et la crise sanitaire imposent une lecture prudente. Les logements vacants ne sont pas un stock d'offres en cours.

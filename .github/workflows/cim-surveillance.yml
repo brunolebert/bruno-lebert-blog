@@ -15,6 +15,7 @@ on:
       - 'cim-qa/actualisation-habitat-*'
       - 'cim-qa/actualisation-fiscalite-*'
       - 'cim-qa/actualisation-transit-*'
+      - 'cim-qa/actualisation-insee-parc-*'
       - 'main'
 permissions:
   contents: read
@@ -24,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   public:
-    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-tempo-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-ecln-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-dvf-officiel-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-habitat-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-fiscalite-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-transit-'')'
+    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-tempo-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-ecln-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-dvf-officiel-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-habitat-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-fiscalite-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-transit-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-insee-parc-'')'
     strategy:
       fail-fast: false
       matrix:
@@ -437,5 +438,48 @@ jobs:
           name: transit-candidat-${{ steps.source.outputs.fingerprint }}
           path: |
             ${{ runner.temp }}/transit-candidate/
+          if-no-files-found: error
+          retention-days: 7
+
+  insee-parc-candidate:
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/actualisation-insee-parc-')
+    concurrency:
+      group: cim-insee-parc-candidate
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tester le catalogue Insee et les garde-fous
+        run: python cim-data/maintenance/insee-parc/test-stage.py
+      - name: Vérifier l’édition des séries historiques Insee
+        id: source
+        run: python cim-data/maintenance/insee-parc/stage.py --check cim-data
+      - name: Vérifier si le candidat a déjà été produit
+        if: steps.source.outputs.changed == 'true'
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINGERPRINT: ${{ steps.source.outputs.fingerprint }}
+        run: |
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=insee-parc-candidat-$FINGERPRINT&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id')
+          if [ -n "$found" ]; then echo "build=false" >> "$GITHUB_OUTPUT"; echo "Candidat existant : $found"; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Préparer les repères communaux en isolation
+        if: steps.existing.outputs.build == 'true'
+        env:
+          CIM_INSEE_PARC_FINGERPRINT: ${{ steps.source.outputs.fingerprint }}
+        run: python cim-data/maintenance/insee-parc/stage.py cim-data "$RUNNER_TEMP/insee-parc-candidate"
+      - name: Conserver le candidat pour qualification, sans publication
+        if: steps.existing.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: insee-parc-candidat-${{ steps.source.outputs.fingerprint }}
+          path: |
+            ${{ runner.temp }}/insee-parc-candidate/
           if-no-files-found: error
           retention-days: 7
