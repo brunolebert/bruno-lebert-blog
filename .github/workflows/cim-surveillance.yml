@@ -583,7 +583,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Tester le rapprochement sémantique
-        run: python cim-data/maintenance/ban-semantic/test-group.py
+        run: python .github/cim-qa/test-group-v2.py
       - name: Qualifier six départements, sans publication
         run: |
           set -u
@@ -600,7 +600,7 @@ jobs:
                 python - "$dir/BAN_GROUP_PROOF.json" <<'PY'
           import json,sys,collections
           p=json.load(open(sys.argv[1]));values=list(p['proof'].values())
-          print(json.dumps({'department':p['department'],'scope':p['scope'],'source_sha256':p['source_sha256'],'statuses':dict(collections.Counter(v['status'] for v in values)),'old':sum(v['old_addresses'] for v in values),'new':sum(v['new_addresses'] for v in values),'added':sum(v['added'] for v in values),'removed':sum(v['removed'] for v in values),'changed':sum(v['changed'] for v in values),'new_aliases':sum(v['new_aliases'] for v in values),'candidate_files':len(p['candidate_files'])}))
+          print(json.dumps({'department':p['department'],'scope':p['scope'],'source_sha256':p['source_sha256'],'statuses':dict(collections.Counter(v['status'] for v in values)),'old':sum(v['old_addresses'] for v in values),'new':sum(v['new_addresses'] for v in values),'added':sum(v.get('added',0) for v in values),'removed':sum(v.get('removed',0) for v in values),'changed':sum(v.get('changed',0) for v in values),'new_aliases':sum(v.get('new_aliases',0) for v in values),'candidate_files':len(p['candidate_files']),'blocked':{c:{'status':v['status'],'reasons':v.get('reasons',{}),'fields':v.get('conflicting_fields',{})} for c,v in p['proof'].items() if v['status'].startswith('BLOCKED')}}))
           PY
               else tail -12 "$dir/stage.log"; failed=1; fi
             else failed=1; fi

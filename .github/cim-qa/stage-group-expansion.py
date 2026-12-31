@@ -2,7 +2,7 @@
 import hashlib,json,os,sys,tempfile,urllib.request,re
 from pathlib import Path
 sys.path.insert(0,str(Path('cim-data/maintenance/ban-semantic').resolve()))
-from reconcile_group import qualify
+from reconcile_group_v2 import qualify
 from reconcile import digest
 DEP=os.environ.get('CIM_BAN_DEP');assert DEP in {'44','69','75','92','93','94'},'Département hors pilote autorisé';SOURCE=f'https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-{DEP}.csv.gz';MAX=40*1024*1024
 UA={'User-Agent':'CIM-Data-Quality/1.0 (BAN actualisation semantique pilote)','Accept-Encoding':'identity'}
@@ -30,7 +30,7 @@ def fingerprint(root,source):
    for e in doc['shards']:
     f=e['file'];assert re.fullmatch(r'part-[A-Za-z0-9-]+\.json\.gz',f);shards[f]=digest((p.parent/f).read_bytes())
    pci[c]={'index':digest(data),'shards':shards}
- algorithm=digest(Path(__file__).read_bytes()+Path('cim-data/maintenance/ban-semantic/reconcile_group.py').read_bytes()+Path('cim-data/maintenance/ban-semantic/reconcile.py').read_bytes())
+ algorithm=digest(Path(__file__).read_bytes()+Path(__file__).with_name('reconcile_group_v2.py').read_bytes()+Path('cim-data/maintenance/ban-semantic/reconcile.py').read_bytes())
  return digest(json.dumps({'source':source,'bundles':files,'pci_indexes':pci,'algorithm':algorithm},sort_keys=True,separators=(',',':')).encode())[:24]
 def stage(root,out,expect):
  a=head();assert fingerprint(root,a)==expect,'Source ou périmètre changé depuis détection'
