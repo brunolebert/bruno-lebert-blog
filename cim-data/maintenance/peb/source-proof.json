@@ -1,0 +1,53 @@
+{
+  "source": "DGAC / SNIA via IGN Géoplateforme",
+  "metadata": "DGAC_Plan_d_Exposition_au_Bruit_PEB",
+  "cgu": "https://cartes.gouv.fr/cgu/",
+  "license": "CGU art. données, Licence Ouverte applicable à défaut de licence indiquée ; consultation directe, pas de stockage massif",
+  "wms": "https://data.geopf.fr/wms-v/ows",
+  "layer": "dgac_peb_plan_wmsv",
+  "formats": [
+    "EPSG:4326 GetFeatureInfo",
+    "EPSG:3857 GetMap"
+  ],
+  "proof": {
+    "ign-wms.xml": {
+      "sha256": "d50c10a6d285981f02310841d238d85cdfaf41a787a22602c873115609b6dcd4",
+      "size": 1188785
+    },
+    "peb-csw.xml": {
+      "sha256": "a77da9510b710143a3af1659e2e995d5ca8566a811a32c9f672478241b0d2185",
+      "size": 11697
+    },
+    "marseille-airport-peb.json": {
+      "sha256": "a2b29843c9b9bc7407663a6301fc5548cd9e6ab64e830feea9588dbd03373e4f",
+      "size": 1431
+    },
+    "cdg-airport-peb.json": {
+      "sha256": "98c1297400b23b81a0174e3ca8913e1c3569ecaaed83c7cb20cfc08989f416eb",
+      "size": 4871
+    },
+    "orly-airport-peb.json": {
+      "sha256": "24352ed1e929697efcd42b9f5f59c96fdf76f88b3969ee536fe7c34d05c0b232",
+      "size": 4324
+    },
+    "eyragues-peb.json": {
+      "sha256": "725803fb73ff321deedd86bcdc0204f68b4e96f6206c8d67f841ac220bdd3153",
+      "size": 137
+    },
+    "peb-3857.png": {
+      "sha256": "9a23b61b25f2db921821d40e5fd4ea2a83ef73b41a72086e7af45324ef0b7165",
+      "size": 26521
+    },
+    "peb-legend.png": {
+      "sha256": "396285f5b12286ef289ccf43c6e06dade284430e7e542d31d0d957b2373a2105",
+      "size": 554
+    }
+  },
+  "verified_cases": {
+    "Marseille airport A": "inside",
+    "CDG C": "inside",
+    "Orly B": "returned but point outside, flagged uncertain",
+    "Eyragues": "zero returned, no inference"
+  },
+  "limitations": "Not noise measurement, no absence guarantee, no individual legal certification."
+}

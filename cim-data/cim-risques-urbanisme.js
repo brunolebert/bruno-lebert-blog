@@ -101,6 +101,7 @@ function mount(parent,{code,address,parcel}){
  const section=el('section');section.id='cimRisquesUrbanisme';section.style.cssText='margin:10px 0;padding:10px;border:1px solid #d5e0eb;border-radius:9px;color:#183a59';
  const h=el('strong','Urbanisme et risques');const b=el('button','Consulter le zonage et les risques');b.type='button';b.style.cssText='display:block;width:100%;min-height:44px;background:white;color:#1468ab;border:1px solid #b1c6dc;border-radius:8px;font-weight:700;margin:7px 0;cursor:pointer';section.append(h,b);
  const result=el('div');result.hidden=true;section.append(result);parent.append(section);
+ window.CIMPEB?.mount(section,{point});
  b.onclick=async()=>{b.disabled=true;result.hidden=false;result.replaceChildren();
  const u=el('section'),r=el('section'),s=el('section');u.append(el('h4','Urbanisme · Géoportail'),el('p','Recherche…'));r.append(el('h4','Risques · Géorisques'),el('p','Recherche…'));s.dataset.cimPm1='';s.append(el('h4','Plans de prévention des risques (PM1)'),el('p','Recherche…'));result.append(u,r,s);
  const q=new URLSearchParams({latlon:point.join(',')});
