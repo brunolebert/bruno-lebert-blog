@@ -239,7 +239,7 @@ function displayCityGroup(name,items){
  document.getElementById("detailTitle").textContent=name+" · tous les arrondissements";
  document.getElementById("detailSubtitle").textContent=items.length+" arrondissements couverts dans le référentiel";
  const dossier=document.createElement("section");dossier.id="cimTerritoryDossier";dossier.style.cssText="padding:13px;font:13px/1.6 system-ui";
- const cityCodes={Marseille:'13055',Paris:'75056',Lyon:'69123'};if(cityCodes[name]){const cityCode=cityCodes[name];showMarket(dossier,cityCode);const stillCurrent=()=>dossier.isConnected&&document.getElementById('cimTerritoryDossier')===dossier;window.CIMFibreCommune?.mount(dossier,cityCode,stillCurrent);window.CIMRplsCommune?.mount(dossier,cityCode,stillCurrent);}const note=document.createElement("p");note.textContent="Sélectionnez un arrondissement pour voir son dossier. Les prix de la ville regroupent les ventes réelles, pas les moyennes des arrondissements.";dossier.append(note);
+ const cityCodes={Marseille:'13055',Paris:'75056',Lyon:'69123'};if(cityCodes[name]){const cityCode=cityCodes[name];showMarket(dossier,cityCode);const stillCurrent=()=>dossier.isConnected&&document.getElementById('cimTerritoryDossier')===dossier;window.CIMFibreCommune?.mount(dossier,cityCode,stillCurrent);window.CIMRplsCommune?.mount(dossier,cityCode,stillCurrent);window.CIMShareLink?.mount(dossier,{kind:'territory',code:cityCode},stillCurrent);}const note=document.createElement("p");note.textContent="Sélectionnez un arrondissement pour voir son dossier. Les prix de la ville regroupent les ventes réelles, pas les moyennes des arrondissements.";dossier.append(note);
  for(const t of items){const b=document.createElement("button");b.type="button";b.className="suggestion";b.textContent=t.commune;b.addEventListener("click",()=>displayTerritory(t));dossier.append(b);}
  document.querySelector(".right")?.append(dossier);window.CIM328Volets?.show("right",true);
 }
@@ -308,7 +308,7 @@ function displayAddress(a,s){
  const id="universal:"+s.code+":"+s.slug+":"+String(a.numero)+":"+String(a.id_source_ban||a.id_ban_adresse||[lat,lon].join(","));
  const external={
    key:id,latitude:lat,longitude:lon,label:addressLabel(a),
-   code:s.code,commune:s.commune,numero:String(a.numero||""),voie:String(a.nom_voie||""),
+   code:s.code,commune:s.commune,numero:String(a.numero||""),voie:String(a.nom_voie||""),slug:String(s.slug||""),
    parcelles:String(a.cad_parcelles||""),banId:String(a.id_source_ban||a.id_ban_adresse||""),liveBan:!!a.liveBan
  };
  window.CIMExternalAddress=external;
@@ -529,15 +529,27 @@ function init(){
  }
  `;
  document.head.append(style);
+ const replayParcel=async target=>{
+  const map=window.CIMMap,ticket=serial;if(!map)return;
+  map.setView([target.lat,target.lon],17,{animate:false});const deadline=Date.now()+15000;
+  while(Date.now()<deadline&&serial===ticket){
+   const cad=window.CIMCadastreMarseille,current=cad?.getSelection?.();if(current)return;
+   const center=map.getCenter();if(Math.abs(center.lat-target.lat)>.002||Math.abs(center.lng-target.lon)>.002||map.getZoom()<16)return;
+   const parcel=cad?.visible?.().find(x=>x.idu===target.idu&&String(x.code)===target.idu.slice(0,5));
+   if(parcel&&Array.isArray(parcel.bbox)&&target.lon>=parcel.bbox[0]-.00002&&target.lon<=parcel.bbox[2]+.00002&&target.lat>=parcel.bbox[1]-.00002&&target.lat<=parcel.bbox[3]+.00002){cad.highlight(parcel);window.dispatchEvent(new CustomEvent('cim:parcel-requested',{detail:parcel}));return;}
+   await new Promise(resolve=>setTimeout(resolve,200));
+  }
+  if(serial===ticket)message('Parcelle du lien non retrouvée à ce cadrage. La carte reste centrée sur la localisation indiquée.');
+ };
  const direct=async()=>{
   const params=new URLSearchParams(location.search);
-  const c=params.get("code"),v=params.get("voie"),n=params.get("numero"),t=params.get("territoire"),adr=params.get("adresse")||params.get("q");
+  const c=params.get("code"),v=params.get("voie"),n=params.get("numero"),t=params.get("territoire"),adr=params.get("adresse")||params.get("q"),ban=params.get("ban");
   const validCode=x=>x&&/^(?:[0-9]{5}|2[AB][0-9]{3})$/.test(x);
   if(validCode(c)&&v&&n&&v.length<160&&n.length<16){
     try{
      const all=await indexPromise;const wanted=all.filter(x=>x.code===c&&normal(x.slug)===normal(v));
      if(wanted.length!==1){input.value=n+" "+v;await suggest();return;}
-     const parcel=params.get("parcelle");const a=(await loadStreet(wanted[0])).filter(x=>normal(x.numero)===normal(n)&&(!parcel||String(x.cad_parcelles||"").replace(/\s/g,"")===parcel.replace(/\s/g,"")));
+     const parcel=params.get("parcelle");const validBan=!ban||window.CIMShareLink?.banOK(ban,c);const a=(await loadStreet(wanted[0])).filter(x=>validBan&&normal(x.numero)===normal(n)&&(!ban||String(x.id_source_ban||x.id_ban_adresse||"")===ban)&&(!parcel||String(x.cad_parcelles||"").replace(/\s/g,"")===parcel.replace(/\s/g,"")));
      if(a.length===1){displayAddress(a[0],wanted[0]);return;}
      input.value=n+" "+v+" "+wanted[0].commune;await suggest();
     }catch{message("Adresse demandée indisponible.");}
@@ -556,7 +568,8 @@ function init(){
       const f=features.features.find(x=>String(x.properties.code)===t);
       if(f){const b=L.geoJSON(f).getBounds();item={code:t,commune:f.properties.nom,emprise:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],voies:"non qualifiées",adresses:"non qualifiées"};}
      }
-     if(item){displayTerritory(item);const quarter=params.get("quartier");if(quarter&&quarter.length<=180)window.dispatchEvent(new CustomEvent("cim:quartier-requested",{detail:{code:t,name:quarter}}));}else message("Territoire demandé indisponible.");
+     if(!item&&window.CIMBanLive&&window.AbortController){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000),ticket=serial;try{item=await window.CIMBanLive.commune(t,controller.signal);if(ticket!==serial)return;}finally{clearTimeout(timeout);}}
+     if(item){displayTerritory(item);const quarter=params.get("quartier");if(quarter&&quarter.length<=180)window.dispatchEvent(new CustomEvent("cim:quartier-requested",{detail:{code:t,name:quarter}}));const parcel=window.CIMShareLink?.parseParcel(params,t,item.emprise);if(parcel)replayParcel(parcel);else if(params.has('parcelle'))message('Lien cadastral incomplet ou non valide ; choisissez une parcelle sur la carte.');}else message("Territoire demandé indisponible.");
     }catch{message("Territoire demandé indisponible.");}
   }else if(adr&&adr.length<200){
     input.value=adr;await suggest();
