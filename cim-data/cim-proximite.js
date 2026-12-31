@@ -72,6 +72,7 @@ function mount(parent,{address,parcel},isCurrent){
  select.addEventListener('change',()=>{if(d.open)render();});
  mountQpv(d,point,parcel,isCurrent);
  window.CIMTransport?.mount(d,point,Boolean(parcel),isCurrent);
+ window.CIMTransitLocal?.mount(d,point,Boolean(parcel),isCurrent);
  parent.append(d);
 }
 window.CIMProximite={mount};

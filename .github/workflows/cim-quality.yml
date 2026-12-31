@@ -46,6 +46,8 @@ jobs:
           node cim-data/maintenance/quality/check-departements.cjs
           node cim-data/maintenance/quality/check-marche-apparent.cjs
           python3 cim-data/maintenance/dvf-official/test-stage.py
+          node cim-data/maintenance/quality/check-transit.cjs
+          python3 cim-data/maintenance/transit/test-stage.py
           node cim-data/maintenance/quality/check-fiscalite.cjs
           python3 cim-data/maintenance/fiscalite/test-stage.py
           node cim-data/maintenance/quality/check-habitat.cjs

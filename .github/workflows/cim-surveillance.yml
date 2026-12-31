@@ -14,6 +14,7 @@ on:
       - 'cim-qa/actualisation-dvf-officiel-*'
       - 'cim-qa/actualisation-habitat-*'
       - 'cim-qa/actualisation-fiscalite-*'
+      - 'cim-qa/actualisation-transit-*'
       - 'main'
 permissions:
   contents: read
@@ -23,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   public:
-    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-tempo-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-ecln-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-dvf-officiel-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-habitat-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-fiscalite-'')'
+    if: '!startsWith(github.ref, ''refs/heads/cim-qa/actualisation-bpe-'') && !startsWith(github.ref, ''refs/heads/cim-qa/fibre-communes-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-tempo-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-ecln-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-dvf-officiel-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-habitat-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-fiscalite-'') && !startsWith(github.ref, ''refs/heads/cim-qa/actualisation-transit-'')'
     strategy:
       fail-fast: false
       matrix:
@@ -393,5 +394,48 @@ jobs:
           path: |
             ${{ runner.temp }}/fiscalite-candidate/FISCALITE_REFRESH_MANIFEST.json
             ${{ runner.temp }}/fiscalite-candidate/fiscalite-communes/
+          if-no-files-found: error
+          retention-days: 7
+
+  transit-candidate:
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/actualisation-transit-')
+    concurrency:
+      group: cim-transit-candidate
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tester source, calendrier et garde-fous
+        run: python cim-data/maintenance/transit/test-stage.py
+      - name: Vérifier les éditions transport officielles
+        id: source
+        run: python cim-data/maintenance/transit/stage.py --check cim-data
+      - name: Vérifier si le candidat a déjà été produit
+        if: steps.source.outputs.changed == 'true'
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINGERPRINT: ${{ steps.source.outputs.fingerprint }}
+        run: |
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=transit-candidat-$FINGERPRINT&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id')
+          if [ -n "$found" ]; then echo "build=false" >> "$GITHUB_OUTPUT"; echo "Candidat existant : $found"; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Préparer au maximum quatre réseaux en isolation
+        if: steps.existing.outputs.build == 'true'
+        env:
+          CIM_TRANSIT_FINGERPRINT: ${{ steps.source.outputs.fingerprint }}
+        run: python cim-data/maintenance/transit/stage.py cim-data "$RUNNER_TEMP/transit-candidate"
+      - name: Conserver le candidat pour qualification, sans publication
+        if: steps.existing.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: transit-candidat-${{ steps.source.outputs.fingerprint }}
+          path: |
+            ${{ runner.temp }}/transit-candidate/
           if-no-files-found: error
           retention-days: 7

@@ -1,0 +1,667 @@
+{
+  "schema": "cim-transit-sources-1",
+  "pan": "https://transport.data.gouv.fr/api/datasets",
+  "sources": {
+    "rtm": {
+      "kind": "gtfs",
+      "publisher": "Métropole d'Aix-Marseille-Provence",
+      "producer_id": "59afbe7cc751df1980d8d1b5",
+      "licence": "lov2",
+      "dataset": "5b3b3de988ee38708ada1789",
+      "resource_id": 39589,
+      "resource_uuid": "7eef6ec9-9ebb-44f2-becb-2efc522522d6",
+      "format": "GTFS",
+      "source_version": "2026-12-29T16:36:16.290858Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "app.mecatran.com"
+    },
+    "aix": {
+      "kind": "gtfs",
+      "publisher": "Métropole d'Aix-Marseille-Provence",
+      "producer_id": "59afbe7cc751df1980d8d1b5",
+      "licence": "lov2",
+      "dataset": "5b3b3de988ee38708ada1789",
+      "resource_id": 39603,
+      "resource_uuid": "9b44cd04-63b5-46e7-a1f8-d5c1c9151d5a",
+      "format": "GTFS",
+      "source_version": "2026-11-11T13:21:31.894403Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "app.mecatran.com"
+    },
+    "bordeaux": {
+      "kind": "gtfs",
+      "publisher": "Bordeaux Métropole",
+      "producer_id": "5b0d11f688ee382af4b18c95",
+      "licence": "fr-lo",
+      "dataset": "67f5bad303325228295b7dff",
+      "resource_id": 83024,
+      "resource_uuid": "10b87ffe-e6bb-494d-93df-bb6019e223d9",
+      "format": "GTFS",
+      "source_version": "2026-12-29T20:51:34.978699Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "bdx.mecatran.com"
+    },
+    "zou-express": {
+      "kind": "gtfs",
+      "publisher": "Région Provence-Alpes-Côte-d'Azur",
+      "producer_id": "534fffa8a3a7292c64a780d2",
+      "licence": "lov2",
+      "dataset": "668d0a08a847603d391cbed7",
+      "resource_id": 82285,
+      "resource_uuid": "1164d75b-4a9f-4c5a-b765-31d861b34fda",
+      "format": "GTFS",
+      "source_version": "2026-12-29T00:00:00.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "www.datasud.fr"
+    },
+    "zou-proximite": {
+      "kind": "gtfs",
+      "publisher": "Région Provence-Alpes-Côte-d'Azur",
+      "producer_id": "534fffa8a3a7292c64a780d2",
+      "licence": "lov2",
+      "dataset": "668d0a18a847603d391cbeec",
+      "resource_id": 82137,
+      "resource_uuid": "9c8116cb-2f1a-4045-b149-c5bf6cae6bef",
+      "format": "GTFS",
+      "source_version": "2026-12-29T00:00:00.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "www.datasud.fr"
+    },
+    "paris": {
+      "kind": "paris-ods",
+      "publisher": "Île-de-France Mobilités",
+      "licence": "lov2",
+      "metadata": "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/zones-d-arrets",
+      "source_id": "zones-d-arrets",
+      "source_version": "2026-12-31T01:40:43+00:00",
+      "max_bytes": 5000000,
+      "directory": "transit-lo"
+    },
+    "lyon": {
+      "kind": "lyon-geojson",
+      "publisher": "SYTRAL Mobilités",
+      "producer_id": "68e3b9ef0e29271b26914921",
+      "licence": "lov2",
+      "dataset": "5e3aecb26f4441763a655639",
+      "resource_uuid": "8cd06f11-1702-4071-8970-b975bb97c624",
+      "source_version": "2026-12-15T14:09:59.389610+00:00",
+      "max_bytes": 12000000,
+      "directory": "transit-lo"
+    },
+    "nantes": {
+      "kind": "netex",
+      "publisher": "Nantes Métropole",
+      "producer_id": "534fff98a3a7292c64a78012",
+      "licence": "lov2",
+      "dataset": "685d9000ec5a7481ab634360",
+      "resource_id": 83253,
+      "resource_uuid": "4d422b8e-0908-4e2c-8b9a-d5275869be91",
+      "format": "NeTEx",
+      "source_version": "2026-12-09T11:55:04.169347Z",
+      "max_bytes": 15000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "data.nantesmetropole.fr"
+    },
+    "nice": {
+      "kind": "gtfs",
+      "publisher": "Métropole Nice Côte d'Azur",
+      "producer_id": "59aea226c751df38f3f6834b",
+      "licence": "lov2",
+      "dataset": "685181f3733800e180c475fa",
+      "resource_id": 83178,
+      "resource_uuid": "f5678ab2-c863-4b48-ba1f-9021c7d97634",
+      "format": "GTFS",
+      "source_version": "2026-12-28T23:09:18.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "chouette.enroute.mobi"
+    },
+    "strasbourg": {
+      "kind": "gtfs",
+      "publisher": "CTS - Compagnie des Transports Strasbourgeois",
+      "producer_id": "5ae16ff988ee3848de337bb3",
+      "licence": "lov2",
+      "dataset": "5ae1715488ee384c8ba0342b",
+      "resource_id": 79220,
+      "resource_uuid": "eeea9e52-4f8a-459e-aef5-a093a3b05356",
+      "format": "GTFS",
+      "source_version": "2026-12-24T14:20:56.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "opendata.cts-strasbourg.eu"
+    },
+    "lille": {
+      "kind": "gtfs",
+      "publisher": "Métropole Européenne de Lille ",
+      "producer_id": "58b69c62c751df4b175dd7a4",
+      "licence": "lov2",
+      "dataset": "665fe73f1da7949369f23bb5",
+      "resource_id": 81995,
+      "resource_uuid": "c9e5dd3f-8eed-4ad7-aec2-915240599cf6",
+      "format": "GTFS",
+      "source_version": "2026-12-25T00:20:49.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "media.ilevia.fr"
+    },
+    "toulon": {
+      "kind": "gtfs",
+      "publisher": "Métropole Toulon Provence Méditerranée",
+      "producer_id": "5b6c128d634f41593028881d",
+      "licence": "lov2",
+      "dataset": "5b6c1650634f4160a32d2a77",
+      "resource_id": 79560,
+      "resource_uuid": "b0789d9e-5077-4124-b6b2-773353ada8cf",
+      "format": "GTFS",
+      "source_version": "2026-12-03T15:43:43.248000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "static.data.gouv.fr"
+    },
+    "reims": {
+      "kind": "gtfs",
+      "publisher": "Fluo Grand Est",
+      "producer_id": "5d823fd98b4c411e38e820b4",
+      "licence": "lov2",
+      "dataset": "63b4c3d200fbf8e5ed9dde9a",
+      "resource_id": 80594,
+      "resource_uuid": "2b928243-523d-42c5-8cf3-77176c0247f6",
+      "format": "GTFS",
+      "source_version": "2026-12-17T23:01:14.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "api.grandest2.cityway.fr"
+    },
+    "st-etienne": {
+      "kind": "gtfs",
+      "publisher": "Saint-Etienne Métropole",
+      "producer_id": "5c34c63a8b4c41718c8b236f",
+      "licence": "lov2",
+      "dataset": "5c34c93f8b4c4104b817fb3a",
+      "resource_id": 81023,
+      "resource_uuid": "fc66b270-658c-4678-9794-229a1a8a4938",
+      "format": "GTFS",
+      "source_version": "2026-12-29T05:25:47.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "bus-prod.saint-etienne-metropole.fr"
+    },
+    "dijon": {
+      "kind": "gtfs",
+      "publisher": "DiviaMobilités",
+      "producer_id": "5d2f1e41634f417a1d33f173",
+      "licence": "lov2",
+      "dataset": "5d31d8b69ce2e703da90b699",
+      "resource_id": 80742,
+      "resource_uuid": "e0dbd217-15cd-4e28-9459-211a27511a34",
+      "format": "GTFS",
+      "source_version": "2026-12-21T09:19:20.717000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "static.data.gouv.fr"
+    },
+    "nimes": {
+      "kind": "gtfs",
+      "publisher": "Tango",
+      "producer_id": "5c63eb3b634f414aa0d998d4",
+      "licence": "lov2",
+      "dataset": "5c642379634f41657e9b5ea4",
+      "resource_id": 82911,
+      "resource_uuid": "15aeb8a5-1cca-4bb9-ae5f-b6e67e4ff2ab",
+      "format": "GTFS",
+      "source_version": "2026-12-15T13:36:56.091000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "static.data.gouv.fr"
+    },
+    "pornic": {
+      "kind": "gtfs",
+      "publisher": "CA PORNIC AGGLO PAYS DE RETZ",
+      "producer_id": "6a4398a405b31f9248403183",
+      "licence": "lov2",
+      "dataset": "6b226c4da18bc2c3adfcf5c6",
+      "resource_id": 84353,
+      "resource_uuid": "32f4f032-5a5c-407b-a1f9-8b41af725bf1",
+      "format": "GTFS",
+      "source_version": "2026-12-16T10:47:42.590000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "static.data.gouv.fr"
+    },
+    "chamonix": {
+      "kind": "gtfs",
+      "publisher": "Transdev Chamonix",
+      "producer_id": "6569b5e82545dcc4a568b668",
+      "licence": "lov2",
+      "dataset": "6569e1dd21f63c926518143b",
+      "resource_id": 82663,
+      "resource_uuid": "83a2f241-a0a4-4901-b77b-8a71572a9f6a",
+      "format": "GTFS",
+      "source_version": "2026-12-07T16:33:57.174000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "static.data.gouv.fr"
+    },
+    "courchevel": {
+      "kind": "gtfs",
+      "publisher": "Transdev Savoie",
+      "producer_id": "6683aef03153036d215ebd9f",
+      "licence": "lov2",
+      "dataset": "6793a20138660ccb8785df10",
+      "resource_id": 84102,
+      "resource_uuid": "cefefa57-65ca-4f9e-94be-c1fd3dc5551a",
+      "format": "GTFS",
+      "source_version": "2026-12-29T09:59:41.432000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "static.data.gouv.fr"
+    },
+    "valdisere": {
+      "kind": "gtfs",
+      "publisher": "Communauté de Communes Haute-Tarentaise",
+      "producer_id": "67977285fa5aa2951c512fb7",
+      "licence": "lov2",
+      "dataset": "6798942abc43332729738b53",
+      "resource_id": 83629,
+      "resource_uuid": "d6c3eae8-fab6-4ff2-adc2-32bb2d213dd7",
+      "format": "GTFS",
+      "source_version": "2026-12-15T03:00:00.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "zenbus.net"
+    },
+    "cannes": {
+      "kind": "gtfs",
+      "publisher": "Palmbus",
+      "producer_id": "5c65a43a634f41156b2de37e",
+      "licence": "lov2",
+      "dataset": "5c65bad88b4c4143d45c9d5c",
+      "resource_id": 79420,
+      "resource_uuid": "47bc8088-6c72-43ad-a959-a5bbdd1aa14f",
+      "format": "GTFS",
+      "source_version": "2026-12-29T07:08:31.832000Z",
+      "max_bytes": 45000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "static.data.gouv.fr"
+    },
+    "citalis": {
+      "kind": "gtfs",
+      "publisher": "CITALIS",
+      "producer_id": "67d95699c8bde60a00c0e281",
+      "licence": "lov2",
+      "dataset": "67d9595a0a0c002ca694c072",
+      "resource_id": 82879,
+      "resource_uuid": "fc065c47-8644-4941-a8ca-4d8322a45749",
+      "format": "GTFS",
+      "source_version": "2026-12-24T11:32:53.728000Z",
+      "max_bytes": 8000000,
+      "bounds": [
+        55,
+        -22,
+        56,
+        -20
+      ],
+      "directory": "transit-lo",
+      "download_host": "static.data.gouv.fr"
+    },
+    "deauville": {
+      "kind": "gtfs",
+      "publisher": "Syndicat mixte Atoumod",
+      "producer_id": "5cc844dd634f41078d8e2c8e",
+      "licence": "lov2",
+      "dataset": "66f677da53400e3740df1878",
+      "resource_id": 82317,
+      "resource_uuid": "f8955564-7fed-43c6-bc6d-628bfd0f7923",
+      "format": "GTFS",
+      "source_version": "2026-12-18T10:24:48.031000Z",
+      "max_bytes": 45000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-lo",
+      "download_host": "static.data.gouv.fr"
+    },
+    "toulouse": {
+      "kind": "gtfs",
+      "publisher": "Toulouse métropole",
+      "producer_id": "534fffb3a3a7292c64a78129",
+      "licence": "odc-odbl",
+      "dataset": "56b0c2fba3a7294d39b88a86",
+      "resource_id": 81678,
+      "resource_uuid": "64318177-f5b5-4144-a6be-2d0f22d26c77",
+      "format": "GTFS",
+      "source_version": "2026-12-29T06:15:52.687610Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "data.toulouse-metropole.fr"
+    },
+    "montpellier": {
+      "kind": "gtfs",
+      "publisher": "Montpellier Méditerranée Métropole",
+      "producer_id": "5847cb5cc751df5d58c0bb7e",
+      "licence": "odc-odbl",
+      "dataset": "662ba9a3f7d9ff84a3060d0a",
+      "resource_id": 84199,
+      "resource_uuid": "93a29ce2-cfc8-44ff-b712-bcfd814b7f00",
+      "format": "GTFS",
+      "source_version": "2026-12-29T02:16:35.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "gtfsproxy.e-tam.fr"
+    },
+    "rennes": {
+      "kind": "gtfs",
+      "publisher": "STAR",
+      "producer_id": "5631e535c751df24cedcc3f1",
+      "licence": "odc-odbl",
+      "dataset": "580defb1a3a7292dcfa9d33f",
+      "resource_id": 83281,
+      "resource_uuid": "0644f537-575e-4cce-9570-06165d6f3b27",
+      "format": "GTFS",
+      "source_version": "2026-12-29T10:20:21.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "eu.ftp.opendatasoft.com"
+    },
+    "lehavre": {
+      "kind": "gtfs",
+      "publisher": "Réseau de transport en commun Le Havre Seine Métropole LiA",
+      "producer_id": "5cdd6a658b4c4129c70cbc44",
+      "licence": "odc-odbl",
+      "dataset": "617c12b7f9aaa6853cf6d303",
+      "resource_id": 84037,
+      "resource_uuid": "2178bfa8-9fe0-4633-8223-8c151728ef28",
+      "format": "GTFS",
+      "source_version": "2026-12-28T21:05:51.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "opendata.transports-lia.fr"
+    },
+    "grenoble": {
+      "kind": "gtfs",
+      "publisher": "Syndicat Mixte des Mobilités de l'Aire Grenobloise",
+      "producer_id": "575fc7f0c751df0e1dac31a0",
+      "licence": "odc-odbl",
+      "dataset": "5af03701b595081c1880a8a4",
+      "resource_id": 83459,
+      "resource_uuid": "b6ec7ba4-09bc-46df-b9a1-79a2c2668cf2",
+      "format": "GTFS",
+      "source_version": "2026-12-29T19:33:57.120834Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "data.mobilites-m.fr"
+    },
+    "angers": {
+      "kind": "gtfs",
+      "publisher": "Angers Loire Métropole",
+      "producer_id": "538346d6a3a72906c7ec5c36",
+      "licence": "odc-odbl",
+      "dataset": "6178cee254e3b3f0744a1318",
+      "resource_id": 80036,
+      "resource_uuid": "32f30b64-33f7-43bb-9b6f-34c21c2f83a3",
+      "format": "GTFS",
+      "source_version": "2026-12-10T01:01:34.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "chouette.enroute.mobi"
+    },
+    "antibes": {
+      "kind": "gtfs",
+      "publisher": "Communauté d'Agglomération Sophia Antipolis (CASA)",
+      "producer_id": "5a71cf5fc751df19bcdb5d11",
+      "licence": "odc-odbl",
+      "dataset": "5be2ce698b4c414a99f9d84c",
+      "resource_id": 79342,
+      "resource_uuid": "344e5a88-e993-4952-a8bf-503048020116",
+      "format": "GTFS",
+      "source_version": "2026-12-30T03:46:47.537854Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "open-share.agglo-casa.fr"
+    },
+    "labaule": {
+      "kind": "gtfs",
+      "publisher": "Transdev CapAtlantique Mobilités • Lila",
+      "producer_id": "693a8ee2dd89c7ae77190cb9",
+      "licence": "odc-odbl",
+      "dataset": "69413286d8eac0e7be03f284",
+      "resource_id": 83762,
+      "resource_uuid": "bf73faa9-d8b5-49de-b2c9-792225e1c060",
+      "format": "GTFS",
+      "source_version": "2026-12-30T13:13:53.337000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "static.data.gouv.fr"
+    },
+    "arcachon": {
+      "kind": "gtfs",
+      "publisher": "Nouvelle-Aquitaine Mobilités",
+      "producer_id": "5c52f0cc8b4c410915918eee",
+      "licence": "odc-odbl",
+      "dataset": "66985b97b0421c1296444b0c",
+      "resource_id": 82319,
+      "resource_uuid": "9564e981-7d13-481d-a29f-452025af7432",
+      "format": "GTFS",
+      "source_version": "2026-12-23T00:00:00.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "www.pigma.org"
+    },
+    "biarritz": {
+      "kind": "gtfs",
+      "publisher": "Syndicat des Mobilités Pays Basque-Adour",
+      "producer_id": "5b9fe153634f415dcb10db19",
+      "licence": "odc-odbl",
+      "dataset": "64106d7aad276449cf02fb0a",
+      "resource_id": 80701,
+      "resource_uuid": "a6c39f5b-9e05-4dc6-be13-f2620ff73216",
+      "format": "GTFS",
+      "source_version": "2026-12-19T01:34:14.034939Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "app.mecatran.com"
+    },
+    "megeve": {
+      "kind": "gtfs",
+      "publisher": "Région Auvergne-Rhône-Alpes",
+      "producer_id": "60784425bed18cfaefe5e653",
+      "licence": "odc-odbl",
+      "dataset": "607861844a84ad655a94f8c5",
+      "resource_id": 80964,
+      "resource_uuid": "71926816-92f8-4620-8b8f-e1804f645e26",
+      "format": "GTFS",
+      "source_version": "2026-12-28T22:23:35.000000Z",
+      "max_bytes": 30000000,
+      "bounds": [
+        -7,
+        40,
+        10,
+        53
+      ],
+      "directory": "transit-odbl",
+      "download_host": "api.oura3.cityway.fr"
+    }
+  }
+}
