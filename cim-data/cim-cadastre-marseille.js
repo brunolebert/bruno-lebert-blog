@@ -2,9 +2,19 @@
 (function(){
 "use strict";
 
-let registryPromise=null;
+let registryPromise=null,pageActive=true;
+async function loadRegistry(){
+ const url="runtime/cadastre-catalogue.v1.json?v=20261230-tourisme-anchor";
+ try{return await getJSON(url);}
+ catch(error){
+  if(!pageActive||!(error instanceof TypeError||/^HTTP (?:429|5\d\d) /.test(String(error?.message||""))))throw error;
+  await new Promise(resolve=>setTimeout(resolve,350));
+  if(!pageActive)throw error;
+  return getJSON(url);
+ }
+}
 function getRegistry(){
- if(!registryPromise)registryPromise=getJSON("runtime/cadastre-catalogue.v1.json?v=20261230-tourisme-anchor").then(data=>{
+ if(!registryPromise)registryPromise=loadRegistry().then(data=>{
   if(data.version!==1||!data.units||typeof data.units!=="object"||Array.isArray(data.units))throw Error("Catalogue cadastral invalide");
   const valid=Object.entries(data.units).filter(([code,row])=>{
    const b=row?.bbox;
@@ -178,7 +188,7 @@ function viewBounds(){
 }
 async function refresh(){
  const serial=++generation;
- if(!map||!layer)return;
+ if(!pageActive||!map||!layer)return;
 
  if(map.getZoom()<16){liveStatus(null,"off","");visibleParcels=[];layer.clearLayers();activeLayer.clearLayers();window.CIMCadastreViewport={territories:0,shards:0,parcels:0,failures:0,status:"below-threshold"};return;}
  const next=[];const currentParcels=[];
@@ -275,7 +285,7 @@ async function refresh(){
 
 
  }catch(e){
-  if(serial===generation){
+  if(pageActive&&serial===generation){
    layer.clearLayers(); activeLayer.clearLayers(); selected=null; visibleParcels=[]; pendingAddress=null;
    hadFailure=true;window.dispatchEvent(new CustomEvent("cim:parcel-data-unavailable"));
    window.CIMCadastreViewport={territories:0,shards:0,parcels:0,failures:1,status:"catalogue-error"};
@@ -285,6 +295,7 @@ async function refresh(){
 }
 
 function schedule(){
+ if(!pageActive)return;
  ++generation;liveAbort?.abort();liveAbort=null;
  liveStatus(null,"off","");
  if(layer)layer.clearLayers();
@@ -325,6 +336,8 @@ window.addEventListener("cim:address-selected",e=>{pendingAddress=e.detail?.addr
 window.addEventListener("cim:territory-selected",e=>{focusCode=String(e.detail?.territory?.code||"");pendingAddress=null;selected=null;if(activeLayer)activeLayer.clearLayers();if(map)schedule();});
 window.addEventListener("cim:reset-selection",()=>{focusCode=null;pendingAddress=null;selected=null;if(activeLayer)activeLayer.clearLayers();liveAbort?.abort();liveStatus(null,"off","");if(map)schedule();});
 window.addEventListener("cim:parcel-requested",e=>{if(e.detail?.code)focusCode=String(e.detail.code);});
+window.addEventListener("pagehide",()=>{pageActive=false;++generation;clearTimeout(timer);liveAbort?.abort();liveAbort=null;});
+window.addEventListener("pageshow",event=>{if(event.persisted){pageActive=true;if(map)schedule();}});
 window.addEventListener("cim:ready",init);
 
 if(document.readyState==="loading")
