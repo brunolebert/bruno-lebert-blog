@@ -185,27 +185,24 @@ async function selectNational(r,token){
   if(r.streetOnly){
    const b=item.emprise;if(!Array.isArray(b)||r.lon<b[0]||r.lon>b[2]||r.lat<b[1]||r.lat>b[3]){message("Point de voie non confirmé dans la commune.");return;}
    input.value=r.street+" "+r.commune;
-   const title=document.getElementById("detailTitle"),sub=document.getElementById("detailSubtitle");if(title)title.textContent=r.street+" · "+r.commune;if(sub)sub.textContent="Numéro non référencé par l’IGN · position approximative de la voie";
-   const dossier=document.getElementById("cimTerritoryDossier");if(dossier){const note=document.createElement("p");note.textContent="La carte est centrée sur la voie, pas sur un numéro ni un logement. Sélectionnez vous-même le contour cadastral du bien.";note.className="cim-street-fallback-note";dossier.prepend(note);const view=window.CIMMap,epoch=serial;view?.invalidateSize({pan:true,debounceMoveend:true});view?.setView([r.lat,r.lon],17,{animate:false});requestAnimationFrame(()=>requestAnimationFrame(()=>{if(serial!==epoch||window.CIMExternalAddress!==null||window.CIMSelectedTerritory?.code!==r.code||!note.isConnected)return;view?.invalidateSize({pan:true,debounceMoveend:true});view?.setView([r.lat,r.lon],17,{animate:false});note.dataset.cimStreetReady="true";}));}
+   const title=document.getElementById("detailTitle"),sub=document.getElementById("detailSubtitle");if(title)title.textContent=r.street+" · "+r.commune;if(sub)sub.textContent=r.localStreet?"Numéro non retrouvé dans les adresses locales · position approximative de la voie":"Numéro non référencé par l’IGN · position approximative de la voie";
+   const dossier=document.getElementById("cimTerritoryDossier");if(dossier){const note=document.createElement("p");note.textContent=r.localStreet?"Repère indicatif calculé à partir des adresses connues de cette voie, pas sur le numéro recherché. Sélectionnez le contour cadastral souhaité.":"La carte est centrée sur la voie, pas sur un numéro ni un logement. Sélectionnez vous-même le contour cadastral du bien.";note.className="cim-street-fallback-note";dossier.prepend(note);const view=window.CIMMap,epoch=serial;view?.invalidateSize({pan:true,debounceMoveend:true});view?.setView([r.lat,r.lon],17,{animate:false});requestAnimationFrame(()=>requestAnimationFrame(()=>{if(serial!==epoch||window.CIMExternalAddress!==null||window.CIMSelectedTerritory?.code!==r.code||!note.isConnected)return;view?.invalidateSize({pan:true,debounceMoveend:true});view?.setView([r.lat,r.lon],17,{animate:false});note.dataset.cimStreetReady="true";}));}
   }
  }catch(e){if(t===serial){message("Emprise officielle de cette commune indisponible.");liveOption(input.value,t);}}
  finally{clearTimeout(timer);if(liveSearchAbort===controller)liveSearchAbort=null;}
 }
-function matches(q,all){
- const terms=normal(q)
-   .replace(/^\d+[a-z]?\s*/,"")
-   .replace(/\b\d{5}\b/g,"")
-   .replace(/[,;]/g," ")
-   .split(" ").filter(Boolean);
+function matches(q,all,contextCode){
+ const terms=normal(q).replace(/^\d+[a-z]?\s*/,"").replace(/\b\d{5}\b/g,"").replace(/[,;]/g," ").split(" ").filter(Boolean);
  if(!terms.length)return [];
- let rows=all.filter(s=>terms.every(t=>s.hay.includes(t)));
- if(!rows.length){const significant=terms.filter(t=>!['de','du','des','d','la','le','les','l'].includes(t));if(significant.length>=2)rows=all.filter(s=>significant.every(t=>s.hay.includes(t)));}
- return rows.sort((a,b)=>{
-     const aa=a.voie.startsWith(terms[0])?0:1;
-     const bb=b.voie.startsWith(terms[0])?0:1;
-     return aa-bb||a.commune.localeCompare(b.commune,"fr");
-   }).slice(0,12);
+ const significant=terms.filter(t=>!['de','du','des','d','la','le','les','l'].includes(t));
+ const strict=x=>terms.every(t=>x.hay.includes(t));const broad=x=>significant.length>=2&&significant.every(t=>x.hay.includes(t));
+ const query=terms.join(' ');const explicit=x=>query.endsWith(' '+normal(x.commune))&&normal(x.commune).length>=4;
+ const rows=all.filter(x=>strict(x)||broad(x));return rows.sort((a,b)=>{
+  const rank=x=>[(x.code===contextCode?0:1),explicit(x)?0:1,strict(x)?0:1,x.voie.startsWith(terms[0])?0:1];const ar=rank(a),br=rank(b);for(let i=0;i<ar.length;i++)if(ar[i]!==br[i])return ar[i]-br[i];return a.commune.localeCompare(b.commune,'fr')||a.voie.localeCompare(b.voie,'fr');
+ }).slice(0,12);
 }
+function localContext(nav){const explicit=String(window.CIMExternalAddress?.code||window.CIMSelectedTerritory?.code||'');if(explicit)return explicit;const map=window.CIMMap;if(!map||map.getZoom()<12)return '';const c=map.getCenter();return (nav?.territoires||[]).filter(t=>Array.isArray(t.emprise)&&c.lng>=t.emprise[0]&&c.lng<=t.emprise[2]&&c.lat>=t.emprise[1]&&c.lat<=t.emprise[3]).sort((a,b)=>Math.hypot((a.centre?.lat??c.lat)-c.lat,(a.centre?.lon??c.lng)-c.lng)-Math.hypot((b.centre?.lat??c.lat)-c.lat,(b.centre?.lon??c.lng)-c.lng))[0]?.code||'';}
+function localStreetOption(s,addresses,token){const points=addresses.filter(a=>a.lon!=null&&a.lat!=null&&Number.isFinite(Number(a.lon))&&Number.isFinite(Number(a.lat)));if(!points.length)return;const median=(k)=>{const a=points.map(v=>Number(v[k])).sort((x,y)=>x-y);return a[Math.floor(a.length/2)];};const lon=median('lon'),lat=median('lat'),near=[...points].sort((a,b)=>Math.hypot(Number(a.lon)-lon,Number(a.lat)-lat)-Math.hypot(Number(b.lon)-lon,Number(b.lat)-lat))[0];const street=String(near.nom_voie||s.slug);option('Localiser '+street+' · '+s.commune,'Numéro exact non retrouvé · repère approximatif de la voie',()=>selectNational({type:'street',streetOnly:true,localStreet:true,code:s.code,commune:s.commune,street,lon:Number(near.lon),lat:Number(near.lat)},token));}
 function actualNumber(q){
  const m=normal(q).match(/^(\d+[a-z]?)\s+/);
  return m?m[1]:null;
@@ -327,7 +324,7 @@ function displayAddress(a,s){
    radius:9,color:"#fff",weight:3,
    fillColor:"#0A3A8F",fillOpacity:1
  }).addTo(map);
- map.setView([lat,lon],17);
+ map.stop();map.setView([lat,lon],17,{animate:false});const epoch=serial;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(serial!==epoch||window.CIMExternalAddress?.key!==id)return;map.invalidateSize({pan:true,debounceMoveend:true});map.setView([lat,lon],17,{animate:false});}));
 
  const title=document.getElementById("detailTitle");
  const subtitle=document.getElementById("detailSubtitle");
@@ -366,7 +363,7 @@ async function renderStreet(s,number,token){
     String(a.numero).localeCompare(String(b.numero),"fr",{numeric:true})
   );
   if(!filtered.length){
-   message("Aucun numéro correspondant dans cette voie.");liveOption(input.value.trim(),token);
+   localStreetOption(s,addresses,token);if(!suggestions.children.length)message("Aucun numéro correspondant dans cette voie.");liveOption(input.value.trim(),token);
    return;
   }
   for(const a of filtered.slice(0,35))
@@ -439,28 +436,19 @@ async function suggest(){
     for(const t of candidates)option(t.commune,territoryHint(t),()=>displayTerritory(t));
   }
 
-  const found=matches(q,all);
+  const contextCode=localContext(await territoryDataPromise);if(token!==serial)return;const found=matches(q,all,contextCode);
   if(!found.length){
     if(!suggestions.children.length)
       message("Aucune voie correspondante dans le référentiel local");
     return;
   }
   if(number){
-   await Promise.all(found.slice(0,5).map(async s=>{
-     try{
-      const data=await loadStreet(s);
-      if(token!==serial)return;
-      const candidates=data.filter(a=>normal(a.numero).startsWith(number)).sort((a,b)=>
-        Number(normal(b.numero)===number)-Number(normal(a.numero)===number)||
-        Number(!!b.cad_parcelles)-Number(!!a.cad_parcelles));
-      const seen=new Set();
-      for(const a of candidates){
-        const id=String(a.id_source_ban||a.id_ban_adresse||"")+"|"+[a.numero,a.lat,a.lon,a.cad_parcelles].join("|");
-        if(seen.has(id))continue;seen.add(id);if(seen.size>8)break;
-        option(addressLabel(a),(normal(a.numero)===number?"Adresse BAN · ":"Autre numéro proposé · ")+referenceLabel(a,s.code),()=>displayAddress(a,s));
-      }
-     }catch(e){console.warn("BAN",s.code,s.slug,e);}
-   }));
+   const loaded=await Promise.all(found.slice(0,5).map(async st=>{try{return {st,data:await loadStreet(st)}}catch(e){console.warn("BAN",st.code,st.slug,e);return {st,data:[]};}}));
+   if(token!==serial)return;
+   for(const {st,data} of loaded){const candidates=data.filter(a=>normal(a.numero).startsWith(number)).sort((a,b)=>Number(normal(b.numero)===number)-Number(normal(a.numero)===number)||Number(!!b.cad_parcelles)-Number(!!a.cad_parcelles));const exact=candidates.some(a=>normal(a.numero)===number);
+    if(!exact&&data.length)localStreetOption(st,data,token);
+    const seen=new Set();for(const a of candidates){const id=String(a.id_source_ban||a.id_ban_adresse||"")+"|"+[a.numero,a.lat,a.lon,a.cad_parcelles].join("|");if(seen.has(id))continue;seen.add(id);if(seen.size>8)break;option(addressLabel(a),(normal(a.numero)===number?"Adresse BAN · ":"Autre numéro proposé · ")+referenceLabel(a,st.code),()=>displayAddress(a,st));}
+   }
    if(token===serial&&!suggestions.children.length)
     message("Aucun numéro trouvé dans les données locales ; précisez la rue ou la commune");
   }else{
