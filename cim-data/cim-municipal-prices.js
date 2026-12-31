@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const ODBL={'34172':{name:'Montpellier',scope:'quartiers municipaux',city:'montpellier',count:7,attribution:'Montpellier Méditerranée Métropole · OpenStreetMap contributors',source:'https://data.montpellier3m.fr/dataset/quartiers-de-montpellier',sourceHash:'ef04e61505448ff39368cb13dfe17db72917fb0b567e94e366b30f14c4000f74'},'35238':{name:'Rennes',scope:'quartiers municipaux',city:'rennes',count:12,attribution:'Rennes Métropole',source:'https://www.data.gouv.fr/datasets/perimetres-des-12-quartiers-de-rennes',sourceHash:'71b67296666b796193d21aa5b3f9fc455771ce0a00d3b9a7122428fd46e0141d'}};
-const META={'31555':{name:'Toulouse',scope:'quartiers de démocratie locale',file:'toulouse-markets-candidate.json',count:20},'06088':{name:'Nice',scope:'territoires de proximité',file:'nice-markets-candidate.json',count:6},...ODBL};
+const META={'31555':{name:'Toulouse',scope:'quartiers de démocratie locale',file:'toulouse-markets-candidate.json',count:20},'06088':{name:'Nice',scope:'territoires de proximité',file:'nice-markets-candidate.json',count:6},'59350':{name:'Lille',scope:'quartiers et communes associées',file:'lille-markets-candidate.json',count:12},...ODBL};
 const validId=x=>typeof x==='string'&&/^[a-z0-9-]{1,60}$/.test(x);
 function joinOdbl(code,g,s){
  const m=ODBL[code];if(!m||g?.type!=='FeatureCollection'||!Array.isArray(g.features)||g.features.length!==m.count||g.metadata?.source!==m.source||g.metadata?.source_sha256!==m.sourceHash||s?.metadata?.source!==m.source||s.metadata?.source_sha256!==m.sourceHash||g.metadata?.licence!=='ODbL 1.0'||s.metadata?.licence!=='ODbL 1.0'||s.source_dvf!==SOURCE_DVF||s.edition!=='octobre 2026'||Object.keys(s.statistics||{}).length!==m.count)throw Error('Source ODbL invalide');
@@ -29,8 +29,8 @@ function setup(m,menu,change){map=m;if(box)return;onChange=change;const l=el('la
  if(pending)box.checked=true;
 }
 function active(code){return !!box?.checked&&!!META[code]&&map?.getZoom()>=10;}
-function hide(){seq++;selected=null;inFlight=null;if(layer&&map?.hasLayer(layer))map.removeLayer(layer);layer=null;if(legend)legend.hidden=true;if(note)note.textContent=box?.checked?'Disponible à Toulouse, Nice, Montpellier et Rennes ; zoomez sur la ville.':'';}
-async function fetchJSON(url){const r=await fetch(url+'?v=20261231-3',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
+function hide(){seq++;selected=null;inFlight=null;if(layer&&map?.hasLayer(layer))map.removeLayer(layer);layer=null;if(legend)legend.hidden=true;if(note)note.textContent=box?.checked?'Disponible à Toulouse, Nice, Montpellier, Rennes et Lille ; zoomez sur la ville.':'';}
+async function fetchJSON(url){const r=await fetch(url+'?v=20261231-4',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
 async function load(code){if(!cache.has(code)){const m=ODBL[code],pre='decoupages-municipaux-odbl/';const f=m?Promise.all([fetchJSON(pre+m.city+'-contours.geojson'),fetchJSON(pre+m.city+'-prix.json')]).then(([g,s])=>joinOdbl(code,g,s)):fetchJSON('decoupages-municipaux/'+META[code].file);cache.set(code,f.then(j=>validate(code,j)).catch(e=>{cache.delete(code);throw e;}));}return cache.get(code);}
 
 const fmt=x=>x===null?'Échantillon insuffisant':nf.format(x)+' €/m²';
