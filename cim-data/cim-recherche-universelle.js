@@ -184,9 +184,9 @@ async function selectNational(r,token){
   displayTerritory(item);
   if(r.streetOnly){
    const b=item.emprise;if(!Array.isArray(b)||r.lon<b[0]||r.lon>b[2]||r.lat<b[1]||r.lat>b[3]){message("Point de voie non confirmé dans la commune.");return;}
-   window.CIMMap?.setView([r.lat,r.lon],17,{animate:false});input.value=r.street+" "+r.commune;
+   input.value=r.street+" "+r.commune;
    const title=document.getElementById("detailTitle"),sub=document.getElementById("detailSubtitle");if(title)title.textContent=r.street+" · "+r.commune;if(sub)sub.textContent="Numéro non référencé par l’IGN · position approximative de la voie";
-   const dossier=document.getElementById("cimTerritoryDossier");if(dossier){const note=document.createElement("p");note.textContent="La carte est centrée sur la voie, pas sur un numéro ni un logement. Sélectionnez vous-même le contour cadastral du bien.";note.className="cim-street-fallback-note";dossier.prepend(note);}
+   const dossier=document.getElementById("cimTerritoryDossier");if(dossier){const note=document.createElement("p");note.textContent="La carte est centrée sur la voie, pas sur un numéro ni un logement. Sélectionnez vous-même le contour cadastral du bien.";note.className="cim-street-fallback-note";dossier.prepend(note);const view=window.CIMMap,epoch=serial;view?.invalidateSize({pan:true,debounceMoveend:true});view?.setView([r.lat,r.lon],17,{animate:false});requestAnimationFrame(()=>requestAnimationFrame(()=>{if(serial!==epoch||window.CIMExternalAddress!==null||window.CIMSelectedTerritory?.code!==r.code||!note.isConnected)return;view?.invalidateSize({pan:true,debounceMoveend:true});view?.setView([r.lat,r.lon],17,{animate:false});note.dataset.cimStreetReady="true";}));}
   }
  }catch(e){if(t===serial){message("Emprise officielle de cette commune indisponible.");liveOption(input.value,t);}}
  finally{clearTimeout(timer);if(liveSearchAbort===controller)liveSearchAbort=null;}
