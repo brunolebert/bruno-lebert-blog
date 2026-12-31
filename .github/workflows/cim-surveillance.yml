@@ -657,3 +657,35 @@ jobs:
           path: ${{ runner.temp }}/ban-semantic-groups/94/
           if-no-files-found: error
           retention-days: 7
+
+  legacy64-diagnostic:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/cim-qa/actualisation-ban-legacy64-diagnostic-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Comparer les 64 unités historiques à la source officielle exacte
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/cim-qa/actualisation-ban-legacy64-diagnostic-20261231'
+          test "$(git rev-parse HEAD^1)" = '11ef6ddc1d84ba9743e59fd2d47552604eedf487'
+          f="$RUNNER_TEMP/cadastre-13-20260901.json.gz"
+          curl -fLsS --max-time 180 'https://cadastre.data.gouv.fr/data/etalab-cadastre/2026-09-01/geojson/departements/13/cadastre-13-parcelles.json.gz' -o "$f"
+          test "$(wc -c < "$f")" -eq 132670241
+          echo "7448dac315595533f352b067da9f8c3067a1c2e8d885a7928faa8025b2e613f7  $f" | sha256sum --check --strict
+          python .github/cim-legacy64-qa/compare-legacy.py cim-data "$f" "$RUNNER_TEMP/legacy64-proof"
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Conserver le diagnostic historique sans publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: cim-legacy64-diagnostic-20261231
+          path: ${{ runner.temp }}/legacy64-proof
+          retention-days: 7
