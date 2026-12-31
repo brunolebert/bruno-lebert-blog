@@ -1,0 +1,58 @@
+{
+  "toulouse.html": {
+    "code": "31555",
+    "count": 20,
+    "license": "Licence Ouverte v2.0",
+    "source_sha256": "f35dffad3db169ac91de1efbd6b30a0462755a163a402f0b2c673e9d4f79e9aa",
+    "candidate_sha256": "ebd48e1b79ca531cb61c0855f9113dabb027a37f86431b2927e1afef010c3f8b",
+    "block_sha256": "d064b50e68bd1d83e79c78c6fca928ed597e3d7f40558837710aa48540327cda"
+  },
+  "nice.html": {
+    "code": "06088",
+    "count": 6,
+    "license": "Licence Ouverte v2.0",
+    "source_sha256": "202728828f4a85910de0f73b0a64077672463d05f6351aef3de3af41a528ebac",
+    "candidate_sha256": "a4d660f984d3af7351068197efdc054fc1d737e142a5a7e8d38cb37e6428edbc",
+    "block_sha256": "276b804c932d653fdcb9484d2ffc1bc09902cf79fffcdf2fa07e63c83978687f"
+  },
+  "lille.html": {
+    "code": "59350",
+    "count": 12,
+    "license": "Licence Ouverte v2.0",
+    "source_sha256": "2628c374a37aab647e146aff50dad7e94de48d917c88297f3e686bd1652b366f",
+    "candidate_sha256": "6ee03f317a076e6b0b4b3699834ada21343bd4ffbd88aba14b4ee029106f351f",
+    "block_sha256": "09c271ce4ec2da90ba73351914de47217cd7f1befe7d230a45f9627ecba4a746"
+  },
+  "dijon.html": {
+    "code": "21231",
+    "count": 9,
+    "license": "Licence Ouverte v2.0",
+    "source_sha256": "7256b6393da8d79229a3ec58b94afa8358360035d7e3684a35e483656bc0a9eb",
+    "candidate_sha256": "b4c4e460d7c85d8931f371e4d661dc03aae39b3af85f5137ba9300e3c3b02f1c",
+    "block_sha256": "4c5affcaf0aed80f9d05927ddad0d5b4ec51834843ef493765b737516c1942a1"
+  },
+  "montpellier.html": {
+    "code": "34172",
+    "count": 7,
+    "license": "ODbL 1.0",
+    "source_sha256": "a0de1d01bdd6332dd9b326e25e8ab6a83128fc630526b8ad5dc70750651e819f",
+    "candidate_sha256": "f45b4fc29be7f71803b01859a343a587b3382ea0e3398d3ab5262cd9bfa969ef",
+    "block_sha256": "3f4cd86806620cef189dba46eae25dd3f61ef8f5f4c678df65b627da397f3934"
+  },
+  "rennes.html": {
+    "code": "35238",
+    "count": 12,
+    "license": "ODbL 1.0",
+    "source_sha256": "cb417c16ae43e5b392a1a9f72859fd85f64729ec6ff4e4ccff24f69b42777afe",
+    "candidate_sha256": "a861e680f6211864791c9959e0d74f032676e402f3e43e6859641bde074599b6",
+    "block_sha256": "0c8a3b355cbc2d8c6b19a7e33e2294cca3d0f9ad503ddae22a50ca16c3200a29"
+  },
+  "angers.html": {
+    "code": "49007",
+    "count": 10,
+    "license": "ODbL 1.0",
+    "source_sha256": "5f3b8218ebb5bc4266f37699c418476f822aefd85c5954a2ee672c090b47b484",
+    "candidate_sha256": "a37dfbaa5fa8a5fc705b7dd877ddd266b1587f5a01455e42292d2f8263e65d59",
+    "block_sha256": "f2e17372cbd48274d29d7e9b86a19e7b51743b069c8f72afb172aa6013d2288d"
+  }
+}

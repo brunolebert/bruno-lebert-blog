@@ -293,6 +293,11 @@ await go(ctx,cfg.name+' marchés CIM Data : parc de logements lisible et optionn
  await p.goto(base+'/cim-data/marches/alpilles.html',{waitUntil:'domcontentloaded'});const a=p.locator('#parc-logements');assert.equal(await a.locator('details').getAttribute('open'),null);await a.locator('summary').click();assert.equal(await a.locator('tbody tr').count(),16);const row=a.locator('tr[data-insee-code="13036"]');assert((await row.innerText()).replace(/\s/g,'').includes('42982252'));const baux=a.locator('tr[data-insee-code="13011"]');assert((await baux.innerText()).replace(/\s/g,'').includes('45,3%'));
 });
 
+await go(ctx,cfg.name+' marchés municipaux : 76 secteurs et accès direct carte',async p=>{
+ const rows=[['toulouse',20,'31555'],['nice',6,'06088'],['montpellier',7,'34172'],['rennes',12,'35238'],['lille',12,'59350'],['angers',10,'49007'],['dijon',9,'21231']];
+ for(const [city,n,code] of rows){await p.goto(base+'/cim-data/marches/'+city+'.html',{waitUntil:'domcontentloaded'});const b=p.locator('#quartiers-municipaux');assert(await b.isVisible());assert.equal(await b.locator('details').getAttribute('open'),null);await b.locator('summary').click();assert.equal(await b.locator('tbody tr').count(),n);assert((await b.locator('tbody a').first().getAttribute('href')).includes('territoire='+code+'&municipal='));}
+ await p.goto(base+'/cim-data/marches/'+(cfg.name==='ordinateur'?'lille':'angers')+'.html',{waitUntil:'domcontentloaded'});const b=p.locator('#quartiers-municipaux');await b.locator('summary').click();await b.getByRole('link',{name:cfg.name==='ordinateur'?'Vieux-Lille':'Centre Ville - La Fayette - Eblé',exact:true}).click();await p.waitForFunction(()=>document.querySelector('.leaflet-popup-content')?.textContent.includes('ventes retenues'),undefined,{timeout:35000});assert((await p.locator('.leaflet-popup-content').innerText()).includes(cfg.name==='ordinateur'?'Vieux-Lille':'Centre Ville - La Fayette - Eblé'));
+});
 await go(ctx,cfg.name+' Montpellier et Rennes, quartiers ODbL distincts des IRIS',async p=>{
  for(const [code,cityName,id,zone,n] of [['34172','Montpellier','port-marianne','Port Marianne',7],['35238','Rennes','1','Centre',12]]){
   await city(p,code,cityName,'secteurs IRIS');const original=await p.locator(legend).innerText();const before=await p.evaluate(()=>window.CIM317PriceRender.iris);assert(before>=n);
