@@ -4,7 +4,7 @@
 
 let registryPromise=null,pageActive=true;
 async function loadRegistry(){
- const url="runtime/cadastre-catalogue.v1.json?v=20261230-tourisme-anchor";
+ const url="runtime/cadastre-catalogue.v1.json?v=20261231-extension173-registry2";
  try{return await getJSON(url);}
  catch(error){
   if(!pageActive||!(error instanceof TypeError||/^HTTP (?:429|5\d\d) /.test(String(error?.message||""))))throw error;
@@ -18,7 +18,7 @@ function getRegistry(){
   if(data.version!==1||!data.units||typeof data.units!=="object"||Array.isArray(data.units))throw Error("Catalogue cadastral invalide");
   const valid=Object.entries(data.units).filter(([code,row])=>{
    const b=row?.bbox;
-   return /^(?:[0-9]{5}|2[AB][0-9]{3})$/.test(code)&&row.index==="cadastre/"+code+"/_index.json"&&Array.isArray(b)&&b.length===4&&b.every(Number.isFinite)&&b[0]>=-180&&b[2]<=180&&b[1]>=-90&&b[3]<=90&&b[0]<=b[2]&&b[1]<=b[3];
+   return /^(?:[0-9]{5}|2[AB][0-9]{3})$/.test(code)&&(row.index==="cadastre/"+code+"/_index.json"||row.index==="cadastre/"+code+"/index.json")&&Array.isArray(b)&&b.length===4&&b.every(Number.isFinite)&&b[0]>=-180&&b[2]<=180&&b[1]>=-90&&b[3]<=90&&b[0]<=b[2]&&b[1]<=b[3];
   });
   if(!valid.length||valid.length!==Object.keys(data.units).length)throw Error("Entrée de catalogue invalide");
   return valid;
