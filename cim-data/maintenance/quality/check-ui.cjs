@@ -493,6 +493,13 @@ await go(ctx,cfg.name+' Rennes : couverture des prix IRIS et période annuelle a
  await city(p,'35238','Rennes','secteurs IRIS');if(cfg.name==='mobile'){const close=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await close.isVisible())await close.click();}
  const lg=p.locator(legend);assert((await lg.innerText()).includes('11 / 93 zones avec prix'));const alt=lg.getByRole('button',{name:'Voir l’année 2025 · 45 / 93 zones'});await alt.click();await p.waitForFunction(()=>window.CIM317PriceRender?.scale?.period==='2025'&&window.CIM317PriceRender?.scale?.n===45&&document.querySelector('#cimPriceLegendCompact2026')?.textContent.includes('45 / 93 zones avec prix'),undefined,{timeout:15000});assert((await lg.innerText()).includes('Appartements · 2025'));assert.equal(await p.evaluate(()=>window.CIM317PriceRender.iris),93);
 });
+await go(ctx,cfg.name+' Rennes : périodes IRIS élargies sans mélange des couches',async p=>{
+ await city(p,'35238','Rennes','secteurs IRIS');if(cfg.name==='mobile'){const close=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await close.isVisible())await close.click();}
+ const lg=p.locator(legend),d=lg.locator('[data-cim-iris-periods]');await d.locator('summary').click();
+ for(const [period,n,label] of [['12M',43,'12 mois'],['18M',63,'18 mois'],['5A',82,'5 ans']]){await lg.locator('[data-cim-iris-period="'+period+'"]').click();await p.waitForFunction(({period,n})=>window.CIM317PriceRender?.scale?.period===period&&window.CIM317PriceRender?.scale?.n===n&&!window.CIM317PriceRender.territorial&&!window.CIM317PriceRender.quartiers&&window.CIM317PriceRender.iris===93,{period,n},{timeout:20000});assert((await lg.innerText()).includes(label));assert((await lg.innerText()).includes(n+' / 93 zones avec prix'));}
+ await lg.locator('[data-cim-iris-period="standard"]').click();await p.waitForFunction(()=>window.CIM317PriceRender?.scale?.period==='2026_S1'&&window.CIM317PriceRender?.scale?.n===11&&window.CIM317PriceRender.territorial,undefined,{timeout:15000});
+ await lg.locator('[data-cim-iris-periods] summary').click();await lg.locator('[data-cim-iris-period="5A"]').click();await p.getByRole('button',{name:'Vue France'}).click();await p.waitForFunction(()=>window.CIM317PriceRender?.scale?.period==='2026_S1'&&!window.CIM317PriceRender?.scale?.scope,undefined,{timeout:25000});
+});
 await go(ctx,cfg.name+' Montpellier et Rennes, quartiers ODbL distincts des IRIS',async p=>{
  for(const [code,cityName,id,zone,n] of [['34172','Montpellier','port-marianne','Port Marianne',7],['35238','Rennes','1','Centre',12]]){
   await city(p,code,cityName,'secteurs IRIS');const original=await p.locator(legend).innerText();const before=await p.evaluate(()=>window.CIM317PriceRender.iris);assert(before>=n);

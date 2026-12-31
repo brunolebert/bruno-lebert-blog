@@ -25,3 +25,5 @@ require('./check-dvf-address.cjs');
 require('./check-solaire-align.cjs');
 
 require("./check-patrimoine.cjs");
+
+require("./check-iris-extended.cjs");
