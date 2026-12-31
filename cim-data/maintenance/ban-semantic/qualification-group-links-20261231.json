@@ -1,0 +1,99 @@
+{
+  "source_artifact": 18309440957,
+  "source_sha256": {
+    "69": "cf37c27d06e6872e3063e8831310e7b7df820248a819f7dceb0efe597052b69a",
+    "92": "807c66048402c6b6c95094795b809504a54a15b575343ad71e3cf6628a32ceb4",
+    "93": "e6ac28bb14ed077c5f5a6612c395a6f6d295323ff4f38ea33406b3dbaf4cb826"
+  },
+  "communes": {
+    "69034": {
+      "new_links": 87,
+      "removed_links": 0,
+      "updated_rows": 78,
+      "held_coordinate_rows": 0,
+      "held_distances_m": [],
+      "verified_parcel_keys": 82
+    },
+    "69149": {
+      "new_links": 52,
+      "removed_links": 0,
+      "updated_rows": 52,
+      "held_coordinate_rows": 0,
+      "held_distances_m": [],
+      "verified_parcel_keys": 41
+    },
+    "69266": {
+      "new_links": 320,
+      "removed_links": 0,
+      "updated_rows": 303,
+      "held_coordinate_rows": 5,
+      "held_distances_m": [
+        5.151,
+        10.906,
+        16.433,
+        22.735,
+        223.081
+      ],
+      "verified_parcel_keys": 203
+    },
+    "92012": {
+      "new_links": 1,
+      "removed_links": 0,
+      "updated_rows": 1,
+      "held_coordinate_rows": 0,
+      "held_distances_m": [],
+      "verified_parcel_keys": 1
+    },
+    "92051": {
+      "new_links": 19,
+      "removed_links": 0,
+      "updated_rows": 19,
+      "held_coordinate_rows": 0,
+      "held_distances_m": [],
+      "verified_parcel_keys": 19
+    },
+    "93066": {
+      "new_links": 120,
+      "removed_links": 0,
+      "updated_rows": 118,
+      "held_coordinate_rows": 0,
+      "held_distances_m": [],
+      "verified_parcel_keys": 81
+    }
+  },
+  "files": {
+    "group-69-00.json.gz": {
+      "sha256": "80c9ce8ac3b207de71b7d1a0004357c6de51b3c5c87e7bad1deae19299486aaa",
+      "bytes": 725720,
+      "old_sha256": "46a3f6e30199507745472a15948a22cbc72866b3de0c4b82940801ad5817653b",
+      "preserved_members": 30
+    },
+    "group-69-01.json.gz": {
+      "sha256": "3132b42762ce690b25a7a1f0fd0cc292ae40505da8c18fe76f6d28bd6d8b1074",
+      "bytes": 712951,
+      "old_sha256": "1e206c54ba3e00f7965c3f6a8d9cea92e547267a101995369073ccc865333e23",
+      "preserved_members": 15
+    },
+    "group-92-00.json.gz": {
+      "sha256": "cf82ab7c4b65107f0a197c63fe6c46b0842be9320461060cbdb714df09444459",
+      "bytes": 625255,
+      "old_sha256": "3fc9cf1a5e8419cc49b9ed3648106b505ffaeaf1add3b7340eb4bc97156501fb",
+      "preserved_members": 8
+    },
+    "group-92-02.json.gz": {
+      "sha256": "483fe6ea3b2c640c926f8d0fb0980d396aa677d74630ee5d84ef0d0b9f7a2132",
+      "bytes": 680498,
+      "old_sha256": "fe3e83e6c35af667e40154e929bff10a21055b43668ed0005f5c80436c481fcb",
+      "preserved_members": 11
+    },
+    "group-93-03.json.gz": {
+      "sha256": "1608f91480151f358eb3918d3f4293226493c1b932b32d6d9024b2c2a4bb7c27",
+      "bytes": 647765,
+      "old_sha256": "fbd9ce1a7d655a9b47779100177bfa4c0070ea6edb53037133a32cfc22392268",
+      "preserved_members": 8
+    }
+  },
+  "held_coordinate_rows_digest": "3681ec3c1add07e4f4d14f03c1995c558e0d9c0fc76ec9b2275ccbb8cc6b230b",
+  "publication": false,
+  "note": "Only exact source IDU links present in installed PCI, no address coordinates changed, five source position changes held for independent evidence."
+}

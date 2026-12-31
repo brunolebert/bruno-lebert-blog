@@ -1,0 +1,18 @@
+{
+  "code": "13036",
+  "source_sha256": "8abe247a1b616052805e12d7e6b7ced1d0410f2afa32b9aa480996b6ca4c8d8a",
+  "old_format_proof_artifact": 18308635630,
+  "old_rows": 1962,
+  "source_rows": 1962,
+  "exact_signature_matches": 1962,
+  "old_id_absent": 0,
+  "source_duplicate_ids": 0,
+  "old_street_digest": "ecac943ac44dc2ef9bad7c14c5f32985fd82adbc267bc641f271a5d5bc73d94d",
+  "bundle_sha256": "ad27f2357a40274d4b6a1fd5bb4b384af8082c54273167aebbe289f1aac2937c",
+  "bytes": 31148,
+  "streets": 240,
+  "raw_links": 1938,
+  "kept_links": 0,
+  "publication": false,
+  "note": "No source data or old per-street files deleted. Another QA pass compares each exact ID and all 8 fields to historical street rows."
+}
