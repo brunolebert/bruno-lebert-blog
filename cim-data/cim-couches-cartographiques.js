@@ -279,7 +279,9 @@ function control(){
     const attr=map.getContainer().querySelector(".leaflet-control-attribution");
     const bottom=Math.min(mapBox.bottom-(attr?.getBoundingClientRect().height||0)-6,viewportBottom-6);
     if(mobile){
-      const top=Math.max(mapBox.top+6,viewportTop+6);
+      const triggerBottom=button.getBoundingClientRect().bottom+5;
+      const preferred=Math.max(mapBox.top+6,viewportTop+6,triggerBottom);
+      const top=bottom-preferred>=90?preferred:Math.max(mapBox.top+6,viewportTop+6);
       const left=Math.max(mapBox.left+6,viewportLeft+6);
       const width=Math.min(340,Math.max(100,Math.min(mapBox.right-6,viewportRight-6)-left));
       Object.assign(menu.style,{position:"fixed",top:top+"px",left:left+"px",width:width+"px",maxWidth:"none",maxHeight:Math.max(44,Math.floor(bottom-top))+"px",zIndex:"3500"});

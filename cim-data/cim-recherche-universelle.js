@@ -234,7 +234,7 @@ function displayCityGroup(name,items){
  const valid=items.filter(t=>Array.isArray(t.emprise)&&t.emprise.length===4&&t.emprise.every(Number.isFinite));
  if(valid.length!==items.length){message("Emprise de la ville incomplète ; choisissez un arrondissement");return;}
  const box=valid.reduce((b,t)=>[Math.min(b[0],t.emprise[0]),Math.min(b[1],t.emprise[1]),Math.max(b[2],t.emprise[2]),Math.max(b[3],t.emprise[3])],[Infinity,Infinity,-Infinity,-Infinity]);
- map.fitBounds([[box[1],box[0]],[box[3],box[2]]],{padding:[30,30],maxZoom:13});
+ map.fitBounds([[box[1],box[0]],[box[3],box[2]]],{padding:[30,30],maxZoom:13,animate:false});
  document.body.classList.add("cim-territory-mode");
  document.getElementById("detailTitle").textContent=name+" · tous les arrondissements";
  document.getElementById("detailSubtitle").textContent=items.length+" arrondissements couverts dans le référentiel";
@@ -271,7 +271,7 @@ function displayTerritory(t){
  const b=t.emprise;
  map.fitBounds(
    [[b[1],b[0]],[b[3],b[2]]],
-   {padding:[30,30],maxZoom:14}
+   {padding:[30,30],maxZoom:14,animate:false}
  );
 
  const title=document.getElementById("detailTitle");
