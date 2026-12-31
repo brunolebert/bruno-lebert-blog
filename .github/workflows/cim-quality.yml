@@ -35,6 +35,7 @@ jobs:
           node cim-data/maintenance/quality/check-qpv-proximite.cjs
           node cim-data/maintenance/quality/test-qpv-freshness.cjs
           node cim-data/maintenance/quality/check-transport.cjs
+          node cim-data/maintenance/quality/check-risques-precision.cjs
           node cim-data/maintenance/quality/check-bpe-national.cjs
           node cim-data/maintenance/quality/check-social-buildings.cjs
           node cim-data/maintenance/quality/check-rpls-communes.cjs

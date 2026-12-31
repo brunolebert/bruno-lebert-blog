@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),q=require('../../cim-risques-urbanisme.js');
+assert.equal(q.normalizeStatus('Risque Existant - très fort'),'Risque existant – très fort');assert.equal(q.normalizeStatus('Risque non Connu'),'Risque non connu');assert.equal(q.normalizeStatus('Risque Inconnu'),'Risque inconnu');assert.equal(q.normalizeStatus(null),'Non mentionné');
+assert.equal(q.normalizeStatus('Faible à modéré'),'Faible à modéré');assert.equal(q.pointOf({longitude:'',latitude:43}),null);assert.equal(q.pointOf({longitude:false,latitude:43}),null);
+const sample={adresse:{longitude:2.336751,latitude:48.862553,libelle:'Place du Palais Royal'},commune:{codeInsee:'75056',libelle:'Paris'},risquesNaturels:{inondation:{libelle:'Inondation',libelleStatutAdresse:'Risque Existant',libelleStatutCommune:'Risque Existant',present:true},radon:{libelle:'Radon',libelleStatutAdresse:'Risque Existant - très faible',present:true}},risquesTechnologiques:{}};
+const r=q.reportAtPoint(sample,'75101',[2.33684,48.8622]);assert.equal(Math.round(r.shift),40);assert.equal(r.address,'Place du Palais Royal');assert.equal(r.rows[1].address,'Risque existant – très faible');assert.throws(()=>q.reportAtPoint(sample,'13201',[2.33684,48.8622]));assert.throws(()=>q.reportAtPoint(sample,'75101',[2.3,48.9]));assert.throws(()=>q.reportAtPoint({...sample,commune:{}},'75101',[2.33684,48.8622]));
+const row=(name,id,status='production')=>({properties:{gpu_status:status,suptype:'pm1',idgen:id,nomsuplitt:name,typeass:'Enveloppe des zonages réglementaires'}});
+const data=(features,n=features.length)=>({type:'FeatureCollection',numberMatched:n,numberReturned:features.length,features});
+assert.deepEqual(q.pm1Rows(data([])),[]);assert.equal(q.pm1Rows(data([row('Test argiles','a'),row('Test argiles','a'),row('Non publié','b','archive')])).length,1);assert.throws(()=>q.pm1Rows(data([row('Test','x')],2)));
+console.log('PASS Géorisques : adresse source et écart, nuances et absences ; PM1 : dédoublonnage, statut production, réponses vides et incomplètes');
