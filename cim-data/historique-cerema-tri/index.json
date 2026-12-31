@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "edition": "DV3F 2026-1",
+  "years": [
+    2010,
+    2025
+  ],
+  "window": 3,
+  "min_mutations": 30,
+  "geography": "COG 2026 codes COM/ARM métropole ; tous les codes ayant un mouvement depuis le 01/01/2010 écartés par prudence ; libellé normalisé égal ; listes source identiques entre années",
+  "scope": "France métropolitaine, hors 57,67,68 ; pas de données individuelles",
+  "last_year_caution": "Période 2023–2025 susceptible d’être complétée ; périodes glissantes et chevauchantes, pas de somme ni moyenne des médianes annuelles",
+  "method": "Prix et volumes des ventes de biens uniques, catégories 111/121, conditions de vente particulières écartées par le Cerema ; ne pas fusionner avec DVF brut",
+  "source": "https://datafoncier.cerema.fr/donnees/autres-donnees-foncieres/indicateurs-prix",
+  "methodology": "https://doc-datafoncier.cerema.fr/doc/guide/dv3f/volume-et-prix",
+  "source_metadata": "https://doc-datafoncier.cerema.fr/doc/fiche_descriptive/dv3f",
+  "date_verification": "2026-12-31",
+  "cog_url": "https://www.insee.fr/fr/information/8740222",
+  "cog_hash": "7be1153de3a63df48fa0ca77f8490c8a0c5c9c4eb12f5cec1ca7f70b0237b1d3",
+  "movements_hash": "8b339fad8232e97233af3fd9468715af845e2cf8b14cb67b24d9a301ef8645f1",
+  "columns": [
+    "année de début de période (3 ans)",
+    "nbtrans",
+    "prix médian euro",
+    "q25 euro/m2",
+    "médiane euro/m2",
+    "q75 euro/m2",
+    "surface bâtie médiane m2"
+  ],
+  "territoires": 11697,
+  "geography_source_rows": 33298,
+  "records": 147147,
+  "excluded": {
+    "small": 773710,
+    "geographical_movement": 9977,
+    "out_of_scope": 1510
+  },
+  "sources": [
+    {
+      "start": 2010,
+      "end": 2012,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263662268242",
+      "size": 41751252,
+      "sha256": "fcafdfe51d43459780a9d977bb88f365dc7c67aa1fd9cede8db08ef124cb47fb",
+      "stats": {
+        "m": {
+          "included": 6633,
+          "excluded": {
+            "small": 26077,
+            "geographical_movement": 528,
+            "out_of_scope": 60
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2128,
+          "excluded": {
+            "small": 31050,
+            "geographical_movement": 81,
+            "out_of_scope": 39
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2011,
+      "end": 2013,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263660760791",
+      "size": 41667495,
+      "sha256": "7e439e6330f38fca0a0387b8bbe2a0d5032d6e59139ae7ffd8c25c0b45359b2f",
+      "stats": {
+        "m": {
+          "included": 6552,
+          "excluded": {
+            "small": 26157,
+            "geographical_movement": 530,
+            "out_of_scope": 59
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2050,
+          "excluded": {
+            "small": 31128,
+            "geographical_movement": 82,
+            "out_of_scope": 38
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2012,
+      "end": 2014,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263653138605",
+      "size": 41567214,
+      "sha256": "07459c85950acd2c148c39e78a6b05a6208bbde75f2285ea2ebc6798a4b3d2e6",
+      "stats": {
+        "m": {
+          "included": 6418,
+          "excluded": {
+            "small": 26300,
+            "geographical_movement": 521,
+            "out_of_scope": 59
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 1992,
+          "excluded": {
+            "small": 31185,
+            "geographical_movement": 83,
+            "out_of_scope": 38
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2013,
+      "end": 2015,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263621451955",
+      "size": 41833796,
+      "sha256": "26cb884f33b806a933aa23fe39dd610cc27a69a8b806e1c4334662ad1463dae9",
+      "stats": {
+        "m": {
+          "included": 6773,
+          "excluded": {
+            "small": 25907,
+            "geographical_movement": 554,
+            "out_of_scope": 64
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 1978,
+          "excluded": {
+            "small": 31204,
+            "geographical_movement": 79,
+            "out_of_scope": 37
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2014,
+      "end": 2016,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263681403498",
+      "size": 42146717,
+      "sha256": "224b64ce2e6a3d4fd5e4fcde4cfc2111054f09c16789ac809e8fdbc6a5ef40a0",
+      "stats": {
+        "m": {
+          "included": 7146,
+          "excluded": {
+            "small": 25526,
+            "geographical_movement": 561,
+            "out_of_scope": 65
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2021,
+          "excluded": {
+            "small": 31161,
+            "geographical_movement": 79,
+            "out_of_scope": 37
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2015,
+      "end": 2017,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263661915286",
+      "size": 42612800,
+      "sha256": "6e75502971fdf38f7107e743afcc7642df0caa9b045bf58b12409559ee563d52",
+      "stats": {
+        "m": {
+          "included": 7764,
+          "excluded": {
+            "small": 24886,
+            "geographical_movement": 584,
+            "out_of_scope": 64
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2048,
+          "excluded": {
+            "small": 31137,
+            "geographical_movement": 78,
+            "out_of_scope": 35
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2016,
+      "end": 2018,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263710602004",
+      "size": 43052336,
+      "sha256": "809e94973621063cac3acea277fb37563305af72ab56bb18d9c15a1b092c179d",
+      "stats": {
+        "m": {
+          "included": 8214,
+          "excluded": {
+            "small": 24398,
+            "geographical_movement": 614,
+            "out_of_scope": 72
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2110,
+          "excluded": {
+            "small": 31067,
+            "geographical_movement": 84,
+            "out_of_scope": 37
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2017,
+      "end": 2019,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263712850420",
+      "size": 43576010,
+      "sha256": "14cbf705909c614cc60987631816d0b69dd5cd829dd3a91d13ff891163d883b0",
+      "stats": {
+        "m": {
+          "included": 8798,
+          "excluded": {
+            "small": 23787,
+            "geographical_movement": 638,
+            "out_of_scope": 75
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2212,
+          "excluded": {
+            "small": 30957,
+            "geographical_movement": 92,
+            "out_of_scope": 37
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2018,
+      "end": 2020,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263659472609",
+      "size": 44034245,
+      "sha256": "473ecc65f10672c12898016f47c1ceb322ea8fc6fcdba45c0ab0080f8a030e7f",
+      "stats": {
+        "m": {
+          "included": 9305,
+          "excluded": {
+            "small": 23249,
+            "geographical_movement": 670,
+            "out_of_scope": 74
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2311,
+          "excluded": {
+            "small": 30852,
+            "geographical_movement": 96,
+            "out_of_scope": 39
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2019,
+      "end": 2021,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263675202390",
+      "size": 44762556,
+      "sha256": "9dffc316d594f007dabcb2b32ca8cb8c9ebb944140a6855bc376c6a1c21ff2ad",
+      "stats": {
+        "m": {
+          "included": 10143,
+          "excluded": {
+            "small": 22359,
+            "geographical_movement": 723,
+            "out_of_scope": 73
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2409,
+          "excluded": {
+            "small": 30745,
+            "geographical_movement": 104,
+            "out_of_scope": 40
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2020,
+      "end": 2022,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263663991442",
+      "size": 45088131,
+      "sha256": "40b746747aaa97fb787530752ae91d73e4c8e3de92ff0308a5a61db2fa3e5032",
+      "stats": {
+        "m": {
+          "included": 10533,
+          "excluded": {
+            "small": 21956,
+            "geographical_movement": 735,
+            "out_of_scope": 74
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2474,
+          "excluded": {
+            "small": 30672,
+            "geographical_movement": 110,
+            "out_of_scope": 42
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2021,
+      "end": 2023,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263667426273",
+      "size": 44842268,
+      "sha256": "281b91e6ec6ca98ecc3a94b7ee669df9cc1a46ce2f9693063c234ecd7285c3ea",
+      "stats": {
+        "m": {
+          "included": 10184,
+          "excluded": {
+            "small": 22318,
+            "geographical_movement": 719,
+            "out_of_scope": 77
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2477,
+          "excluded": {
+            "small": 30670,
+            "geographical_movement": 108,
+            "out_of_scope": 43
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2022,
+      "end": 2024,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263646087791",
+      "size": 43965285,
+      "sha256": "8997deedece2865a4c257a9de7283601fbd28155db895dffad8e5022f301ab8e",
+      "stats": {
+        "m": {
+          "included": 9203,
+          "excluded": {
+            "small": 23341,
+            "geographical_movement": 678,
+            "out_of_scope": 76
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2344,
+          "excluded": {
+            "small": 30811,
+            "geographical_movement": 101,
+            "out_of_scope": 42
+          },
+          "rows": 33298
+        }
+      }
+    },
+    {
+      "start": 2023,
+      "end": 2025,
+      "url": "https://cerema.app.box.com/v/dv3f-indicateurs/file/2263660876797",
+      "size": 43028295,
+      "sha256": "36457280c2e0af2225cd4b9fc34159d1c6c1beb5030d5a012214259c725e59e5",
+      "stats": {
+        "m": {
+          "included": 8682,
+          "excluded": {
+            "small": 23894,
+            "geographical_movement": 650,
+            "out_of_scope": 72
+          },
+          "rows": 33298
+        },
+        "a": {
+          "included": 2245,
+          "excluded": {
+            "small": 30916,
+            "geographical_movement": 95,
+            "out_of_scope": 42
+          },
+          "rows": 33298
+        }
+      }
+    }
+  ],
+  "groups": {
+    "0": {
+      "file": "0.json.gz",
+      "territoires": 853,
+      "sha256": "25086fe6923ef769663c4fdca6ca019683e23bf7a28483022b6c43ddc47b9bd6",
+      "bytes": 174734
+    },
+    "1": {
+      "file": "1.json.gz",
+      "territoires": 1065,
+      "sha256": "426db1664022e45facb6e33414e930d2d806f24d7e668894906264d957a1f91c",
+      "bytes": 233647
+    },
+    "2": {
+      "file": "2.json.gz",
+      "territoires": 1368,
+      "sha256": "6e3fc77b27147f824e7170c4fc43c0dd1eeaf42ea7170a1c42dc452e92c2ec35",
+      "bytes": 270588
+    },
+    "3": {
+      "file": "3.json.gz",
+      "territoires": 1668,
+      "sha256": "9e690740d2a958e4a7bca4bc7bed7fa5c67ae18c29d37aa65d4d74c264568219",
+      "bytes": 406149
+    },
+    "4": {
+      "file": "4.json.gz",
+      "territoires": 1079,
+      "sha256": "26aa3d50940d7340a66c8fc2df5d65eca8dca0c2c956d40416ae9bde5d77ca19",
+      "bytes": 233451
+    },
+    "5": {
+      "file": "5.json.gz",
+      "territoires": 1249,
+      "sha256": "2e974c5d07f2398d12fa959185141c2be4588d23a979bad368fc74e3410ac3d6",
+      "bytes": 269347
+    },
+    "6": {
+      "file": "6.json.gz",
+      "territoires": 1241,
+      "sha256": "befc919dbad72650241ea18bba09499b8beb3c80ed550412909305932b4db11a",
+      "bytes": 287955
+    },
+    "7": {
+      "file": "7.json.gz",
+      "territoires": 1572,
+      "sha256": "b90ad9493162b376533cebe716f4d71907207885325ee56f1a24d30026cddf48",
+      "bytes": 367831
+    },
+    "8": {
+      "file": "8.json.gz",
+      "territoires": 1195,
+      "sha256": "5c480547d88d33de4613c9bc98af9a7a25a994c6faeb99e326b1fd7833f82507",
+      "bytes": 256914
+    },
+    "9": {
+      "file": "9.json.gz",
+      "territoires": 407,
+      "sha256": "ff019107fd281d4bdec43b1d3bb00c2917a3e1881d36ca5cf37f8b09deb71e2e",
+      "bytes": 157262
+    }
+  }
+}

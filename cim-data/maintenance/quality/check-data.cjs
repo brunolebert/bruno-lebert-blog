@@ -30,6 +30,7 @@ require("./check-iris-extended.cjs");
 
 require("./check-historique-marche.cjs");
 require("./check-historique-cerema.cjs");
+require("./check-historique-cerema-tri.cjs");
 
 require("./check-ma-position.cjs");
 
