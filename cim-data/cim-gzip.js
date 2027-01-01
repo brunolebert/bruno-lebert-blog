@@ -19,5 +19,6 @@ async function json(bytes){
  if(typeof DecompressionStream==='function')try{return await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();}catch{}
  const f=await loader();return JSON.parse(f.strFromU8(f.gunzipSync(bytes)));
 }
-window.CIMGzip={json};
+async function raw(bytes){if(!(bytes instanceof Uint8Array))throw Error('Données binaires invalides');if(!gzip(bytes))return bytes;if(typeof DecompressionStream==='function')try{return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());}catch{}return (await loader()).gunzipSync(bytes);}
+window.CIMGzip={json,raw};
 })();
