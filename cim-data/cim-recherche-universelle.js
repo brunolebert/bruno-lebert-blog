@@ -521,8 +521,8 @@ function init(){
  body.cim-territory-mode .right #detail,
  body.cim-territory-mode .right .cim-fold,
  body.cim-territory-mode .left .cim-fold,
- body.cim-territory-mode #cimNearbyComparables,
- body.cim-territory-mode #cimNearbyMedian{
+ body.cim-territory-mode:not(.cim-parcel-comparables-active) #cimNearbyComparables,
+ body.cim-territory-mode:not(.cim-parcel-comparables-active) #cimNearbyMedian{
    display:none!important
  }
  `;
