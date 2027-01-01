@@ -113,6 +113,7 @@ note.textContent="Distances approximatives entre coordonnées d'adresse et centr
 note.style.cssText="display:block;color:#637187;margin-top:9px";
 const medianBox=document.createElement("section");
 medianBox.id="cimNearbyMedian";
+const medianStyle=document.createElement("style");medianStyle.textContent="#cimNearbyMedian:empty{display:none}";document.head.append(medianStyle);
 medianBox.style.cssText=[
   "background:#e8f0ff",
   "border:2px solid #0A3A8F",
@@ -123,7 +124,7 @@ medianBox.style.cssText=[
 ].join(";");
 const liveButton=document.createElement('button');liveButton.type='button';liveButton.textContent='Charger les comparables DVF en direct';liveButton.style.cssText='display:block;width:100%;min-height:44px;background:#1468ab;color:white;border:0;border-radius:8px;font-weight:700;margin:5px 0 10px;cursor:pointer';const periodWrap=period.parentElement;periodWrap.style.display='none';periodWrap.style.margin='0 0 9px';function activateLive(){if(!liveRequested)period.value='1';liveRequested=true;periodWrap.style.display='grid';window.CIM328Volets?.show('left',true);update();}
  liveButton.addEventListener('click',activateLive);window.CIMNearbyLive={activate:activateLive};
- panel.append(title,liveButton,periodWrap,controls,filters,status,medianBox,selected,list);
+ panel.append(title,status,medianBox,liveButton,periodWrap,controls,filters,selected,list);
 
 
 // CIM_PUB03X09_FILTERS — panneau unique et filtres DVF disponibles.
