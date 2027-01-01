@@ -59,7 +59,7 @@ function getFile(file){
 async function load(area=viewport()){
   const manifest=await getIndex();
   if(!Array.isArray(manifest.files)||!Number.isInteger(manifest.count)||manifest.count<=0||
-     manifest.files.some(item=>!/^part-[0-9]+\.json$/.test(item.file)||!Array.isArray(item.bounds)||item.bounds.length!==4||!item.bounds.every(Number.isFinite)||!Number.isInteger(item.count)||item.count<=0)||
+     manifest.files.some(item=>!/^part-[0-9]+\.json(?:\.gz)?$/.test(item.file)||!Array.isArray(item.bounds)||item.bounds.length!==4||!item.bounds.every(Number.isFinite)||!Number.isInteger(item.count)||item.count<=0)||
      manifest.files.reduce((sum,item)=>sum+item.count,0)!==manifest.count)
     throw Error("Index QPV invalide");
 
