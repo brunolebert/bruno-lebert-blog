@@ -8,21 +8,35 @@ const indexPromise=fetch(ROOT+"index.json").then(r=>{
 });
 
 const cache=new Map();
+// Respect the exact historical file declared by the spatial index.
+function indexedSource(idx,code){
+  if(!/^(?:\d{2}|2[AB])\d{3}$/.test(code)||!Object.prototype.hasOwnProperty.call(idx.territories||{},code))
+    throw Error("Territoire spatial inconnu");
+  const m=idx.territories[code];
+  if(!m||![code+".json",code+"-dvf-ban-v2.json"].includes(m.file)||!Number.isInteger(m.count)||m.count<0)
+    throw Error("Index spatial incompatible "+code);
+  return m;
+}
 // CIM_PUB03X13_PIECES
 // CIM_DATA_PIECES_TOUS_TERRITOIRES
 const allPiecesCache=new Map();
 function loadPiecesAny(code){
   if(!allPiecesCache.has(code)){
-    const pending=fetch(ROOT+code+"-pieces.json")
+    const pending=indexPromise.then(idx=>{
+      const m=indexedSource(idx,code);
+      // BAN historical variants have no aligned pieces index.
+      if(m.file!==code+".json")return null;
+      return fetch(ROOT+code+"-pieces.json")
       .then(response=>{
         if(!response.ok)
           throw Error("Pièces DVF "+code+" : HTTP "+response.status);
         return response.json();
       })
       .then(data=>{
-        if(data.code!==code||!Array.isArray(data.pieces))
+        if(data.code!==code||!Array.isArray(data.pieces)||data.pieces.length!==m.count)
           throw Error("Pièces DVF "+code+" : index incompatible");
         return data.pieces;
+      });
       })
       .catch(error=>{
         allPiecesCache.delete(code);
@@ -299,13 +313,19 @@ function overlaps(b,lon,lat,r){
 }
 function load(code){
   if(!cache.has(code)){
-    cache.set(code,fetch(ROOT+code+".json").then(r=>{
-      if(!r.ok)throw Error(code+" HTTP "+r.status);
-      return r.json();
-    }).then(j=>{
-      if(!Array.isArray(j.rows))throw Error("Format "+code);
-      return j.rows;
-    }));
+    cache.set(code,indexPromise.then(idx=>{
+      const m=indexedSource(idx,code);
+      return fetch(ROOT+m.file).then(r=>{
+        if(!r.ok)throw Error(code+" HTTP "+r.status);
+        return r.json();
+      }).then(j=>{
+        if(j.code!==code||!Array.isArray(j.rows)||j.rows.length!==m.count)
+          throw Error("Format "+code);
+        if(m.file!==code+".json"&&JSON.stringify(j.fields)!==JSON.stringify(idx.fields))
+          throw Error("Champs spatiaux incompatibles "+code);
+        return j.rows;
+      });
+    }).catch(e=>{cache.delete(code);throw e;}));
   }
   return cache.get(code);
 }
@@ -490,7 +510,7 @@ async function update(){
     return;
   }
   try{
-    let matches=[],liveResult=null;
+    let matches=[],liveResult=null,missingPieceData=false;
     if(liveRequested&&window.CIMDvfLive){
       if(window.CIMDvfLive.unavailable(String(address.code||external?.code||''))){status.textContent='DVF non diffusées dans ce territoire.';return;}
       liveController=new AbortController();
@@ -515,6 +535,7 @@ async function update(){
      ?await Promise.all(codes.map(code=>
        loadPiecesAny(code)))
      :codes.map(()=>null);
+    missingPieceData=activePieces.size>0&&piecesByCode.some(p=>p===null);
     if(serial!==generation)return;
 
     for(let i=0;i<sets.length;i++){
@@ -562,6 +583,7 @@ async function update(){
     }
     visibleGroups=[...groups.values()];
     status.textContent=matches.length+" comparables · "+groups.size+" positions · "+radius+" m"+(liveResult?(liveResult.complete?" · DVF qualifiées en direct":" · recherche partielle"):" · ancien référentiel");
+    if(missingPieceData)text(list,"Certaines observations anciennes n’ont pas de nombre de pièces vérifié : elles sont exclues par ce filtre. Les DVF en direct peuvent compléter la recherche.","color:#93521a;font-size:12px");
     if(liveResult&&!liveResult.complete)text(list,"Résultat partiel : "+liveResult.issues.join(" ; ")+". Réduisez le rayon ou la période, ou réessayez.","color:#93521a;font-size:12px");
     medianBox.replaceChildren();
     text(medianBox,"MÉDIANE · "+(type==="all"?"TOUS BIENS":type.toUpperCase())+

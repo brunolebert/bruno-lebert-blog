@@ -700,6 +700,24 @@ await go(ctx,cfg.name+' Banque & Courtier : encours départementaux, nouveau mod
  const hits=[];p.on('request',r=>{if(new URL(r.url()).pathname.includes('/credit/credit-departements.json'))hits.push(r.url())});
  await city(p,'13036','Eyragues','commune');let d=p.locator('[data-cim-credit-territoire]');await d.waitFor({state:'attached'});assert.equal(hits.length,0);await p.getByRole('button',{name:'Guide & FAQ'}).click();const guide=p.locator('#cimGuideDialog');await guide.getByRole('button',{name:'Banque & Courtier',exact:true}).click();await guide.getByRole('button',{name:'Activer ce mode métier'}).click();const box=p.locator('#cimModeTools');assert.equal(await box.getAttribute('data-role'),'banque');if(!await box.evaluate(x=>x.open))await box.locator(':scope > summary').click();await box.getByRole('button',{name:'Financement immobilier',exact:true}).click();await p.waitForFunction(()=>document.querySelector('[data-cim-credit-territoire]')?.dataset.state==='ready',undefined,{timeout:20000});let txt=await d.innerText();assert(txt.includes('38,4 Md€')&&txt.includes('37,9 Md€')&&txt.includes('pas celui du bien acheté')&&txt.includes('ni un taux d’acceptation'));assert.equal(hits.length,1);await box.locator(':scope > summary').click();await box.getByRole('button',{name:'Quitter le mode métier'}).click();assert.equal(await p.evaluate(()=>window.CIMModeMetier.active),null);assert(await d.count()>0);
 });
+
+await go(ctx,cfg.name+' Comparables historiques : fichier BAN déclaré et pièces non disponibles',async p=>{
+ const hits=[];p.on('request',r=>{if(new URL(r.url()).pathname.includes('/comparables-spatial/'))hits.push(new URL(r.url()).pathname);});
+ // Source historique locale: l’identifiant BAN officiel est vide, pas d’ID inventé.
+ const f={code:'13029',voie:'belvezet',numero:'62',lat:'43.5705750',lon:'5.0674700'};
+ await p.goto(exp+'?'+new URLSearchParams(f),{waitUntil:'domcontentloaded'});
+ await p.waitForFunction(f=>{const a=window.CIMExternalAddress;return a&&a.banId===''&&String(a.numero)===f.numero&&String(a.code)===f.code&&Math.abs(a.longitude-Number(f.lon))<1e-8&&Math.abs(a.latitude-Number(f.lat))<1e-8;},f,{timeout:35000});
+ const panel=p.locator('#cimNearbyComparables');
+ if(cfg.name==='mobile'){const right=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await right.isVisible())await right.click();}
+ const open=p.locator('#cim328-open-left');if(await open.getAttribute('aria-expanded')!=='true')await open.click();
+ const result=panel.locator('.cim-sale-card').filter({hasText:'62 BELVEZET'});await result.waitFor({state:'visible',timeout:30000});
+ const raw=await p.request.get(base+'/cim-data/runtime/comparables-spatial/13029-dvf-ban-v2.json');assert(raw.ok());const source=(await raw.json()).rows.find(r=>r[3]==='62'&&r[4]==='BELVEZET');assert(source);const txt=await result.innerText();assert(txt.includes(source[2].split('-').reverse().join('/'))&&txt.includes('Comparable calculé')&&txt.replace(/\s/g,'').includes(String(Math.round(source[7]))+'€'));
+ assert(hits.some(u=>u.endsWith('/13029-dvf-ban-v2.json')));assert(!hits.some(u=>u.endsWith('/13029.json')));
+ await panel.getByRole('button',{name:/Filtres/}).click();const dialog=p.locator('#cimFilterOverlay');
+ await dialog.locator('[data-filter-pieces="3"]').check();await dialog.getByRole('button',{name:'Appliquer',exact:true}).click();
+ await panel.getByText('Certaines observations anciennes n’ont pas de nombre de pièces vérifié',{exact:false}).waitFor({state:'visible',timeout:15000});
+ assert(!await result.count());assert(!hits.some(u=>u.endsWith('/13029-pieces.json')));
+});
 await go(ctx,cfg.name+' Découverte Eyragues : géolocalisation volontaire, histoires, vue caméra et refus',async p=>{
  const external=[];p.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))external.push(new URL(r.url()).origin)});
  await p.addInitScript(()=>{
