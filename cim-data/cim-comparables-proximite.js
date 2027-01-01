@@ -113,6 +113,7 @@ note.textContent="Distances approximatives entre coordonnées d'adresse et centr
 note.style.cssText="display:block;color:#637187;margin-top:9px";
 const medianBox=document.createElement("section");
 medianBox.id="cimNearbyMedian";
+const medianStyle=document.createElement("style");medianStyle.textContent="#cimNearbyMedian:empty{display:none}";document.head.append(medianStyle);
 medianBox.style.cssText=[
   "background:#e8f0ff",
   "border:2px solid #0A3A8F",
@@ -121,9 +122,9 @@ medianBox.style.cssText=[
   "margin:10px 0 13px",
   "text-align:center"
 ].join(";");
-const liveButton=document.createElement('button');liveButton.type='button';liveButton.textContent='Charger les comparables DVF en direct';liveButton.style.cssText='display:block;width:100%;min-height:44px;background:#1468ab;color:white;border:0;border-radius:8px;font-weight:700;margin:5px 0 10px;cursor:pointer';const periodWrap=period.parentElement;periodWrap.style.display='none';periodWrap.style.margin='0 0 9px';function activateLive(){if(!liveRequested)period.value='1';liveRequested=true;periodWrap.style.display='grid';window.CIM328Volets?.show('left',true);update();}
+const liveButton=document.createElement('button');liveButton.type='button';liveButton.textContent='Charger les comparables DVF en direct';liveButton.style.cssText='display:block;width:100%;min-height:44px;background:#1468ab;color:white;border:0;border-radius:8px;font-weight:700;margin:5px 0 10px;cursor:pointer';const periodWrap=period.parentElement;periodWrap.style.display='none';periodWrap.style.margin='0 0 9px';function activateLive(){document.body.classList.toggle('cim-parcel-comparables-active',!!parcelAnchor);if(!liveRequested)period.value='1';liveRequested=true;periodWrap.style.display='grid';window.CIM328Volets?.show('left',true);update();}
  liveButton.addEventListener('click',activateLive);window.CIMNearbyLive={activate:activateLive};
- panel.append(title,liveButton,periodWrap,controls,filters,status,medianBox,selected,list);
+ panel.append(title,status,medianBox,liveButton,periodWrap,controls,filters,selected,list);
 
 
 // CIM_PUB03X09_FILTERS — panneau unique et filtres DVF disponibles.
@@ -628,7 +629,7 @@ function init(){
   selectedKey=window.CIMInitialAddressKey??null;
   update();
 }
-window.addEventListener("cim:territory-selected",()=>{
+window.addEventListener("cim:territory-selected",()=>{document.body.classList.remove("cim-parcel-comparables-active");
   parcelAnchor=null;++generation;
   selectedKey=null;liveRequested=false;liveController?.abort();periodWrap.style.display="none";
   clear();
@@ -639,15 +640,15 @@ window.addEventListener("cim:territory-selected",()=>{
   if(count)count.textContent="Vue territoriale";
 });
 
-window.addEventListener("cim:parcel-requested",e=>{++generation;selectedKey=null;liveRequested=false;liveController?.abort();periodWrap.style.display="none";clear();medianBox.replaceChildren();window.CIMNearbyVisibleMatches=0;const p=e.detail;parcelAnchor=p&&Number.isFinite(p.longitude)&&Number.isFinite(p.latitude)?{code:String(p.code||p.idu?.slice(0,5)||''),longitude:p.longitude,latitude:p.latitude,parcel:true}:null;status.textContent="Parcelle sélectionnée. Consultez les ventes ou chargez les comparables autour de la parcelle.";});
-window.addEventListener('cim:reset-selection',()=>{parcelAnchor=null;selectedKey=null;liveRequested=false;++generation;liveController?.abort();clear();medianBox.replaceChildren();});
+window.addEventListener("cim:parcel-requested",e=>{document.body.classList.remove("cim-parcel-comparables-active");++generation;selectedKey=null;liveRequested=false;liveController?.abort();periodWrap.style.display="none";clear();medianBox.replaceChildren();window.CIMNearbyVisibleMatches=0;const p=e.detail;parcelAnchor=p&&Number.isFinite(p.longitude)&&Number.isFinite(p.latitude)?{code:String(p.code||p.idu?.slice(0,5)||''),longitude:p.longitude,latitude:p.latitude,parcel:true}:null;status.textContent="Parcelle sélectionnée. Consultez les ventes ou chargez les comparables autour de la parcelle.";});
+window.addEventListener('cim:reset-selection',()=>{document.body.classList.remove('cim-parcel-comparables-active');parcelAnchor=null;selectedKey=null;liveRequested=false;++generation;liveController?.abort();clear();medianBox.replaceChildren();});
 window.addEventListener("cim:parcel-map-selected",()=>{
   selectedGroup=null;
   selected.replaceChildren();
   if(selected.parentElement!==panel)panel.insertBefore(selected,list);
 });
 window.addEventListener("cim:ready",init);
-window.addEventListener("cim:address-selected",e=>{
+window.addEventListener("cim:address-selected",e=>{document.body.classList.remove("cim-parcel-comparables-active");
   parcelAnchor=null;selectedKey=e.detail?.key??null;liveRequested=false;liveButton.disabled=false;periodWrap.style.display="none";period.value="all";update();
 });
 for(const control of [kind,period,surfaceMin,surfaceMax,priceMin,priceMax]){
