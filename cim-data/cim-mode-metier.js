@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const LABELS={particulier:'Particulier',immobilier:'Conseiller immobilier',architecte:'Architecte',promoteur:'Promoteur',marchand:'Marchand de biens',fiscaliste:'Fiscaliste',autres:'Notaire'};
+const LABELS={particulier:'Particulier',immobilier:'Conseiller immobilier',architecte:'Architecte',promoteur:'Promoteur',marchand:'Marchand de biens',fiscaliste:'Fiscaliste',autres:'Notaire',banque:'Banque & Courtier'};
 const TARGETS={
  prix:{label:'Ventes et comparables',selector:'button',text:'Voir les ventes de cette parcelle'},
  autour:{label:'Comparables à proximité',selector:'button',text:'Comparer les ventes autour de cette parcelle'},
@@ -14,9 +14,10 @@ const TARGETS={
  droits:{label:'Droits des personnes morales',selector:'details[data-cim-propriete-morale]'},
  syndic:{label:'Syndic et mandat',selector:'details',summaryText:'Source et mandat du syndic'},
  historique:{label:'Historique des prix',selector:'details[data-cim-cerema-series]'},
- services:{label:'Services et activités',selector:'details[data-cim-address-services]'}
+ services:{label:'Services et activités',selector:'details[data-cim-address-services]'},
+ credit:{label:'Financement immobilier',selector:'details[data-cim-credit-territoire]'}
 };
-const profiles={particulier:['prix','autour','bati','urbanisme','services','habitat'],immobilier:['prix','autour','syndic','bati','droits','habitat','historique'],architecte:['urbanisme','patrimoine','bati','permis','droits'],promoteur:['urbanisme','patrimoine','permis','demographie','neuf','droits'],marchand:['prix','autour','urbanisme','bati','droits','fiscalite'],fiscaliste:['fiscalite','habitat','neuf','droits'],autres:['droits','syndic','urbanisme','patrimoine','prix','permis']};
+const profiles={particulier:['prix','autour','bati','urbanisme','services','habitat'],immobilier:['prix','autour','syndic','bati','droits','habitat','historique'],architecte:['urbanisme','patrimoine','bati','permis','droits'],promoteur:['urbanisme','patrimoine','permis','demographie','neuf','droits'],marchand:['prix','autour','urbanisme','bati','droits','fiscalite'],fiscaliste:['fiscalite','habitat','neuf','droits'],autres:['droits','syndic','urbanisme','patrimoine','prix','permis'],banque:['credit','prix','historique','habitat','demographie','fiscalite']};
 if(typeof module!=='undefined'&&module.exports){module.exports={LABELS,TARGETS,profiles};return;}
 const right=document.getElementById('cim328-right'),tabs=right?.querySelector('.tabs');if(!right||!tabs)return;
 const el=(tag,text)=>{const a=document.createElement(tag);if(text)a.textContent=text;return a;};
