@@ -3,7 +3,7 @@ from build import rate
 import copy
 m={'id':DATASET,'organization':{'id':'534fff8ea3a7292c64a77f02'},'license':'lov2','last_modified':'2026-05-21T15:52:39.774000+00:00'}
 s={'dataset_id':'fiscalite-locale-des-particuliers','metas':{'default':{'publisher':'DGFIP','license':'Licence Ouverte v2.0 (Etalab)','modified':m['last_modified'],'data_processed':m['last_modified']}},'fields':[{'name':x} for x in SELECT.split(',')]}
-y={'total_count':2,'results':[{'exercice':'2025','nombre':34874},{'exercice':'2024','nombre':34934}]}
+y={'total_count':5,'results':[{'exercice':str(z),'nombre':n} for z,n in [(2025,34874),(2024,34934),(2023,34944),(2022,34953),(2021,34963)]]}
 d=describe(m,s,y);assert d['year']==2025 and d['source_rows']==34874 and not changed(d,d)
 assert changed(dict(d,source_rows=34875),d);assert fingerprint(d)!=fingerprint(dict(d,source_rows=34875))
 def fails(fn):
@@ -11,6 +11,7 @@ def fails(fn):
     except (ValueError,AssertionError):return
     raise AssertionError('unsafe condition accepted')
 fails(lambda:describe(dict(m,license='unknown'),s,y))
+fails(lambda:describe(m,s,{'total_count':4,'results':y['results'][:-1]}))
 fails(lambda:changed(dict(d,year=2024),d))
 v=copy.deepcopy(s);v['fields']=v['fields'][:-1];fails(lambda:describe(m,v,y))
 fails(lambda:rate('2.0001'));assert rate('101.13')==101130 and rate('0')==0 and rate('') is None

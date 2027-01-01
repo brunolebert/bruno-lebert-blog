@@ -417,6 +417,7 @@ jobs:
           path: |
             ${{ runner.temp }}/fiscalite-candidate/FISCALITE_REFRESH_MANIFEST.json
             ${{ runner.temp }}/fiscalite-candidate/fiscalite-communes/
+            ${{ runner.temp }}/fiscalite-candidate/fiscalite-historique/
           if-no-files-found: error
           retention-days: 7
 

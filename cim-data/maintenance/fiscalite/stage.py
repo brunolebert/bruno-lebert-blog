@@ -2,6 +2,7 @@
 import datetime,gzip,hashlib,io,json,os,sys,urllib.request,urllib.parse,tempfile
 from pathlib import Path
 from build import build,FIELDS
+from build_history import build_history
 DATASET='66512b67b8c9abb821e5a98b'
 API='https://www.data.gouv.fr/api/1/datasets/'+DATASET+'/'
 ODS='https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/fiscalite-locale-des-particuliers'
@@ -29,7 +30,7 @@ def describe(m,s,y):
     assert set(SELECT.split(','))<=set(x['name'] for x in s['fields'])
     counts={int(x['exercice']):int(x['nombre']) for x in y['results']};assert len(counts)==y['total_count'] and len(counts)>=2
     latest=max(counts);assert 2025<=latest<=datetime.date.today().year and latest-1 in counts
-    assert all(34000<=counts[z]<=37000 for z in [latest,latest-1])
+    assert all(z in counts and 34000<=counts[z]<=37000 for z in range(latest-4,latest+1))
     return {'year':latest,'modified':m['last_modified'],'source_rows':counts[latest],'previous_source_rows':counts[latest-1]}
 def discover():
     qs=urllib.parse.urlencode({'select':'exercice,count(*) as nombre','group_by':'exercice','order_by':'exercice desc','limit':20})
@@ -45,14 +46,16 @@ def stage(root,out):
     assert not out.exists()
     with tempfile.TemporaryDirectory() as td:
         tmp=Path(td)
-        for z in (m['year'],m['year']-1):
+        for z in range(m['year']-4,m['year']+1):
             q=urllib.parse.urlencode({'select':SELECT,'where':f'exercice="{z}"','use_labels':'false','delimiter':';'})
             (tmp/str(z)).write_bytes(receive(ODS+'/exports/csv?'+q,5_000_000))
         (tmp/'geo').write_bytes(receive(GEO,5_000_000))
         assert discover()==m,'Source changée pendant la collecte'
         idx=build(tmp/str(m['year']),tmp/str(m['year']-1),tmp/'geo',out/'fiscalite-communes',m['year'],m['modified'])
         assert idx['source_rows']==m['source_rows'] and idx['previous_source_rows']==m['previous_source_rows']
-    manifest={'status':'CANDIDAT_NON_PUBLIE_A_QUALIFIER','fingerprint':fp,'source':m,'source_sha256':idx['source_sha256'],'rows':idx['rows'],'excluded':idx['excluded_codes'],'missing_cog_codes':idx['missing_cog_codes'],'requires_review':True}
+        history=build_history({z:tmp/str(z) for z in range(m['year']-4,m['year']+1)},out/'fiscalite-historique',m['year'],m['modified'],idx['excluded_codes'])
+        assert history['rows']==idx['rows'] and history['source_sha256'][str(m['year'])]==idx['source_sha256']['latest'] and history['source_sha256'][str(m['year']-1)]==idx['source_sha256']['previous']
+    manifest={'status':'CANDIDAT_NON_PUBLIE_A_QUALIFIER','fingerprint':fp,'source':m,'source_sha256':idx['source_sha256'],'rows':idx['rows'],'excluded':idx['excluded_codes'],'missing_cog_codes':idx['missing_cog_codes'],'history_years':history['years'],'history_source_sha256':history['source_sha256'],'requires_review':True}
     (out/'FISCALITE_REFRESH_MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2));print(json.dumps(manifest,ensure_ascii=False))
 if __name__=='__main__':
     if sys.argv[1]=='--check':
