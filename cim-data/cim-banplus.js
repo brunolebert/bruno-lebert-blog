@@ -42,7 +42,13 @@ async function lookup(code,idu){
   cache.set(idu,out);while(cache.size>80)cache.delete(cache.keys().next().value);return out;
  }finally{if(active===controller)active=null;}
 }
-function mount(parent,code,idu,isCurrent){
+function primaryAddress(result){
+ if(!result||!Array.isArray(result.addresses)||!result.addresses.length||result.truncated||result.total!==result.addresses.length||result.rows?.length!==result.addresses.length)return null;
+ const n=result.addresses.length;if(!result.addresses.every(a=>a&&typeof a.label==='string'&&a.label.trim()&&['BAN','GEO'].includes(a.type)))return null;
+ const allDeclared=result.addresses.every(a=>a.type==='BAN');
+ return {title:n===1?result.addresses[0].label:n+' adresses associées par l’IGN',source:allDeclared?'Lien déclaré BAN PLUS':'Rapprochement IGN à confirmer',label:allDeclared?'Adresse(s) associée(s)':'Adresse(s) possible(s)',value:result.addresses.map(a=>a.label).join(' ; ')};
+}
+function mount(parent,code,idu,isCurrent,onResolved){
  const details=document.createElement('details');details.style.cssText='margin:7px 0;color:#25445b';details.dataset.cimBanplus='1';
  const summary=document.createElement('summary');summary.textContent='Vérification complémentaire de l’adresse · IGN…';summary.style.cursor='pointer';details.append(summary);parent.append(details);
  lookup(code,idu).then(result=>{
@@ -55,7 +61,8 @@ function mount(parent,code,idu,isCurrent){
   if(n){details.append(ul);details.open=true;}
   const note=document.createElement('small');note.textContent=(result.truncated?'Liste partielle (50 liens maximum). ':'')+(result.rows.length>n?'Certains libellés n’ont pas pu être résolus. ':'')+'Source : BAN PLUS, IGN. Un lien géométrique ne prouve pas l’adresse du logement. Aucun rattachement individuel de DPE ou de fibre par approximation.';
   details.append(note);
- }).catch(()=>{if(!isCurrent()||!details.isConnected)return;summary.textContent='IGN : vérification momentanément indisponible';});
+  if(typeof onResolved==='function')onResolved(primaryAddress(result));
+ }).catch(()=>{if(!isCurrent()||!details.isConnected)return;summary.textContent='IGN : vérification momentanément indisponible';if(typeof onResolved==='function')onResolved({unavailable:true});});
 }
 // Address-to-parcel verification is explicit and never promoted from a geometric match to a declaration.
 const addressCache=new Map();let addressActive=null;
@@ -102,6 +109,6 @@ function mountAddress(parent,address,isCurrent){
  return box;
 }
 
-const api={linksFrom,lookup,mount,cancel:stop,addressLinksFrom,legacyId,lookupAddress,mountAddress,cancelAddress:stopAddress};
+const api={linksFrom,primaryAddress,lookup,mount,cancel:stop,addressLinksFrom,legacyId,lookupAddress,mountAddress,cancelAddress:stopAddress};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else {global.CIMBanPlus=api;global.addEventListener('cim:territory-selected',stopAddress);global.addEventListener('cim:parcel-requested',stopAddress);}
 })(typeof window!=='undefined'?window:globalThis);
