@@ -12,7 +12,9 @@ function check(){
  const m={license:'fr-lo',resources:[{id:'8c572168-c926-4221-879f-6873abdce11d'}]};expect(f.mobile({edition:2026},m,'<a href="2026/index.html">2026</a>'),'VÉRIFIER');expect(f.mobile({edition:2026},m,'<a href="2027/index.html">2027</a>'),'À QUALIFIER');
  const h={};for(const [k,v] of Object.entries(f.MOBILE))h[k]=new Headers({'content-length':String(v.bytes),etag:v.etag});expect(f.mobileHeaders(h),'AUCUN SIGNAL');h.data.set('etag','x');expect(f.mobileHeaders(h),'À QUALIFIER');h.data.set('etag',f.MOBILE.data.etag);delete h.voix;expect(f.mobileHeaders(h),'NON DÉTERMINÉ');
  const ni={collected:'2026-12-31',processed:'2026-12-30T23:00:30.110000+00:00',total:72},nj={license:'lov2'},ods={dataset_id:'244400404_logements-abordables-nantes-metropole',metas:{default:{license:'Licence Ouverte-LO',publisher:'Nantes Métropole',data_processed:ni.processed,records_count:72}}};expect(f.nantes(ni,nj,ods,new Date('2027-01-01')),'AUCUN SIGNAL');expect(f.nantes(ni,nj,ods,new Date('2027-01-08')),'À QUALIFIER');expect(f.nantes(ni,{license:'x'},ods,new Date('2027-01-01')),'À QUALIFIER');
- console.log('PASS contrôles des six nouvelles sources : versions, licences, empreintes, seuils et expiration.');
+ const ci={edition:'2026_T3',sources:Object.fromEntries(['OF','BOUY','FREE','SFR0'].map(op=>[op,{bytes:123,etag:'"t"'}]))},cj={license:'fr-lo',resources:[{id:'10d96761-e8d7-4b9b-87f1-b827f7659c01'}]};expect(f.coverageModel(ci,cj,'<a href="2026_T3/index.html">T3</a>'),'VÉRIFIER');expect(f.coverageModel(ci,cj,'<a href="2026_T4/index.html">T4</a>'),'À QUALIFIER');const ch=Object.fromEntries(Object.keys(ci.sources).map(op=>[op,new Headers({'content-length':'123',etag:'"t"'})]));expect(f.coverageHeaders(ci,ch),'AUCUN SIGNAL');ch.OF.set('etag','x');expect(f.coverageHeaders(ci,ch),'À QUALIFIER');
+ console.log('PASS contrôles des sept nouvelles sources : versions, licences, empreintes, seuils et expiration.');
 }
 if(require.main===module)check();
 module.exports=check;
+

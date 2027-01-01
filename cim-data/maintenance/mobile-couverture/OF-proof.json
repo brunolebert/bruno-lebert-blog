@@ -1,0 +1,148 @@
+{
+  "operator": "OF",
+  "class_counts": {
+    "0": 412384223,
+    "1": 10100376,
+    "2": 55105487,
+    "3": 146409914
+  },
+  "features": {
+    "TBC": 96,
+    "BC": 96,
+    "CL": 95
+  },
+  "extent": [
+    99041.5,
+    1242423.8,
+    6046546.7,
+    7110497.0
+  ],
+  "witnesses": [
+    {
+      "label": "Eyragues",
+      "x": 847925.0,
+      "y": 6306625.0,
+      "class": 3
+    },
+    {
+      "label": "Marseille Chave",
+      "x": 894625.0,
+      "y": 6246975.0,
+      "class": 3
+    },
+    {
+      "label": "Paris",
+      "x": 652475.0,
+      "y": 6862025.0,
+      "class": 3
+    },
+    {
+      "label": "Lyon",
+      "x": 842675.0,
+      "y": 6519925.0,
+      "class": 3
+    },
+    {
+      "label": "Nantes",
+      "x": 355575.0,
+      "y": 6689725.0,
+      "class": 3
+    },
+    {
+      "label": "Bordeaux",
+      "x": 417225.0,
+      "y": 6421825.0,
+      "class": 3
+    },
+    {
+      "label": "Eragny",
+      "x": 633275.0,
+      "y": 6880225.0,
+      "class": 3
+    },
+    {
+      "label": "Chamonix",
+      "x": 999775.0,
+      "y": 6543325.0,
+      "class": 3
+    },
+    {
+      "label": "Toulouse",
+      "x": 574375.0,
+      "y": 6279625.0,
+      "class": 3
+    },
+    {
+      "label": "\u00e9chantillon 0",
+      "x": 190225.0,
+      "y": 7077475.0,
+      "class": 0
+    },
+    {
+      "label": "\u00e9chantillon 0",
+      "x": 1018475.0,
+      "y": 6400825.0,
+      "class": 0
+    },
+    {
+      "label": "\u00e9chantillon 0",
+      "x": 65125.0,
+      "y": 6145175.0,
+      "class": 0
+    },
+    {
+      "label": "\u00e9chantillon 1",
+      "x": 881575.0,
+      "y": 6803975.0,
+      "class": 1
+    },
+    {
+      "label": "\u00e9chantillon 1",
+      "x": 505225.0,
+      "y": 6208125.0,
+      "class": 1
+    },
+    {
+      "label": "\u00e9chantillon 1",
+      "x": 991025.0,
+      "y": 6379325.0,
+      "class": 1
+    },
+    {
+      "label": "\u00e9chantillon 2",
+      "x": 635025.0,
+      "y": 6523275.0,
+      "class": 2
+    },
+    {
+      "label": "\u00e9chantillon 2",
+      "x": 565075.0,
+      "y": 6654375.0,
+      "class": 2
+    },
+    {
+      "label": "\u00e9chantillon 2",
+      "x": 626425.0,
+      "y": 6927075.0,
+      "class": 2
+    },
+    {
+      "label": "\u00e9chantillon 3",
+      "x": 736575.0,
+      "y": 6833775.0,
+      "class": 3
+    },
+    {
+      "label": "\u00e9chantillon 3",
+      "x": 505875.0,
+      "y": 6929075.0,
+      "class": 3
+    },
+    {
+      "label": "\u00e9chantillon 3",
+      "x": 868175.0,
+      "y": 6802975.0,
+      "class": 3
+    }
+  ]
+}

@@ -67,6 +67,12 @@ function nantes(index,j,ods,now=new Date()){
  if(age>=7)return result('À QUALIFIER','Secours Nantes âgé de '+Math.floor(age)+' jours ; préparer son renouvellement avant limite 14 jours.');
  return result('AUCUN SIGNAL','Catalogue Nantes : traitement et nombre de fiches identiques ; secours '+Math.floor(age)+' jour(s).');
 }
+
+function coverageModel(index,j,html){
+ if(j.license!=='fr-lo'||!resource(j,'10d96761-e8d7-4b9b-87f1-b827f7659c01'))return result('À QUALIFIER','Catalogue ou licence ARCEP couverture théorique modifiés.');
+ const q=[...html.matchAll(/href=["'](20\d{2})_T([1-4])\/index\.html["']/g)].map(m=>Number(m[1])*10+Number(m[2]));const v=String(index.edition).match(/^(20\d{2})_T([1-4])$/);if(!q.length||!v)return result('NON DÉTERMINÉ','Trimestre couverture 4G non reconnu.');if(Math.max(...q)>Number(v[1])*10+Number(v[2]))return result('À QUALIFIER','Nouvelle publication couverture théorique ARCEP ; requalification du maillage nécessaire.');return {status:'VÉRIFIER'};
+}
+function coverageHeaders(index,headers){for(const op of ['OF','BOUY','FREE','SFR0']){const h=headers[op],m=index.sources?.[op];if(!h||!m||!h.get('content-length')||!h.get('etag'))return result('NON DÉTERMINÉ','Métadonnées couverture 4G '+op+' incomplètes.');if(Number(h.get('content-length'))!==m.bytes||h.get('etag')!==m.etag)return result('À QUALIFIER','Ressource couverture théorique '+op+' modifiée.');}return result('AUCUN SIGNAL','Couverture 4G : tailles et ETag des quatre fichiers de référence identiques ; pas de téléchargement massif.');}
 function checks({root,read,request,dataset,inspect,add}){
  const jobs=[];const has=p=>fs.existsSync(path.join(root,p));const push=(name,fn)=>jobs.push(inspect(name,async()=>{const r=await fn();add(name,r.status,r.detail);}));
  if(has('fibre-quality/oi-index.json'))push('ARCEP exploitant IPE',async()=>ipe(read('fibre-quality/oi-index.json'),await dataset('le-marche-du-haut-et-tres-haut-debit-fixe-deploiements')));
@@ -75,6 +81,8 @@ function checks({root,read,request,dataset,inspect,add}){
  if(has('bruit-transport/index.json'))push('Cerema bruit stratégique',async()=>noise(read('bruit-transport/index.json'),await dataset('cartes-de-bruit-strategiques-des-reseaux-routiers-et-ferroviaires-non-concedes-directive-europeenne-2002-49-ce')));
  if(has('mobile-qualite/index.json'))push('ARCEP mesures mobiles',async()=>{const [j,html]=await Promise.all([dataset('mon-reseau-mobile'),request('https://data.arcep.fr/mobile/mesures_qualite_arcep/').then(r=>r.text())]);const v=mobile(read('mobile-qualite/index.json'),j,html);if(v.status!=='VÉRIFIER')return v;const h={};await Promise.all(Object.entries(MOBILE).map(async([k,m])=>{h[k]=(await request('https://data.arcep.fr/mobile/mesures_qualite_arcep/2026/Metropole/'+m.file,'HEAD')).headers;}));return mobileHeaders(h);});
  if(has('programmes/nantes-accession-secours.json'))push('Nantes accession abordable',async()=>{const idx=read('programmes/nantes-accession-secours.json');const [j,ods]=await Promise.all([dataset('68779b781e93340c3534b313'),request('https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_logements-abordables-nantes-metropole').then(r=>r.json())]);return nantes(idx,j,ods);});
+ if(has('mobile-couverture/index.json'))push('ARCEP couverture 4G théorique',async()=>{const idx=read('mobile-couverture/index.json'),[j,html]=await Promise.all([dataset('mon-reseau-mobile'),request('https://data.arcep.fr/mobile/couvertures_theoriques/').then(r=>r.text())]);const v=coverageModel(idx,j,html);if(v.status!=='VÉRIFIER')return v;if(!/^20\d{2}_T[1-4]$/.test(idx.edition))return result('NON DÉTERMINÉ','Trimestre non reconnu.');const h={};await Promise.all(['OF','BOUY','FREE','SFR0'].map(async op=>{h[op]=(await request('https://data.arcep.fr/mobile/couvertures_theoriques/'+idx.edition+'/Metropole/00_Metropole/'+idx.edition+'_couv_Metropole_'+op+'_4G_data.gpkg.7z','HEAD')).headers;}));return coverageHeaders(idx,h);});
  return jobs;
 }
-module.exports={ipe,fibreQuality,rights,noise,mobile,mobileHeaders,nantes,checks,IPE,RIGHTS_IDS,NOISE,MOBILE};
+module.exports={coverageModel,coverageHeaders,ipe,fibreQuality,rights,noise,mobile,mobileHeaders,nantes,checks,IPE,RIGHTS_IDS,NOISE,MOBILE};
+
