@@ -1,0 +1,88 @@
+{
+  "counts": {
+    "source_rows": 499680,
+    "unique_rows": 31035,
+    "street_rows": 468645,
+    "matchable_rows": 468516,
+    "unresolved_rows": 129
+  },
+  "communes": 31336,
+  "departements": 91,
+  "mixed": 20,
+  "unique_communes": 30201,
+  "matchable_rules_dedup": 468418,
+  "uai": 4891,
+  "directory_found": 4814,
+  "bytes": 3814478,
+  "witnesses": {
+    "13036": {
+      "unique": [
+        "0132573B"
+      ],
+      "street": null,
+      "unresolved": 0
+    },
+    "13205": {
+      "unique": [],
+      "street": [
+        [
+          1,
+          113,
+          1,
+          "",
+          "",
+          "0130079R",
+          "13005",
+          ""
+        ],
+        [
+          2,
+          128,
+          2,
+          "",
+          "",
+          "0130110Z",
+          "13005",
+          ""
+        ],
+        [
+          115,
+          213,
+          1,
+          "",
+          "",
+          "0130093F",
+          "13005",
+          ""
+        ],
+        [
+          130,
+          9999,
+          2,
+          "",
+          "",
+          "0130093F",
+          "13005",
+          ""
+        ]
+      ],
+      "unresolved": 0
+    },
+    "95218": {
+      "unique": [],
+      "street": [
+        [
+          1,
+          9999,
+          0,
+          "",
+          "",
+          "0951194G",
+          "95610",
+          ""
+        ]
+      ],
+      "unresolved": 0
+    }
+  }
+}

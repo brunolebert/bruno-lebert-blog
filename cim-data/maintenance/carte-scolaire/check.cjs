@@ -1,0 +1,22 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),crypto=require('node:crypto'),a=require('node:assert/strict');
+const root=process.argv[2]||path.join(__dirname,'../../carte-scolaire'),f=require('../../cim-carte-scolaire.js');
+const j=f.validateIndex(JSON.parse(fs.readFileSync(path.join(root,'index.json'))));const all={};let rules=0,rows=0,areas=0;
+for(const [dep,m] of Object.entries(j.parts)){const b=fs.readFileSync(path.join(root,m.file));a.equal(b.length,m.bytes);a.equal(crypto.createHash('sha256').update(b).digest('hex'),m.sha256);const p=JSON.parse(zlib.gunzipSync(b));a.equal(Object.keys(p).length,m.communes);let nr=0;for(const [code,area] of Object.entries(p)){a.equal(f.dep(code),dep);f.validateArea(area);nr+=area.n;for(const [street,rs] of Object.entries(area.s)){a.equal(f.norm(street),street);for(const r of rs){f.matchRule(r,{n:r[0],suffix:r[3]},r[6],r[7]);rules++;}}if(['13036','13205','95218','33063','44109','69383','75101'].includes(code))all[code]=area;}a.equal(nr,m.source_rows);rows+=nr;areas+=m.communes;}
+a.equal(rows,499680);a.equal(areas,31336);a.equal(rules,468418);
+const b=fs.readFileSync(path.join(root,'schools.json.gz'));a.equal(b.length,j.schools.bytes);a.equal(crypto.createHash('sha256').update(b).digest('hex'),j.schools.sha256);const names=JSON.parse(zlib.gunzipSync(b));a.equal(Object.keys(names).length,4814);
+const resolve=(c,v,n,p)=>f.resolve(all[c],{voie:v,numero:n,postcode:p});
+a.deepEqual(f.resolve(all['13036'],null),{status:'commune',codes:['0132573B']});
+for(const [n,code] of [['194','0130093F'],['128','0130110Z'],['113','0130079R'],['114','0130110Z'],['115','0130093F']])a.deepEqual(resolve('13205','Boulevard Chave',n,'13005'),{status:'address',codes:[code]});
+a.equal(resolve('13205','Boulevard Chave','128 bis','13005').status,'partial');a.equal(resolve('13205','Boulevard Chave','129','13005').status,'address');a.equal(resolve('13205','Boulevard Chave','194','13006').status,'unmatched');a.equal(resolve('13205','Boulevard Chavez','194','13005').status,'unmatched');
+a.deepEqual(resolve('95218','Allée des 4 Arpents','2','95610'),{status:'address',codes:['0951194G']});
+a.deepEqual(resolve('33063','Rue de Ségur','56','33000'),{status:'address',codes:['0331662C']});
+a.deepEqual(resolve('44109','Rue de Strasbourg','4','44000'),{status:'address',codes:['0440045K']});
+a.deepEqual(resolve('69383','Rue Garibaldi','150','69003'),{status:'address',codes:['0690131T']});
+a.deepEqual(resolve('75101','Rue Française','3','75001'),{status:'address',codes:['0752248L']});
+a.equal(f.resolve(null,null).status,'absent');a.equal(f.resolve(all['13205'],null).status,'need-address');a(!j.parts['31']);
+a.equal(names['0130093F'][0],'Collège Ariane Ascaride ex FRAISSINET');a.equal(names['0132573B'][0],'Collège Glanum');
+const query=f.localQuery([1.425874,43.597054]);a.equal(new URL(query).searchParams.get('where'),"intersects(geo_shape, geom'POINT(1.425874 43.597054)')");
+const meta={dataset_id:'sectorisation-colleges-classes-6eme',metas:{default:{license:'Licence Ouverte v2.0 (Etalab)',publisher:'Conseil départemental de la Haute-Garonne',data_processed:'2026-12-31T15:02:33+00:00'}}};const actual={total_count:1,results:[{uai:'0311327Z',college:'Collège Alphonse de Lamartine',adresse:'11, rue Marie Magné BP3095\n31025 TOULOUSE CEDEX 3'}]};a.equal(f.validateLocal(meta,actual).rows[0][0],'0311327Z');a.throws(()=>f.validateLocal(meta,{...actual,total_count:2}));
+const mock={n:1,u:[],s:{'RUE A':[[1,10,0,'','','0132573B','13036','HAMEAU']]},i:0,un:[]};a.equal(f.resolve(mock,{voie:'RUE A',numero:'3',postcode:'13036'}).status,'partial');a.equal(f.resolve(mock,{voie:'RUE A',numero:'3',postcode:'13036',lieuDit:'HAMEAU'}).status,'address');
+console.log('PASS 499680 lignes, 31336 unités, 468418 règles dédupliquées, 91 groupes exacts, 4814 noms, 7 villes et cas limites, Toulouse source officielle.');
