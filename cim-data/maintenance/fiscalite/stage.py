@@ -1,5 +1,5 @@
 """Check official fiscal source metadata three times daily and isolate updates, never publish."""
-import datetime,hashlib,json,os,sys,urllib.request,urllib.parse,tempfile
+import datetime,gzip,hashlib,io,json,os,sys,urllib.request,urllib.parse,tempfile
 from pathlib import Path
 from build import build,FIELDS
 DATASET='66512b67b8c9abb821e5a98b'
@@ -10,8 +10,17 @@ SELECT='exercice,insee_com,libcom,taux_global_tfb,e12vote,e32vote,taux_plein_teo
 def stamp(t):return datetime.datetime.fromisoformat(t.replace('Z','+00:00'))
 def receive(url,limit):
     assert url in (API,ODS,GEO) or url.startswith(ODS+'/records?') or url.startswith(ODS+'/exports/csv?')
-    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'CIM Data qualification fiscale'}),timeout=55) as r:
-        assert r.geturl()==url,'Redirection non qualifiée';b=r.read(limit+1);assert len(b)<=limit
+    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'CIM Data qualification fiscale','Accept-Encoding':'identity'}),timeout=55) as r:
+        assert r.geturl()==url,'Redirection non qualifiée'
+        enc=(r.headers.get('Content-Encoding') or 'identity').strip().lower()
+        assert enc in ('identity','gzip','x-gzip'),'Encodage HTTP non qualifié'
+        b=r.read(limit+1);assert len(b)<=limit,'Réponse HTTP trop grande'
+    magic=b.startswith(b'\x1f\x8b')
+    assert enc not in ('gzip','x-gzip') or magic,'Réponse gzip incohérente'
+    if magic:
+        with gzip.GzipFile(fileobj=io.BytesIO(b)) as g:
+            b=g.read(limit+1)
+        assert len(b)<=limit,'Réponse décompressée trop grande'
     return b
 def describe(m,s,y):
     assert m['id']==DATASET and m['organization']['id']=='534fff8ea3a7292c64a77f02' and m['license']=='lov2','Identité officielle ou licence changée'

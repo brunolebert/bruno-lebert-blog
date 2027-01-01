@@ -15,3 +15,33 @@ fails(lambda:changed(dict(d,year=2024),d))
 v=copy.deepcopy(s);v['fields']=v['fields'][:-1];fails(lambda:describe(m,v,y))
 fails(lambda:rate('2.0001'));assert rate('101.13')==101130 and rate('0')==0 and rate('') is None
 print('PASS fiscalité : qualification source, changements, zéros distincts et format de taux')
+
+# Exercise the exact urllib path, including the response observed by scheduled QA.
+from stage import receive, API
+from unittest.mock import patch
+import gzip, io
+class Response(io.BytesIO):
+    def __init__(self,body,encoding=None,url=API):
+        super().__init__(body);self.headers={} if encoding is None else {'Content-Encoding':encoding};self.url=url
+    def geturl(self):return self.url
+def simulate(body,encoding=None,limit=1000,url=API):
+    with patch('stage.urllib.request.urlopen',return_value=Response(body,encoding,url)) as op:
+        result=receive(API,limit)
+        assert op.call_args.args[0].get_header('Accept-encoding')=='identity'
+        return result
+raw=b'{"id":"official"}'
+assert simulate(raw)==raw
+assert simulate(gzip.compress(raw),'gzip')==raw
+assert simulate(gzip.compress(raw))==raw
+assert simulate(gzip.compress(raw),'identity')==raw
+assert simulate(gzip.compress(raw),'x-gzip')==raw
+assert simulate(b'a'*1000,limit=1000)==b'a'*1000
+fails(lambda:simulate(raw,'br'))
+fails(lambda:simulate(raw,'gzip'))
+fails(lambda:simulate(b'a'*1001,limit=1000))
+fails(lambda:simulate(gzip.compress(b'a'*1001),limit=1000))
+fails(lambda:simulate(raw,url='https://example.com/'))
+try:simulate(gzip.compress(raw)[:-4],'gzip')
+except (EOFError, OSError):pass
+else:raise AssertionError('truncated gzip accepted')
+print('PASS fiscalité : 12 cas de transport, dont gzip sans annonce, limites et refus')
