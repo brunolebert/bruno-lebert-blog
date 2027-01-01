@@ -111,6 +111,7 @@ for(const f of ['fibre-national/13/7.json.gz','fibre-static/13036/profiles.json.
 
 const ventPath='vent/stations.json.gz';if(fs.existsSync(path.join(root,ventPath))){const vent=require(path.join(root,'cim-vent-stations.js')).validate(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,ventPath)))));assert.equal(Object.keys(vent.stations).length,734);assert.equal(Object.values(vent.stations).filter(s=>s.eligible_comparison).length,724);paths.add(ventPath);}
 const creditPath='credit/credit-departements.json';if(fs.existsSync(path.join(root,creditPath))){const j=require(path.join(root,'cim-credit-territoire.js')).validate(JSON.parse(fs.readFileSync(path.join(root,creditPath),'utf8')));assert.equal(Object.keys(j.departments).length,96);paths.add(creditPath);}
+if(fs.existsSync(path.join(root,'decouverte-eyragues.html'))){require('./check-decouverte-eyragues.cjs');for(const f of ['decouverte-eyragues.html','decouverte-eyragues.js','decouverte/eyragues.json']){assert(fs.existsSync(path.join(root,f)));paths.add(f);}}
 if(process.env.CIM_LOCAL_ONLY==='1'){require('./check-new-sources-test.cjs')();for(const file of paths){const f=path.join(root,file);assert(fs.statSync(f).isFile());sha(fs.readFileSync(f));}console.log('PASS '+paths.size+' références physiques du contrôle public présentes sur le candidat.');process.exit(0);}
 async function compare(file){
  const local=fs.readFileSync(path.join(root,file)),expected=sha(local);
