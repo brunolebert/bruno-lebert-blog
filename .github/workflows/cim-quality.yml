@@ -105,6 +105,7 @@ jobs:
           node cim-data/maintenance/quality/check-guide-map.cjs
           node cim-data/maintenance/quality/check-plaque-data.cjs
           node cim-data/maintenance/quality/check-village-dom.cjs
+          node cim-data/maintenance/quality/check-eyragues-audio.cjs
           find cim-data -maxdepth 1 -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Installer le navigateur de recette dans un dossier temporaire
         run: |
