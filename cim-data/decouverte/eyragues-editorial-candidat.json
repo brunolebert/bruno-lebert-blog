@@ -1,0 +1,249 @@
+{
+  "schema": "cim-eyragues-editorial-1",
+  "commune": "13036",
+  "created": "2027-01-02",
+  "canonical_markdown_sha256": "e6c01b3941f90f1604e0f088a6bea486ac52fc1f37a2456800ab82226002fecf",
+  "sources": {
+    "S1": "https://data.geopf.fr/annexes/gpu/documents/DU_13036/14aebab3515fc227bd10e17a54178947/13036_rapport_1_20230627.pdf#page=89",
+    "S2": "https://data.geopf.fr/annexes/gpu/documents/DU_13036/14aebab3515fc227bd10e17a54178947/13036_rapport_1_20230627.pdf#page=106",
+    "S3": "https://data.geopf.fr/annexes/gpu/documents/DU_13036/14aebab3515fc227bd10e17a54178947/13036_info_surf_21_00_inondation_20230627.pdf#page=5",
+    "S4": "https://sicas.fr/canal-des-alpines",
+    "S5": "https://www.smavd.org/la-durance/",
+    "S6": "https://www.eyragues.org/patrimoine-civil.php",
+    "S7": "https://eyragues.eu/Pdf/Eyragues_un_village_une_histoire.pdf#page=16",
+    "S8": "https://www.eyragues.org/agriculture.php",
+    "S9": "https://www.eyragues.org/marche.php",
+    "S10": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/arenes-eyragues-fr-4730336/",
+    "S11": "https://provence-alpes-cotedazur.com/que-faire/sortir/courses-camarguaises/",
+    "S12": "https://arles.fr/app/uploads/2024/02/De%CC%81pliant-feria-du-Riz-2022-web.pdf#page=4",
+    "S13": "https://www.eyragues.org/Pdf/eiraguen-janvier-2016.pdf#page=47",
+    "S14": "https://www.eyragues.org/fete-tradition.php",
+    "S15": "https://www.eyragues.org/patrimoine-religieux.php",
+    "S16": "https://www.terredeprovence-agglo.com/agenda/950750",
+    "S17": "https://sig.terredeprovence-agglo.com/index.php/view/media/getMedia?path=..%2Fmedia%2Fdocuments%2F13036%2FPLU%2F13036_padd_20230627.pdf&project=URB_INF_PUB&repository=public#page=7",
+    "S18": "https://www.eyragues.org/felibres.php",
+    "S19": "https://www.eyragues.org/musee-eyragues.php",
+    "S20": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-13036",
+    "S21": "https://www.eyragues.org/Pdf/Eyragues_un_village_une_histoire.pdf#page=9",
+    "S22": "https://www.eyragues.org/Pdf/Eyragues_un_village_une_histoire.pdf#page=12",
+    "S23": "https://www.archives13.fr/archive/catalogue/communes_13/eyragues",
+    "S24": "https://www.eyragues.org/sortir.php",
+    "S25": "https://www.terredeprovence-agglo.com/agenda?city=10168",
+    "S26": "https://www.sicas.fr/gestion-asa/",
+    "S27": "https://www.eyragues.org/Pdf/fetes-eyragues.pdf",
+    "S28": "https://www.terredeprovence-agglo.com/page/eyragues",
+    "O1": "https://www.eyragues.org/Pdf/plan_commune_eyragues.pdf#page=1",
+    "O2": "https://www.eyragues.org/Pdf/Eyragues_un_village_une_histoire.pdf#page=11",
+    "O3": "https://www.eyragues.org/Pdf/Eyragues_un_village_une_histoire.pdf#page=3",
+    "O4": "https://www.eyragues.org/parc_poetes.php"
+  },
+  "capsules": [
+    {
+      "id": "EAU01",
+      "title": "L’eau des Alpes au cœur de la Provence",
+      "audio": "Vous êtes à Eyragues, au milieu d’une plaine agricole dont la richesse doit beaucoup à l’eau venue des Alpes. Mais attention : les canaux que vous apercevez ne sont pas la Durance elle-même. Le canal des Alpines, alimenté par le réseau hydraulique de la Durance, distribue cette précieuse ressource aux terres agricoles. Sans cette maîtrise de l’eau, le paysage provençal aurait probablement un tout autre visage.",
+      "detail": "La branche d’Eyragues se sépare des autres branches près de Saint-Rémy-de-Provence. Son alimentation passe par le canal EDF. Le PLU situe la Durance au nord de la plaine agricole ; il n'identifie pas la rivière naturelle traversant le village. La branche méridionale AS1 reçoit l'eau via Fontenelle (Mallemort) et Lamanon. Ne pas la confondre avec l'AS2 alimentée à Noves/Bonpas.",
+      "source_ids": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "place_and_limits": "S1, S4, S5. Lieu : commune, pas de point GPS. Certitude historique élevée ; aucun accès privé.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "EAU02",
+      "title": "Le Réal, l’eau visible et invisible",
+      "audio": "Certaines rues d’Eyragues racontent une histoire que l’on pourrait facilement manquer. La rue du Réal Couvert en est un exemple. Le Réal appartient au réseau hydraulique qui traverse et structure le village. Tantôt visible, tantôt intégré au tissu urbain, il témoigne de la manière dont les habitants ont appris à vivre avec l’eau. Son rôle concerne notamment le drainage et l’irrigation.",
+      "detail": "L’étude hydraulique communale distingue le Réal, la Grande Roubine et le canal des Alpines. Le Réal prend naissance au Grand Aiguillon, à Châteaurenard. La Grande Roubine draine les eaux pluviales vers le Vigueirat. La longueur exacte et l'alignement des portions couvertes restent à établir.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "place_and_limits": "S1, S2, S3. Lieux déclarés : rue du Réal Couvert, chemin des Paluds. Pas de coordonnées. Ne pas présenter le Réal comme la Durance souterraine.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "EAU03",
+      "title": "Les martelières, l’art de partager l’eau",
+      "audio": "Une petite porte métallique au bord d’un canal peut sembler bien insignifiante. Pourtant, c’est parfois une martelière : un ouvrage permettant de répartir l’eau entre différents canaux et de desservir les terres à irriguer. Derrière ce mécanisme se cache toute une organisation collective. L’eau doit arriver au bon endroit, au bon moment, sans priver les autres exploitations de leur tour d’arrosage.",
+      "detail": "Le gestionnaire SICAS décrit des ramifications en filioles et des martelières sur l'ensemble de son réseau ; ne pas attribuer leur nombre global à Eyragues. Point d’observation candidat : franchissement du canal des Alpines, avenue du 8 Mai 1945, documenté et photographié dans le PLU. La présence d’une martelière à cet endroit précis n’est pas encore confirmée.",
+      "source_ids": [
+        "S2",
+        "S4"
+      ],
+      "place_and_limits": "S2, S4. Lieux déclarés : avenue du 8 Mai 1945, Clos Serein / chemin des Pouchons, chemin de la Sablière et de la Gardy (franchissements rapportés). Aucun point GPS. Observation possible à qualifier depuis espace public uniquement ; ne pas pénétrer ni manipuler.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "EAU04",
+      "title": "Quand on lavait son linge au village",
+      "audio": "Avant les machines à laver, les lavoirs faisaient partie du quotidien. À Eyragues, leur histoire remonte au moins au XVIIIe siècle. Un lavoir couvert est mentionné en 1760, rue Porteyguières, puis un autre en 1849, au Réal Saint-Jean. La commune signale également la conservation du lavoir couvert de la route de Graveson. Ces lieux racontent une époque où l’accès à l’eau façonnait aussi la vie sociale.",
+      "detail": "La brochure historique municipale date le lavoir de la route de Graveson de 1933. Les deux mentions anciennes ne prouvent pas la conservation actuelle des ouvrages.",
+      "source_ids": [
+        "S6",
+        "S7"
+      ],
+      "place_and_limits": "S6, S7. Lieu déclaré : route de Graveson. Accès exact non vérifié, pas de GPS.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "EAU05",
+      "title": "Une terre agricole qui habillait aussi les hommes",
+      "audio": "Eyragues possède une longue tradition maraîchère. Mais saviez-vous que le village a également cultivé une plante utilisée dans l’industrie textile ? Le chardon cardère servait autrefois à travailler la laine. Cette activité occupait une place importante dans l’économie locale au XIXe siècle. Aujourd’hui, légumes et cultures horticoles perpétuent à leur manière le lien historique entre le village, sa terre et son réseau d’irrigation.",
+      "detail": "La commune évoque d’anciens hangars consacrés au tri et à l’expédition, notamment route de Saint-Andiol, Grand-Rue et rue Gabriel-Péri. Aucun bâtiment précis ne doit être identifié sans preuve supplémentaire.",
+      "source_ids": [
+        "S8"
+      ],
+      "place_and_limits": "S8. Lieux : voies historiques, aucun bâtiment ni GPS attribué.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "EAU06",
+      "title": "Un village vivant, entre patrimoine et agriculture",
+      "audio": "Pour comprendre Eyragues, il ne suffit pas d’admirer ses vieilles pierres. Il faut aussi découvrir ses marchés, ses cultures et les traditions qui rythment la vie du village. Le vendredi matin, le marché se tient sous les halles couvertes. L’eau, l’agriculture et la vie collective forment ici un patrimoine vivant, qui explique une partie de l’identité et de l’attractivité du village.",
+      "detail": "Structures locales d’irrigation et de drainage distinctes. Le diagnostic historique du PLU recense aussi des hébergements touristiques, mais ses chiffres ne peuvent pas être présentés comme un inventaire actualisé des gîtes. La commune indique place Saint-Paul pour le marché ; l'agenda intercommunal mentionne place de la Libération. Divergence bloquant le repère précis jusqu'à vérification ; aucune coordonnée.",
+      "source_ids": [
+        "S1",
+        "S9",
+        "S25",
+        "S26"
+      ],
+      "place_and_limits": "S1, S9, S25, S26. Aucun commerçant individuel.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "TRAD01",
+      "title": "Les arènes : pourquoi les raseteurs sont vêtus de blanc",
+      "audio": "Dans les arènes d’Eyragues, la vedette de la course camarguaise, c’est le taureau. Les raseteurs, reconnaissables à leurs tenues blanches, cherchent à décrocher les attributs placés près de ses cornes. Contrairement à la corrida, il n’y a pas de mise à mort du taureau dans le déroulement sportif de la course camarguaise. Les arènes actuelles conservent même des pierres provenant des anciennes arènes du village.",
+      "detail": "Les arènes modernes sont en béton ; d'après l'office de tourisme des pierres des anciennes arènes de l'avenue du Général-de-Gaulle y ont été incorporées. Les courses décrites en 2026 ne préjugent pas de 2027.",
+      "source_ids": [
+        "S6",
+        "S10",
+        "S11"
+      ],
+      "place_and_limits": "S6, S10, S11. Lieu déclaré : chemin de Saint-Jean. Coordonnées et accès à certifier.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "TRAD02",
+      "title": "Abrivado, bandido et encierro : trois traditions distinctes",
+      "audio": "Pourquoi des chevaux accompagnent-ils les taureaux dans les rues ? L’abrivado rappelle leur conduite vers les arènes ; la bandido, leur retour vers les pâturages. L’encierro, dans sa forme provençale courante, est différent : les animaux évoluent dans un espace fermé. Ces traditions témoignent de l’importance historique de l’élevage camarguais. Lors des fêtes, observez-les uniquement depuis les espaces autorisés aux spectateurs.",
+      "detail": "Le bulletin communal de 2016 rapporte l’interdiction judiciaire de l’ancien encierro à l’Eyraguaise, pratiqué avec un taureau à la corde. Ne pas assimiler cette pratique à toutes les animations taurines, ni prétendre qu’elle est actuellement autorisée. Aucune invitation à entrer dans l'enceinte.",
+      "source_ids": [
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "place_and_limits": "S12, S13, S14. Lieu communal général, aucun trajet actuel annoncé sans preuve.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "TRAD03",
+      "title": "Saint-Éloi : les chevaux de trait à l’honneur",
+      "audio": "Imaginez une charrette entièrement habillée de feuillages et de fleurs, tirée par un impressionnant attelage de chevaux de trait. C’est la caretto ramado, une tradition provençale célébrée à Eyragues en fin juin, en l’honneur de saint Éloi. Cette fête rappelle l’importance des chevaux dans le travail agricole et perpétue un savoir-faire transmis entre générations.",
+      "detail": "La commune indique une statue-reliquaire à Saint-Maxime et une croix Saint-Éloi datée de 1830. La fête est traditionnellement organisée fin juin, sans confirmer une édition 2027.",
+      "source_ids": [
+        "S14",
+        "S15"
+      ],
+      "place_and_limits": "S14, S15. Lieux déclarés : église Saint-Maxime, croix Saint-Éloi place des Poilus ; sans coordonnées.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "TRAD04",
+      "title": "Saint-Bonet et Saint-Symphorien : les saisons du village",
+      "audio": "À Eyragues, la vie du village ne s’interrompt pas avec l’été. En janvier, Saint-Bonet réunit les habitants autour de la chapelle et d’une procession. En août, Saint-Symphorien donne traditionnellement lieu à plusieurs journées de festivités. Ces rendez-vous mêlent histoire religieuse, convivialité, musique et traditions provençales.",
+      "detail": "La commune rapporte l'installation du culte de saint Bonnet en 1820 dans la chapelle. Voir événement daté séparé ci-dessous, pas de date future déduite d'un livret 2026.",
+      "source_ids": [
+        "S14",
+        "S15",
+        "S16",
+        "S27"
+      ],
+      "place_and_limits": "S14, S15, S16, S27. Lieux déclarés : chapelle Saint-Bonet, place de la Libération, sans coordonnées.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "TRAD05",
+      "title": "Des légumes, des fruits et des graines",
+      "audio": "Les serres et les terres cultivées autour d’Eyragues ne sont pas un simple décor. La commune possède une tradition maraîchère importante : salades, courgettes, aubergines et tomates, dont une variété appelée l’Eyraguaise. D’autres exploitations cultivent notamment des fraises, des fruits à pépins ou à noyau. Le village accueille également des activités de recherche sur les variétés végétales.",
+      "detail": "Le PLU de 2023 rattache les cultures sous serre à l’identité économique locale et inscrit la préservation des terres agricoles dans ses objectifs. Ne pas attribuer une culture à une parcelle sans donnée vérifiée, ni chiffrer des superficies de vergers sans source.",
+      "source_ids": [
+        "S8",
+        "S17"
+      ],
+      "place_and_limits": "S8, S17. Lieu communal général, pas de point GPS.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "TRAD06",
+      "title": "La culture provençale au-delà des monuments",
+      "audio": "Au Parc des Poètes, Eyragues rend hommage aux sept fondateurs du Félibrige, qui ont contribué au rayonnement littéraire de la langue provençale. Dans la Bastide, le musée du patrimoine raconte aussi la vie ordinaire des générations précédentes à travers des objets, des outils, des photographies et des costumes. Une autre manière de comprendre comment vivaient les habitants.",
+      "detail": "Le musée est dans la Bastide et ses conditions d'accès sont à revalider. Ne pas reproduire de coordonnées personnelles d'associations.",
+      "source_ids": [
+        "S18",
+        "S19"
+      ],
+      "place_and_limits": "S18, S19. Lieu déclaré : Parc des Poètes / Bastide, sans GPS.",
+      "pin": null,
+      "ar_allowed": false
+    },
+    {
+      "id": "REM01",
+      "title": "Remparts, pourquoi les construire puis les démolir ?",
+      "audio": "En passant devant les vestiges des remparts d’Eyragues, imaginez un village qui devait autrefois se protéger des bandes armées sillonnant la région. Au XVe siècle, les habitants obtiennent l'autorisation de lever des impôts pour construire ou réparer leur enceinte. Puis les temps changent. La sécurité revient, le village grandit, les portes et les murs deviennent gênants. Leurs pierres servent progressivement à d'autres constructions. Beaucoup ont disparu, mais quelques portions demeurent et racontent cette transformation.",
+      "detail": "Selon la brochure municipale, les troubles liés aux bandes de Turenne expliquent le contexte défensif. En 1443, autorisation fiscale pour construire/réparer ; l'enceinte est attestée en 1447 et la brochure évoque un périmètre d'environ 1 200 m. Ces dates ne prouvent pas une construction intégrale à partir de 1443. La démolition progressive répond ensuite à la sécurité retrouvée et aux besoins de circulation et de construction : pierres réemployées pour le presbytère en 1750, pour une maison en 1757, tour démolie en 1848 pour agrandir l'église, décision de 1849 concernant la gêne pour la voie publique et le réemploi au lavoir. Le site communal évoque environ 300 m au nord, trois tours et des murs intégrés aux constructions du chemin des Allées ; la brochure évoque environ 100 m incorporés aux maisons. Ces deux chiffres n'ont pas nécessairement le même périmètre ; ne pas les additionner, ne pas annoncer un métrage actuel certifié ni une continuité de mur.",
+      "source_ids": [
+        "S6",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "place_and_limits": "S6, S21, S22. Lieux candidats : chemin des Allées, rue Porte du Moulin et église Saint-Maxime, à qualifier. Aucun rattachement de mur particulier à une parcelle avant contrôle. Ne pas confondre preuve documentaire et visibilité actuelle. Source archivistique S23 = inventaire, pièces originales non examinées.",
+      "pin": null,
+      "ar_allowed": false
+    }
+  ],
+  "portrait": {
+    "source": "S20",
+    "population_2023": 4298,
+    "jobs_at_workplace_2023": 1527,
+    "median_living_standard_eur_2023": 26850,
+    "employer_establishments_end_2024": 206,
+    "employer_sector_pct_2024": {
+      "agriculture_forestry_fishing": 24.3,
+      "trade_transport_services": 49.0,
+      "construction": 13.6,
+      "industry": 4.4,
+      "public_education_health_social": 8.7
+    },
+    "scope": "INSEE FLORES employer establishments, not residents"
+  },
+  "events": [
+    {
+      "id": "EVT-13036-20270115-STBONET",
+      "source": "S16",
+      "title": "Saint-Bonet",
+      "start": "2027-01-15T10:00:00+01:00",
+      "end": "2027-01-15T16:00:00+01:00",
+      "last_checked": "2027-01-02",
+      "status": "announced_recheck_before_travel",
+      "auto_repeat": false,
+      "pin": null,
+      "description": "Messe, procession vers la place de la Libération, animation taurine non précisée, restauration."
+    }
+  ]
+}

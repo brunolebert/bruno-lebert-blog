@@ -88,6 +88,7 @@ jobs:
           if [ "$CIM_QA_DEVICE" = ordinateur ]; then NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr node cim-data/maintenance/quality/check-real-address.cjs; fi
           NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr timeout 180 node cim-data/maintenance/quality/test-culture-ui.cjs
           NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr timeout 180 node cim-data/maintenance/quality/test-plaque-ui.cjs
+          NODE_PATH="$RUNNER_TEMP/cim-watch/node_modules" CIM_BASE=https://conseil-immobilier-marseille.fr timeout 180 node cim-data/maintenance/quality/test-village-ui.cjs
   freshness:
     if: github.event_name != 'push' || startsWith(github.ref, 'refs/heads/cim-qa/post-publication-')
     runs-on: ubuntu-24.04

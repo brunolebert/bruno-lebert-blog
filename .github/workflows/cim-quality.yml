@@ -104,6 +104,7 @@ jobs:
           node cim-data/maintenance/quality/check-culture-control.cjs
           node cim-data/maintenance/quality/check-guide-map.cjs
           node cim-data/maintenance/quality/check-plaque-data.cjs
+          node cim-data/maintenance/quality/check-village-dom.cjs
           find cim-data -maxdepth 1 -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Installer le navigateur de recette dans un dossier temporaire
         run: |
@@ -118,7 +119,30 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/cim-data/explorateur.html -o /dev/null && break; sleep 1; done
           NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 node cim-data/maintenance/quality/check-ui.cjs
           if [ "$CIM_QA_DEVICE" = ordinateur ]; then NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 node cim-data/maintenance/quality/check-real-address.cjs; fi
-          NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-culture-ui.cjs
-          NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-plaque-ui.cjs
-
-
+  modules:
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [ordinateur, mobile]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Installer le navigateur des modules
+        run: bash cim-data/maintenance/quality/prepare-browser.sh "$RUNNER_TEMP/cim-modules"
+      - name: Recette Culture, OCR et Histoires
+        env:
+          CIM_QA_DEVICE: ${{ matrix.device }}
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/cim-modules-http.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/cim-data/explorateur.html -o /dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/cim-modules/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-culture-ui.cjs
+          NODE_PATH="$RUNNER_TEMP/cim-modules/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-plaque-ui.cjs
+          NODE_PATH="$RUNNER_TEMP/cim-modules/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-village-ui.cjs
