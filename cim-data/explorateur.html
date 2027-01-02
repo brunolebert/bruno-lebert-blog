@@ -656,8 +656,8 @@ button,input,select{
 }
 
 /* Maintenir les commandes de carte hors des volets ; sur petit écran fermer le volet pour accéder à sa carte. */
-@media (min-width:1100px){.cim328-volets:has(>.right:not([hidden])) #map .leaflet-right{right:326px}.cim328-volets:has(>.left:not([hidden])) #map .leaflet-left{left:326px}.cim328-volets:has(>.left:not([hidden])) #cimPriceLegendCompact2026{left:334px!important}}
-@media (max-width:1099px){.cim328-volets:has(>.right:not([hidden])) #map .leaflet-right{visibility:hidden}.cim328-volets:has(>.left:not([hidden])) #map .leaflet-left{visibility:hidden}.cim328-volets:has(>.left:not([hidden])) #cimPriceLegendCompact2026{visibility:hidden}}
+@media (min-width:1100px){.cim328-volets.cim328-right-open.cim328-right-open #map .leaflet-right{right:326px}.cim328-volets.cim328-left-open.cim328-left-open #map .leaflet-left{left:326px}.cim328-volets.cim328-left-open.cim328-left-open #cimPriceLegendCompact2026{left:334px!important}}
+@media (max-width:1099px){.cim328-volets.cim328-right-open.cim328-right-open #map .leaflet-right{visibility:hidden}.cim328-volets.cim328-left-open.cim328-left-open #map .leaflet-left{visibility:hidden}.cim328-volets.cim328-left-open.cim328-left-open #cimPriceLegendCompact2026{visibility:hidden}}
 </style>
 
 <style>
@@ -1024,9 +1024,9 @@ body.cim-home-national:not(.cim-map-exploring) #cimResetFilters{display:none!imp
 .cim-dossier-sheet-header{display:contents}
 @media (max-width:760px), (max-height:500px) and (orientation:landscape){
  .workspace.cim328-volets{--cim-dossier-size:36%}
- .cim328-volets.cim-dossier-split:has(>.right:not([hidden])) .map-wrap{align-self:start;height:calc(100% - var(--cim-dossier-size));width:100%;min-height:0}
+ .cim328-volets.cim-dossier-split.cim328-right-open.cim328-right-open .map-wrap{align-self:start;height:calc(100% - var(--cim-dossier-size));width:100%;min-height:0}
  .cim328-volets>.right{top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:var(--cim-dossier-size);max-height:88%!important;min-height:0;box-sizing:border-box;border-left:0;border-top:1px solid #b5c9db;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom);touch-action:pan-y}
- .cim328-volets:has(>.right:not([hidden])) #map .leaflet-right{visibility:visible}
+ .cim328-volets.cim328-right-open.cim328-right-open #map .leaflet-right{visibility:visible}
  .cim328-volets>.right .cim-dossier-sheet-header{position:sticky;top:0;z-index:1102;background:#f4f8fc;box-shadow:0 2px 6px #123d7020}
  .cim328-volets>.right .cim-panel-dismiss{position:static;width:auto;flex:1;min-width:0;font-size:12px;padding:4px 8px}
  .cim-dossier-sheet-header{display:grid;grid-template-columns:1fr auto;grid-template-rows:24px auto}
@@ -1039,10 +1039,10 @@ body.cim-home-national:not(.cim-map-exploring) #cimResetFilters{display:none!imp
  .cim-dossier-sheet-grip::after{content:'';width:38px;height:5px;border-radius:5px;background:#8ba3b9}
 }
 @media(max-height:500px) and (orientation:landscape){
- .cim328-volets.cim-dossier-split:has(>.right:not([hidden])) .map-wrap{height:100%;width:calc(100% - var(--cim-dossier-size))}
+ .cim328-volets.cim-dossier-split.cim328-right-open.cim328-right-open .map-wrap{height:100%;width:calc(100% - var(--cim-dossier-size))}
  .cim328-volets>.right{left:auto!important;right:0!important;top:0!important;width:var(--cim-dossier-size)!important;height:100%;max-height:100%!important;border-top:0;border-left:1px solid #b5c9db;border-radius:12px 0 0 12px}
  .cim-dossier-sheet-grip{cursor:ew-resize}
- .cim328-volets:has(>.right:not([hidden])) .cim328-menu-row{right:calc(var(--cim-dossier-size) + 6px);gap:3px;flex-wrap:wrap;justify-content:flex-start}
+ .cim328-volets.cim328-right-open.cim328-right-open .cim328-menu-row{right:calc(var(--cim-dossier-size) + 6px);gap:3px;flex-wrap:wrap;justify-content:flex-start}
 }
 </style>
 <style id="cim-gps-style">
@@ -2485,7 +2485,7 @@ window.CIMMap?.invalidateSize();
  const l=document.getElementById('cim328-left'),r=document.getElementById('cim328-right'),lb=document.getElementById('cim328-open-left'),rb=document.getElementById('cim328-open-right');
  if(!l||!r||!lb||!rb)return;
  const narrow=()=>window.matchMedia('(max-width:760px), (max-height:500px) and (orientation:landscape)').matches;
- const workspace=r.closest('.workspace');let sheetSize=36;const setSheetSize=n=>{sheetSize=Math.max(26,Math.min(88,Math.round(n)));workspace.style.setProperty('--cim-dossier-size',sheetSize+'%');};
+ const workspace=r.closest('.workspace');const syncPanelClasses=()=>{workspace.classList.toggle('cim328-left-open',!l.hidden);workspace.classList.toggle('cim328-right-open',!r.hidden);};syncPanelClasses();if(typeof MutationObserver==='function'){const panelObserver=new MutationObserver(syncPanelClasses);for(const panel of [l,r])panelObserver.observe(panel,{attributes:true,attributeFilter:['hidden']});}let sheetSize=36;const setSheetSize=n=>{sheetSize=Math.max(26,Math.min(88,Math.round(n)));workspace.style.setProperty('--cim-dossier-size',sheetSize+'%');};
  // A territory fitBounds must use the full map viewport, then the drawer may resize it without changing zoom.
  let splitFrame=0;function prepareFullMap(){cancelAnimationFrame(splitFrame);workspace.classList.remove('cim-dossier-split');window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true});}function syncSplit(){cancelAnimationFrame(splitFrame);if(r.hidden||!narrow()){workspace.classList.remove('cim-dossier-split');splitFrame=requestAnimationFrame(()=>{splitFrame=requestAnimationFrame(()=>{if(r.hidden||!narrow())window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true});});});return;}splitFrame=requestAnimationFrame(()=>{if(!r.hidden&&narrow()){workspace.classList.add('cim-dossier-split');window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true});}});}
  document.getElementById('cimSheetSmaller')?.addEventListener('click',()=>setSheetSize(sheetSize>64?58:sheetSize>36?36:26));document.getElementById('cimSheetLarger')?.addEventListener('click',()=>setSheetSize(sheetSize<58?58:88));
@@ -2493,7 +2493,7 @@ window.CIMMap?.invalidateSize();
  if(typeof ResizeObserver==='function'){const wrap=workspace.querySelector('.map-wrap');let frame=0;if(wrap)new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>window.CIMMap?.invalidateSize({pan:true,debounceMoveend:true}))}).observe(wrap);}
  const mapReturn=document.getElementById('cimTerrainCarte');const refreshMapReturn=()=>{if(mapReturn)mapReturn.hidden=l.hidden&&r.hidden;};
  mapReturn?.addEventListener('click',()=>{show('left',false);show('right',false);lb.focus({preventScroll:true});});
- function show(side,on){const p=side==='left'?l:r,b=side==='left'?lb:rb;if(on)document.body.classList.remove('cim-home-national');if(on&&narrow()){const other=side==='left'?'right':'left';show(other,false)}if(p.hidden===!on)return;if(on&&side==='right'&&narrow())setSheetSize(36);p.hidden=!on;b.setAttribute('aria-expanded',String(on));b.textContent=side==='left'?(on?'Masquer la liste ×':'☷ Liste des ventes'):(on?'Masquer le dossier ❯':'Dossier immobilier ❮');refreshMapReturn();syncSplit();}
+ function show(side,on){const p=side==='left'?l:r,b=side==='left'?lb:rb;if(on)document.body.classList.remove('cim-home-national');if(on&&narrow()){const other=side==='left'?'right':'left';show(other,false)}if(p.hidden===!on)return;if(on&&side==='right'&&narrow())setSheetSize(36);p.hidden=!on;syncPanelClasses();b.setAttribute('aria-expanded',String(on));b.textContent=side==='left'?(on?'Masquer la liste ×':'☷ Liste des ventes'):(on?'Masquer le dossier ❯':'Dossier immobilier ❮');refreshMapReturn();syncSplit();}
  lb.addEventListener('click',()=>show('left',l.hidden));rb.addEventListener('click',()=>show('right',r.hidden));
  document.getElementById('cim328-close-left').addEventListener('click',()=>{show('left',false);lb.focus({preventScroll:true})});
  document.getElementById('cim328-close-right').addEventListener('click',()=>{show('right',false);rb.focus({preventScroll:true})});

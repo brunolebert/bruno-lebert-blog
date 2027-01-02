@@ -52,6 +52,7 @@ await go(ctx,cfg.name+' toutes les couches dans le viewport et défilement expli
 await go(ctx,cfg.name+' dossier et carte simultanés : volet réglable, sélection et zoom conservés',async p=>{
  await city(p,'13036','Eyragues','commune');await p.getByRole('button',{name:'Explorer les parcelles'}).click();const close=p.locator('#cim328-close-right');if(cfg.name==='mobile'&&await close.isVisible())await close.click();
  const id=await clickParcel(p,'13036');const selected=()=>p.evaluate(()=>window.CIMCadastreMarseille.getSelection()?.idu);const zoom=()=>p.evaluate(()=>window.CIMMap.getZoom());const z=await zoom();assert.equal(await selected(),id);
+ const panelClasses=()=>p.evaluate(()=>{const w=document.querySelector('.workspace'),l=document.querySelector('#cim328-left'),r=document.querySelector('#cim328-right');return {left:w.classList.contains('cim328-left-open'),right:w.classList.contains('cim328-right-open'),leftHidden:l.hidden,rightHidden:r.hidden};});const initial=await panelClasses();assert.equal(initial.right,true);assert.equal(initial.left,!initial.leftHidden);assert.equal(initial.right,!initial.rightHidden);
  const bounds=()=>p.evaluate(()=>{const b=x=>{const r=document.querySelector(x).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};return {map:b('#map'),sheet:b('#cim328-right'),work:b('.workspace')};});
  if(cfg.name==='mobile'){
   const small=p.getByRole('button',{name:'Réduire le dossier'}),large=p.getByRole('button',{name:'Agrandir le dossier'});
@@ -62,8 +63,9 @@ await go(ctx,cfg.name+' dossier et carte simultanés : volet réglable, sélecti
   }
   await p.setViewportSize({width:390,height:844});
  }else{assert(!await p.locator('#cimSheetSmaller').isVisible());assert(!await p.locator('#cim328-right').getAttribute('hidden'));}
- await p.getByRole('button',{name:'Retour à la carte, sans effacer la recherche'}).click();assert.equal(await p.locator('#cim328-right').getAttribute('hidden'),'');assert.equal(await selected(),id);assert.equal(await zoom(),z);
- await p.locator('#cim328-open-right').click();assert.equal(await selected(),id);assert(await close.isVisible());
+ await p.getByRole('button',{name:'Retour à la carte, sans effacer la recherche'}).click();assert.equal(await p.locator('#cim328-right').getAttribute('hidden'),'');assert.equal(await selected(),id);assert.equal(await zoom(),z);assert.deepEqual(await panelClasses(),{left:false,right:false,leftHidden:true,rightHidden:true});
+ await p.locator('#cim328-open-right').click();assert.equal(await selected(),id);assert(await close.isVisible());assert.equal((await panelClasses()).right,true);
+ await p.locator('#cim328-open-left').click();const both=await panelClasses();assert.equal(both.left,true);assert.equal(both.right,cfg.name==='ordinateur');assert.equal(both.left,!both.leftHidden);assert.equal(both.right,!both.rightHidden);assert.equal(await selected(),id);await p.getByRole('button',{name:'Retour à la carte, sans effacer la recherche'}).click();assert.deepEqual(await panelClasses(),{left:false,right:false,leftHidden:true,rightHidden:true});
 });
 await go(ctx,cfg.name+' liste des ventes : prix signés, détails et étiquettes non ambiguës',async p=>{
  await city(p,'13036','Eyragues','commune');await p.getByRole('button',{name:'Explorer les parcelles'}).click();if(cfg.name==='mobile'){const close=p.locator('#cim328-close-right');if(await close.isVisible())await close.click();}const id=await clickParcel(p,'13036');
