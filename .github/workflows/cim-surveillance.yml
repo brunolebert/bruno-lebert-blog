@@ -38,10 +38,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - name: Attendre le déploiement Pages correspondant
@@ -91,8 +91,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - name: Contrôler la marge de stockage
@@ -108,10 +110,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester le mécanisme de découverte et de qualification
@@ -138,7 +140,7 @@ jobs:
           python cim-data/maintenance/bpe/stage-bpe.py cim-data "$RUNNER_TEMP/bpe-candidate"
       - name: Conserver le candidat pour qualification, sans publication
         if: steps.existing.outputs.build == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: bpe-candidat-${{ steps.edition.outputs.edition }}-${{ steps.edition.outputs.scope }}
           path: |
@@ -156,10 +158,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester la détection et les limites de réactualisation
@@ -183,7 +185,7 @@ jobs:
         run: python cim-data/maintenance/fibre-communes/stage.py --stage cim-data "$RUNNER_TEMP/fibre-communes-candidate"
       - name: Conserver le candidat pour qualification, sans publication
         if: steps.existing.outputs.build == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: fibre-communes-candidat-${{ steps.edition.outputs.fingerprint }}
           path: |
@@ -202,10 +204,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester la détection et la préparation isolée TempoGéo
@@ -229,7 +231,7 @@ jobs:
         run: python cim-data/maintenance/social-buildings/stage-social.py cim-data "$RUNNER_TEMP/tempo-candidate"
       - name: Conserver le candidat pour qualification, sans publication
         if: steps.existing.outputs.build == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: tempo-candidat-${{ steps.source.outputs.fingerprint }}
           path: |
@@ -246,10 +248,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester détection, licence et préparation isolée ECLN
@@ -273,7 +275,7 @@ jobs:
         run: python cim-data/maintenance/ecln/stage.py cim-data "$RUNNER_TEMP/ecln-candidate"
       - name: Conserver le candidat pour qualification, sans publication
         if: steps.existing.outputs.build == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ecln-candidat-${{ steps.source.outputs.fingerprint }}
           path: |
@@ -290,10 +292,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester source, période et seuil
@@ -317,7 +319,7 @@ jobs:
         run: python cim-data/maintenance/dvf-official/stage.py cim-data "$RUNNER_TEMP/dvf-officiel-candidate"
       - name: Conserver le candidat pour qualification, sans publication
         if: steps.existing.outputs.build == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: dvf-officiel-candidat-${{ steps.source.outputs.fingerprint }}
           path: |
@@ -338,10 +340,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester source, licence, dates et prudence
@@ -366,7 +368,7 @@ jobs:
         run: python cim-data/maintenance/habitat/stage.py ${{ matrix.kind }} cim-data "$RUNNER_TEMP/habitat-candidate"
       - name: Conserver le candidat pour qualification, sans publication
         if: steps.existing.outputs.build == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: habitat-${{ matrix.kind }}-candidat-${{ steps.source.outputs.fingerprint }}
           path: |
@@ -384,10 +386,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester source, licence et données manquantes
@@ -411,7 +413,7 @@ jobs:
         run: python cim-data/maintenance/fiscalite/stage.py cim-data "$RUNNER_TEMP/fiscalite-candidate"
       - name: Conserver le candidat pour qualification, sans publication
         if: steps.existing.outputs.build == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: fiscalite-candidat-${{ steps.source.outputs.fingerprint }}
           path: |
@@ -429,10 +431,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester source, calendrier et garde-fous
@@ -456,7 +458,7 @@ jobs:
         run: python cim-data/maintenance/transit/stage.py cim-data "$RUNNER_TEMP/transit-candidate"
       - name: Conserver le candidat pour qualification, sans publication
         if: steps.existing.outputs.build == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: transit-candidat-${{ steps.source.outputs.fingerprint }}
           path: |
@@ -472,10 +474,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester le catalogue Insee et les garde-fous
@@ -499,7 +501,7 @@ jobs:
         run: python cim-data/maintenance/insee-parc/stage.py cim-data "$RUNNER_TEMP/insee-parc-candidate"
       - name: Conserver le candidat pour qualification, sans publication
         if: steps.existing.outputs.build == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: insee-parc-candidat-${{ steps.source.outputs.fingerprint }}
           path: |
@@ -516,10 +518,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester la comparaison sémantique BAN
@@ -542,7 +544,7 @@ jobs:
         run: python cim-data/maintenance/ban-semantic/stage.py --stage cim-data "$RUNNER_TEMP/ban-semantic"
       - name: Conserver la preuve et les changements éventuels
         if: steps.existing.outputs.build == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ban-semantic-candidat-06-${{ steps.edition.outputs.fingerprint }}
           path: ${{ runner.temp }}/ban-semantic/
@@ -558,10 +560,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Tester la qualification des groupes et références PCI
@@ -596,7 +598,7 @@ jobs:
           exit "$failed"
       - name: Conserver la preuve et les candidats BAN 13
         if: always() && steps.stage.outputs.build13 == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ban-semantic-candidat-13-${{ steps.stage.outputs.fp13 }}
           path: ${{ runner.temp }}/ban-semantic-groups/13/
@@ -604,7 +606,7 @@ jobs:
           retention-days: 7
       - name: Conserver la preuve et les candidats BAN 33
         if: always() && steps.stage.outputs.build33 == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ban-semantic-candidat-33-${{ steps.stage.outputs.fp33 }}
           path: ${{ runner.temp }}/ban-semantic-groups/33/
@@ -612,7 +614,7 @@ jobs:
           retention-days: 7
       - name: Conserver la preuve et les candidats BAN 44
         if: always() && steps.stage.outputs.build44 == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ban-semantic-candidat-44-${{ steps.stage.outputs.fp44 }}
           path: ${{ runner.temp }}/ban-semantic-groups/44/
@@ -620,7 +622,7 @@ jobs:
           retention-days: 7
       - name: Conserver la preuve et les candidats BAN 69
         if: always() && steps.stage.outputs.build69 == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ban-semantic-candidat-69-${{ steps.stage.outputs.fp69 }}
           path: ${{ runner.temp }}/ban-semantic-groups/69/
@@ -628,7 +630,7 @@ jobs:
           retention-days: 7
       - name: Conserver la preuve et les candidats BAN 75
         if: always() && steps.stage.outputs.build75 == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ban-semantic-candidat-75-${{ steps.stage.outputs.fp75 }}
           path: ${{ runner.temp }}/ban-semantic-groups/75/
@@ -636,7 +638,7 @@ jobs:
           retention-days: 7
       - name: Conserver la preuve et les candidats BAN 92
         if: always() && steps.stage.outputs.build92 == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ban-semantic-candidat-92-${{ steps.stage.outputs.fp92 }}
           path: ${{ runner.temp }}/ban-semantic-groups/92/
@@ -644,7 +646,7 @@ jobs:
           retention-days: 7
       - name: Conserver la preuve et les candidats BAN 93
         if: always() && steps.stage.outputs.build93 == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ban-semantic-candidat-93-${{ steps.stage.outputs.fp93 }}
           path: ${{ runner.temp }}/ban-semantic-groups/93/
@@ -652,7 +654,7 @@ jobs:
           retention-days: 7
       - name: Conserver la preuve et les candidats BAN 94
         if: always() && steps.stage.outputs.build94 == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ban-semantic-candidat-94-${{ steps.stage.outputs.fp94 }}
           path: ${{ runner.temp }}/ban-semantic-groups/94/
