@@ -753,6 +753,27 @@ for(const [code,nom] of [['78646','Versailles'],['95127','Cergy'],['91228','Évr
  await p.waitForFunction(()=>['ok','partial'].includes(window.CIMCadastreViewport?.liveState)&&window.CIMCadastreViewport?.liveCount>0,undefined,{timeout:35000});assert(hits.length>0);
  const id=await clickParcel(p,code,null,cfg.name==='mobile');assert(id.startsWith(code));await p.getByText('Source cadastrale : IGN – Parcellaire Express (PCI), service en ligne',{exact:false}).waitFor({timeout:20000});assert.equal(await p.evaluate(()=>window.CIMCadastreMarseille?.getSelection()?.idu),id);
 });
+
+await go(ctx,cfg.name+' Prix IRIS grande couronne : Versailles et Garges, période lisible',async p=>{
+ const hits=[];p.on('request',r=>{if(r.url().includes('prix-iris-extra-geometrie.json.gz'))hits.push(r.url())});
+ if(cfg.name==='mobile')await p.addInitScript(()=>{window.DecompressionStream=undefined;});
+ await city(p,'78646','Versailles','secteurs IRIS');
+ await p.waitForFunction(()=>window.CIM317PriceRender?.scale?.scope==='78646'&&window.CIM317PriceRender?.scale?.period==='2025'&&window.CIM317PriceRender?.scale?.n===13,undefined,{timeout:35000});
+ const lg=p.locator(legend);let txt=await lg.innerText();assert(txt.includes('Période élargie automatiquement')&&txt.includes('13 / 36 zones avec prix'));assert.equal(hits.length,1);
+ const d=lg.locator('[data-cim-iris-periods]');if(await d.getAttribute('open')===null)await d.locator(':scope > summary').click();await d.getByRole('button',{name:/5 ans · 32 \/ 36 zones/}).click();
+ await p.waitForFunction(()=>window.CIM317PriceRender?.scale?.period==='5A'&&window.CIM317PriceRender?.scale?.n===32,undefined,{timeout:20000});assert((await lg.innerText()).includes('32 / 36 zones avec prix'));
+ await d.getByRole('button',{name:/Janv.–juin 2026 · 0 \/ 36 zones/}).click();
+ await p.waitForFunction(()=>window.CIM317PriceRender?.scale?.period==='2026_S1'&&window.CIM317PriceRender?.scale?.n===0,undefined,{timeout:20000});
+ await city(p,'95268','Garges-lès-Gonesse','secteurs IRIS');await p.waitForFunction(()=>window.CIM317PriceRender?.scale?.scope==='95268'&&window.CIM317PriceRender?.scale?.period==='5A'&&window.CIM317PriceRender?.scale?.n===10,undefined,{timeout:35000});assert((await lg.innerText()).includes('10 / 15 zones avec prix'));assert((await lg.innerText()).includes('Période élargie automatiquement'));assert.equal(hits.length,2);
+});
+await go(ctx,cfg.name+' Prix IRIS grande couronne : Houilles et Les Mureaux, zones comparables à cinq ans',async p=>{
+ const hits=[];p.on('request',r=>{if(r.url().includes('prix-iris-extra-geometrie.json.gz'))hits.push(r.url())});
+ if(cfg.name==='mobile')await p.addInitScript(()=>{window.DecompressionStream=undefined;});
+ await city(p,'78311','Houilles','secteurs IRIS');await p.waitForFunction(()=>window.CIM317PriceRender?.scale?.scope==='78311'&&window.CIM317PriceRender?.scale?.period==='2025'&&window.CIM317PriceRender?.scale?.n===2,undefined,{timeout:35000});
+ const lg=p.locator(legend),d=lg.locator('[data-cim-iris-periods]');assert((await lg.innerText()).includes('2 / 14 zones avec prix'));if(await d.getAttribute('open')===null)await d.locator(':scope > summary').click();await d.getByRole('button',{name:/5 ans · 12 \/ 14 zones/}).click();
+ await p.waitForFunction(()=>window.CIM317PriceRender?.scale?.period==='5A'&&window.CIM317PriceRender?.scale?.n===12,undefined,{timeout:20000});assert((await lg.innerText()).includes('12 / 14 zones avec prix'));
+ await city(p,'78440','Les Mureaux','secteurs IRIS');await p.waitForFunction(()=>window.CIM317PriceRender?.scale?.scope==='78440'&&window.CIM317PriceRender?.scale?.period==='5A'&&window.CIM317PriceRender?.scale?.n===4,undefined,{timeout:35000});assert((await lg.innerText()).includes('4 / 12 zones avec prix'));assert((await lg.innerText()).includes('Période élargie automatiquement'));assert.equal(hits.length,2);
+});
 await go(ctx,cfg.name+' Découverte Eyragues : géolocalisation volontaire, histoires, vue caméra et refus',async p=>{
  const external=[];p.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))external.push(new URL(r.url()).origin)});
  await p.addInitScript(()=>{

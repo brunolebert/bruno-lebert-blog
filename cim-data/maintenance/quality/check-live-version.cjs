@@ -66,6 +66,7 @@ const triIndex=path.join(root,'historique-cerema-tri/index.json');if(fs.existsSy
 const historicIndex=path.join(root,'historique-marche/index.json');
 if(fs.existsSync(historicIndex)){const z=JSON.parse(fs.readFileSync(historicIndex,'utf8'));assert.equal(z.schema,1);assert.equal(z.geo,'2020');paths.add('historique-marche/index.json');for(const code of Object.keys(z.parts)){assert(/^[0-9]$/.test(code));paths.add('historique-marche/'+code+'.json.gz');}}
 if(fs.existsSync(path.join(root,'prix-iris-extended.json.gz')))paths.add('prix-iris-extended.json.gz');
+if(fs.existsSync(path.join(root,'prix-iris-extra-geometrie.json.gz')))paths.add('prix-iris-extra-geometrie.json.gz');
 if(fs.existsSync(path.join(root,'naf-activites.json')))paths.add('naf-activites.json');
 const demoIris=path.join(root,'demographie/iris/index.json');if(fs.existsSync(demoIris)){const z=JSON.parse(fs.readFileSync(demoIris,'utf8'));assert.equal(z.geography,'2025-01-01');paths.add('demographie/iris/index.json');for(const code of Object.keys(z.parts)){assert(/^[0-9]$/.test(code));paths.add('demographie/iris/'+code+'.json.gz');}}
 const propIndex=path.join(root,'propriete-morale/index.json');if(fs.existsSync(propIndex)){const z=JSON.parse(fs.readFileSync(propIndex,'utf8'));assert.equal(z.edition,'2026-01-01');paths.add('propriete-morale/index.json');for(const code of Object.keys(z.groups)){assert(/^\d{2}-\d{3}\.json\.gz$/.test(code));paths.add('propriete-morale/'+code);}}
