@@ -13,3 +13,5 @@ let e=ctx.__test.popup({origin:'eyragues',name:'Les arènes',story:'Fiche histor
 const m=ctx.__test.popup({origin:'merimee',id:'PA12345678',name:'Notice',history:'Historique'},{notice_base:'https://pop.culture.gouv.fr/notice/merimee/',source:'Ministère',license:'Licence Ouverte 2.0'});a(m.children.some(x=>x.tagName==='SMALL'&&/Licence Ouverte 2.0.*précision non vérifiée/.test(x.textContent)));check('Mérimée licence and indicative localisation maintained');
 const pp=ctx.__test.popup({origin:'paris',name:'Plaque'},{paris_plaques:{source_url:'https://opendata.paris.fr/',date:'2026'}});a(pp.children.some(x=>x.tagName==='SMALL'&&/ODbL 1.0/.test(x.textContent)));check('Paris ODbL attribution separate');
 a(fs.existsSync(path.join(p,'decouverte-eyragues.html')));const ary=JSON.parse(fs.readFileSync(path.join(p,'decouverte','eyragues.json'))).places.find(x=>x.id==='arenes');a(ary&&ary.name==='Les arènes'&&ary.lat===43.841498&&ary.lon===4.844942);console.log('PASS',checks.length,'history control / popup / licensing checks (simulated DOM)');
+
+require('./check-culture-card.cjs');
