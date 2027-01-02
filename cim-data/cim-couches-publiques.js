@@ -50,6 +50,15 @@ const CATEGORIES=[
  ]]
 ];
 
+const LAYER_PREF_KEY='cim.layers.public.v1';
+const LAYER_IDS=new Set(['qpv',...CATEGORIES.map(c=>c[1])]);
+function parseLayerPrefs(raw){
+ if(typeof raw!=='string'||raw.length>1024)return null;
+ try{const p=JSON.parse(raw);if(!p||p.v!==1||Object.keys(p).some(k=>!['v','ids'].includes(k))||!Array.isArray(p.ids)||p.ids.length>LAYER_IDS.size||new Set(p.ids).size!==p.ids.length||p.ids.some(k=>!LAYER_IDS.has(k)))return null;return p.ids.slice();}catch(e){return null;}
+}
+function loadLayerPrefs(){try{return parseLayerPrefs(window.localStorage.getItem(LAYER_PREF_KEY));}catch(e){return null;}}
+function saveLayerPrefs(ids){try{const raw=JSON.stringify({v:1,ids});if(!parseLayerPrefs(raw))return false;window.localStorage.setItem(LAYER_PREF_KEY,raw);return window.localStorage.getItem(LAYER_PREF_KEY)===raw;}catch(e){return false;}}
+function forgetLayerPrefs(){try{window.localStorage.removeItem(LAYER_PREF_KEY);return window.localStorage.getItem(LAYER_PREF_KEY)===null;}catch(e){return false;}}
 let layerPrix=null,layerPoi=null;
 let nationalMarkers=null;
 let prixEnabled=true;
@@ -111,6 +120,19 @@ function init(){
    schedulePoi();
   });
  }
+
+ // Voluntary preferences: never activate a stored layer when the map opens.
+ const pref=document.createElement('details');pref.dataset.cimPublicLayerMemory='';pref.style.cssText='border-top:1px solid #d5e0eb;border-bottom:1px solid #d5e0eb;padding:4px 0;margin:6px 0';
+ const prefTitle=document.createElement('summary');prefTitle.textContent='Mes couches quartier et environnement';prefTitle.style.cssText='min-height:44px;box-sizing:border-box;padding:9px 0;font-weight:700;cursor:pointer';pref.append(prefTitle);
+ const desc=document.createElement('p');desc.textContent='Enregistrez vos choix sur cet appareil, puis appliquez-les quand vous en avez besoin. La carte ne charge rien de plus à l’ouverture.';desc.style.cssText='font-size:12px;line-height:1.35';pref.append(desc);
+ const localInputs=new Map(inputs);if(qpv)localInputs.set('qpv',qpv);
+ const memoryStatus=document.createElement('p');memoryStatus.setAttribute('role','status');memoryStatus.style.cssText='font-size:12px;color:#526174;line-height:1.35';
+ const makeButton=(label,fn)=>{const a=document.createElement('button');a.type='button';a.textContent=label;a.style.cssText='display:block;width:100%;min-height:44px;margin:4px 0;padding:6px;border:1px solid #b1c6dc;border-radius:6px;background:#edf5fb;color:#174e83;font-weight:700;cursor:pointer';a.addEventListener('click',fn);return a;};
+ const refreshMemory=()=>{const v=loadLayerPrefs();apply.disabled=v===null;forget.disabled=v===null;memoryStatus.textContent=v===null?'Aucune préférence enregistrée.':v.length+' couche(s) mémorisée(s).';};
+ const save=makeButton('Mémoriser les couches activées',()=>{const ids=[...localInputs].filter(([k,c])=>c.checked).map(([k])=>k);if(saveLayerPrefs(ids))refreshMemory();else memoryStatus.textContent='Mémorisation indisponible sur cet appareil.';});
+ const apply=makeButton('Appliquer mes couches',()=>{const ids=loadLayerPrefs();if(ids===null){refreshMemory();return;}const selected=new Set(ids);for(const [k,c] of localInputs)if(!selected.has(k)&&c.checked){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));}for(const [k,c] of localInputs)if(selected.has(k)&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}memoryStatus.textContent='Préférences appliquées à la carte.';});
+ const forget=makeButton('Oublier mes couches',()=>{if(forgetLayerPrefs())refreshMemory();else memoryStatus.textContent='Suppression indisponible sur cet appareil.';});
+ pref.append(save,apply,forget,memoryStatus);heading.after(pref);refreshMemory();
 
  statusNode=document.createElement("div");
  statusNode.setAttribute("role","status");
