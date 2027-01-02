@@ -2,18 +2,54 @@
 (function(){
 "use strict";
 const ROOT="runtime/comparables-spatial/";
-const indexPromise=fetch(ROOT+"index.json?v=20270101-gzip2").then(r=>{
-  if(!r.ok)throw Error("Index HTTP "+r.status);
-  return r.json();
-});
-
+let staticController=new AbortController(),pageLeaving=false,indexPromise=null;
+function staticURL(name){return ROOT+name;}
+async function fetchStaticJSON(path,gzip=false){
+ const signal=staticController.signal;
+ const url=new URL(staticURL(path),document.baseURI).href;
+ for(let attempt=0;attempt<2;attempt++){
+  if(signal.aborted)throw new DOMException("Aborted","AbortError");
+  let phase="fetch",httpStatus=null;
+  try{
+   const r=await fetch(url,{signal});
+   httpStatus=r.status;
+   if(!r.ok)throw Error("HTTP "+r.status);
+   phase="body";
+   if(gzip){
+    const bytes=new Uint8Array(await r.arrayBuffer());
+    phase="decode";
+    return await window.CIMGzip.json(bytes);
+   }
+   phase="parse";
+   return await r.json();
+  }catch(cause){
+   if(signal.aborted||cause?.name==="AbortError")throw cause;
+   const retryable=httpStatus===429||httpStatus>=500&&httpStatus<=599||
+      (cause instanceof TypeError&&phase!=="decode");
+   const error=new Error("Comparables "+url+" ["+phase+(httpStatus===null?"":" HTTP "+httpStatus)+"] : "+String(cause?.message||cause));
+   error.cause=cause;
+   if(!retryable||attempt===1)throw error;
+   console.warn("Comparables : nouvelle tentative",url,phase,httpStatus,cause);
+   await new Promise(resolve=>setTimeout(resolve,300));
+  }
+ }
+}
+function getIndex(){
+ if(!indexPromise){
+   const pending=fetchStaticJSON("index.json?v=20270101-gzip2").catch(e=>{
+     if(indexPromise===pending)indexPromise=null;
+     throw e;
+   });
+   indexPromise=pending;
+ }
+ return indexPromise;
+}
 async function fetchComparablesJSON(name){
- const idx=await indexPromise;const gz=idx.gzip_files;
+ const idx=await getIndex();const gz=idx.gzip_files;
  if(!/^(?:\d{2}|2[AB])\d{3}(?:-pieces|-dvf-ban-v2)?\.json$/.test(name))throw Error('Nom comparables incompatible');
  if(gz!==undefined&&(!Array.isArray(gz)||new Set(gz).size!==gz.length||gz.some(x=>typeof x!=='string'||!/^(?:\d{2}|2[AB])\d{3}(?:-pieces|-dvf-ban-v2)?\.json$/.test(x))))throw Error('Manifeste comparables incompatible');
- const use=Array.isArray(gz)&&gz.includes(name);const r=await fetch(ROOT+name+(use?'.gz':''));
- if(!r.ok)throw Error(name+' HTTP '+r.status);
- return use?window.CIMGzip.json(new Uint8Array(await r.arrayBuffer())):r.json();
+ const use=Array.isArray(gz)&&gz.includes(name);
+ return fetchStaticJSON(name+(use?'.gz':''),use);
 }
 const cache=new Map();
 // Respect the exact historical file declared by the spatial index.
@@ -30,7 +66,7 @@ function indexedSource(idx,code){
 const allPiecesCache=new Map();
 function loadPiecesAny(code){
   if(!allPiecesCache.has(code)){
-    const pending=indexPromise.then(idx=>{
+    const pending=getIndex().then(idx=>{
       const m=indexedSource(idx,code);
       // BAN historical variants have no aligned pieces index.
       if(m.file!==code+".json")return null;
@@ -42,7 +78,7 @@ function loadPiecesAny(code){
       });
       })
       .catch(error=>{
-        allPiecesCache.delete(code);
+        if(allPiecesCache.get(code)===pending)allPiecesCache.delete(code);
         throw error;
       });
     allPiecesCache.set(code,pending);
@@ -53,13 +89,14 @@ function loadPiecesAny(code){
 let pieces13205Promise=null;
 function loadPieces13205(){
  if(!pieces13205Promise){
-  pieces13205Promise=fetchComparablesJSON("13205-pieces.json")
+  const pending=fetchComparablesJSON("13205-pieces.json")
    .then(d=>{
     if(!Array.isArray(d.pieces)||d.pieces.length!==5204)
      throw Error("Index pièces incompatible");
     return d.pieces;
    })
-   .catch(e=>{pieces13205Promise=null;throw e;});
+   .catch(e=>{if(pieces13205Promise===pending)pieces13205Promise=null;throw e;});
+  pieces13205Promise=pending;
  }
  return pieces13205Promise;
 }
@@ -299,6 +336,86 @@ function quantile(values,q){
   const p=(a.length-1)*q,l=Math.floor(p),h=Math.ceil(p);
   return a[l]+(a[h]-a[l])*(p-l);
 }
+// Comparables à vérifier : aucun acte retiré ni valeur modifiée automatiquement.
+// Seuil de repérage indicatif, par type de bien, hors interprétation juridique.
+function reviewFlags(matches){
+ const byType=new Map();
+ for(const m of matches){if(!byType.has(m.type))byType.set(m.type,[]);byType.get(m.type).push(m);}
+ const flags=new Map(),insufficient=new Set();
+ for(const [type,items] of byType){
+  if(!['Maison','Appartement'].includes(type)){insufficient.add(type||'type non établi');continue;}
+  const prices=items.map(m=>Number(m.price)).filter(p=>Number.isFinite(p)&&p>0);
+  if(prices.length<5){insufficient.add(type);continue;}
+  const med=median(prices);
+  for(const m of items){
+   if(m.price<med/4)flags.set(m,"Prix inférieur au quart de la médiane des "+type.toLowerCase()+"s du périmètre.");
+   else if(m.price>med*4)flags.set(m,"Prix supérieur à quatre fois la médiane des "+type.toLowerCase()+"s du périmètre.");
+  }
+ }
+ return {flags,insufficient};
+}
+function marketStats(matches,excluded,groups){
+ const chosen=matches.filter(m=>!excluded.has(m));
+ return {n:chosen.length,positions:groups.filter(g=>g.items.some(m=>!excluded.has(m))).length,
+  median:median(chosen.map(m=>m.price)),
+  mean:chosen.length?chosen.reduce((acc,m)=>acc+m.price,0)/chosen.length:null};
+}
+function renderMarketReview(matches,groups,type,liveResult){
+ const canShow=!liveResult||liveResult.complete;
+ const {flags,insufficient}=canShow?reviewFlags(matches):{flags:new Map(),insufficient:new Set()};
+ const excluded=new Set(),boxes=new Map(),summary=document.createElement("div");
+ summary.setAttribute("aria-live","polite");summary.setAttribute("aria-atomic","true");
+ const raw=marketStats(matches,new Set(),groups);
+ const reset=document.createElement("button");reset.type="button";reset.textContent="Tout retenir dans le calcul";
+ reset.style.cssText="width:100%;min-height:44px;margin-top:8px;border:1px solid #9db9dd;border-radius:8px;background:white;color:#0A3A8F;font-weight:700;cursor:pointer";
+ function render(){
+  const stats=marketStats(matches,excluded,groups);summary.replaceChildren();
+  text(summary,"MÉDIANE · "+(type==="all"?"TOUS BIENS":type.toUpperCase())+
+   " · "+(radius>=1000?(radius/1000)+" KM":radius+" M"),"font-size:11px;font-weight:800;letter-spacing:1px;color:#395781");
+  if(stats.n>=5&&canShow){
+   text(summary,price(stats.median),"font-size:30px;font-weight:900;color:#0A3A8F;line-height:1.3;margin:5px 0");
+   text(summary,"Moyenne des prix au m² : "+price(stats.mean),"font-size:13px;font-weight:650;color:#334866");
+   text(summary,stats.n+" comparables calculés · "+stats.positions+" positions cadastrales","font-size:12px;font-weight:650;color:#334866");
+   text(summary,"Indicateur de marché, pas estimation du bien","font-size:11px;color:#617089;margin-top:7px");
+  }else{
+   text(summary,"Données insuffisantes","font-size:19px;font-weight:800;color:#93521a;margin:6px 0");
+   text(summary,stats.n+" comparables · "+stats.positions+" positions","font-size:12px;color:#617089");
+  }
+  if(matches.length){
+   text(summary,stats.n+" retenus sur "+raw.n+" · "+excluded.size+" écartés volontairement","font-size:12px;font-weight:700;color:#334866;margin-top:6px");
+   if(excluded.size&&raw.n>=5&&canShow)text(summary,"Tous les actes : médiane "+price(raw.median)+" · moyenne "+price(raw.mean),"font-size:12px;color:#617089");
+  }
+ }
+ medianBox.replaceChildren(summary);
+ if(matches.length){
+  const explanation=document.createElement("details");
+  const heading=document.createElement("summary");heading.textContent=!canShow||(!flags.size&&insufficient.size===new Set(matches.map(m=>m.type||"type non établi")).size)?"Prix à vérifier · repérage indisponible":flags.size+" prix à vérifier · méthode";heading.style.cssText="cursor:pointer;font-size:12px;color:#385675;padding:8px 0";
+  explanation.append(heading);
+  text(explanation,"Repérage indicatif : prix au m² inférieur à 25 % ou supérieur à 400 % de la médiane du même type de bien, calculée avant toute désélection, à partir de cinq observations au minimum. Un écart ne prouve ni une erreur ni une vente particulière. Lisez la fiche avant de modifier le calcul.","font-size:12px;text-align:left;color:#48617c");
+  if(insufficient.size)text(explanation,"Repérage indisponible faute de cinq observations pour : "+[...insufficient].join(", ")+".","font-size:12px;text-align:left;color:#48617c");
+  if(!canShow)text(explanation,"Recherche partielle : ni repérage atypique ni indicateur de marché, même après sélection.","font-size:12px;text-align:left;color:#48617c");
+  text(explanation,"La carte et la liste gardent tous les actes du périmètre ; seules les statistiques tiennent compte de votre sélection. Toute nouvelle recherche rétablit l’ensemble.","font-size:12px;text-align:left;color:#48617c");
+  medianBox.append(explanation,reset);
+ }
+ reset.addEventListener("click",()=>{excluded.clear();for(const box of boxes.values())box.checked=true;render();});
+ render();
+ return {flags,boxes,excluded,render};
+}
+function reviewCard(m,cardElement,review){
+ const wrap=document.createElement("div");wrap.className="cim-comparable-review-card";
+ wrap.style.cssText="border:1px solid #dce4ee;border-radius:10px;background:white;overflow:hidden";
+ cardElement.style.border="0";wrap.append(cardElement);
+ const flag=review.flags.get(m);
+ if(flag)text(wrap,"Prix à vérifier · "+flag,"color:#385675;font-size:12px;font-weight:700;padding:0 12px 4px");
+ const label=document.createElement("label");
+ label.style.cssText="display:flex;align-items:center;gap:8px;padding:4px 12px;min-height:44px;box-sizing:border-box;border-top:1px solid #e3eaf2;cursor:pointer;color:#334866;font-size:13px";
+ const box=document.createElement("input");box.type="checkbox";box.checked=true;
+ box.style.cssText="width:20px;height:20px;flex-shrink:0;accent-color:#0A3A8F";
+ box.setAttribute("aria-label","Retenir dans le calcul : "+((m.numero+" "+m.voie).trim()||"Adresse non renseignée")+" · "+dateFr(m.date)+" · "+price(m.price));
+ label.append(box,document.createTextNode("Retenir dans le calcul"));wrap.append(label);review.boxes.set(m,box);
+ box.addEventListener("change",()=>{if(box.checked)review.excluded.delete(m);else review.excluded.add(m);review.render();});
+ return wrap;
+}
 function distance(a,b,c,d){
   const rad=Math.PI/180, dy=(d-b)*rad,dx=(c-a)*rad;
   const h=Math.sin(dy/2)**2+
@@ -312,7 +429,7 @@ function overlaps(b,lon,lat,r){
 }
 function load(code){
   if(!cache.has(code)){
-    cache.set(code,indexPromise.then(idx=>{
+    const pending=getIndex().then(idx=>{
       const m=indexedSource(idx,code);
       return fetchComparablesJSON(m.file).then(j=>{
         if(j.code!==code||!Array.isArray(j.rows)||j.rows.length!==m.count)
@@ -321,7 +438,8 @@ function load(code){
           throw Error("Champs spatiaux incompatibles "+code);
         return j.rows;
       });
-    }).catch(e=>{cache.delete(code);throw e;}));
+    }).catch(e=>{if(cache.get(code)===pending)cache.delete(code);throw e;});
+    cache.set(code,pending);
   }
   return cache.get(code);
 }
@@ -333,6 +451,9 @@ function text(parent,value,css){
   return el;
 }
 function clear(){
+  liveButton.disabled=false;
+  window.CIMNearbyVisibleMatches=0;
+  const count=document.getElementById('visibleCount');if(count)count.textContent='—';
   if(layer)layer.clearLayers();
   if(circle){window.CIMMap?.removeLayer(circle);circle=null;}
   selected.replaceChildren();
@@ -373,6 +494,7 @@ function card(m,signed){
   if(amount)text(el,amount,"font-size:20px;line-height:1.3;font-weight:850;color:#0A3A8F;margin-top:3px");
   text(el,[m.type,Number(m.surface)>0?m.surface+" m²":null,Number.isInteger(m.pieces)&&m.pieces>0?(m.pieces===1?"1 pièce":m.pieces+" pièces"):null,Number(m.price)>0?price(m.price):null].filter(Boolean).join(" · "),"font-size:13px;font-weight:600;color:#334866");
   text(el,(signed?"Vente DVF":"Comparable calculé")+" · "+dateFr(m.date),"color:#637187;font-size:12px;margin-top:4px");
+  if(signed&&m.nature&&m.nature!=="Vente")text(el,"Nature : "+m.nature,"color:#385675;font-size:12px;margin-top:3px");
   el.addEventListener("click",()=>chooseSale(m,visibleGroups.find(g=>g.items.includes(m))));
   return el;
 }
@@ -411,7 +533,12 @@ function chooseSale(m,group,moveMap=true){
   text(selected,Number(m.value)>0?Math.round(Number(m.value)).toLocaleString('fr-FR')+' €':'Prix non renseigné','font-weight:850;font-size:26px;color:#0A3A8F;margin:7px 0');
   text(selected,price(m.price)+' · '+m.type+(Number(m.surface)>0?' · '+m.surface+' m²':'')+(m.pieces?' · '+m.pieces+' pièce(s)':''),'font-weight:700;color:#163d67');
   if(ordered.length>1)text(selected,'Transactions sur la même parcelle ou position cartographique, pas nécessairement le même logement.','font-size:11px;color:#425875;margin-top:8px');
+  const flag=group.review?.flags.get(m);if(flag)text(selected,"Prix à vérifier : "+flag+" Aucune conclusion sur la cause.","font-size:12px;color:#385675;margin-top:6px");
+  if(m.nature)text(selected,"Nature : "+m.nature,"font-size:12px;color:#425875");
   const more=document.createElement('details');const sum=document.createElement('summary');sum.textContent='Références et autres ventes';more.append(sum);text(more,'Code : '+m.code+' · Parcelle : '+m.parcelle,'font-size:11px;color:#425875');
+  if(m.id)text(more,"Identifiant d’acte DVF : "+m.id,"font-size:11px;color:#425875");
+  if(m.surface>0)text(more,m.id?"Surface réelle bâtie issue de DVF, distincte de la surface Carrez.":"Surface du référentiel calculé, nature à confirmer.","font-size:11px;color:#425875");
+  if(m.id)text(more,"Composition détaillée des lots : non chargée dans ce résultat.","font-size:11px;color:#425875");
   if(ordered.length>1)for(const other of ordered)if(other!==m)more.append(cardSimple(other,group));
   selected.append(more);text(selected,'Valeur globale d’un acte DVF, pas estimation du bien étudié.','font-size:11px;color:#425875;margin-top:6px');
   if(group.marker)group.marker.bringToFront();if(moveMap&&window.CIMMap)window.CIMMap.panTo([group.lat,group.lon],{animate:true});
@@ -456,6 +583,7 @@ function refreshButtons(){
 refreshButtons();
 
 async function update(){
+  if(pageLeaving)return;
   const serial=++generation;
   liveController?.abort();liveController=null;
   clear();
@@ -498,7 +626,6 @@ async function update(){
   const minS=bound(surfaceMin),maxS=bound(surfaceMax);
   const minP=bound(priceMin),maxP=bound(priceMax);
   const years=period.value==="all"?null:Number(period.value);
-  const currentYear=new Date().getFullYear();
   if([minS,maxS,minP,maxP].some(v=>v!==null&&(!Number.isFinite(v)||v<0))||
      (minS!==null&&maxS!==null&&minS>maxS)||
      (minP!==null&&maxP!==null&&minP>maxP)){
@@ -521,7 +648,14 @@ async function update(){
         matches.push(m);
       }
     }else{
-    const idx=await indexPromise;
+    const idx=await getIndex();
+    if(serial!==generation||pageLeaving)return;
+    const declared=/^(\d{4})-(\d{4})$/.exec(idx.coverage?.periode||"");
+    const start=declared&&Number(declared[1])<=Number(declared[2])?Number(declared[1]):null;
+    const end=start!==null?Number(declared[2]):null;
+    if(years!==null&&end===null)throw Error("Période de l’ancien référentiel inconnue");
+    const cutoff=years===null?null:Math.max(start,end-years+1)+"-01-01";
+    const upper=end===null?null:end+"-12-31";
     const codes=Object.entries(idx.territories||{})
       .filter(([c,t])=>overlaps(t.bbox,lon,lat,radius))
       .map(([c])=>c);
@@ -549,12 +683,12 @@ async function update(){
         const localType=String(r[5]||"");
         if(type!=="all"&&type!==localType)continue;
         const surface=Number(r[6]),sale=Number(r[7]);
-        const year=Number(String(r[2]||"").slice(0,4));
+        const date=String(r[2]||'');
         if(minS!==null&&(!Number.isFinite(surface)||surface<minS))continue;
         if(maxS!==null&&(!Number.isFinite(surface)||surface>maxS))continue;
         if(minP!==null&&(!Number.isFinite(sale)||sale<=0||sale<minP))continue;
         if(maxP!==null&&(!Number.isFinite(sale)||sale<=0||sale>maxP))continue;
-        if(years!==null&&(!Number.isFinite(year)||year<currentYear-years+1))continue;
+        if(cutoff&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<cutoff||date>upper))continue;
         matches.push({
           lon:Number(r[0]),lat:Number(r[1]),d,price:p,
           date:String(r[2]||""),numero:String(r[3]||""),
@@ -581,26 +715,8 @@ async function update(){
     status.textContent=matches.length+" comparables · "+groups.size+" positions · "+radius+" m"+(liveResult?(liveResult.complete?" · DVF qualifiées en direct":" · recherche partielle"):" · ancien référentiel");
     if(missingPieceData)text(list,"Certaines observations anciennes n’ont pas de nombre de pièces vérifié : elles sont exclues par ce filtre. Les DVF en direct peuvent compléter la recherche.","color:#93521a;font-size:12px");
     if(liveResult&&!liveResult.complete)text(list,"Résultat partiel : "+liveResult.issues.join(" ; ")+". Réduisez le rayon ou la période, ou réessayez.","color:#93521a;font-size:12px");
-    medianBox.replaceChildren();
-    text(medianBox,"MÉDIANE · "+(type==="all"?"TOUS BIENS":type.toUpperCase())+
-      " · "+(radius>=1000?(radius/1000)+" KM":radius+" M"),
-      "font-size:11px;font-weight:800;letter-spacing:1px;color:#395781");
-    if(matches.length>=5&&(!liveResult||liveResult.complete)){
-      text(medianBox,price(med),
-        "font-size:30px;font-weight:900;color:#0A3A8F;line-height:1.3;margin:5px 0");
-      text(medianBox,"Moyenne des prix au m² : "+price(matches.reduce((sum,m)=>sum+m.price,0)/matches.length),"font-size:13px;font-weight:650;color:#334866");
-      text(medianBox,matches.length+" comparables calculés · "+
-        groups.size+" positions cadastrales",
-        "font-size:12px;font-weight:650;color:#334866");
-      text(medianBox,"Indicateur de marché, pas estimation du bien",
-        "font-size:11px;color:#617089;margin-top:7px");
-    }else{
-      text(medianBox,"Données insuffisantes",
-        "font-size:19px;font-weight:800;color:#93521a;margin:6px 0");
-      text(medianBox,matches.length+" comparables · "+
-        groups.size+" positions",
-        "font-size:12px;color:#617089");
-    }
+    const review=renderMarketReview(matches,visibleGroups,type,liveResult);
+    for(const g of visibleGroups)g.review=review;
     if(!matches.length)text(list,liveResult&&!liveResult.complete?"Aucun comparable qualifié dans les résultats accessibles.":liveResult?"Aucun comparable qualifié dans ce rayon.":"Aucun comparable dans l’ancien référentiel chargé ; testez les DVF en direct.");
     circle=L.circle([lat,lon],{
       radius,color:"#0A3A8F",weight:2,fillOpacity:.025,
@@ -628,12 +744,12 @@ async function update(){
       }
     }
     liveLabelsEligible=!!liveResult?.complete;syncPriceLabels();
-    for(const m of matches)list.append(card(m,!!liveResult));
+    for(const m of matches)list.append(reviewCard(m,card(m,!!liveResult),review));
     const count=document.getElementById("visibleCount");
     if(count)count.textContent=matches.length+" comparables à "+radius+" m";
     window.CIMNearbyVisibleMatches=matches.length;
   }catch(e){
-    if(serial!==generation)return;
+    if(serial!==generation||pageLeaving)return;
     console.error("Comparables géographiques",e);
     status.textContent="Chargement impossible : "+e.message+(liveRequested?" · Réessayez ou réduisez le rayon.":" · Essayez les DVF en direct.");
   }
@@ -659,11 +775,18 @@ window.addEventListener("cim:territory-selected",()=>{document.body.classList.re
 });
 
 window.addEventListener("cim:parcel-requested",e=>{document.body.classList.remove("cim-parcel-comparables-active");++generation;selectedKey=null;liveRequested=false;liveController?.abort();periodWrap.style.display="none";clear();medianBox.replaceChildren();window.CIMNearbyVisibleMatches=0;const p=e.detail;parcelAnchor=p&&Number.isFinite(p.longitude)&&Number.isFinite(p.latitude)?{code:String(p.code||p.idu?.slice(0,5)||''),longitude:p.longitude,latitude:p.latitude,parcel:true}:null;status.textContent="Parcelle sélectionnée. Consultez les ventes ou chargez les comparables autour de la parcelle.";});
-window.addEventListener('cim:reset-selection',()=>{document.body.classList.remove('cim-parcel-comparables-active');parcelAnchor=null;selectedKey=null;liveRequested=false;++generation;liveController?.abort();clear();medianBox.replaceChildren();});
+window.addEventListener('cim:reset-selection',()=>{document.body.classList.remove('cim-parcel-comparables-active');parcelAnchor=null;selectedKey=null;liveRequested=false;++generation;liveController?.abort();periodWrap.style.display='none';period.value='all';clear();medianBox.replaceChildren();status.textContent='Sélectionnez une adresse.';});
 window.addEventListener("cim:parcel-map-selected",()=>{
   selectedGroup=null;
   selected.replaceChildren();
   if(selected.parentElement!==panel)panel.insertBefore(selected,list);
+});
+window.addEventListener("pagehide",()=>{
+ pageLeaving=true;++generation;staticController.abort();liveController?.abort();liveController=null;
+ indexPromise=null;cache.clear();allPiecesCache.clear();pieces13205Promise=null;
+});
+window.addEventListener("pageshow",e=>{
+ if(e.persisted){pageLeaving=false;staticController=new AbortController();update();}
 });
 window.addEventListener("cim:ready",init);
 window.addEventListener("cim:address-selected",e=>{document.body.classList.remove("cim-parcel-comparables-active");
