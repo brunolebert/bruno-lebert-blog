@@ -114,6 +114,16 @@ const ventPath='vent/stations.json.gz';if(fs.existsSync(path.join(root,ventPath)
 const creditPath='credit/credit-departements.json';if(fs.existsSync(path.join(root,creditPath))){const j=require(path.join(root,'cim-credit-territoire.js')).validate(JSON.parse(fs.readFileSync(path.join(root,creditPath),'utf8')));assert.equal(Object.keys(j.departments).length,96);paths.add(creditPath);}
 const spatialDir='runtime/comparables-spatial/';const spatialIndex=JSON.parse(fs.readFileSync(path.join(root,spatialDir+'index.json')));paths.add(spatialDir+'index.json');if(Array.isArray(spatialIndex.gzip_files))for(const f of fs.readdirSync(path.join(root,spatialDir)))if(f!=='index.json'){assert(/^(?:\d{2}|2[AB])\d{3}(?:-pieces|-dvf-ban-v2)?\.json(?:\.gz)?$/.test(f));paths.add(spatialDir+f);}
 if(fs.existsSync(path.join(root,'decouverte-eyragues.html'))){require('./check-decouverte-eyragues.cjs');for(const f of ['decouverte-eyragues.html','decouverte-eyragues.js','decouverte/eyragues.json']){assert(fs.existsSync(path.join(root,f)));paths.add(f);}}
+// Culture: exact qualified catalogue, 104 compact groups + catalogue + separate Paris plaques, plus quality index.
+assert.equal([...html.matchAll(/src=["']cim-culture\.js\?v=20270102-v4-quality-history["']/g)].length,1,'Import Culture V4 unique obligatoire');
+assert(paths.has('cim-gzip.js')&&paths.has('cim-culture.js'),'Ressources Culture et lecteur gzip obligatoires');
+const cultureDir='runtime/culture/';const cultureCatalog=JSON.parse(fs.readFileSync(path.join(root,cultureDir+'catalog.json'),'utf8'));
+assert.equal(cultureCatalog.schema,'cim-tourisme-merimee-group-catalog-1');assert.equal(cultureCatalog.license,'Licence Ouverte 2.0');assert.equal(cultureCatalog.counts.included,43976);assert.equal(cultureCatalog.source_sha256,'d3abae4b25f268445f865a1de844c720c849c53195bf198d4b0c1a8c8686f54f');assert.equal(Object.keys(cultureCatalog.groups).length,104);assert.equal(Object.keys(cultureCatalog.tile_groups).length,1146);
+const cultureFiles=new Set(['catalog.json','paris-plaques.json.gz']);let cultureCount=0;
+for(const [g,m] of Object.entries(cultureCatalog.groups)){assert(/^\d{3}-\d{3}(?:-[hq])?$/.test(g));const f=g+'.json.gz',b=fs.readFileSync(path.join(root,cultureDir+f));assert.equal(b.length,m.bytes);assert.equal(sha(b),m.sha256);cultureFiles.add(f);cultureCount+=m.records;}
+assert.equal(cultureCount,43976);assert.equal(cultureFiles.size,106);assert.equal(cultureCatalog.paris_plaques.license,'ODbL 1.0');assert.equal(cultureCatalog.paris_plaques.records,2619);assert.equal(cultureCatalog.paris_plaques.path,'paris-plaques.json.gz');const parisCulture=fs.readFileSync(path.join(root,cultureDir+'paris-plaques.json.gz'));assert.equal(parisCulture.length,cultureCatalog.paris_plaques.bytes);assert.equal(sha(parisCulture),cultureCatalog.paris_plaques.sha256);
+const qualityCulture=fs.readFileSync(path.join(root,cultureDir+'quality-index.json'));assert.equal(qualityCulture.length,20917);assert.equal(sha(qualityCulture),'b8aa467d7c92bc4f4d8205c4ac8121934eef197bc333d930d578fd1ba313f13b');cultureFiles.add('quality-index.json');assert.equal(cultureFiles.size,107);for(const f of cultureFiles)paths.add(cultureDir+f);
+for(const f of ['decouverte-eyragues.html','decouverte-eyragues.js','decouverte/eyragues.json']){assert(fs.existsSync(path.join(root,f)),'Guide Eyragues absent : '+f);paths.add(f);}
 if(process.env.CIM_LOCAL_ONLY==='1'){require('./check-new-sources-test.cjs')();for(const file of paths){const f=path.join(root,file);assert(fs.statSync(f).isFile());sha(fs.readFileSync(f));}console.log('PASS '+paths.size+' références physiques du contrôle public présentes sur le candidat.');process.exit(0);}
 async function compare(file){
  const local=fs.readFileSync(path.join(root,file)),expected=sha(local);
@@ -124,7 +134,7 @@ async function compare(file){
   try{
    const r=await fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{'Cache-Control':'no-cache','User-Agent':'CIM-Data-Quality/1.0'}});
    if(!r.ok){last='HTTP '+r.status;await r.body?.cancel();}
-   else {const bytes=Buffer.from(await r.arrayBuffer()),actual=sha(bytes);if(actual===expected)return {file,ok:true,sha:expected};if(file.endsWith('.gz')&&bytes[0]!==31&&local[0]===31&&actual===sha(zlib.gunzipSync(local)))return {file,ok:true,sha:actual,decoded:true};last='SHA servi '+actual+' != '+expected;}
+   else {const bytes=Buffer.from(await r.arrayBuffer()),actual=sha(bytes);if(actual===expected)return {file,ok:true,sha:expected};if(!file.startsWith('runtime/culture/')&&file.endsWith('.gz')&&bytes[0]!==31&&local[0]===31&&actual===sha(zlib.gunzipSync(local)))return {file,ok:true,sha:actual,decoded:true};last='SHA servi '+actual+' != '+expected;}
   }catch(e){last=String(e);}
   if(attempt<4)await wait(10000);
  }

@@ -99,6 +99,9 @@ jobs:
           python3 cim-data/maintenance/quality/check-quarter-pages.py
           python3 cim-data/maintenance/quality/check-alpilles-page.py
           python3 cim-data/maintenance/quality/verify-cadastre-compression.py
+          node cim-data/maintenance/quality/check-culture-data.cjs
+          node cim-data/maintenance/quality/check-culture-fallback.cjs
+          node cim-data/maintenance/quality/check-culture-control.cjs
           find cim-data -maxdepth 1 -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Installer le navigateur de recette dans un dossier temporaire
         run: |
@@ -113,5 +116,6 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/cim-data/explorateur.html -o /dev/null && break; sleep 1; done
           NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 node cim-data/maintenance/quality/check-ui.cjs
           if [ "$CIM_QA_DEVICE" = ordinateur ]; then NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 node cim-data/maintenance/quality/check-real-address.cjs; fi
+          NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-culture-ui.cjs
 
 
