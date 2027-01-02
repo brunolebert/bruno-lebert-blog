@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..');
+const api=require(path.join(root,'decouverte-eyragues.js')),base=JSON.parse(fs.readFileSync(path.join(root,'decouverte/eyragues.json'))),names=JSON.parse(fs.readFileSync(path.join(root,'decouverte/eyragues-rues.json')));
+assert.equal(api.validate(base),base);const rows=api.validateStreetLabels(names,base.roads);
+assert.equal(rows.length,463);assert.equal(new Set(rows.map(r=>r[1])).size,142);
+assert(rows.some(r=>r[1]==='Chemin Saint-Jean'));assert(rows.some(r=>r[1]==='Route de Saint-Andiol - D29'));assert(rows.some(r=>r[1]==='Place Saint-Paul'));
+const copy=()=>JSON.parse(JSON.stringify(names)),mod=f=>{const x=copy();f(x);assert.throws(()=>api.validateStreetLabels(x,base.roads),/incompatibles|non qualifié/);};
+mod(x=>x.rows[0][3]='00000000');mod(x=>x.rows[0][0]=642);mod(x=>x.rows[1][0]=x.rows[0][0]);mod(x=>x.rows[0][1]='');mod(x=>x.rows[0][2]='inconnu');mod(x=>x.rows.pop());mod(x=>x.road_count=641);
+const road=JSON.parse(JSON.stringify(base.roads));road.features[rows[0][0]].geometry.coordinates[0][0]+=.001;assert.throws(()=>api.validateStreetLabels(names,road),/non qualifié/);
+const rect={left:0,top:0,right:320,bottom:260};assert(api.fitsCaption({left:20,top:10,right:140,bottom:40},rect));assert(!api.fitsCaption({left:200,top:10,right:321,bottom:40},rect));assert(api.overlap({left:10,top:10,right:90,bottom:35},{left:89,top:34,right:100,bottom:50}));assert(!api.overlap({left:10,top:10,right:90,bottom:35},{left:95,top:40,right:120,bottom:50}));
+const project=c=>({x:c[0],y:c[1]});assert.deepEqual(api.roadAnchor([[20,30],[160,30]],project,{x:320,y:240}),{x:90,y:30,len:140,coord:[30,90]});assert.equal(api.roadAnchor([[20,30],[25,30]],project,{x:320,y:240}),null);assert.equal(api.roadAnchor([[100,300],[220,300]],project,{x:320,y:240}),null);
+console.log('Guide cartographie : 21 contrôles locaux réussis; traces IGN validées, 463/142 noms exacts, altérations rejetées, ancrages/collision.');
