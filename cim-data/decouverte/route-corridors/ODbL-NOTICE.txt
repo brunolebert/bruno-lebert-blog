@@ -1,0 +1,5 @@
+© OpenStreetMap contributors. Données disponibles sous Open Database Licence (ODbL) v1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Extraction Overpass API bornée A7/A55, timestamp 2027-01-02T11:49:21Z.
+Sources originales osm-corridor.json et requête osm-query.txt, dérivé corridor-odbl.json (géométrie inchangée, champs réduits). Ce ZIP contient la base dérivée entière. Le code et les récits indépendants ne sont pas inclus dans le ZIP ODbL.

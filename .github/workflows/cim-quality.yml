@@ -69,6 +69,7 @@ jobs:
           python3 cim-data/maintenance/fiscalite/test-stage.py
           node cim-data/maintenance/quality/check-habitat.cjs
           python3 cim-data/maintenance/habitat/test-stage.py
+          node cim-data/maintenance/quality/check-route-corridor.cjs
           CIM_LOCAL_ONLY=1 node cim-data/maintenance/quality/check-live-version.cjs
           python3 cim-data/maintenance/ecln/test-stage.py
           python3 cim-data/maintenance/bpe/test-refresh.py
@@ -147,3 +148,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/cim-modules/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-culture-ui.cjs
           NODE_PATH="$RUNNER_TEMP/cim-modules/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-plaque-ui.cjs
           NODE_PATH="$RUNNER_TEMP/cim-modules/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-village-ui.cjs
+          if [ "$CIM_QA_DEVICE" = ordinateur ]; then NODE_PATH="$RUNNER_TEMP/cim-modules/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 110 node cim-data/maintenance/quality/test-route-corridor-ui.cjs; fi

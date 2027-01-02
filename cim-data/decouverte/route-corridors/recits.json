@@ -1,0 +1,215 @@
+{
+  "schema": "cim-corridor-context-1",
+  "date": "2027-01-02",
+  "stories": [
+    {
+      "id": "berre",
+      "name": "Étang de Berre",
+      "story": "Formée quand la mer a envahi une ancienne dépression après la dernière glaciation, cette lagune de 155 kilomètres carrés communique avec la Méditerranée. L’Arc, la Touloubre et le canal de la Durance y apportent l’eau douce. Ses rives ont longtemps nourri pêcheurs et agriculteurs.",
+      "anchor": {
+        "lon": 5.067711,
+        "lat": 43.484874,
+        "label": "Étang de Berre — point du plan d’eau, non rive",
+        "source_file": "geo-etang.json",
+        "source_id": "PLANDEAU0000002000778898",
+        "precision": "repère déclaré par le géocodeur IGN, précision non mesurée"
+      },
+      "radii": {
+        "A7": 15000,
+        "A55": 10000
+      },
+      "priority": 100,
+      "sources": [
+        "https://etangdeberre.org/decouvrir/geographie/",
+        "https://etangdeberre.org/decouvrir/etang-de-berre-trajectoire-historique/evolution-physique-de-letang/",
+        "https://etangdeberre.org/decouvrir/etang-de-berre-trajectoire-historique/occupation-humaine/",
+        "https://etangdeberre.org/comprendre/generalites-etang-berre-lagune-salee/",
+        "https://etangdeberre.org/natura-2000/des-habitats-naturels/"
+      ],
+      "visibility": "non vérifiée",
+      "auto_context_only": true,
+      "detail": "Le chenal de Caronte assure la communication marine. L’Arc, la Touloubre et la Durançole alimentent naturellement le grand étang ; depuis 1966, la centrale hydroélectrique de Saint-Chamas y rejette aussi des eaux de la Durance. La salinité varie donc avec ces apports. Les lagunes servent de nurseries et de zones d’alimentation à de nombreuses espèces ; l’étang accueille aussi pêche, nautisme et baignade dans les secteurs autorisés. Les sources GIPREB proposent des chronologies différentes de la transgression marine : aucune date exacte de formation n’est donnée dans la capsule."
+    },
+    {
+      "id": "vitrolles",
+      "name": "Plateau de Vitrolles",
+      "story": "Le plateau de Vitrolles appartient au massif de l’Arbois. Les calcaires clairs côtoient des argiles et des grès rouges. Le relief abrupt résulte de formations géologiques distinctes, sans que chaque escarpement puisse être attribué à une carrière.",
+      "anchor": {
+        "lon": 5.26705,
+        "lat": 43.453721,
+        "label": "Commune de Vitrolles — pas un point de falaise",
+        "source_file": "geo-vitrolles-centre.json",
+        "source_id": "COMMUNE_0000000009760619",
+        "precision": "repère déclaré par le géocodeur IGN, précision non mesurée"
+      },
+      "radii": {
+        "A7": 3500
+      },
+      "priority": 95,
+      "sources": [
+        "https://www.vitrolles13.fr/fileadmin/plu/doc_plu/2018/1-%20Rapport%20de%20pr%C3%A9sentation.pdf#page=61",
+        "https://www.vitrolles13.fr/app/uploads/2025/12/Dossier_Ville_Fleurie_2025_red.pdf#page=15"
+      ],
+      "visibility": "non vérifiée",
+      "auto_context_only": true
+    },
+    {
+      "id": "aeroport",
+      "name": "Aéroport Marseille Provence",
+      "story": "Le Port aérien de Marignane est inauguré en 1922. Plus d’un siècle après, le terminal ouvert en 2024 rend hommage au bâtiment dessiné en 1961 par Fernand Pouillon.",
+      "anchor": {
+        "lon": 5.218663,
+        "lat": 43.443341,
+        "label": "Terminal 2 — repère public aéroport",
+        "source_file": "geo-aeroport.json",
+        "source_id": "EQ_RESEA0000002150461760",
+        "precision": "repère déclaré par le géocodeur IGN, précision non mesurée"
+      },
+      "radii": {
+        "A7": 3500
+      },
+      "priority": 80,
+      "sources": [
+        "https://www.marseille.aeroport.fr/societe/nous-connaitre"
+      ],
+      "visibility": "non vérifiée",
+      "auto_context_only": true
+    },
+    {
+      "id": "port",
+      "name": "Port de Marseille",
+      "story": "Dans les bassins marseillais du port, des terminaux accueillent des conteneurs, des marchandises sur remorques et les passagers. Les ferries de la Joliette relient notamment Marseille à la Corse.",
+      "anchor": {
+        "lon": 5.330607,
+        "lat": 43.355796,
+        "label": "Quartier Mourepiane — pas un quai ni une grue",
+        "source_file": "geo-port.json",
+        "source_id": "PAIHABIT0000000040326805",
+        "precision": "repère déclaré par le géocodeur IGN, précision non mesurée"
+      },
+      "radii": {
+        "A55": 2300
+      },
+      "priority": 100,
+      "sources": [
+        "https://www.marseille-port.fr/les-bassins",
+        "https://www.marseille-port.fr/lignes-regulieres-nationales-corse-sardaigne",
+        "https://www.marseille-port.fr/node/519"
+      ],
+      "visibility": "non vérifiée",
+      "auto_context_only": true
+    },
+    {
+      "id": "tours",
+      "name": "Tours d’Arenc",
+      "story": "Le quartier d’Arenc a transformé la silhouette marseillaise. Zaha Hadid a dessiné la tour CMA CGM de 147 mètres, achevée en 2010. À ses côtés, La Marseillaise, signée Jean Nouvel, culmine à 135 mètres.",
+      "anchor": {
+        "lon": 5.36622,
+        "lat": 43.313575,
+        "label": "4 boulevard Jacques Saadé quai d’Arenc — adresse BAN CMA CGM, non point de toiture",
+        "source_file": "geo-cma.json",
+        "source_id": "13202_0490_00004",
+        "precision": "repère déclaré par le géocodeur IGN, précision non mesurée"
+      },
+      "radii": {
+        "A55": 1300
+      },
+      "priority": 90,
+      "sources": [
+        "https://www.cma-cgm.com/local/FR-257/agency/257/cma-cgm-agences-france-marseille?brand=cmacgm%2Ccomanav",
+        "https://www.cma-cgm.com/news/1122/cma-cgm-pays-tribute-to-zaha-hadid-architect-of-cma-cgm-tower?cat=corporateinformation",
+        "https://www.euromediterranee.fr/arenc",
+        "https://www.marseille.fr/epresse/documents/thesaurus/documents/36805/TourLaMarseillaise.pdf#page=1"
+      ],
+      "visibility": "non vérifiée",
+      "auto_context_only": true
+    },
+    {
+      "id": "garde",
+      "name": "Notre-Dame de la Garde",
+      "story": "La colline de la Garde sert de repère aux marins depuis longtemps. Une chapelle est attestée dès 1214. La basilique actuelle, conçue par Espérandieu au XIXe siècle, est devenue l’un des symboles de Marseille.",
+      "anchor": {
+        "lon": 5.371189,
+        "lat": 43.283955,
+        "label": "Notre-Dame de la Garde, zone d’intérêt IGN",
+        "source_file": "geo-garde.json",
+        "source_id": "SURFACTI0000000040209501",
+        "precision": "repère déclaré par le géocodeur IGN, précision non mesurée"
+      },
+      "radii": {},
+      "priority": 90,
+      "sources": [
+        "https://www.marseille.fr/sites/default/files/contenu/decouvrir-marseille/PDF/depliant-ndg_marseilleenmaquette_v3-1.pdf#page=2"
+      ],
+      "reason": "distance minimale au motorway 2 à 3km et occlusion inconnue : manuel seulement",
+      "visibility": "non vérifiée",
+      "auto_context_only": false
+    },
+    {
+      "id": "grand-bleu",
+      "name": "Hôtel du Département — Grand Bleu",
+      "story": "Inauguré en 1994, le bâtiment bleu de Saint-Just a été conçu par l’architecte britannique William Alsop pour rassembler les services départementaux. Son atrium garde une pente de quatre pour cent, vestige d’une esplanade initialement prévue.",
+      "radii": {},
+      "sources": [
+        "https://departement13.fr/sites/default/files/media/downloads/accents_281.pdf#page=34",
+        "https://www.departement13.fr/fileadmin/user_upload/environnement/atlas/27_bassin_marseille.pdf#page=30"
+      ],
+      "reason": "tronçons urbains Plombières non qualifiés",
+      "visibility": "non vérifiée",
+      "auto_context_only": false
+    },
+    {
+      "id": "dome",
+      "name": "Le Dôme de Marseille",
+      "story": "Le Dôme de Marseille a ouvert en 1994. Sa coupole évoque une coque de bateau retournée. La salle de spectacles accueille jusqu’à huit mille cinq cents personnes dans une configuration modulable.",
+      "radii": {},
+      "sources": [
+        "https://dome.marseille.fr/presentation",
+        "https://dome.marseille.fr/informations-pratiques/contact-acces"
+      ],
+      "reason": "48 avenue de Saint-Just ; tronçons urbains non qualifiés",
+      "visibility": "non vérifiée",
+      "auto_context_only": false
+    },
+    {
+      "id": "boule",
+      "name": "La Boule de Vitrolles",
+      "story": "Au rebord du plateau, la Boule de Vitrolles est recensée dans le patrimoine métropolitain comme une tour de contrôle aérien liée à l’aéroport de Marignane. Sa silhouette singulière appartient au paysage vitrollais.",
+      "radii": {},
+      "sources": [
+        "https://plui.ampmetropole.fr/assets/documents/PLUi_CT2_4_1F_REGLEMENT_liste_patri_VIT.pdf#page=21"
+      ],
+      "reason": "identité de la fiche P1155 attestée, pas de rapprochement photographie ni coordonnées validées",
+      "visibility": "non vérifiée",
+      "auto_context_only": false
+    },
+    {
+      "id": "haribo",
+      "name": "Haribo Marseille",
+      "story": "Haribo France a son siège à Marseille et y dispose d’un site de production. Une partie de ses équipes travaille aussi dans la tour La Marseillaise.",
+      "radii": {},
+      "sources": [
+        "https://www.haribo.com/fr-fr/mentions-legales-et-informations-generales",
+        "https://www.haribo.com/fr-fr/entreprise/contact",
+        "https://www.haribo.com/fr-fr/carrieres/offres-d-emploi/1372-stage-assistant-chef-de-produit-ooh-h-f"
+      ],
+      "reason": "siège juridique 67 boulevard du Capitaine Gèze, bâtiment visible non identifié",
+      "visibility": "non vérifiée",
+      "auto_context_only": false
+    },
+    {
+      "id": "jarret",
+      "name": "Le Jarret sous la rocade",
+      "story": "Sous la rocade du Jarret coule une rivière qui traverse Allauch, Plan-de-Cuques puis Marseille avant de rejoindre l’Huveaune à Sainte-Marguerite. La couverture du cours d’eau entre 1955 et 1968 a permis la création d’un axe routier aujourd’hui progressivement transformé en boulevard urbain.",
+      "radii": {},
+      "sources": [
+        "https://www.marseille.fr/environnement/actualites/trame-turquoise-riviere-jarret",
+        "https://deliberations.ampmetropole.fr/547?domaine=ct1&typeDocument=DELIBERATION",
+        "https://ampmetropole.fr/missions/amenagement-du-territoire-et-urbanisme/realisations/la-rocade-du-jarret-se-transforme-en-un-veritable-boulevard-urbain/"
+      ],
+      "reason": "tronçons urbains non qualifiés ; manuel seulement",
+      "visibility": "non vérifiée",
+      "auto_context_only": false
+    }
+  ]
+}
