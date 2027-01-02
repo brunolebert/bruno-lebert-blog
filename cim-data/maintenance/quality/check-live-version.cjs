@@ -126,6 +126,10 @@ const qualityCulture=fs.readFileSync(path.join(root,cultureDir+'quality-index.js
 for(const f of ['decouverte-eyragues.html','decouverte-eyragues.js','decouverte/eyragues.json','decouverte/eyragues-rues.json']){assert(fs.existsSync(path.join(root,f)),'Guide Eyragues absent : '+f);paths.add(f);}
 assert.equal(sha(fs.readFileSync(path.join(root,'decouverte/eyragues.json'))),'1ffb419dd0bb449d2a7a0d9ef59e3be32b56f0866051bb1d0bb342917b1f454c','Tracés IGN et guide historique préservés');
 assert.equal(sha(fs.readFileSync(path.join(root,'decouverte/eyragues-rues.json'))),'f6c4f1f17e40ff011f2c6ac277c5d3fcd4e19269b36ec7d07c0e9d449ed241b4','Noms BAN IGN qualifiés, source exacte');
+// OCR local à la demande : qualification des actifs, du corpus 13036 et de son import unique.
+assert.equal([...html.matchAll(/src=["']cim-plaque-scan\.js\?v=20270102-ocr1["']/g)].length,1,'Import OCR unique');
+assert.equal([...fs.readFileSync(path.join(root,'decouverte-eyragues.html'),'utf8').matchAll(/src=["']cim-plaque-scan\.js\?v=20270102-ocr1["']/g)].length,1,'Import OCR guide unique');
+const ocrDir='vendor/ocr-6.0.1/',ocrManifest=fs.readFileSync(path.join(root,ocrDir+'MANIFEST.json'));assert.equal(sha(ocrManifest),'5084fe19d6323e19e08b00e001a7c21af13cd68fbb5fb59fcf11382bd230cb72','Manifest OCR exact');const ocrFiles=JSON.parse(ocrManifest).files;assert.equal(ocrFiles.length,29);require('./check-plaque-data.cjs');for(const f of ocrFiles){assert(/^[a-zA-Z0-9._/-]+$/.test(f.path)&&!f.path.includes('..'));paths.add(ocrDir+f.path);}paths.add(ocrDir+'MANIFEST.json');paths.add('cim-plaque-scan.js');paths.add('decouverte/eyragues-odonymie.json');
 if(process.env.CIM_LOCAL_ONLY==='1'){require('./check-new-sources-test.cjs')();for(const file of paths){const f=path.join(root,file);assert(fs.statSync(f).isFile());sha(fs.readFileSync(f));}console.log('PASS '+paths.size+' références physiques du contrôle public présentes sur le candidat.');process.exit(0);}
 async function compare(file){
  const local=fs.readFileSync(path.join(root,file)),expected=sha(local);

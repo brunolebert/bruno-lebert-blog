@@ -1,0 +1,2438 @@
+{
+  "schema": "cim-eyragues-odonymie-1",
+  "commune": "13036",
+  "created": "2027-01-02",
+  "source_archive_sha256": "016ce387bd7c452d6085f8e55ab0154a6c9028acc61b1c1d564ca3063d694222",
+  "road_labels_sha256": "f6c4f1f17e40ff011f2c6ac277c5d3fcd4e19269b36ec7d07c0e9d449ed241b4",
+  "matching": "exact normalized name or explicit documented alias; no fuzzy guess; OCR must request user confirmation; no coordinates",
+  "sources": {
+    "S1": "https://data.geopf.fr/annexes/gpu/documents/DU_13036/14aebab3515fc227bd10e17a54178947/13036_rapport_1_20230627.pdf#page=89",
+    "S2": "https://data.geopf.fr/annexes/gpu/documents/DU_13036/14aebab3515fc227bd10e17a54178947/13036_rapport_1_20230627.pdf#page=106",
+    "S3": "https://data.geopf.fr/annexes/gpu/documents/DU_13036/14aebab3515fc227bd10e17a54178947/13036_info_surf_21_00_inondation_20230627.pdf#page=5",
+    "S4": "https://sicas.fr/canal-des-alpines",
+    "S5": "https://www.smavd.org/la-durance/",
+    "S6": "https://www.eyragues.org/patrimoine-civil.php",
+    "S7": "https://eyragues.eu/Pdf/Eyragues_un_village_une_histoire.pdf#page=16",
+    "S8": "https://www.eyragues.org/agriculture.php",
+    "S9": "https://www.eyragues.org/marche.php",
+    "S10": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/arenes-eyragues-fr-4730336/",
+    "S11": "https://provence-alpes-cotedazur.com/que-faire/sortir/courses-camarguaises/",
+    "S12": "https://arles.fr/app/uploads/2024/02/De%CC%81pliant-feria-du-Riz-2022-web.pdf#page=4",
+    "S13": "https://www.eyragues.org/Pdf/eiraguen-janvier-2016.pdf#page=47",
+    "S14": "https://www.eyragues.org/fete-tradition.php",
+    "S15": "https://www.eyragues.org/patrimoine-religieux.php",
+    "S16": "https://www.terredeprovence-agglo.com/agenda/950750",
+    "S17": "https://sig.terredeprovence-agglo.com/index.php/view/media/getMedia?path=..%2Fmedia%2Fdocuments%2F13036%2FPLU%2F13036_padd_20230627.pdf&project=URB_INF_PUB&repository=public#page=7",
+    "S18": "https://www.eyragues.org/felibres.php",
+    "S19": "https://www.eyragues.org/musee-eyragues.php",
+    "S20": "https://www.insee.fr/fr/statistiques/1405599?geo=COM-13036",
+    "S21": "https://www.eyragues.org/Pdf/Eyragues_un_village_une_histoire.pdf#page=9",
+    "S22": "https://www.eyragues.org/Pdf/Eyragues_un_village_une_histoire.pdf#page=12",
+    "S23": "https://www.archives13.fr/archive/catalogue/communes_13/eyragues",
+    "S24": "https://www.eyragues.org/sortir.php",
+    "S25": "https://www.terredeprovence-agglo.com/agenda?city=10168",
+    "S26": "https://www.sicas.fr/gestion-asa/",
+    "S27": "https://www.eyragues.org/Pdf/fetes-eyragues.pdf",
+    "S28": "https://www.terredeprovence-agglo.com/page/eyragues",
+    "O1": "https://www.eyragues.org/Pdf/plan_commune_eyragues.pdf#page=1",
+    "O2": "https://www.eyragues.org/Pdf/Eyragues_un_village_une_histoire.pdf#page=11",
+    "O3": "https://www.eyragues.org/Pdf/Eyragues_un_village_une_histoire.pdf#page=3",
+    "O4": "https://www.eyragues.org/parc_poetes.php"
+  },
+  "records": [
+    {
+      "id": "13036-7fa731e4d222ceac",
+      "commune": "13036",
+      "name": "Allée de l'Hydrophile",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "allee de l hydrophile"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-ef9220e3cb903273",
+      "commune": "13036",
+      "name": "Allée des Craux",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "allee des craux"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-b0755766dae67f27",
+      "commune": "13036",
+      "name": "Allée des Eaux Vives",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 7,
+      "lookup_keys": [
+        "allee des eaux vives"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-ae979fbb7564185d",
+      "commune": "13036",
+      "name": "Allée des sources",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "allee des sources"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-de9ebc7691ace590",
+      "commune": "13036",
+      "name": "Allée dite \"Les Allées\"",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 5,
+      "lookup_keys": [
+        "allee dite les allees",
+        "les allees"
+      ],
+      "aliases_source_declared": [
+        "Les Allées"
+      ],
+      "history_status": "context_documented",
+      "story": "Le patrimoine communal situe des murs de l’ancienne enceinte incorporés aux constructions du chemin des Allées. L’emplacement précis de chaque mur reste à vérifier.",
+      "sources": [
+        "S6",
+        "O1"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-e2a4f279d4fb6079",
+      "commune": "13036",
+      "name": "Avenue Gabriel Péri",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 9,
+      "lookup_keys": [
+        "avenue gabriel peri"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-8fddcdbdd1251cb5",
+      "commune": "13036",
+      "name": "Avenue Henri Barbusse",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 11,
+      "lookup_keys": [
+        "avenue henri barbusse"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-0c67f72d4fe799d1",
+      "commune": "13036",
+      "name": "Avenue Marx Dormoy",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 6,
+      "lookup_keys": [
+        "avenue marx dormoy"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-b13af1995f8fb5b5",
+      "commune": "13036",
+      "name": "Avenue Pasteur",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "avenue pasteur"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-64ddab87e19935dc",
+      "commune": "13036",
+      "name": "Avenue Romain Rolland",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 10,
+      "lookup_keys": [
+        "avenue romain rolland"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "La commune indique un accès au Parc des Poètes du côté de cette avenue. Le lieu culturel rend hommage aux sept fondateurs du Félibrige. Ne pas confondre une entrée du parc et une voie nommée rue des Poètes.",
+      "sources": [
+        "O4",
+        "S18"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-498313b9468e474e",
+      "commune": "13036",
+      "name": "Avenue de la Bouvine D 571",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 21,
+      "lookup_keys": [
+        "avenue de la bouvine d 571"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-9e09f8303e346a35",
+      "commune": "13036",
+      "name": "Avenue de la République",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 5,
+      "lookup_keys": [
+        "avenue de la republique"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-1cf069efb142198c",
+      "commune": "13036",
+      "name": "Avenue du 11 Novembre",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "avenue du 11 novembre",
+        "avenue du onze novembre"
+      ],
+      "aliases_source_declared": [
+        "Avenue du Onze Novembre"
+      ],
+      "history_status": "context_documented",
+      "story": "La commune situe la croix du cimetière sur cette avenue ; elle fut déplacée en 1892 depuis le quartier Saint-Jean. La date de la dénomination moderne n’est pas vérifiée.",
+      "sources": [
+        "S15",
+        "O1"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-d4febc88772fcbe3",
+      "commune": "13036",
+      "name": "Avenue du 8 Mai 1945",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 8,
+      "lookup_keys": [
+        "avenue du 8 mai 1945"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "Le PLU décrit et photographie le franchissement du canal des Alpines à cette avenue. Le document ne démontre pas la décision locale de dénomination.",
+      "sources": [
+        "S2"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-43fabf8f0fde0a3d",
+      "commune": "13036",
+      "name": "Avenue du Général de Gaulle",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 8,
+      "lookup_keys": [
+        "avenue du general de gaulle"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "D’après la mairie et l’office de tourisme, les anciennes arènes se trouvaient sur cette avenue ; des pierres auraient été réemployées dans les arènes modernes. La date du baptême de l’avenue reste inconnue.",
+      "sources": [
+        "S6",
+        "S10"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-89b3b187d5146468",
+      "commune": "13036",
+      "name": "Chemin Saint-Jean",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "chemin saint jean",
+        "chemin de saint jean"
+      ],
+      "aliases_source_declared": [
+        "Chemin de Saint-Jean"
+      ],
+      "history_status": "context_documented",
+      "story": "Le plan municipal nomme ce chemin Saint-Jean. La commune atteste un quartier Saint-Jean en 1826, d’où une croix fut déplacée au cimetière en 1892. Les arènes se trouvent chemin de Saint-Jean. Cela ne démontre ni l’origine du nom ni une dédicace précise.",
+      "sources": [
+        "O1",
+        "S15",
+        "S10"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-8cd4548d1f96527a",
+      "commune": "13036",
+      "name": "Chemin de Mollégès",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "chemin de molleges"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-7ce0067a68c58692",
+      "commune": "13036",
+      "name": "Chemin de Notre-Dame",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 16,
+      "lookup_keys": [
+        "chemin de notre dame"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-1b6304f0da1f2f58",
+      "commune": "13036",
+      "name": "Chemin de Saint-Bonnet",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 12,
+      "lookup_keys": [
+        "chemin de saint bonnet",
+        "chemin saint bonnet"
+      ],
+      "aliases_source_declared": [
+        "Chemin Saint-Bonnet"
+      ],
+      "history_status": "context_documented",
+      "story": "Le plan municipal identifie le chemin ; la commune décrit la chapelle Notre-Dame du Pieux Zèle, également nommée Saint-Bonet, et le culte instauré en 1820. La raison de la dénomination du chemin n’est pas directement établie.",
+      "sources": [
+        "O1",
+        "S15"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-46ccf87aa1ae7f44",
+      "commune": "13036",
+      "name": "Chemin de l'Arénier",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 8,
+      "lookup_keys": [
+        "chemin de l arenier"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-ad191231a6bdda36",
+      "commune": "13036",
+      "name": "Chemin de la Chapelle",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "chemin de la chapelle"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-92fd322d872c9b5f",
+      "commune": "13036",
+      "name": "Chemin de la Fauvette",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "chemin de la fauvette"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-6a66ff559e2352c7",
+      "commune": "13036",
+      "name": "Chemin de la Gardy",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 6,
+      "lookup_keys": [
+        "chemin de la gardy"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "Le PLU documente un franchissement du canal des Alpines dans ce secteur. L’origine du nom reste non établie.",
+      "sources": [
+        "S2"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-d62bdd027a9c4bb2",
+      "commune": "13036",
+      "name": "Chemin de la Guinguette",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 5,
+      "lookup_keys": [
+        "chemin de la guinguette"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-e6ed0de23f565529",
+      "commune": "13036",
+      "name": "Chemin de la Sablière",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 17,
+      "lookup_keys": [
+        "chemin de la sabliere"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "Le PLU documente le franchissement du canal des Alpines dans ce secteur. Aucune ancienne sablière n’est identifiée par cette seule mention.",
+      "sources": [
+        "S2"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-35d60cc3fb54e093",
+      "commune": "13036",
+      "name": "Chemin des Arènes",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "chemin des arenes"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-d230b23ff0656e32",
+      "commune": "13036",
+      "name": "Chemin des Cailloux Est",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "chemin des cailloux est"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-a8242e723fd20c10",
+      "commune": "13036",
+      "name": "Chemin des Cerisiers",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 6,
+      "lookup_keys": [
+        "chemin des cerisiers"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-446447887c8c1bf8",
+      "commune": "13036",
+      "name": "Chemin des Dorthes",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "chemin des dorthes"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-c5e59fdb5c8138eb",
+      "commune": "13036",
+      "name": "Chemin des Issanes",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "chemin des issanes"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-9e36a749f26179f5",
+      "commune": "13036",
+      "name": "Chemin des Moutouses",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 8,
+      "lookup_keys": [
+        "chemin des moutouses"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-ea58574a5890c60d",
+      "commune": "13036",
+      "name": "Chemin des Paluds",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 6,
+      "lookup_keys": [
+        "chemin des paluds"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "Le PLU décrit le Réal aux abords de ce chemin. Son origine nominale locale reste à établir.",
+      "sources": [
+        "S2"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-9468c4900737ac25",
+      "commune": "13036",
+      "name": "Chemin des Pouchons",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "chemin des pouchons"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "Le PLU situe le canal des Alpines à proximité du Clos Serein et de ce chemin. Le nom des Pouchons n’est pas expliqué dans la source.",
+      "sources": [
+        "S2"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-5541093b8105d397",
+      "commune": "13036",
+      "name": "Chemin des Prés",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 11,
+      "lookup_keys": [
+        "chemin des pres"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-e654ef122d441698",
+      "commune": "13036",
+      "name": "Chemin du Mas de Rieu",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "chemin du mas de rieu"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-c80ba182a014245f",
+      "commune": "13036",
+      "name": "Chemin du Stade",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "chemin du stade"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-ef28a55dca5a7036",
+      "commune": "13036",
+      "name": "Cour Conil",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "cour conil"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-eb33411eb598f56b",
+      "commune": "13036",
+      "name": "Draille La Forêt",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "draille la foret"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-2d297325434e62d3",
+      "commune": "13036",
+      "name": "Draille de Bourtineau",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "draille de bourtineau"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-4b485158421fa4d2",
+      "commune": "13036",
+      "name": "Draille des Malinguens",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "draille des malinguens"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-50ea6b2b441c074c",
+      "commune": "13036",
+      "name": "Draille des Tourbes",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "draille des tourbes"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-cb47fb476b7fd14f",
+      "commune": "13036",
+      "name": "Impasse Cassin",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse cassin"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-762e784ccb45e8bb",
+      "commune": "13036",
+      "name": "Impasse Dijon",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse dijon"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-96a2e8541133c4ed",
+      "commune": "13036",
+      "name": "Impasse Dunand",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse dunand"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-b06bc1d6812c0969",
+      "commune": "13036",
+      "name": "Impasse Galissard",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse galissard"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-03eeca1dacac9477",
+      "commune": "13036",
+      "name": "Impasse Laurent Mistral",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse laurent mistral"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-499f5e10aaf09445",
+      "commune": "13036",
+      "name": "Impasse Lou Plan",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse lou plan"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-cfcf4c4ac1ac2dea",
+      "commune": "13036",
+      "name": "Impasse Muraille",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse muraille"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-d66eebfb8dbbad60",
+      "commune": "13036",
+      "name": "Impasse Musette",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse musette"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-98ac7f240360f7d1",
+      "commune": "13036",
+      "name": "Impasse Ourrias",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse ourrias"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-9c1530b3e2ffb59a",
+      "commune": "13036",
+      "name": "Impasse Pierrette Mistral-Granger",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse pierrette mistral granger"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-a2d1ff478ae4bb44",
+      "commune": "13036",
+      "name": "Impasse Saint-Joseph",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse saint joseph"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-cc7688e1c96dd2b1",
+      "commune": "13036",
+      "name": "Impasse Saint-Paul",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse saint paul"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-a9a5c795cf48c9a7",
+      "commune": "13036",
+      "name": "Impasse Ventadour",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "impasse ventadour"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-c89de0446fcebb1b",
+      "commune": "13036",
+      "name": "Impasse de Provence",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de provence"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-450df0c5592e1e42",
+      "commune": "13036",
+      "name": "Impasse de l'Ange",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de l ange"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-6c9c17bf6c64bdd5",
+      "commune": "13036",
+      "name": "Impasse de l'Arc-en-ciel",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de l arc en ciel"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-5b89d6e6c4e3ee90",
+      "commune": "13036",
+      "name": "Impasse de l'Origan",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de l origan"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-2d577d9c80ddf4dd",
+      "commune": "13036",
+      "name": "Impasse de l'Ostinato",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de l ostinato"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-aa2b572abc3943f5",
+      "commune": "13036",
+      "name": "Impasse de la Colline",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "impasse de la colline"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-7c8b64afcf6d100c",
+      "commune": "13036",
+      "name": "Impasse de la Croix des Ans",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de la croix des ans"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-13e15450c827eeee",
+      "commune": "13036",
+      "name": "Impasse de la Filiole",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de la filiole"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-92fbbed1b05fe997",
+      "commune": "13036",
+      "name": "Impasse de la Liberté",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de la liberte"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-72c5dfb46d6c79d2",
+      "commune": "13036",
+      "name": "Impasse de la Marjolaine",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de la marjolaine"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-c5fcbec6ba028ffa",
+      "commune": "13036",
+      "name": "Impasse de la Merlette",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "impasse de la merlette"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-c40462dcdb58c459",
+      "commune": "13036",
+      "name": "Impasse de la Mélodie",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de la melodie"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-e50150023455446e",
+      "commune": "13036",
+      "name": "Impasse de la Pastorale",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de la pastorale"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-c8cee729961c6e25",
+      "commune": "13036",
+      "name": "Impasse de la Rose des Sables",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse de la rose des sables"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-3f0ffc0840f81a6f",
+      "commune": "13036",
+      "name": "Impasse des Agaves",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des agaves"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-b1789e9ad136baf6",
+      "commune": "13036",
+      "name": "Impasse des Barris",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des barris"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-998d315a542709ce",
+      "commune": "13036",
+      "name": "Impasse des Buis",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des buis"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-56743d14d4b1bc06",
+      "commune": "13036",
+      "name": "Impasse des Cailloutis",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "impasse des cailloutis"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-242ad9ed2bad4e60",
+      "commune": "13036",
+      "name": "Impasse des Calades",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des calades"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-4f48af93785860ab",
+      "commune": "13036",
+      "name": "Impasse des Carpons",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "impasse des carpons"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-c04bc59fc6f90262",
+      "commune": "13036",
+      "name": "Impasse des Cigales",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "impasse des cigales"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-3792e163c61a42aa",
+      "commune": "13036",
+      "name": "Impasse des Fleurs",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des fleurs"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-97beb4ba37151aa5",
+      "commune": "13036",
+      "name": "Impasse des Grillons",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des grillons"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-5fa7d1f24053045b",
+      "commune": "13036",
+      "name": "Impasse des Griottes",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des griottes"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-a102cf76b3bf08cd",
+      "commune": "13036",
+      "name": "Impasse des Grives",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des grives"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-3ccdb704ee50d67b",
+      "commune": "13036",
+      "name": "Impasse des Merles",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des merles"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-fd3b935826562ffb",
+      "commune": "13036",
+      "name": "Impasse des Micocouliers",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "impasse des micocouliers"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-6eaaf717bd0333ea",
+      "commune": "13036",
+      "name": "Impasse des Moutes",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des moutes"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-2c085c90ca35da58",
+      "commune": "13036",
+      "name": "Impasse des Myrtes",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "impasse des myrtes"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-78658bdbd50a4b7d",
+      "commune": "13036",
+      "name": "Impasse des Mélisses",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "impasse des melisses"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-7acdce53f3c93b03",
+      "commune": "13036",
+      "name": "Impasse des Papillons",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse des papillons"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-c577c8ac07d9a5aa",
+      "commune": "13036",
+      "name": "Impasse des Remparts",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "impasse des remparts"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "La commune documente l’enceinte historique et sa disparition progressive. Le nom de l’impasse ne prouve pas qu’un vestige est visible dans cette impasse et aucun n’y est attribué.",
+      "sources": [
+        "S6",
+        "S21",
+        "S22"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-b7151bf5606bf147",
+      "commune": "13036",
+      "name": "Impasse des Sablons",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "impasse des sablons"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-7df11f5e619ac21d",
+      "commune": "13036",
+      "name": "Impasse du Balèti",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "impasse du baleti"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-eaea562625ebe58a",
+      "commune": "13036",
+      "name": "Impasse du Bourg",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du bourg"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-9e05be26dd92384f",
+      "commune": "13036",
+      "name": "Impasse du Canier",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du canier"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-8ead9379255bb810",
+      "commune": "13036",
+      "name": "Impasse du Castellet",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du castellet"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "Des maisons Renaissance sont documentées dans cette impasse ; la commune décrit aussi le quartier du Castellet et son château remanié. Ne pas attribuer automatiquement un bâtiment à un point actuel.",
+      "sources": [
+        "S6"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-1df51981cf1d76a2",
+      "commune": "13036",
+      "name": "Impasse du Champ d'Azur",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du champ d azur"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-705b5cd2427f214b",
+      "commune": "13036",
+      "name": "Impasse du Ciste",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du ciste"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-e6b2eeb2bf76052f",
+      "commune": "13036",
+      "name": "Impasse du Frisé",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du frise"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-c80e8c295a4ed6e7",
+      "commune": "13036",
+      "name": "Impasse du Galoubet",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "impasse du galoubet"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-4d253e0de26e3c90",
+      "commune": "13036",
+      "name": "Impasse du Lavandin",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du lavandin"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-a8d3c8d7a22575af",
+      "commune": "13036",
+      "name": "Impasse du Moment",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du moment"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-fc25de13d285e2ea",
+      "commune": "13036",
+      "name": "Impasse du Parc",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du parc"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-f8a770f34df033aa",
+      "commune": "13036",
+      "name": "Impasse du Serpolet",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du serpolet"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-174c2bfadd74a367",
+      "commune": "13036",
+      "name": "Impasse du Souvenir",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du souvenir"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-42595b9a4a3b97af",
+      "commune": "13036",
+      "name": "Impasse du Temps",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du temps"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-ac518d975774f2eb",
+      "commune": "13036",
+      "name": "Impasse du clos Julien",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "impasse du clos julien"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-6a1686ef59c9c56e",
+      "commune": "13036",
+      "name": "Passage de l'Abbé Bonjean",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "passage de l abbe bonjean"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-5e3a421dd3bfceb4",
+      "commune": "13036",
+      "name": "Place Jean Jaurès",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 5,
+      "lookup_keys": [
+        "place jean jaures"
+      ],
+      "aliases_source_declared": [
+        "Place Jean-Jaurès"
+      ],
+      "history_status": "context_documented",
+      "story": "Cette place jouxte l’église et le village ancien. Des maisons Renaissance y sont mentionnées par la mairie. Le motif et la date du choix de son nom moderne n’ont pas été établis.",
+      "sources": [
+        "O3",
+        "S6"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-d4e174fea6bb8cf6",
+      "commune": "13036",
+      "name": "Place Marius Chabrand",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "place marius chabrand"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-8de1656c55ae0318",
+      "commune": "13036",
+      "name": "Place Saint-Paul",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 7,
+      "lookup_keys": [
+        "place saint paul"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "La grande place occupe une partie des anciens fossés défensifs. La brochure rapporte une acquisition des terrains par la commune autour de 1851. Le nom de la Tour Saint-Paul est attesté dans l’enceinte ancienne ; le motif précis de dénomination de la place n’est pas prouvé.",
+      "sources": [
+        "S22",
+        "O2",
+        "S6"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-65386b1614889685",
+      "commune": "13036",
+      "name": "Place de l'Ouverture",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "place de l ouverture"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-0ec0542a9df3f2ea",
+      "commune": "13036",
+      "name": "Place de la Libération",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "place de la liberation"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "Place centrale avec hôtel de ville, fontaine et accès à l’église. La brochure signale ici un vestige des remparts. L’événement précis commémoré et la date du baptême de la place n’ont pas été vérifiés.",
+      "sources": [
+        "O3",
+        "S6"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-aaf40a95e495522b",
+      "commune": "13036",
+      "name": "Place du 19 Mars 1962",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 6,
+      "lookup_keys": [
+        "place du 19 mars 1962"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-119e959ba29329d3",
+      "commune": "13036",
+      "name": "Place du docteur Bartolini",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "place du docteur bartolini"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-7f54ffb42a5ed885",
+      "commune": "13036",
+      "name": "Route de Graveson-Maillane D29",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 13,
+      "lookup_keys": [
+        "route de graveson maillane d29",
+        "route de graveson"
+      ],
+      "aliases_source_declared": [
+        "Route de Graveson"
+      ],
+      "history_status": "context_documented",
+      "story": "La commune signale un lavoir conservé route de Graveson ; la brochure le date de 1933. Ne pas attribuer une parcelle sans preuve.",
+      "sources": [
+        "S6",
+        "S7"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-11ed455465323329",
+      "commune": "13036",
+      "name": "Route de Noves D30b",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "route de noves d30b"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-119a55c86f0cb98d",
+      "commune": "13036",
+      "name": "Route de Saint-Andiol - D29",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 8,
+      "lookup_keys": [
+        "route de saint andiol d29",
+        "route de saint andiol"
+      ],
+      "aliases_source_declared": [
+        "Route de Saint-Andiol"
+      ],
+      "history_status": "context_documented",
+      "story": "Sur cette route, la mairie situe un ancien hangar de calibrage et d’expédition de chardon cardère, sans adresse précise ni confirmation du bâtiment actuel.",
+      "sources": [
+        "S8"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-f87055c06b019c96",
+      "commune": "13036",
+      "name": "Route de Saint-Rémy D571",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 8,
+      "lookup_keys": [
+        "route de saint remy d571"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-3b8fd544cdeaf368",
+      "commune": "13036",
+      "name": "Route des Jardins D5f",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 8,
+      "lookup_keys": [
+        "route des jardins d5f"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-af7eaa566d057ae7",
+      "commune": "13036",
+      "name": "Rue Fabre",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "rue fabre"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-a44aee1fbb072d2d",
+      "commune": "13036",
+      "name": "Rue Grande",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "rue grande",
+        "grande rue",
+        "grand rue"
+      ],
+      "aliases_source_declared": [
+        "Grande Rue",
+        "Grand Rue"
+      ],
+      "history_status": "context_documented",
+      "story": "Cette voie correspond à la Grande Rue indiquée sur le plan historique de 1638. La commune y situe aussi un ancien hangar d’expédition de chardon cardère, sans préciser l’adresse.",
+      "sources": [
+        "O2",
+        "S8",
+        "O1"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-d6bbc362b1e85f24",
+      "commune": "13036",
+      "name": "Rue Neuve",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "rue neuve"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-f28204f2272e219f",
+      "commune": "13036",
+      "name": "Rue Ninette",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "rue ninette"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "La commune décrit des demeures du XVIIe siècle et une Vierge à l’Enfant dans cette rue. Aucun lien biographique ou nom de personne à l’origine de Ninette n’est prouvé.",
+      "sources": [
+        "S6",
+        "S15"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-a9325a159a7fe449",
+      "commune": "13036",
+      "name": "Rue Porteyguière",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 5,
+      "lookup_keys": [
+        "rue porteyguiere",
+        "rue porteyguieres"
+      ],
+      "aliases_source_declared": [
+        "Rue Porteyguières"
+      ],
+      "history_status": "origin_documented",
+      "story": "La rue rappelle la porte occidentale de l’ancienne enceinte. Sa disposition permettait aussi l’évacuation des eaux de pluie et du Réal hors du village. Le lavoir de 1760 est mentionné ici. La date de dénomination de la rue moderne n’est pas connue.",
+      "sources": [
+        "S6",
+        "S21",
+        "O2"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-87028bbeb7d56f43",
+      "commune": "13036",
+      "name": "Rue de Lodi",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "rue de lodi"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-0a7a4c800544a6cb",
+      "commune": "13036",
+      "name": "Rue de la Coopérative",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "rue de la cooperative"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-b6b7f9d0801975f5",
+      "commune": "13036",
+      "name": "Rue de la Poste",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "rue de la poste"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-faf38d48f2ed125b",
+      "commune": "13036",
+      "name": "Rue des Anciennes Écoles",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "rue des anciennes ecoles"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-3cdd16429740dc43",
+      "commune": "13036",
+      "name": "Rue des Bourgades",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "rue des bourgades"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-549208891b70bef6",
+      "commune": "13036",
+      "name": "Rue des Cognassiers",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "rue des cognassiers"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-1ec449fb5faadb32",
+      "commune": "13036",
+      "name": "Rue des Platanes",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "rue des platanes"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-4eaa711c8a132054",
+      "commune": "13036",
+      "name": "Rue du Clocher",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 7,
+      "lookup_keys": [
+        "rue du clocher"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "La mairie y situe des maisons du XVIIe siècle dotées de portails anciens. Il n’est pas démontré que le nom de la rue désigne un clocher précis.",
+      "sources": [
+        "S6"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-fa5d2505430375ff",
+      "commune": "13036",
+      "name": "Rue du Corse",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "rue du corse"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-f6d03127ddce0355",
+      "commune": "13036",
+      "name": "Rue du Docteur Fouquet",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "rue du docteur fouquet"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "La brochure repère l’actuelle rue du Docteur Fouquet sur le plan historique de 1638. L’identité, les dates et le rôle du médecin à l’origine du nom restent à établir.",
+      "sources": [
+        "O2"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-c8c2700709d1902a",
+      "commune": "13036",
+      "name": "Rue du Figuier",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "rue du figuier"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "La commune situe dans cette rue une ancienne maison du curé, une bastide avec portail en fer forgé. Le motif du nom moderne n’est pas documenté.",
+      "sources": [
+        "S6"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-a8ffa05f81b311f6",
+      "commune": "13036",
+      "name": "Rue du Four Michel",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 2,
+      "lookup_keys": [
+        "rue du four michel"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-2c5c82c89e97f01c",
+      "commune": "13036",
+      "name": "Rue du Lavoir Couvert",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "rue du lavoir couvert"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "La voie figure sur le plan municipal et au diagnostic PLU. Plusieurs lavoirs historiques sont documentés à Eyragues, mais il n’est pas établi lequel explique la dénomination de cette rue.",
+      "sources": [
+        "O1",
+        "S1",
+        "S6"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-f72bbac82b3c6eb0",
+      "commune": "13036",
+      "name": "Rue du Midi",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "rue du midi"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-5eaf073668cce674",
+      "commune": "13036",
+      "name": "Rue du Moulin",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 8,
+      "lookup_keys": [
+        "rue du moulin"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "La brochure situe l’actuelle rue du Moulin dans son plan de 1638, près du portail nord-est, endommagé par l’eau en 1764. La mairie mentionne une construction médiévale rue Porte du Moulin, appellation à ne pas assimiler sans contrôle de parcelle.",
+      "sources": [
+        "S21",
+        "O2",
+        "S6"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-5c01efd0a8f0acdb",
+      "commune": "13036",
+      "name": "Rue du Planet",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "rue du planet"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "Au temps des remparts, la pente de cette rue conduisait les eaux vers la porte ouest. La brochure l’identifie sur le plan de 1638. Son origine nominale exacte n’est pas établie.",
+      "sources": [
+        "S21",
+        "O2"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-f50e529da3d69c5c",
+      "commune": "13036",
+      "name": "Rue du Réal Couvert",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 4,
+      "lookup_keys": [
+        "rue du real couvert"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "context_documented",
+      "story": "Le Réal est un canal de drainage et d’irrigation dont le passage est intégré au tissu urbain. Le PLU mentionne la rue du Réal Couvert ; l’alignement souterrain exact et la longueur couverte restent à vérifier. Ce n’est pas la rivière Durance.",
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-f47c20e791474d29",
+      "commune": "13036",
+      "name": "Rue du Vigueirat",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 5,
+      "lookup_keys": [
+        "rue du vigueirat"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-cab514fa763a024d",
+      "commune": "13036",
+      "name": "Traverse Barbentanenque",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "traverse barbentanenque"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-9e99766156435aea",
+      "commune": "13036",
+      "name": "Traverse Laget",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "traverse laget"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-6a7b007ef9a73c60",
+      "commune": "13036",
+      "name": "Traverse Serge Rochette",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 3,
+      "lookup_keys": [
+        "traverse serge rochette"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    },
+    {
+      "id": "13036-1f3972bab2dfae91",
+      "commune": "13036",
+      "name": "Traverse du Balcon",
+      "name_source": "IGN BD TOPO / BAN, candidat QA2",
+      "source_segments": 1,
+      "lookup_keys": [
+        "traverse du balcon"
+      ],
+      "aliases_source_declared": [],
+      "history_status": "name_only",
+      "story": null,
+      "sources": [],
+      "location_precision": "nom de voie seulement ; aucun point de carte ou rattachement bâtiment nouveau",
+      "ar_allowed": false
+    }
+  ],
+  "unmatched_place_mentions": [
+    {
+      "name": "Rue des Poètes",
+      "status": "not_in_142_verified_names",
+      "note": "Le Parc des Poètes est un lieu distinct ; source O4. Ne pas créer une voie ni la corriger automatiquement."
+    }
+  ],
+  "stats": {
+    "name_only": 114,
+    "context_documented": 27,
+    "origin_documented": 1
+  }
+}

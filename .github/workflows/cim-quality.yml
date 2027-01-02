@@ -103,6 +103,7 @@ jobs:
           node cim-data/maintenance/quality/check-culture-fallback.cjs
           node cim-data/maintenance/quality/check-culture-control.cjs
           node cim-data/maintenance/quality/check-guide-map.cjs
+          node cim-data/maintenance/quality/check-plaque-data.cjs
           find cim-data -maxdepth 1 -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Installer le navigateur de recette dans un dossier temporaire
         run: |
@@ -118,5 +119,6 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 node cim-data/maintenance/quality/check-ui.cjs
           if [ "$CIM_QA_DEVICE" = ordinateur ]; then NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 node cim-data/maintenance/quality/check-real-address.cjs; fi
           NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-culture-ui.cjs
+          NODE_PATH="$RUNNER_TEMP/cim-qa/node_modules" CIM_BASE=http://127.0.0.1:8765 timeout 180 node cim-data/maintenance/quality/test-plaque-ui.cjs
 
 
