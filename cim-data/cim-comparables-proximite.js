@@ -2,11 +2,19 @@
 (function(){
 "use strict";
 const ROOT="runtime/comparables-spatial/";
-const indexPromise=fetch(ROOT+"index.json").then(r=>{
+const indexPromise=fetch(ROOT+"index.json?v=20270101-gzip2").then(r=>{
   if(!r.ok)throw Error("Index HTTP "+r.status);
   return r.json();
 });
 
+async function fetchComparablesJSON(name){
+ const idx=await indexPromise;const gz=idx.gzip_files;
+ if(!/^(?:\d{2}|2[AB])\d{3}(?:-pieces|-dvf-ban-v2)?\.json$/.test(name))throw Error('Nom comparables incompatible');
+ if(gz!==undefined&&(!Array.isArray(gz)||new Set(gz).size!==gz.length||gz.some(x=>typeof x!=='string'||!/^(?:\d{2}|2[AB])\d{3}(?:-pieces|-dvf-ban-v2)?\.json$/.test(x))))throw Error('Manifeste comparables incompatible');
+ const use=Array.isArray(gz)&&gz.includes(name);const r=await fetch(ROOT+name+(use?'.gz':''));
+ if(!r.ok)throw Error(name+' HTTP '+r.status);
+ return use?window.CIMGzip.json(new Uint8Array(await r.arrayBuffer())):r.json();
+}
 const cache=new Map();
 // Respect the exact historical file declared by the spatial index.
 function indexedSource(idx,code){
@@ -26,12 +34,7 @@ function loadPiecesAny(code){
       const m=indexedSource(idx,code);
       // BAN historical variants have no aligned pieces index.
       if(m.file!==code+".json")return null;
-      return fetch(ROOT+code+"-pieces.json")
-      .then(response=>{
-        if(!response.ok)
-          throw Error("Pièces DVF "+code+" : HTTP "+response.status);
-        return response.json();
-      })
+      return fetchComparablesJSON(code+"-pieces.json")
       .then(data=>{
         if(data.code!==code||!Array.isArray(data.pieces)||data.pieces.length!==m.count)
           throw Error("Pièces DVF "+code+" : index incompatible");
@@ -50,11 +53,7 @@ function loadPiecesAny(code){
 let pieces13205Promise=null;
 function loadPieces13205(){
  if(!pieces13205Promise){
-  pieces13205Promise=fetch(ROOT+"13205-pieces.json")
-   .then(r=>{
-    if(!r.ok)throw Error("Index pièces indisponible");
-    return r.json();
-   })
+  pieces13205Promise=fetchComparablesJSON("13205-pieces.json")
    .then(d=>{
     if(!Array.isArray(d.pieces)||d.pieces.length!==5204)
      throw Error("Index pièces incompatible");
@@ -315,10 +314,7 @@ function load(code){
   if(!cache.has(code)){
     cache.set(code,indexPromise.then(idx=>{
       const m=indexedSource(idx,code);
-      return fetch(ROOT+m.file).then(r=>{
-        if(!r.ok)throw Error(code+" HTTP "+r.status);
-        return r.json();
-      }).then(j=>{
+      return fetchComparablesJSON(m.file).then(j=>{
         if(j.code!==code||!Array.isArray(j.rows)||j.rows.length!==m.count)
           throw Error("Format "+code);
         if(m.file!==code+".json"&&JSON.stringify(j.fields)!==JSON.stringify(idx.fields))

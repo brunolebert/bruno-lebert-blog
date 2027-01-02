@@ -703,6 +703,7 @@ await go(ctx,cfg.name+' Banque & Courtier : encours départementaux, nouveau mod
 
 await go(ctx,cfg.name+' Comparables historiques : fichier BAN déclaré et pièces non disponibles',async p=>{
  const hits=[];p.on('request',r=>{if(new URL(r.url()).pathname.includes('/comparables-spatial/'))hits.push(new URL(r.url()).pathname);});
+ if(cfg.name==='mobile')await p.addInitScript(()=>{window.DecompressionStream=undefined;});
  // Source historique locale: l’identifiant BAN officiel est vide, pas d’ID inventé.
  const f={code:'13029',voie:'belvezet',numero:'62',lat:'43.5705750',lon:'5.0674700'};
  await p.goto(exp+'?'+new URLSearchParams(f),{waitUntil:'domcontentloaded'});
@@ -711,12 +712,13 @@ await go(ctx,cfg.name+' Comparables historiques : fichier BAN déclaré et pièc
  if(cfg.name==='mobile'){const right=p.getByRole('button',{name:'Fermer le dossier ❯'});if(await right.isVisible())await right.click();}
  const open=p.locator('#cim328-open-left');if(await open.getAttribute('aria-expanded')!=='true')await open.click();
  const result=panel.locator('.cim-sale-card').filter({hasText:'62 BELVEZET'});await result.waitFor({state:'visible',timeout:30000});
- const raw=await p.request.get(base+'/cim-data/runtime/comparables-spatial/13029-dvf-ban-v2.json');assert(raw.ok());const source=(await raw.json()).rows.find(r=>r[3]==='62'&&r[4]==='BELVEZET');assert(source);const txt=await result.innerText();assert(txt.includes(source[2].split('-').reverse().join('/'))&&txt.includes('Comparable calculé')&&txt.replace(/\s/g,'').includes(String(Math.round(source[7]))+'€'));
- assert(hits.some(u=>u.endsWith('/13029-dvf-ban-v2.json')));assert(!hits.some(u=>u.endsWith('/13029.json')));
+ const raw=await p.request.get(base+'/cim-data/runtime/comparables-spatial/13029-dvf-ban-v2.json.gz');assert(raw.ok());const bytes=await raw.body();const obj=JSON.parse(bytes[0]===31&&bytes[1]===139?require('node:zlib').gunzipSync(bytes):bytes);const source=obj.rows.find(r=>r[3]==='62'&&r[4]==='BELVEZET');assert(source);const txt=await result.innerText();assert(txt.includes(source[2].split('-').reverse().join('/'))&&txt.includes('Comparable calculé')&&txt.replace(/\s/g,'').includes(String(Math.round(source[7]))+'€'));
+ assert(hits.some(u=>u.endsWith('/13029-dvf-ban-v2.json.gz')));assert(!hits.some(u=>/\/13029\.json(?:\.gz)?$/.test(u)));
  await panel.getByRole('button',{name:/Filtres/}).click();const dialog=p.locator('#cimFilterOverlay');
  await dialog.locator('[data-filter-pieces="3"]').check();await dialog.getByRole('button',{name:'Appliquer',exact:true}).click();
  await panel.getByText('Certaines observations anciennes n’ont pas de nombre de pièces vérifié',{exact:false}).waitFor({state:'visible',timeout:15000});
- assert(!await result.count());assert(!hits.some(u=>u.endsWith('/13029-pieces.json')));
+ if(cfg.name==='mobile')assert(await p.evaluate(()=>typeof window.fflate?.gunzipSync==='function'));
+ assert(!await result.count());assert(!hits.some(u=>/\/13029-pieces\.json(?:\.gz)?$/.test(u)));
 });
 
 await go(ctx,cfg.name+' Préférences métier : choix explicite, raccourcis et oubli du mode',async p=>{

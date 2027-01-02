@@ -31,6 +31,7 @@ jobs:
         run: |
           node cim-data/maintenance/quality/check-capacity.cjs
           node cim-data/maintenance/quality/check-data.cjs
+          node cim-data/maintenance/quality/check-comparables-storage.cjs
           node cim-data/maintenance/quality/check-proximite.cjs
           node cim-data/maintenance/quality/check-qpv-proximite.cjs
           node cim-data/maintenance/quality/test-qpv-freshness.cjs
