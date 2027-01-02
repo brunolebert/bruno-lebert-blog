@@ -50,15 +50,60 @@ assert len(all_names)==41 and len(expected)==36 and len(withheld)==5,(len(all_na
 for f in [ROOT/'sitemap-marches.xml',SITE/'sitemap.xml',SITE/'sitemap-gsc.xml']:
  urls=[n.text for n in ET.parse(f).iter() if n.tag.endswith('loc')];assert len(urls)==len(set(urls)) and expected<=set(urls) and not any(DOMAIN+'/cim-data/marches/'+x in urls for x in withheld),str(f)
 print('PASS 41 quartiers : raccourcis carte exacts, 36 pages agrégées utiles, 5 sans échantillon suffisant conservés uniquement en carte/table')
-# Concise first reading; details are optional. These are structural checks, not a substitute for editorial review.
-import html
-visible=[]
+# Concise first reading; preserve the historical metric (body outside closed details,
+# including exclusion of their summary labels) and separately report all visible text.
+# Closed details can nest; a regex incorrectly leaks the tail of nested tables.
+class FirstReading(HTMLParser):
+ def __init__(self):
+  super().__init__(convert_charrefs=True)
+  self.details=[];self.body=[];self.visible=[]
+ def handle_starttag(self,tag,attrs):
+  if tag=='details':
+   self.details.append({'open':'open' in dict(attrs),'has_summary':False,'in_summary':False})
+  elif tag=='summary' and self.details:
+   current=self.details[-1]
+   if not current['has_summary']:
+    current['has_summary']=True;current['in_summary']=True
+ def handle_endtag(self,tag):
+  if tag=='summary' and self.details:self.details[-1]['in_summary']=False
+  elif tag=='details':
+   assert self.details,'balise details fermée sans ouverture'
+   self.details.pop()
+ def handle_data(self,data):
+  if all(d['open'] for d in self.details):self.body.append(data)
+  if all(d['open'] or d['in_summary'] for d in self.details):self.visible.append(data)
+def first_reading(main):
+ p=FirstReading();p.feed(main);p.close()
+ assert not p.details,'balises details non équilibrées'
+ return ' '.join(p.body),' '.join(p.visible)
+def within_first_reading_limit(main):
+ return len(first_reading(main)[0].split())<340
+# Targeted non-regression: visible over-limit cannot be hidden by nested details;
+# a closed summary remains counted in the separately reported actual visible text.
+assert first_reading('<p>Je vois</p><details><summary>Ouverture</summary>Texte caché</details>')==('Je vois','Je vois Ouverture')
+assert first_reading('<details><summary>Extérieur</summary><details><summary>Intérieur</summary>Table secrète</details>Fin secrète</details><p>Visible</p>')==('Visible','Extérieur Visible')
+assert first_reading('<details open><summary>Ouvert</summary>Contenu <details><summary>Imbriqué</summary>Caché</details></details>')==('Ouvert Contenu ','Ouvert Contenu  Imbriqué')
+assert not within_first_reading_limit('<p>'+'mot '*340+'</p><details><details>ignoré</details></details>')
+assert within_first_reading_limit('<p>'+'mot '*339+'</p><details><summary>Résumé</summary><details>'+'table '*400+'</details></details>')
+assert not within_first_reading_limit('<details open>'+'mot '*340+'</details>')
+assert len(first_reading('<details><summary>'+'mot '*340+'</summary></details>')[1].split())==340
+try:
+ first_reading('<details>non fermé')
+except AssertionError:pass
+else:raise AssertionError('details non équilibrés non détectés')
+print('PASS analyse structurelle : 8 contrôles de visibilité, limites et détails imbriqués')
+visible=[];all_visible=[];visible_alerts=[]
 paths=list((ROOT/'marches').glob('*-arrondissement.html'))+list((ROOT/'marches').glob('*-quartier-*.html'))
 assert len(paths)==65
 for path in paths:
- raw=path.read_text();main=raw.split('<main class="wrap">',1)[1].split('</main>',1)[0];short=re.sub(r'<details>.*?</details>','',main,flags=re.S);short=html.unescape(re.sub('<[^>]+>',' ',short));n=len(short.split());visible.append(n)
+ raw=path.read_text();main=raw.split('<main class="wrap">',1)[1].split('</main>',1)[0];short,display=first_reading(main);n=len(short.split());shown=len(display.split());visible.append(n);all_visible.append(shown)
  assert n<340 and raw.index('class="cards"')<raw.index('class="actions"') and re.search(r'\b(je|Je|Regardons)\b',short),path.name
-print('PASS 65 premières lectures : réponse chiffrée avant action, approfondissements repliés, '+str(min(visible))+' à '+str(max(visible))+' mots visibles')
+ if shown>=340:visible_alerts.append((path.name,shown))
+print('PASS 65 premières lectures : réponse chiffrée avant action, approfondissements repliés, '+str(min(visible))+' à '+str(max(visible))+' mots de corps hors détails (critère historique <340)')
+print('MESURE DISTINCTE avec libellés de volets visibles : '+str(min(all_visible))+' à '+str(max(all_visible))+' mots visibles')
+if visible_alerts:
+ print('ALERTE éditoriale : '+str(len(visible_alerts))+' pages ont au moins 340 mots réellement visibles, libellés compris (pas une certification de concision intégrale)')
+ for name,n in sorted(visible_alerts): print('ALERTE',name,n)
 # All other charted quarters must be accessible directly from their city and arrondissement tables.
 all_map=set();instances=0
 for city,base,num in [('Marseille',None,None),('Paris',75100,20),('Lyon',69380,9)]:
